@@ -21,6 +21,7 @@ import {
   resolveTargetAndReversibility,
 } from '../utils/structureDataUtils';
 import { isFibrinolyticBiologic } from '../utils/smartsDictionary';
+import { ClinicalReferenceToolbar } from './ClinicalReferenceToolbar';
 import {
   ZoomIn,
   ZoomOut,
@@ -44,7 +45,7 @@ import {
   Dna,
 } from 'lucide-react';
 
-interface StructureLightboxModalProps {
+export interface StructureLightboxModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialStructure: ChemicalStructure;
@@ -55,6 +56,7 @@ interface StructureLightboxModalProps {
   examModeActive?: boolean;
   initialViewTab?: '2d' | '3d';
   onInspectPubChem?: (structure: ChemicalStructure) => void;
+  onSelectStructureFor3D?: (structure: ChemicalStructure) => void;
 }
 
 export const StructureLightboxModal: React.FC<StructureLightboxModalProps> = ({
@@ -68,6 +70,7 @@ export const StructureLightboxModal: React.FC<StructureLightboxModalProps> = ({
   examModeActive = false,
   initialViewTab = '2d',
   onInspectPubChem,
+  onSelectStructureFor3D,
 }) => {
   // Deduplicate pool while ensuring initialStructure is present
   const pool = React.useMemo(() => {
@@ -208,6 +211,19 @@ export const StructureLightboxModal: React.FC<StructureLightboxModalProps> = ({
     setPanB({ x: 0, y: 0 });
   };
 
+  const handleSelect3D = (structure: ChemicalStructure) => {
+    onClose();
+    if (onSelectStructureFor3D) {
+      onSelectStructureFor3D(structure);
+    } else if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('app-open-3d-lab', {
+          detail: { structure, drugName: structure.name },
+        })
+      );
+    }
+  };
+
   // Primary pharmacophore toggle
   const handleTogglePrimaryPharma = (group: PharmacophoreGroup) => {
     setPrimaryActivePharma((prev) => {
@@ -286,6 +302,14 @@ export const StructureLightboxModal: React.FC<StructureLightboxModalProps> = ({
                 <h2 className="font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100 truncate text-balance">
                   {getDisplayTitle(primaryStructure)}
                 </h2>
+                {!isCompareMode && !shouldMask && (
+                  <ClinicalReferenceToolbar
+                    variant="compact"
+                    drugName={primaryStructure.name}
+                    structure={primaryStructure}
+                    onSelectStructureFor3D={handleSelect3D}
+                  />
+                )}
                 {isCompareMode && (
                   <>
                     <span className="text-xs font-bold text-slate-400">VS</span>
@@ -487,13 +511,21 @@ export const StructureLightboxModal: React.FC<StructureLightboxModalProps> = ({
                 <div className="space-y-3">
                   {/* Selector Bar */}
                   <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="font-serif font-black text-xs px-2 py-0.5 rounded bg-blue-600 text-white">
                         Compound A
                       </span>
                       <span className="font-bold text-sm text-slate-900 dark:text-slate-100">
                         {getDisplayTitle(primaryStructure)}
                       </span>
+                      {!shouldMask && (
+                        <ClinicalReferenceToolbar
+                          variant="compact"
+                          drugName={primaryStructure.name}
+                          structure={primaryStructure}
+                          onSelectStructureFor3D={handleSelect3D}
+                        />
+                      )}
                     </div>
 
                     <select
@@ -601,13 +633,21 @@ export const StructureLightboxModal: React.FC<StructureLightboxModalProps> = ({
                 <div className="space-y-3">
                   {/* Selector Bar */}
                   <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="font-serif font-black text-xs px-2 py-0.5 rounded bg-indigo-600 text-white">
                         Compound B
                       </span>
                       <span className="font-bold text-sm text-slate-900 dark:text-slate-100">
                         {getDisplayTitle(secondaryStructure)}
                       </span>
+                      {!shouldMask && (
+                        <ClinicalReferenceToolbar
+                          variant="compact"
+                          drugName={secondaryStructure.name}
+                          structure={secondaryStructure}
+                          onSelectStructureFor3D={handleSelect3D}
+                        />
+                      )}
                     </div>
 
                     <select
