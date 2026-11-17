@@ -454,6 +454,28 @@ function AppContent() {
     }
   };
 
+  useEffect(() => {
+    const handleOpen3DEvent = (e: Event) => {
+      const { detail } = e as CustomEvent<{
+        structure?: ChemicalStructure;
+        drugName?: string;
+        launchFullscreen?: boolean;
+      }>;
+      if (detail?.structure) {
+        handleOpenIn3DLab(detail.structure, detail.launchFullscreen);
+      } else if (detail?.drugName) {
+        const catalogEntry = resolveDrug3DEntry(detail.drugName);
+        const canonical = catalogEntry ? undefined : findCanonicalTargetForDrug(detail.drugName);
+        setSelected3DDrug(catalogEntry?.genericName || detail.drugName);
+        setSelected3DPdbId(catalogEntry?.pdbId || canonical?.pdbId);
+        setIs3DFullscreenRequested(detail.launchFullscreen ?? false);
+        switchTab('3d-lab');
+      }
+    };
+    window.addEventListener('app-open-3d-lab', handleOpen3DEvent);
+    return () => window.removeEventListener('app-open-3d-lab', handleOpen3DEvent);
+  }, []);
+
   // Hydrated drug graph dataset from Dexie
   const { data: hydratedDrugs = [] } = useQuery<HydratedDrug[]>({
     queryKey: ['hydratedDrugs'],
