@@ -244,12 +244,28 @@ export const TopDrugClinicalCard: React.FC<TopDrugClinicalCardProps> = ({
 
               {/* High-yield Taxonomy Class Badges */}
               <div className="flex flex-wrap items-center justify-center gap-2 max-w-lg">
-                <span className="bg-emerald-950/60 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-semibold tracking-wide shadow-2xs">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsClassDrawerOpen(true);
+                  }}
+                  className="bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-semibold tracking-wide shadow-2xs transition-colors cursor-pointer"
+                  title={resolvedProfile ? `Open Class Profile for ${resolvedProfile.className}` : monograph.pharmacologicClass}
+                >
                   {monograph.pharmacologicClass}
-                </span>
-                <span className="bg-cyan-950/60 text-cyan-400 border border-cyan-500/30 px-3 py-1 rounded-full text-xs font-semibold tracking-wide shadow-2xs">
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsClassDrawerOpen(true);
+                  }}
+                  className="bg-cyan-950/60 hover:bg-cyan-900/60 text-cyan-400 border border-cyan-500/30 px-3 py-1 rounded-full text-xs font-semibold tracking-wide shadow-2xs transition-colors cursor-pointer"
+                  title={resolvedProfile ? `Open Class Profile for ${resolvedProfile.className}` : monograph.therapeuticClass}
+                >
                   {monograph.therapeuticClass}
-                </span>
+                </button>
               </div>
 
               {/* Boxed Warning Signal Pill (ONLY if present) */}
@@ -309,12 +325,28 @@ export const TopDrugClinicalCard: React.FC<TopDrugClinicalCardProps> = ({
                     <span>📖 Class Profile: {resolvedProfile.className}</span>
                   </button>
                 )}
-                <span className="bg-emerald-950/60 text-emerald-400 border border-emerald-500/30 text-xs px-2.5 py-0.5 rounded-full font-medium">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsClassDrawerOpen(true);
+                  }}
+                  className="bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-400 border border-emerald-500/30 text-xs px-2.5 py-0.5 rounded-full font-medium transition-colors cursor-pointer"
+                  title={resolvedProfile ? `Open Class Profile for ${resolvedProfile.className}` : monograph.pharmacologicClass}
+                >
                   {monograph.pharmacologicClass}
-                </span>
-                <span className="bg-cyan-950/60 text-cyan-400 border border-cyan-500/30 text-xs px-2.5 py-0.5 rounded-full font-medium">
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsClassDrawerOpen(true);
+                  }}
+                  className="bg-cyan-950/60 hover:bg-cyan-900/60 text-cyan-400 border border-cyan-500/30 text-xs px-2.5 py-0.5 rounded-full font-medium transition-colors cursor-pointer"
+                  title={resolvedProfile ? `Open Class Profile for ${resolvedProfile.className}` : monograph.therapeuticClass}
+                >
                   {monograph.therapeuticClass}
-                </span>
+                </button>
               </div>
             </div>
 
