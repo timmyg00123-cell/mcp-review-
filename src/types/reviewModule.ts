@@ -264,9 +264,10 @@ export interface ReviewModule {
   examId?: string; // 'exam_1', 'exam_2', 'exam_3'
   examTitle?: string; // 'Exam 3', 'Exam 2: Antihypertensives & Lipids'
   isBuiltIn?: boolean;
-  createdAt: string;
+  createdAt?: string;
   version?: string;
   chemicalStructures?: ChemicalStructure[];
+  structures?: ChemicalStructure[];
   pages: ReviewPage[];
 }
 
