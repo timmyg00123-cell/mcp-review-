@@ -155,6 +155,15 @@ assert.ok(
   perturbationHtml.includes('Mechanistic Why'),
   'PerturbationLabCard must render Mechanistic Why box'
 );
+assert.ok(
+  perturbationHtml.includes('Click highlighted site') ||
+    perturbationHtml.includes('Modify This Group'),
+  'PerturbationLabCard must render on-molecule interaction prompt'
+);
+assert.ok(
+  perturbationHtml.includes('Next Modification'),
+  'PerturbationLabCard must render Next Modification quick-cycle button'
+);
 
 // 4. ContrastCheckCard (trap-picker & tradeoff-matrix)
 const trapHtml = decodeHtml(
@@ -195,6 +204,44 @@ assert.ok(
 assert.ok(
   radialHtml.includes(radialBlock.branches[0].arrowLabel),
   'RadialMapCard must render branch arrowLabel'
+);
+assert.ok(
+  radialHtml.includes('<svg') && radialHtml.includes('<marker'),
+  'RadialMapCard must render SVG hub-and-spoke connector arrows with <marker> arrowheads'
+);
+assert.ok(
+  radialHtml.includes('<line') || radialHtml.includes('<path'),
+  'RadialMapCard must render SVG connector lines between hub and spokes'
+);
+
+// Verify RadialMapCard handles 3 and 4 branches cleanly under SSR
+const radial4Branches: RadialMapBlock = {
+  ...radialBlock,
+  id: 'radial-test-4',
+  branches: [
+    ...radialBlock.branches,
+    {
+      id: 'branch-3',
+      arrowLabel: 'Lipophilic Tail',
+      targetName: 'Analog C',
+      targetSmiles: 'CCCC(=O)O',
+      effectSummary: 'Increases plasma protein binding and half-life.',
+    },
+    {
+      id: 'branch-4',
+      arrowLabel: 'Fluorination',
+      targetName: 'Analog D',
+      targetSmiles: 'FC1=CC=CC=C1C(=O)O',
+      effectSummary: 'Blocks CYP450 para-hydroxylation.',
+    },
+  ],
+};
+const radial4Html = decodeHtml(
+  renderToStaticMarkup(React.createElement(RadialMapCard, { block: radial4Branches }))
+);
+assert.ok(
+  radial4Html.includes('Analog C') && radial4Html.includes('Analog D'),
+  'RadialMapCard must render all 4 branches symmetrically under SSR'
 );
 
 console.log('All guidedLearningBlocks tests passed!');
