@@ -57,6 +57,7 @@ export interface MoietyRoleBlock {
     smarts?: string;
     summary: string;
     clinicalImpact: string;
+    exampleDrugs?: string[];
   }>;
 }
 

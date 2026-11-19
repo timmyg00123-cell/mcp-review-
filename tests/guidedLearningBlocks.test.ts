@@ -101,8 +101,40 @@ assert.ok(moietyHtml.includes('All'), 'MoietyRoleCard must render All filter pil
 assert.ok(moietyHtml.includes('PD'), 'MoietyRoleCard must render PD filter pill');
 assert.ok(moietyHtml.includes('PK'), 'MoietyRoleCard must render PK filter pill');
 assert.ok(
+  moietyHtml.includes('Show All Highlights'),
+  'MoietyRoleCard must render Show All Highlights toggle button'
+);
+assert.ok(
+  moietyHtml.includes('Copy SMILES'),
+  'MoietyRoleCard must render Copy SMILES action button'
+);
+assert.ok(
+  moietyHtml.includes('Zoom / Compare'),
+  'MoietyRoleCard must render Zoom / Compare action button'
+);
+assert.ok(
   moietyHtml.includes(moietyBlock.moieties[0].label),
   'MoietyRoleCard must render moiety labels'
+);
+
+const moietyBlockWithExamples: MoietyRoleBlock = {
+  ...moietyBlock,
+  moieties: moietyBlock.moieties.map((m, idx) =>
+    idx === 0 ? { ...m, exampleDrugs: ['Riociguat', 'Vericiguat'] } : m
+  ),
+};
+const moietyExamplesHtml = decodeHtml(
+  renderToStaticMarkup(
+    React.createElement(MoietyRoleCard, { block: moietyBlockWithExamples })
+  )
+);
+assert.ok(
+  moietyExamplesHtml.includes('Drugs using this logic:'),
+  'MoietyRoleCard must render "Drugs using this logic:" label when exampleDrugs are provided'
+);
+assert.ok(
+  moietyExamplesHtml.includes('Riociguat'),
+  'MoietyRoleCard must render example drug chips when exampleDrugs are provided'
 );
 
 // 3. PerturbationLabCard
