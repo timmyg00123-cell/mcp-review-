@@ -56,18 +56,16 @@ function stripParenthetical(value: string): string {
   return value.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
 }
 
-function matchStructureForMoietyBlock(
+export function matchStructureForMoietyBlock(
   block: Extract<GuidedChapterBlock, { type: 'moiety-role' }>,
-  chapter: GuidedChapter,
-  allStructures: ChemicalStructure[],
-  structuresById: Map<string, ChemicalStructure>
+  allStructures: ChemicalStructure[]
 ): ChemicalStructure | undefined {
   const rawKey = normalizeDrugKey(block.drugName);
   const baseKey = stripParenthetical(rawKey);
 
   if (rawKey) {
     const directMatch = allStructures.find((s) => {
-      const candidates = [s.id, s.name, s.genericName]
+      const candidates = [s.id, s.name, s.genericName, s.tradeName]
         .filter((v): v is string => Boolean(v))
         .flatMap((v) => {
           const norm = normalizeDrugKey(v);
@@ -87,18 +85,11 @@ function matchStructureForMoietyBlock(
     if (cidMatch) return cidMatch;
   }
 
-  for (const drugId of chapter.prototypeDrugIds) {
-    const proto = structuresById.get(drugId);
-    if (proto) return proto;
-  }
-
   return undefined;
 }
 
 interface RenderChapterBlockContext {
-  chapter: GuidedChapter;
   moduleStructures: ChemicalStructure[];
-  moduleStructuresById: Map<string, ChemicalStructure>;
   onOpenIn3DLab: (structure: ChemicalStructure) => void;
 }
 
@@ -110,9 +101,7 @@ function renderChapterBlock(
     case 'moiety-role': {
       const matchedStructure = matchStructureForMoietyBlock(
         block,
-        context.chapter,
-        context.moduleStructures,
-        context.moduleStructuresById
+        context.moduleStructures
       );
       return (
         <MoietyRoleCard
@@ -528,9 +517,7 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
               <div className="flex flex-col gap-5">
                 {activeChapter.blocks.map((block) =>
                   renderChapterBlock(block, {
-                    chapter: activeChapter,
                     moduleStructures,
-                    moduleStructuresById,
                     onOpenIn3DLab: handleOpenIn3DLab,
                   })
                 )}

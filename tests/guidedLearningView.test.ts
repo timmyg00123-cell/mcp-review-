@@ -7,8 +7,12 @@ import {
   loadCompletedChapters,
   toggleCompletedChapter,
 } from '../src/utils/guidedProgressStorage';
-import { GuidedLearningView } from '../src/components/GuidedLearningView';
+import {
+  GuidedLearningView,
+  matchStructureForMoietyBlock,
+} from '../src/components/GuidedLearningView';
 import type { ReviewModule } from '../src/types/reviewModule';
+import type { MoietyRoleBlock } from '../src/types/guidedLesson';
 
 console.log('Testing guidedProgressStorage and GuidedLearningView...');
 
@@ -211,6 +215,60 @@ const decodeHtml = (html: string) =>
 
   assert.ok(html.includes('Auto-derived overview'), 'Non-curated module should show Auto-derived overview badge');
   assert.ok(html.includes('Review Deck'), 'Empty state should offer navigation to Review Deck');
+}
+
+// 6. Unmatched moiety-role drug must NOT falsely match prototypeDrugIds[0]
+{
+  const hfModule = getDefaultHeartFailureModule();
+  const pool =
+    hfModule.structures ??
+    hfModule.chemicalStructures ??
+    hfModule.pages.flatMap((p) => p.sections.flatMap((s) => s.structures ?? []));
+  const sampleStructure = pool.find((s) => s.id === 'milrinone') ?? pool[0];
+  assert.ok(sampleStructure, 'Default heart failure module must provide a prototype structure');
+
+  const unmatchedBlock: MoietyRoleBlock = {
+    type: 'moiety-role',
+    id: 'unmatched-moiety-block',
+    title: 'Unmatched Drug SAR',
+    drugName: 'Nonexistent Investigational Agent',
+    smiles: 'CCO',
+    cid: 999999999,
+    moieties: [
+      {
+        id: 'm1',
+        label: 'Hydroxyl',
+        roleType: 'PK',
+        colorHex: '#d97706',
+        smarts: '[OX2H]',
+        summary: 'Polar handle',
+        clinicalImpact: 'Increases water solubility',
+      },
+    ],
+  };
+
+  assert.strictEqual(
+    matchStructureForMoietyBlock(unmatchedBlock, [sampleStructure]),
+    undefined,
+    'Unmatched moiety-role drug must return undefined instead of falling back to an unrelated prototype structure'
+  );
+
+  // Also verify tradeName matching works when present
+  const structureWithTradeName = {
+    ...sampleStructure,
+    tradeName: 'Primacor',
+  };
+  const tradeNameBlock: MoietyRoleBlock = {
+    ...unmatchedBlock,
+    id: 'tradename-moiety-block',
+    drugName: 'Primacor',
+    cid: undefined,
+  };
+  assert.strictEqual(
+    matchStructureForMoietyBlock(tradeNameBlock, [structureWithTradeName]),
+    structureWithTradeName,
+    'matchStructureForMoietyBlock should match by tradeName when present'
+  );
 }
 
 console.log('All guidedLearningView tests passed!');
