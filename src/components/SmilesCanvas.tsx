@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useMemo } from 'react';
-import wasmUrl from '@rdkit/rdkit/Code/MinimalLib/dist/RDKit_minimal.wasm?url';
 import initRDKitModule, { MainModule, Mol } from '@rdkit/rdkit';
 import { PharmacophoreGroup } from '../types/reviewModule';
 import { getCorrectedSmarts } from '../utils/smartsDictionary';
@@ -32,6 +31,7 @@ export interface SmilesCanvasProps {
   hoveredPharmacophore?: PharmacophoreGroup | null;
   highlightColor?: string;
   showToggleOption?: boolean;
+  preserveCounterion?: boolean;
 }
 
 /**
@@ -45,10 +45,20 @@ const getRDKitInstance = async (): Promise<MainModule> => {
   }
 
   if (!rdkitModulePromise) {
-    const initPromise =
-      typeof window !== 'undefined' && window.initRDKitModule
-        ? window.initRDKitModule({ locateFile: () => wasmUrl })
-        : initRDKitModule({ locateFile: () => wasmUrl });
+    const initPromise = (async () => {
+      let wasmUrl: string | undefined;
+      try {
+        const mod = await import('@rdkit/rdkit/Code/MinimalLib/dist/RDKit_minimal.wasm?url');
+        wasmUrl = mod.default;
+      } catch {
+        // Fallback for non-Vite/test environments
+      }
+      const locate = wasmUrl ? { locateFile: () => wasmUrl } : undefined;
+      if (typeof window !== 'undefined' && window.initRDKitModule) {
+        return window.initRDKitModule(locate);
+      }
+      return initRDKitModule(locate);
+    })();
 
     rdkitModulePromise = initPromise.then((instance: MainModule) => {
       if (typeof window !== 'undefined') {
@@ -88,6 +98,16 @@ export function stripSimpleCounterions(smiles: string): string {
   }
 
   return remaining.reduce((a, b) => (a.length >= b.length ? a : b));
+}
+
+/**
+ * Returns the renderable SMILES string, either preserving counterions or stripping spectator ions.
+ */
+export function resolveRenderableSmiles(smiles: string, preserveCounterion = false): string {
+  if (preserveCounterion) {
+    return (smiles || '').trim();
+  }
+  return stripSimpleCounterions(smiles);
 }
 
 function findSubstructMatchesForSmarts(
@@ -242,6 +262,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
   hoveredPharmacophore = null,
   highlightColor = '#2563eb',
   showToggleOption = false,
+  preserveCounterion = false,
 }) => {
   const [rdkit, setRdkit] = useState<MainModule | null>(() => {
     return typeof window !== 'undefined' && window.RDKit ? window.RDKit : null;
@@ -359,7 +380,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
           throw new Error('No valid molBlock or SMILES provided');
         }
 
-        const cleanSmiles = stripSimpleCounterions(smiles);
+        const cleanSmiles = resolveRenderableSmiles(smiles, preserveCounterion);
 
         if (!cleanSmiles) {
           throw new Error('Empty SMILES string');
@@ -458,7 +479,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
       // Memory Management: Manual deletion of base molecule WASM object
       mol?.delete();
     }
-  }, [rdkit, smiles, molBlock, activePharmacophoresKey, width, height, theme, bondStrokeColor]);
+  }, [rdkit, smiles, molBlock, activePharmacophoresKey, width, height, theme, bondStrokeColor, preserveCounterion]);
 
   const effectiveFallbackUrl = useMemo(() => {
     if (
