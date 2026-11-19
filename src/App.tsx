@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { flushSync } from 'react-dom';
 import {
   QueryClient,
@@ -83,6 +83,7 @@ const PharmacophoreExplorerSidebar = React.lazy(() =>
 const PracticeLabView = React.lazy(() =>
   import('./components/PracticeLabView').then((m) => ({ default: m.PracticeLabView }))
 );
+const GuidedLearningView = lazy(() => import('./components/GuidedLearningView').then((m) => ({ default: m.GuidedLearningView })));
 import { GlobalPharmacophore } from './utils/globalPharmacophores';
 import {
   ColorPaletteItem,
@@ -143,7 +144,7 @@ import {
   Activity,
 } from 'lucide-react';
 
-type AppTab = 'document-review' | 'matrix' | 'pubchem-inspector' | 'knowledge-graph' | 'dashboard' | '3d-lab' | 'practice-lab';
+type AppTab = 'document-review' | 'matrix' | 'pubchem-inspector' | 'knowledge-graph' | 'dashboard' | '3d-lab' | 'practice-lab' | 'guided-learning';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -950,7 +951,7 @@ function AppContent() {
   // Start Timed Exam Simulation Mode
   const handleStartExam = (minutes: number) => {
     React.startTransition(() => {
-      if (activeTab === 'practice-lab') {
+      if (activeTab === 'practice-lab' || activeTab === 'guided-learning') {
         switchTab('document-review');
       }
       setOpenQuestionIds({});
@@ -1910,6 +1911,19 @@ function AppContent() {
             />
           </React.Suspense>
         </div>
+
+        {/* ==================================================== */}
+        {/* TAB 7: GUIDED LEARNING WORKSPACE                     */}
+        {/* ==================================================== */}
+        {activeTab === 'guided-learning' && examStatus !== 'active' && (
+          <Suspense fallback={<div className="p-8 text-center text-sm text-slate-500">Loading Guided Learning...</div>}>
+            <GuidedLearningView
+              activeModule={activeModule}
+              onNavigateToReview={() => switchTab('document-review')}
+              onNavigateToPracticeLab={() => switchTab('practice-lab')}
+            />
+          </Suspense>
+        )}
 
         {/* ==================================================== */}
         {/* DOCKED / SLIDE-OVER AI MEDCHEM TUTOR PANEL          */}

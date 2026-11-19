@@ -26,6 +26,7 @@ import {
   Sun,
   Box,
   FlaskConical,
+  Compass,
 } from 'lucide-react';
 import { exportReviewModuleAsJson } from '../utils/jsonPortability';
 import { isStudentMode } from '../utils/envMode';
@@ -46,8 +47,8 @@ export interface NavbarProps {
   onOpenImportJson?: () => void;
   onOpenEditor: () => void;
   onOpenQuizSetup: () => void;
-  activeTab: 'document-review' | 'matrix' | 'knowledge-graph' | 'dashboard' | '3d-lab' | 'practice-lab';
-  onSelectTab: (tab: 'document-review' | 'matrix' | 'knowledge-graph' | 'dashboard' | '3d-lab' | 'practice-lab') => void;
+  activeTab: 'document-review' | 'matrix' | 'knowledge-graph' | 'dashboard' | '3d-lab' | 'practice-lab' | 'guided-learning';
+  onSelectTab: (tab: 'document-review' | 'matrix' | 'knowledge-graph' | 'dashboard' | '3d-lab' | 'practice-lab' | 'guided-learning') => void;
   pagesCount: number;
   showKnowledgeGraph?: boolean;
   hideDrugNames: boolean;
@@ -454,6 +455,21 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Layers className="w-3.5 h-3.5" />
             <span>Dashboard</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={examStatus === 'active'}
+            onClick={() => onSelectTab('guided-learning')}
+            className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-semibold flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed ${
+              activeTab === 'guided-learning'
+                ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+            }`}
+            title="Guided Learning: Step-by-step medicinal chemistry lessons and interactive SAR checks"
+          >
+            <Compass className="w-3.5 h-3.5 text-emerald-500" />
+            <span>Guided Learn</span>
           </button>
 
           <button
