@@ -815,6 +815,9 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
       let el: Element | null = target instanceof Element ? target : null;
 
       while (el && el !== container) {
+        const dataRegionId = el.getAttribute?.('data-region-id');
+        if (dataRegionId) return dataRegionId;
+
         const cls = el.getAttribute('class') || '';
         if (cls) {
           const regionId = mapElementClassToRegionId(
@@ -972,10 +975,23 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
                   <button
                     key={region.id}
                     type="button"
+                    data-region-id={region.id}
                     title={region.hint || region.label}
                     aria-label={region.label}
-                    onMouseEnter={() => onRegionHover?.(region.id)}
-                    onMouseLeave={() => onRegionHover?.(null)}
+                    onMouseEnter={() => {
+                      if (lastHoveredRegionRef.current !== region.id) {
+                        lastHoveredRegionRef.current = region.id;
+                        setIsHoveringRegion(true);
+                        onRegionHover?.(region.id);
+                      }
+                    }}
+                    onMouseLeave={() => {
+                      if (lastHoveredRegionRef.current === region.id) {
+                        lastHoveredRegionRef.current = null;
+                        setIsHoveringRegion(false);
+                        onRegionHover?.(null);
+                      }
+                    }}
                     onClick={(e) => {
                       e.stopPropagation();
                       onRegionClick?.(region.id);
