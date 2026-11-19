@@ -1,4 +1,4 @@
-import React, { Suspense, useCallback, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Layers,
   Eye,
@@ -107,6 +107,15 @@ export const MoietyRoleCard: React.FC<MoietyRoleCardProps> = ({
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
   const [isDossierOpen, setIsDossierOpen] = useState<boolean>(false);
   const [copiedSmiles, setCopiedSmiles] = useState<boolean>(false);
+  const copyResetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyResetTimerRef.current !== null) {
+        clearTimeout(copyResetTimerRef.current);
+      }
+    };
+  }, []);
 
   const filteredMoieties = useMemo(() => {
     if (roleFilter === 'All') return block.moieties;
@@ -153,12 +162,19 @@ export const MoietyRoleCard: React.FC<MoietyRoleCardProps> = ({
   );
 
   const handleCopySmiles = useCallback(async () => {
+    if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) {
+      return;
+    }
     try {
-      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(block.smiles);
-      }
+      await navigator.clipboard.writeText(block.smiles);
       setCopiedSmiles(true);
-      setTimeout(() => setCopiedSmiles(false), 1800);
+      if (copyResetTimerRef.current !== null) {
+        clearTimeout(copyResetTimerRef.current);
+      }
+      copyResetTimerRef.current = setTimeout(() => {
+        copyResetTimerRef.current = null;
+        setCopiedSmiles(false);
+      }, 1800);
     } catch {
       setCopiedSmiles(false);
     }
