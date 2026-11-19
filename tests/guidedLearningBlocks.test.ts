@@ -1,0 +1,168 @@
+import assert from 'node:assert';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { HEART_FAILURE_GUIDED_LESSON } from '../src/data/guidedLessons/heartFailureGuidedLesson';
+import type {
+  MoietyRoleBlock,
+  PerturbationLabBlock,
+  ContrastCheckBlock,
+  RadialMapBlock,
+} from '../src/types/guidedLesson';
+import { CascadeSpineBar } from '../src/components/guided/CascadeSpineBar';
+import { MoietyRoleCard } from '../src/components/guided/MoietyRoleCard';
+import { PerturbationLabCard } from '../src/components/guided/PerturbationLabCard';
+import { ContrastCheckCard } from '../src/components/guided/ContrastCheckCard';
+import { RadialMapCard } from '../src/components/guided/RadialMapCard';
+
+console.log('Testing guided learning adaptive block components...');
+
+const decodeHtml = (html: string) =>
+  html
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&#x27;/g, "'")
+    .replace(/&quot;/g, '"');
+
+const allBlocks = HEART_FAILURE_GUIDED_LESSON.chapters.flatMap((c) => c.blocks);
+const moietyBlock = allBlocks.find((b): b is MoietyRoleBlock => b.type === 'moiety-role');
+const perturbationBlock = allBlocks.find(
+  (b): b is PerturbationLabBlock => b.type === 'perturbation-lab'
+);
+const trapBlock = allBlocks.find(
+  (b): b is ContrastCheckBlock => b.type === 'contrast-check' && b.mode === 'trap-picker'
+);
+const matrixBlock = allBlocks.find(
+  (b): b is ContrastCheckBlock => b.type === 'contrast-check' && b.mode === 'tradeoff-matrix'
+);
+
+assert.ok(moietyBlock, 'Fixture must include MoietyRoleBlock');
+assert.ok(perturbationBlock, 'Fixture must include PerturbationLabBlock');
+assert.ok(trapBlock, 'Fixture must include trap-picker ContrastCheckBlock');
+assert.ok(matrixBlock, 'Fixture must include tradeoff-matrix ContrastCheckBlock');
+
+const radialBlock: RadialMapBlock = {
+  type: 'radial-map',
+  id: 'radial-test-1',
+  title: 'Prodrug & Active Metabolite Hub',
+  centerLabel: 'Sacubitril (Prodrug)',
+  centerSmiles: 'CCOC(=O)[C@H](C)C[C@@H](CC1=CC=C(C=C1)C1=CC=CC=C1)NC(=O)CCC(O)=O',
+  centerRole: 'Ester prodrug cleaved by CES1 to active LBQ657',
+  branches: [
+    {
+      id: 'branch-lbq657',
+      arrowLabel: 'CES1 Esterase Cleavage',
+      targetName: 'Sacubitrilat (LBQ657)',
+      targetSmiles: 'C[C@H](C[C@@H](CC1=CC=C(C=C1)C1=CC=CC=C1)NC(=O)CCC(O)=O)C(O)=O',
+      highlightSmarts: 'C(=O)O',
+      highlightColor: '#10b981',
+      effectSummary: 'Free carboxylate coordinates active-site Zn2+ of neprilysin.',
+    },
+    {
+      id: 'branch-valsartan',
+      arrowLabel: 'Co-crystal Partner',
+      targetName: 'Valsartan',
+      targetSmiles: 'CCCCC(=O)N(CC1=CC=C(C=C1)C1=CC=CC=C1C1=NNN=N1)[C@@H](C(C)C)C(O)=O',
+      highlightSmarts: 'c1nnnn1',
+      highlightColor: '#3b82f6',
+      effectSummary: 'AT1 receptor blockade prevents Angiotensin II surge.',
+    },
+  ],
+};
+
+// 1. CascadeSpineBar
+const cascadeHtml = decodeHtml(
+  renderToStaticMarkup(
+    React.createElement(CascadeSpineBar, {
+      clinicalProblem: HEART_FAILURE_GUIDED_LESSON.cascadeIntro.clinicalProblem,
+      pathophysiologySummary: HEART_FAILURE_GUIDED_LESSON.cascadeIntro.pathophysiologySummary,
+      stages: HEART_FAILURE_GUIDED_LESSON.cascadeIntro.stages,
+      activeChapterId: HEART_FAILURE_GUIDED_LESSON.chapters[0].id,
+      onSelectChapter: () => {},
+    })
+  )
+);
+assert.ok(
+  cascadeHtml.includes(HEART_FAILURE_GUIDED_LESSON.cascadeIntro.clinicalProblem),
+  'CascadeSpineBar must render clinicalProblem'
+);
+assert.ok(
+  cascadeHtml.includes(HEART_FAILURE_GUIDED_LESSON.cascadeIntro.stages[0].title),
+  'CascadeSpineBar must render stage titles'
+);
+
+// 2. MoietyRoleCard
+const moietyHtml = decodeHtml(
+  renderToStaticMarkup(React.createElement(MoietyRoleCard, { block: moietyBlock }))
+);
+assert.ok(moietyHtml.includes(moietyBlock.title), 'MoietyRoleCard must render title');
+assert.ok(moietyHtml.includes(moietyBlock.drugName), 'MoietyRoleCard must render drugName');
+assert.ok(moietyHtml.includes('All'), 'MoietyRoleCard must render All filter pill');
+assert.ok(moietyHtml.includes('PD'), 'MoietyRoleCard must render PD filter pill');
+assert.ok(moietyHtml.includes('PK'), 'MoietyRoleCard must render PK filter pill');
+assert.ok(
+  moietyHtml.includes(moietyBlock.moieties[0].label),
+  'MoietyRoleCard must render moiety labels'
+);
+
+// 3. PerturbationLabCard
+const perturbationHtml = decodeHtml(
+  renderToStaticMarkup(
+    React.createElement(PerturbationLabCard, { block: perturbationBlock })
+  )
+);
+assert.ok(
+  perturbationHtml.includes(perturbationBlock.title),
+  'PerturbationLabCard must render title'
+);
+assert.ok(
+  perturbationHtml.includes(perturbationBlock.states[0].label),
+  'PerturbationLabCard must render state toggle buttons'
+);
+assert.ok(
+  perturbationHtml.includes('Mechanistic Why'),
+  'PerturbationLabCard must render Mechanistic Why box'
+);
+
+// 4. ContrastCheckCard (trap-picker & tradeoff-matrix)
+const trapHtml = decodeHtml(
+  renderToStaticMarkup(React.createElement(ContrastCheckCard, { block: trapBlock }))
+);
+assert.ok(trapHtml.includes(trapBlock.title), 'ContrastCheckCard trap-picker must render title');
+assert.ok(
+  trapHtml.includes('Reveal Check'),
+  'ContrastCheckCard trap-picker must render Reveal Check button'
+);
+
+const matrixHtml = decodeHtml(
+  renderToStaticMarkup(React.createElement(ContrastCheckCard, { block: matrixBlock }))
+);
+assert.ok(
+  matrixHtml.includes(matrixBlock.title),
+  'ContrastCheckCard tradeoff-matrix must render title'
+);
+assert.ok(
+  matrixHtml.includes(matrixBlock.items[0].verdictLabel),
+  'ContrastCheckCard tradeoff-matrix must render verdictLabel'
+);
+assert.ok(
+  matrixHtml.includes(matrixBlock.revealTakeaway),
+  'ContrastCheckCard tradeoff-matrix must render revealTakeaway'
+);
+
+// 5. RadialMapCard
+const radialHtml = decodeHtml(
+  renderToStaticMarkup(React.createElement(RadialMapCard, { block: radialBlock }))
+);
+assert.ok(radialHtml.includes(radialBlock.title), 'RadialMapCard must render title');
+assert.ok(radialHtml.includes(radialBlock.centerLabel), 'RadialMapCard must render centerLabel');
+assert.ok(
+  radialHtml.includes(radialBlock.branches[0].targetName),
+  'RadialMapCard must render branch targetName'
+);
+assert.ok(
+  radialHtml.includes(radialBlock.branches[0].arrowLabel),
+  'RadialMapCard must render branch arrowLabel'
+);
+
+console.log('All guidedLearningBlocks tests passed!');
