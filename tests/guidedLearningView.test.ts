@@ -125,6 +125,18 @@ const decodeHtml = (html: string) =>
   assert.ok(html.includes('Review Deck'), 'Should render Review Deck CTA');
   assert.ok(html.includes('Practice Lab'), 'Should render Practice Lab CTA');
   assert.ok(!html.includes('Auto-derived overview'), 'Curated module should not show Auto-derived overview badge');
+  assert.ok(
+    html.includes('Hide Chapters'),
+    'Should render collapsible chapter sidebar toggle control'
+  );
+  assert.ok(
+    html.includes('lg:w-60'),
+    'Desktop chapter sidebar should use compact lg:w-60 width'
+  );
+  assert.ok(
+    !html.includes('max-w-7xl'),
+    'GuidedLearningView should not cap itself at max-w-7xl inside the 1600px workspace'
+  );
 }
 
 // 4. Render GuidedLearningView with a non-curated module containing a prototype structure
@@ -163,6 +175,14 @@ const decodeHtml = (html: string) =>
   assert.ok(
     html.includes(`Open in 3D Lab: ${sampleStructure.name}`),
     'Should render Open in 3D Lab button for prototype structure'
+  );
+  assert.ok(
+    html.includes('Clinical Info'),
+    'Should pass matchedStructure into MoietyRoleCard so Clinical Info action renders'
+  );
+  assert.ok(
+    html.includes('>3D Lab<'),
+    'Should pass matchedStructure and onOpenIn3DLab into MoietyRoleCard so 3D Lab toolbar action renders'
   );
 }
 

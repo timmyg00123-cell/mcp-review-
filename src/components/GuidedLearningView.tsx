@@ -8,6 +8,8 @@ import {
   Circle,
   FlaskConical,
   Layers,
+  PanelLeftClose,
+  PanelLeftOpen,
   Sparkles,
   Target,
 } from 'lucide-react';
@@ -46,10 +48,82 @@ const DEPTH_BADGE_STYLES: Record<GuidedChapter['depthMode'], string> = {
     'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
 };
 
-function renderChapterBlock(block: GuidedChapterBlock): React.ReactNode {
+function normalizeDrugKey(value?: string): string {
+  return (value ?? '').trim().toLowerCase();
+}
+
+function stripParenthetical(value: string): string {
+  return value.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+}
+
+function matchStructureForMoietyBlock(
+  block: Extract<GuidedChapterBlock, { type: 'moiety-role' }>,
+  chapter: GuidedChapter,
+  allStructures: ChemicalStructure[],
+  structuresById: Map<string, ChemicalStructure>
+): ChemicalStructure | undefined {
+  const rawKey = normalizeDrugKey(block.drugName);
+  const baseKey = stripParenthetical(rawKey);
+
+  if (rawKey) {
+    const directMatch = allStructures.find((s) => {
+      const candidates = [s.id, s.name, s.genericName]
+        .filter((v): v is string => Boolean(v))
+        .flatMap((v) => {
+          const norm = normalizeDrugKey(v);
+          const base = stripParenthetical(norm);
+          return base && base !== norm ? [norm, base] : [norm];
+        });
+      return (
+        candidates.includes(rawKey) ||
+        (baseKey.length > 0 && candidates.includes(baseKey))
+      );
+    });
+    if (directMatch) return directMatch;
+  }
+
+  if (block.cid !== undefined) {
+    const cidMatch = allStructures.find((s) => s.cid === block.cid);
+    if (cidMatch) return cidMatch;
+  }
+
+  for (const drugId of chapter.prototypeDrugIds) {
+    const proto = structuresById.get(drugId);
+    if (proto) return proto;
+  }
+
+  return undefined;
+}
+
+interface RenderChapterBlockContext {
+  chapter: GuidedChapter;
+  moduleStructures: ChemicalStructure[];
+  moduleStructuresById: Map<string, ChemicalStructure>;
+  onOpenIn3DLab: (structure: ChemicalStructure) => void;
+}
+
+function renderChapterBlock(
+  block: GuidedChapterBlock,
+  context: RenderChapterBlockContext
+): React.ReactNode {
   switch (block.type) {
-    case 'moiety-role':
-      return <MoietyRoleCard key={block.id} block={block} />;
+    case 'moiety-role': {
+      const matchedStructure = matchStructureForMoietyBlock(
+        block,
+        context.chapter,
+        context.moduleStructures,
+        context.moduleStructuresById
+      );
+      return (
+        <MoietyRoleCard
+          key={block.id}
+          block={block}
+          matchedStructure={matchedStructure}
+          comparisonPool={context.moduleStructures}
+          onOpenIn3DLab={context.onOpenIn3DLab}
+        />
+      );
+    }
     case 'perturbation-lab':
       return <PerturbationLabCard key={block.id} block={block} />;
     case 'contrast-check':
@@ -80,6 +154,7 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
   const [completedChapterIds, setCompletedChapterIds] = useState<string[]>(() =>
     loadCompletedChapters(activeModule.id)
   );
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
 
   useEffect(() => {
     setActiveChapterId(lesson.chapters[0]?.id ?? '');
@@ -126,6 +201,11 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
     return byId;
   }, [activeModule]);
 
+  const moduleStructures = useMemo(
+    () => Array.from(moduleStructuresById.values()),
+    [moduleStructuresById]
+  );
+
   const prototypeStructures = useMemo(() => {
     if (!activeChapter) return [];
     return activeChapter.prototypeDrugIds
@@ -170,7 +250,7 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="flex w-full flex-col gap-5">
       {/* Top Lesson Header */}
       <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center gap-2">
@@ -276,64 +356,91 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
           </nav>
 
           {/* Desktop Sidebar Navigator */}
-          <aside className="hidden shrink-0 flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-4 lg:flex lg:w-72">
-            <div>
-              <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                <span>Chapter Progress</span>
-                <span className="text-slate-800 dark:text-slate-200">
-                  {completedCount} / {lesson.chapters.length}
-                </span>
-              </div>
-              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                <div
-                  className="h-full rounded-full bg-emerald-500 transition-all"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
+          {isSidebarCollapsed ? (
+            <div className="hidden lg:sticky lg:top-4 lg:flex">
+              <button
+                type="button"
+                onClick={() => setIsSidebarCollapsed(false)}
+                aria-label="Show Chapters"
+                title="Show Chapters"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:text-indigo-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-500 dark:hover:text-indigo-300"
+              >
+                <PanelLeftOpen className="h-4 w-4" />
+                <span>Chapters</span>
+              </button>
             </div>
-
-            <div className="flex flex-col gap-1.5">
-              {lesson.chapters.map((chapter, idx) => {
-                const isActive = chapter.id === activeChapter?.id;
-                const isDone = completedChapterIds.includes(chapter.id);
-                return (
-                  <div
-                    key={chapter.id}
-                    className={`flex items-start gap-2 rounded-xl border p-2.5 transition ${
-                      isActive
-                        ? 'border-indigo-500 bg-indigo-50/70 dark:border-indigo-400 dark:bg-indigo-950/40'
-                        : 'border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      aria-label={`Toggle completion for ${chapter.title}`}
-                      onClick={() => handleToggleChapterComplete(chapter.id)}
-                      className="mt-0.5 shrink-0 text-slate-400 hover:text-emerald-500"
-                    >
-                      {isDone ? (
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                      ) : (
-                        <Circle className="h-4 w-4" />
-                      )}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveChapterId(chapter.id)}
-                      className="flex flex-1 flex-col text-left"
-                    >
-                      <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                        {idx + 1}. {chapter.title}
-                      </span>
-                      <span className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                        {chapter.drugClassLabel}
-                      </span>
-                    </button>
+          ) : (
+            <aside className="hidden shrink-0 flex-col gap-3.5 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-4 lg:flex lg:w-60">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <span>Chapters</span>
+                    <span className="text-slate-800 dark:text-slate-200">
+                      {completedCount}/{lesson.chapters.length}
+                    </span>
                   </div>
-                );
-              })}
-            </div>
-          </aside>
+                  <button
+                    type="button"
+                    onClick={() => setIsSidebarCollapsed(true)}
+                    aria-label="Hide Chapters"
+                    title="Hide Chapters"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                  >
+                    <PanelLeftClose className="h-3.5 w-3.5" />
+                    <span>Hide Chapters</span>
+                  </button>
+                </div>
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                  <div
+                    className="h-full rounded-full bg-emerald-500 transition-all"
+                    style={{ width: `${progressPercent}%` }}
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                {lesson.chapters.map((chapter, idx) => {
+                  const isActive = chapter.id === activeChapter?.id;
+                  const isDone = completedChapterIds.includes(chapter.id);
+                  return (
+                    <div
+                      key={chapter.id}
+                      className={`flex items-start gap-2 rounded-xl border p-2.5 transition ${
+                        isActive
+                          ? 'border-indigo-500 bg-indigo-50/70 dark:border-indigo-400 dark:bg-indigo-950/40'
+                          : 'border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        aria-label={`Toggle completion for ${chapter.title}`}
+                        onClick={() => handleToggleChapterComplete(chapter.id)}
+                        className="mt-0.5 shrink-0 text-slate-400 hover:text-emerald-500"
+                      >
+                        {isDone ? (
+                          <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                        ) : (
+                          <Circle className="h-4 w-4" />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveChapterId(chapter.id)}
+                        className="flex flex-1 flex-col text-left"
+                      >
+                        <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                          {idx + 1}. {chapter.title}
+                        </span>
+                        <span className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          {chapter.drugClassLabel}
+                        </span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </aside>
+          )}
 
           {/* Active Chapter Stage */}
           {activeChapter && (
@@ -419,7 +526,14 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
 
               {/* Adaptive Chapter Blocks */}
               <div className="flex flex-col gap-5">
-                {activeChapter.blocks.map((block) => renderChapterBlock(block))}
+                {activeChapter.blocks.map((block) =>
+                  renderChapterBlock(block, {
+                    chapter: activeChapter,
+                    moduleStructures,
+                    moduleStructuresById,
+                    onOpenIn3DLab: handleOpenIn3DLab,
+                  })
+                )}
               </div>
 
               {/* Bottom Navigation & Next-Step CTAs */}

@@ -72,6 +72,23 @@ assert.ok(
   'App.tsx must pass onNavigateToReview and onNavigateToPracticeLab to GuidedLearningView'
 );
 
+// 2b. Full-width <main> workspace strictly scoped to 'guided-learning'
+const mainTagMatch = appContent.match(/<main\s+className=\{[\s\S]*?\}\s*>/);
+assert.ok(mainTagMatch, 'App.tsx <main> must compute its className conditionally');
+const mainTag = mainTagMatch[0];
+assert.ok(
+  mainTag.includes("activeTab === 'guided-learning'"),
+  "App.tsx <main> width must be conditioned strictly on activeTab === 'guided-learning'"
+);
+assert.ok(
+  mainTag.includes('max-w-[1600px]'),
+  "App.tsx <main> must use max-w-[1600px] when activeTab === 'guided-learning'"
+);
+assert.ok(
+  mainTag.includes('max-w-5xl'),
+  'App.tsx <main> must preserve max-w-5xl for all other tabs'
+);
+
 // 3. Dashboard.tsx checks
 assert.ok(
   dashboardContent.includes("'guided-learning'"),

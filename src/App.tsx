@@ -1316,7 +1316,13 @@ function AppContent() {
       {/* ---------------------------------------------------- */}
       {/* 2. MAIN DOCUMENT WORKSPACE                           */}
       {/* ---------------------------------------------------- */}
-      <main className="max-w-5xl mx-auto px-3 sm:px-6 py-6 flex-1 w-full space-y-6">
+      <main
+        className={
+          activeTab === 'guided-learning'
+            ? 'max-w-[1600px] mx-auto px-3 sm:px-6 py-5 flex-1 w-full space-y-5'
+            : 'max-w-5xl mx-auto px-3 sm:px-6 py-6 flex-1 w-full space-y-6'
+        }
+      >
         {/* ==================================================== */}
         {/* ACTIVE EXAM SIMULATION STICKY STATUS BAR             */}
         {/* ==================================================== */}
