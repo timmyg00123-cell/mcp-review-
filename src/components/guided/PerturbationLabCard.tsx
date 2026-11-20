@@ -55,7 +55,7 @@ export function buildStateComparisonTable(
   }
 
   const rows: ComparisonTableRow[] = block.states.map((state) => {
-    const isPrototype = state.id === block.baselineStateId;
+    const isPrototype = state.id === baselineState?.id;
     const cells: Record<string, ComparisonTableCell> = {};
 
     for (const metric of state.metrics) {
@@ -435,7 +435,11 @@ export const PerturbationLabCard: React.FC<PerturbationLabCardProps> = ({ block 
           <ClassComparisonTable
             data={comparisonTableData}
             selectedLinkedId={activeState.id}
-            onRowSelect={handleSelectState}
+            onRowSelect={(linkedId) => {
+              if (block.states.some((s) => s.id === linkedId)) {
+                handleSelectState(linkedId);
+              }
+            }}
             compact
           />
         </div>
