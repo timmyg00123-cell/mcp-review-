@@ -10,7 +10,10 @@ import type {
 } from '../src/types/guidedLesson';
 import { CascadeSpineBar } from '../src/components/guided/CascadeSpineBar';
 import { MoietyRoleCard } from '../src/components/guided/MoietyRoleCard';
-import { PerturbationLabCard } from '../src/components/guided/PerturbationLabCard';
+import {
+  PerturbationLabCard,
+  buildStateComparisonTable,
+} from '../src/components/guided/PerturbationLabCard';
 import { ContrastCheckCard } from '../src/components/guided/ContrastCheckCard';
 import { RadialMapCard } from '../src/components/guided/RadialMapCard';
 
@@ -164,6 +167,50 @@ assert.ok(
   perturbationHtml.includes('Next Modification'),
   'PerturbationLabCard must render Next Modification quick-cycle button'
 );
+assert.ok(
+  perturbationHtml.includes('Compare All States'),
+  'PerturbationLabCard must render Compare All States toggle button'
+);
+assert.ok(
+  perturbationHtml.includes('Baseline'),
+  'PerturbationLabCard must render Baseline / delta status indicator under SSR'
+);
+
+// 3b. buildStateComparisonTable pure helper
+const derivedTable = buildStateComparisonTable(perturbationBlock);
+const expectedLabels = Array.from(
+  new Set(perturbationBlock.states.flatMap((s) => s.metrics.map((m) => m.label)))
+);
+assert.deepStrictEqual(
+  derivedTable.columns.map((c) => c.label),
+  expectedLabels,
+  'buildStateComparisonTable must collect unique metric labels in order across states'
+);
+assert.strictEqual(
+  derivedTable.rows.length,
+  perturbationBlock.states.length,
+  'buildStateComparisonTable must create one row per state'
+);
+perturbationBlock.states.forEach((state, i) => {
+  const row = derivedTable.rows[i];
+  assert.strictEqual(row.id, state.id, 'row id must match state id');
+  assert.strictEqual(row.linkedId, state.id, 'row linkedId must match state id');
+  assert.strictEqual(row.drugName, state.label, 'row drugName must match state label');
+  assert.strictEqual(
+    Boolean(row.isPrototype),
+    state.id === perturbationBlock.baselineStateId,
+    'buildStateComparisonTable must mark baselineStateId as isPrototype: true'
+  );
+  for (const metric of state.metrics) {
+    const col = derivedTable.columns.find((c) => c.label === metric.label);
+    assert.ok(col, `column for metric "${metric.label}" must exist`);
+    assert.strictEqual(
+      row.cells[col.key]?.value,
+      metric.value,
+      `cell value for "${metric.label}" must match metric value`
+    );
+  }
+});
 
 // 4. ContrastCheckCard (trap-picker & tradeoff-matrix)
 const trapHtml = decodeHtml(
@@ -242,6 +289,54 @@ const radial4Html = decodeHtml(
 assert.ok(
   radial4Html.includes('Analog C') && radial4Html.includes('Analog D'),
   'RadialMapCard must render all 4 branches symmetrically under SSR'
+);
+
+// 5b. RadialMapCard with comparisonTable
+const radialWithTable: RadialMapBlock = {
+  ...radialBlock,
+  id: 'radial-test-table',
+  comparisonTable: {
+    title: 'ARNI Component PK Comparison',
+    columns: [
+      { key: 'bioavail', label: 'Bioavailability', unit: '%', emphasis: 'exam' },
+      { key: 'halfLife', label: 'Half-life', unit: 'h' },
+    ],
+    rows: [
+      {
+        id: 'row-lbq657',
+        drugName: 'Sacubitrilat (LBQ657)',
+        linkedId: 'branch-lbq657',
+        cells: {
+          bioavail: {
+            value: '>60%',
+            tone: 'exam',
+            structureReason: 'Ethyl ester prodrug masks polar carboxylate during GI absorption.',
+          },
+          halfLife: { value: '11.5 h', tone: 'positive' },
+        },
+      },
+      {
+        id: 'row-valsartan',
+        drugName: 'Valsartan',
+        linkedId: 'branch-valsartan',
+        cells: {
+          bioavail: { value: '23%', tone: 'warning' },
+          halfLife: { value: '6 h', tone: 'neutral' },
+        },
+      },
+    ],
+  },
+};
+const radialTableHtml = decodeHtml(
+  renderToStaticMarkup(React.createElement(RadialMapCard, { block: radialWithTable }))
+);
+assert.ok(
+  radialTableHtml.includes('Quiz Exam Cells'),
+  'RadialMapCard must render ClassComparisonTable Quiz Exam Cells toggle when comparisonTable is provided'
+);
+assert.ok(
+  radialTableHtml.includes('Bioavailability') && radialTableHtml.includes('>60%') && radialTableHtml.includes('11.5 h'),
+  'RadialMapCard must render comparisonTable column headers and cell values'
 );
 
 console.log('All guidedLearningBlocks tests passed!');

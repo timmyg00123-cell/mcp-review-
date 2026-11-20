@@ -2,6 +2,7 @@ import React, { useId, useMemo, useState } from 'react';
 import { Network, ArrowRight, ArrowDown, Sparkles, GitBranch } from 'lucide-react';
 import type { RadialMapBlock } from '../../types/guidedLesson';
 import { SmilesCanvas } from '../SmilesCanvas';
+import { ClassComparisonTable } from './ClassComparisonTable';
 
 export interface RadialMapCardProps {
   block: RadialMapBlock;
@@ -377,6 +378,20 @@ export const RadialMapCard: React.FC<RadialMapCardProps> = ({ block }) => {
               </div>
             </div>
           </div>
+        </div>
+      )}
+
+      {block.comparisonTable && (
+        <div className="mt-5 border-t border-slate-100 pt-4 dark:border-slate-800">
+          <ClassComparisonTable
+            data={block.comparisonTable}
+            selectedLinkedId={selectedBranchId}
+            onRowSelect={(linkedId) => {
+              if (block.branches.some((b) => b.id === linkedId)) {
+                setSelectedBranchId(linkedId);
+              }
+            }}
+          />
         </div>
       )}
     </div>

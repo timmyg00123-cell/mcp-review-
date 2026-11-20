@@ -25,6 +25,7 @@ import { MoietyRoleCard } from './guided/MoietyRoleCard';
 import { PerturbationLabCard } from './guided/PerturbationLabCard';
 import { ContrastCheckCard } from './guided/ContrastCheckCard';
 import { RadialMapCard } from './guided/RadialMapCard';
+import { ComparisonTableCard } from './guided/ComparisonTableCard';
 
 export interface GuidedLearningViewProps {
   activeModule: ReviewModule;
@@ -119,6 +120,8 @@ function renderChapterBlock(
       return <ContrastCheckCard key={block.id} block={block} />;
     case 'radial-map':
       return <RadialMapCard key={block.id} block={block} />;
+    case 'comparison-table':
+      return <ComparisonTableCard key={block.id} block={block} />;
   }
 }
 
