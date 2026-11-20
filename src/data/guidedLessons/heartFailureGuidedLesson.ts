@@ -397,6 +397,88 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
           revealTakeaway:
             'Only Digoxin combines the U-shaped cis/trans/cis steroid geometry, C14 β-OH, and C17 α,β-unsaturated lactone. Flat trans/trans steroids (Spironolactone, Corticosterone, Aldosterone, Estradiol) or C/D-trans bile acids cannot fit the Na⁺/K⁺-ATPase cleft.',
         },
+        {
+          type: 'comparison-table',
+          id: 'cardiac-glycosides-pkpd-comparison',
+          title: 'Cardiac Glycosides PK/PD Comparison: Digoxin vs. Digitoxin',
+          caption:
+            'A single hydroxyl group at C12 flips lipophilicity, oral absorption, half-life, and elimination route.',
+          columns: [
+            { key: 'c12', label: 'C12 Substituent', emphasis: 'exam' },
+            { key: 'logp', label: 'Lipophilicity (LogP)' },
+            { key: 'oralF', label: 'Oral Bioavailability (%)' },
+            { key: 'tHalf', label: 'T1/2' },
+            { key: 'elimination', label: 'Primary Elimination', emphasis: 'exam' },
+          ],
+          rows: [
+            {
+              id: 'row-digoxin',
+              drugName: 'Digoxin',
+              tradeName: 'Lanoxin',
+              isPrototype: true,
+              cells: {
+                c12: {
+                  value: 'C12-β-OH',
+                  tone: 'exam',
+                  structureReason:
+                    'Extra C12-β-hydroxyl adds an H-bond donor/acceptor on the steroid C-ring, lowering LogP and decreasing plasma protein binding.',
+                },
+                logp: {
+                  value: '~1.26 (More Polar)',
+                  tone: 'neutral',
+                },
+                oralF: {
+                  value: '60–80%',
+                  tone: 'neutral',
+                },
+                tHalf: {
+                  value: '36–48 hrs',
+                  tone: 'neutral',
+                },
+                elimination: {
+                  value: '~70–80% Unchanged in urine (Renal)',
+                  tone: 'exam',
+                  structureReason:
+                    'C12-OH increases hydrophilicity so the drug clears primarily unchanged via glomerular filtration and P-gp secretion—requiring dose adjustment in CKD.',
+                },
+              },
+            },
+            {
+              id: 'row-digitoxin',
+              drugName: 'Digitoxin',
+              cells: {
+                c12: {
+                  value: 'C12-H (Lacks OH)',
+                  tone: 'exam',
+                  structureReason:
+                    'Absence of the C12-β-OH raises lipophilicity and drives >90% albumin binding.',
+                },
+                logp: {
+                  value: '~2.3 (More Lipophilic)',
+                  tone: 'neutral',
+                },
+                oralF: {
+                  value: '90–100%',
+                  tone: 'positive',
+                },
+                tHalf: {
+                  value: '5–7 days',
+                  tone: 'warning',
+                  structureReason:
+                    'Extensive plasma protein binding (>90%) plus enterohepatic recirculation dramatically prolongs half-life and delays washout in toxicity.',
+                },
+                elimination: {
+                  value: 'Hepatic metabolism + enterohepatic recycling',
+                  tone: 'exam',
+                  structureReason:
+                    'More lipophilic aglycone is reabsorbed in renal tubules and requires hepatic Phase I/II clearance (safer in renal failure, but prolonged toxicity).',
+                },
+              },
+            },
+          ],
+          takeaway:
+            'A single C12-β-OH group separates Digoxin (more polar, renal elimination, t1/2 36–48 h, dose-adjust in CKD) from Digitoxin (lipophilic, hepatic metabolism + enterohepatic recycling, t1/2 5–7 days).',
+        },
       ],
     },
 
@@ -658,6 +740,129 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
             },
           ],
         },
+        {
+          type: 'comparison-table',
+          id: 'autonomic-if-blockade-pkpd-comparison',
+          title: 'Autonomic & If Blockade PK/PD Comparison: Metoprolol vs. Carvedilol vs. Ivabradine',
+          caption:
+            'Compare receptor/channel selectivity, lipophilicity, CYP metabolism, and hemodynamic profiles across chronic HFrEF rate-controlling agents.',
+          columns: [
+            { key: 'target', label: 'Primary Target', emphasis: 'exam' },
+            { key: 'logp', label: 'LogP / Lipophilicity' },
+            { key: 'oralF', label: 'Oral F (%)' },
+            { key: 'tHalf', label: 'T1/2 (hrs)' },
+            { key: 'cyp', label: 'Primary Metabolism / CYP' },
+            { key: 'hemodynamics', label: 'Hemodynamic Distinction', emphasis: 'exam' },
+          ],
+          rows: [
+            {
+              id: 'row-metoprolol',
+              drugName: 'Metoprolol',
+              tradeName: 'Toprol-XL',
+              isPrototype: true,
+              cells: {
+                target: {
+                  value: 'β₁-Selective Antagonist',
+                  tone: 'exam',
+                  structureReason:
+                    'Para-methoxyethyl substituent on the aryloxypropanolamine ring confers steric/electronic β₁-receptor selectivity at clinical doses.',
+                },
+                logp: {
+                  value: '~1.88 (Moderate)',
+                  tone: 'neutral',
+                },
+                oralF: {
+                  value: '~40–50%',
+                  tone: 'neutral',
+                },
+                tHalf: {
+                  value: '3–7 (IR/ER)',
+                  tone: 'neutral',
+                },
+                cyp: {
+                  value: 'CYP2D6 hepatic',
+                  tone: 'neutral',
+                },
+                hemodynamics: {
+                  value: '↓ HR & contractility without α₁ vasodilation',
+                  tone: 'neutral',
+                },
+              },
+            },
+            {
+              id: 'row-carvedilol',
+              drugName: 'Carvedilol',
+              tradeName: 'Coreg',
+              cells: {
+                target: {
+                  value: 'Non-selective β₁/β₂ + α₁ Blocker',
+                  tone: 'exam',
+                  structureReason:
+                    'Bulky carbazole core plus methoxyphenoxyethyl N-substituent confers α₁-adrenergic blockade and antioxidant ROS scavenging.',
+                },
+                logp: {
+                  value: '~4.19 (High)',
+                  tone: 'warning',
+                },
+                oralF: {
+                  value: '~25–35% (high first-pass)',
+                  tone: 'neutral',
+                },
+                tHalf: {
+                  value: '7–10',
+                  tone: 'neutral',
+                },
+                cyp: {
+                  value: 'CYP2D6 / CYP2C9 + glucuronidation',
+                  tone: 'neutral',
+                },
+                hemodynamics: {
+                  value: '↓ Afterload (α₁) + ↓ HR/remodeling (β)',
+                  tone: 'positive',
+                },
+              },
+            },
+            {
+              id: 'row-ivabradine',
+              drugName: 'Ivabradine',
+              tradeName: 'Corlanor',
+              cells: {
+                target: {
+                  value: 'SA-Node If (HCN4) Channel Blocker',
+                  tone: 'exam',
+                  structureReason:
+                    'Benzocyclobutane + protonated tertiary amine + methoxy-benzoazepinone block the intracellular pore of open HCN4 pacemaker channels.',
+                },
+                logp: {
+                  value: '~3.17',
+                  tone: 'neutral',
+                },
+                oralF: {
+                  value: '~40%',
+                  tone: 'neutral',
+                },
+                tHalf: {
+                  value: '~6 (effective)',
+                  tone: 'neutral',
+                },
+                cyp: {
+                  value: 'CYP3A4 (active N-demethylated metabolite)',
+                  tone: 'warning',
+                  structureReason:
+                    'CYP3A4 N-demethylation of the tertiary amine forms equipotent S-18982, creating major DDIs with strong CYP3A4 inhibitors.',
+                },
+                hemodynamics: {
+                  value: 'Pure ↓ HR — zero effect on contractility or BP',
+                  tone: 'positive',
+                  structureReason:
+                    'Selective HCN4 blockade slows SA-node diastolic depolarization while sparing myocardial β-receptors and vascular tone.',
+                },
+              },
+            },
+          ],
+          takeaway:
+            'Metoprolol (para-substituted β₁-selective) and Carvedilol (bulky carbazole β₁/β₂/α₁ blocker) reduce both HR and acute contractility while improving survival, whereas Ivabradine selectively blocks SA-node HCN4 channels for pure HR reduction via CYP3A4 metabolism.',
+        },
       ],
     },
 
@@ -805,6 +1010,116 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
                 'Entresto crystallizes 6 sacubitril, 6 valsartan, and 18 Na⁺ ions (plus water) into a single supramolecular salt complex, synchronizing oral absorption and preventing bradykinin-mediated angioedema caused by dual ACEi + neprilysin blockade.',
             },
           ],
+        },
+        {
+          type: 'comparison-table',
+          id: 'raas-entresto-pkpd-comparison',
+          title: 'RAAS & ARNI PK/PD Comparison: Captopril vs. Losartan vs. Sacubitril/Valsartan',
+          caption:
+            'Compare prodrug activation strategies, half-lives, elimination routes, and key SAR safety distinctions across ACEi, ARB, and ARNI therapy.',
+          columns: [
+            { key: 'activation', label: 'Prodrug / Activation', emphasis: 'exam' },
+            { key: 'oralF', label: 'Oral F (%)' },
+            { key: 'tHalf', label: 'T1/2 (hrs)' },
+            { key: 'elimination', label: 'Primary Elimination' },
+            { key: 'sarAdvantage', label: 'Key SAR / Clinical Advantage', emphasis: 'exam' },
+          ],
+          rows: [
+            {
+              id: 'row-captopril',
+              drugName: 'Captopril',
+              tradeName: 'Capoten',
+              cells: {
+                activation: {
+                  value: 'Active drug (NOT a prodrug)',
+                  tone: 'exam',
+                  structureReason:
+                    'Free Zn²⁺-chelating thiol (-SH) binds ACE directly without requiring hepatic ester hydrolysis.',
+                },
+                oralF: {
+                  value: '~60–75% (↓ with food)',
+                  tone: 'neutral',
+                },
+                tHalf: {
+                  value: '~2',
+                  tone: 'neutral',
+                },
+                elimination: {
+                  value: 'Renal (unchanged + disulfide dimers)',
+                  tone: 'neutral',
+                },
+                sarAdvantage: {
+                  value: 'Free -SH binds Zn²⁺ directly, but causes rash/dysgeusia',
+                  tone: 'warning',
+                  structureReason:
+                    'Reactive sulfhydryl (-SH) group undergoes mixed-disulfide reactions linked to skin rash, dysgeusia, and proteinuria.',
+                },
+              },
+            },
+            {
+              id: 'row-losartan',
+              drugName: 'Losartan',
+              tradeName: 'Cozaar',
+              cells: {
+                activation: {
+                  value: 'Active + Active Carboxylic Acid Metabolite (EXP3174)',
+                  tone: 'exam',
+                  structureReason:
+                    'CYP2C9 oxidizes the imidazole C5-CH₂OH alcohol to C5-COOH (EXP3174), yielding a 10–40× more potent insurmountable AT₁ antagonist.',
+                },
+                oralF: {
+                  value: '~33%',
+                  tone: 'neutral',
+                },
+                tHalf: {
+                  value: '2 (parent) / 6–9 (EXP3174)',
+                  tone: 'warning',
+                },
+                elimination: {
+                  value: 'Hepatic (CYP2C9) + Biliary/Renal',
+                  tone: 'neutral',
+                },
+                sarAdvantage: {
+                  value: 'Biphenyl tetrazole mimics COOH without ↑ bradykinin cough',
+                  tone: 'positive',
+                },
+              },
+            },
+            {
+              id: 'row-entresto',
+              drugName: 'Sacubitril / Valsartan',
+              tradeName: 'Entresto',
+              isPrototype: true,
+              cells: {
+                activation: {
+                  value: 'Sacubitril ethyl ester → LBQ657 (Active) + Valsartan (Active)',
+                  tone: 'exam',
+                  structureReason:
+                    'Ethyl ester masks Sacubitril carboxylate for oral absorption, then esterases (CES1) cleave it to the active Zn²⁺-binding NEP inhibitor LBQ657.',
+                },
+                oralF: {
+                  value: '≥60% (Sacubitril) / ~23% (Valsartan ↑ in co-crystal)',
+                  tone: 'neutral',
+                },
+                tHalf: {
+                  value: '~11.5 (LBQ657) / ~9.9 (Valsartan)',
+                  tone: 'neutral',
+                },
+                elimination: {
+                  value: 'Renal (LBQ657) + Biliary (Valsartan)',
+                  tone: 'neutral',
+                },
+                sarAdvantage: {
+                  value: 'Dual NEP + AT₁ blockade; requires 36-h ACEi washout',
+                  tone: 'exam',
+                  structureReason:
+                    'Overlapping neprilysin inhibition with an ACE inhibitor blocks both bradykinin-degrading pathways, risking severe angioedema.',
+                },
+              },
+            },
+          ],
+          takeaway:
+            'Captopril is an active thiol ACEi (short t1/2, rash/dysgeusia, bradykinin cough), Losartan relies on CYP2C9 oxidation to EXP3174 for potent AT₁ blockade, and Entresto pairs ester-prodrug Sacubitril (→ LBQ657) with Valsartan in a supramolecular co-crystal requiring a 36-hour ACEi washout.',
         },
       ],
     },

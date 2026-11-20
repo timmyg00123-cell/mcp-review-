@@ -150,6 +150,53 @@ for (const chapter of HEART_FAILURE_GUIDED_LESSON.chapters) {
   }
 }
 
+// 4. Comparison table blocks structural & exam-quiz integrity
+const comparisonTableBlocks = HEART_FAILURE_GUIDED_LESSON.chapters.flatMap((chapter) =>
+  chapter.blocks
+    .filter((block) => block.type === 'comparison-table')
+    .map((block) => ({ chapterId: chapter.id, block }))
+);
+
+assert.ok(
+  comparisonTableBlocks.length >= 3,
+  `Expected at least 3 comparison-table blocks in Heart Failure guided lesson, found ${comparisonTableBlocks.length}`
+);
+
+for (const { chapterId, block } of comparisonTableBlocks) {
+  const ctx = `${chapterId}/${block.id}`;
+  assert.ok(block.columns.length > 0, `${ctx}: columns must be non-empty`);
+  assert.ok(block.rows.length >= 2, `${ctx}: must have at least 2 rows`);
+
+  const columnByKey = new Map(block.columns.map((col) => [col.key, col]));
+  let examQuizCellCount = 0;
+
+  for (const row of block.rows) {
+    for (const col of block.columns) {
+      const cell = row.cells[col.key];
+      assert.ok(
+        cell && typeof cell.value === 'string' && cell.value.trim().length > 0,
+        `${ctx}/row:${row.id}: missing non-empty cell value for column "${col.key}"`
+      );
+
+      const isExamQuizCell =
+        columnByKey.get(col.key)?.emphasis === 'exam' ||
+        cell.tone === 'exam' ||
+        cell.tone === 'warning' ||
+        cell.tone === 'negative' ||
+        (typeof cell.structureReason === 'string' && cell.structureReason.trim().length > 0);
+
+      if (isExamQuizCell) {
+        examQuizCellCount++;
+      }
+    }
+  }
+
+  assert.ok(
+    examQuizCellCount >= 2,
+    `${ctx}: expected at least 2 exam-quiz cells, found ${examQuizCellCount}`
+  );
+}
+
 console.log(
-  `✓ Heart Failure guided lesson test passed (${HEART_FAILURE_GUIDED_LESSON.chapters.length} chapters, ${validatedSmilesCount} SMILES, ${validatedSmartsCount} SMARTS verified via RDKit)`
+  `✓ Heart Failure guided lesson test passed (${HEART_FAILURE_GUIDED_LESSON.chapters.length} chapters, ${validatedSmilesCount} SMILES, ${validatedSmartsCount} SMARTS verified via RDKit, ${comparisonTableBlocks.length} comparison tables)`
 );
