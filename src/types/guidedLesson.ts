@@ -38,7 +38,47 @@ export type GuidedChapterBlock =
   | MoietyRoleBlock
   | PerturbationLabBlock
   | ContrastCheckBlock
-  | RadialMapBlock;
+  | RadialMapBlock
+  | ComparisonTableBlock;
+
+export interface ComparisonTableColumn {
+  key: string;
+  label: string;
+  unit?: string;
+  emphasis?: 'exam' | 'default';
+}
+
+export interface ComparisonTableCell {
+  value: string;
+  tone?: 'exam' | 'positive' | 'warning' | 'negative' | 'neutral';
+  structureReason?: string;
+}
+
+export interface ComparisonTableRow {
+  id: string;
+  drugName: string;
+  tradeName?: string;
+  linkedId?: string;
+  isPrototype?: boolean;
+  cells: Record<string, ComparisonTableCell>;
+}
+
+export interface ClassComparisonTableData {
+  title?: string;
+  caption?: string;
+  columns: ComparisonTableColumn[];
+  rows: ComparisonTableRow[];
+}
+
+export interface ComparisonTableBlock {
+  type: 'comparison-table';
+  id: string;
+  title: string;
+  caption?: string;
+  columns: ComparisonTableColumn[];
+  rows: ComparisonTableRow[];
+  takeaway?: string;
+}
 
 export interface MoietyRoleBlock {
   type: 'moiety-role';
@@ -83,6 +123,7 @@ export interface PerturbationLabBlock {
     }>;
     explanation: string;
   }>;
+  comparisonTable?: ClassComparisonTableData;
 }
 
 export interface ContrastCheckBlock {
@@ -122,4 +163,5 @@ export interface RadialMapBlock {
     highlightColor?: string;
     effectSummary: string;
   }>;
+  comparisonTable?: ClassComparisonTableData;
 }
