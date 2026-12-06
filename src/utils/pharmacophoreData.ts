@@ -3945,6 +3945,609 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       region: { x: 35, y: 65, width: 25, height: 25, isRing: false, label: 'Primary carboxamide' },
     },
   ],
+
+  // =========================================================================
+  // Final Exam & Exam 4 High-Yield Curated Batch (20 drugs)
+  // =========================================================================
+  furosemide: [
+    {
+      id: 'furo_cooh',
+      name: 'C1 Carboxylic acid',
+      purpose: 'Anionic carboxylate required for OAT1/3 tubular secretion and NKCC2 binding.',
+      casual_sar_explanation: 'Deprotonated at physiological pH (pKa ~3.9) so OAT transporters actively secrete furosemide into the proximal tubule lumen.',
+      category: 'pharmacophore',
+      smarts: 'C(=O)[OX2H]',
+      region: { x: 45, y: 65, width: 25, height: 25, isRing: false, label: 'C1 Carboxylic acid' },
+    },
+    {
+      id: 'furo_furfurylamino',
+      name: 'C2 Furfurylamino substituent',
+      purpose: 'Lipophilic 2-furylmethylamine substituent conferring high-ceiling NKCC2 potency.',
+      casual_sar_explanation: 'Defines furosemide’s loop-diuretic scaffold; loss or truncation abolishes high-ceiling diuresis.',
+      category: 'binding',
+      smarts: 'NCc1ccco1',
+      region: { x: 10, y: 20, width: 35, height: 35, isRing: true, label: 'C2 Furfurylamino' },
+    },
+    {
+      id: 'furo_chloro',
+      name: 'C4 Chloro substituent',
+      purpose: 'Electron-withdrawing halide boosting sulfonamide acidity and NKCC2 affinity.',
+      casual_sar_explanation: 'Pulls electron density from the benzene ring to sharpen the sulfonamide H-bond donor.',
+      category: 'binding',
+      smarts: '[Cl]',
+      region: { x: 75, y: 55, width: 18, height: 18, isRing: false, label: 'C4 Chloro' },
+    },
+    {
+      id: 'furo_sulfonamide',
+      name: 'C5 Unsubstituted sulfonamide',
+      purpose: 'Primary sulfonamide (-SO2NH2) essential for loop diuretic activity.',
+      casual_sar_explanation: 'Any N-substitution on this sulfonamide eliminates loop diuretic efficacy.',
+      category: 'pharmacophore',
+      smarts: 'S(=O)(=O)N',
+      region: { x: 65, y: 20, width: 28, height: 28, isRing: false, label: 'C5 Sulfonamide' },
+    },
+  ],
+
+  spironolactone: [
+    {
+      id: 'spiro_spirolactone',
+      name: '17-Spirolactone ring (γ-lactone)',
+      purpose: 'Steric antagonist warhead that prevents mineralocorticoid receptor helix-12 closure.',
+      casual_sar_explanation: 'Opens slightly or stays intact to wedge the MR pocket open in an inactive antagonist state.',
+      category: 'pharmacophore',
+      smarts: '[CX4]1(CCC(=O)O1)',
+      region: { x: 70, y: 15, width: 28, height: 32, isRing: true, label: '17-Spirolactone' },
+    },
+    {
+      id: 'spiro_acetylthio',
+      name: '7α-Acetylthio prodrug handle',
+      purpose: 'Metabolized to 7α-thiomethylspironolactone and canrenone; drives AR/PR cross-reactivity.',
+      casual_sar_explanation: 'Thioacetate cleavage generates active metabolites responsible for anti-androgenic gynecomastia.',
+      category: 'metabolism',
+      smarts: 'CC(=O)S',
+      region: { x: 28, y: 65, width: 26, height: 25, isRing: false, label: '7α-Acetylthio' },
+    },
+    {
+      id: 'spiro_enone',
+      name: 'Ring A Δ4-3-ketone',
+      purpose: 'Conserved steroid A-ring H-bond acceptor anchoring into the MR binding pocket.',
+      casual_sar_explanation: 'Mimics aldosterone’s Ring A carbonyl to form the mandatory Arg817/Gln776 H-bond.',
+      category: 'binding',
+      smarts: 'O=C1CC[C;R]([CH3])[C;R]=C1',
+      region: { x: 10, y: 35, width: 28, height: 32, isRing: true, label: 'Δ4-3-Ketone' },
+    },
+  ],
+
+  acetazolamide: [
+    {
+      id: 'acetaz_sulfonamide',
+      name: 'Unsubstituted sulfonamide (-SO2NH2)',
+      purpose: 'Deprotonates to coordinate the catalytic Zn2+ ion inside carbonic anhydrase.',
+      casual_sar_explanation: 'Must remain unsubstituted (-SO2NH2) to chelate active-site Zn2+ and block HCO3- reabsorption.',
+      category: 'pharmacophore',
+      smarts: 'S(=O)(=O)N',
+      region: { x: 65, y: 30, width: 28, height: 32, isRing: false, label: 'Sulfonamide Zn2+ warhead' },
+    },
+    {
+      id: 'acetaz_thiadiazole',
+      name: '1,3,4-Thiadiazole ring',
+      purpose: 'Electron-withdrawing heterocycle lowering sulfonamide pKa to ~7.2 for rapid Zn2+ ionization.',
+      casual_sar_explanation: 'Acidifies the adjacent sulfonamide ~100x more than a benzene ring, maximizing CA inhibition.',
+      category: 'scaffold',
+      smarts: 'c1nncs1',
+      region: { x: 35, y: 30, width: 28, height: 32, isRing: true, label: '1,3,4-Thiadiazole' },
+    },
+    {
+      id: 'acetaz_acetamido',
+      name: '2-Acetamido substituent',
+      purpose: 'Polar amide capping the thiadiazole to tune lipophilicity and CA II/IV pocket H-bonding.',
+      casual_sar_explanation: 'Blocks metabolic N-dealkylation while providing an H-bond contact in the CA active site.',
+      category: 'binding',
+      smarts: 'CC(=O)N',
+      region: { x: 10, y: 30, width: 25, height: 28, isRing: false, label: '2-Acetamido' },
+    },
+  ],
+
+  propranolol: [
+    {
+      id: 'prop_naphthyl',
+      name: 'Naphthalene bicyclic core',
+      purpose: 'Lipophilic aryloxy core driving high CNS penetration and nonselective β1/β2 affinity.',
+      casual_sar_explanation: 'High lipophilicity (cLogP ~3.5) enables blood-brain barrier entry and membrane-stabilizing activity.',
+      category: 'scaffold',
+      smarts: 'c1ccc2ccccc2c1',
+      region: { x: 10, y: 25, width: 35, height: 45, isRing: true, label: 'Naphthalene core' },
+    },
+    {
+      id: 'prop_oxypropanol',
+      name: 'Aryloxypropanolamine β-OH linker',
+      purpose: 'Stereospecific (S)-β-hydroxyl + ether oxygen providing β-adrenergic receptor H-bonding.',
+      casual_sar_explanation: 'The (S)-isomer is ~100x more potent at β-receptors than (R)-propranolol.',
+      category: 'pharmacophore',
+      smarts: 'OCC(O)C',
+      region: { x: 45, y: 35, width: 25, height: 28, isRing: false, label: 'Oxypropanol linker' },
+    },
+    {
+      id: 'prop_isopropylamino',
+      name: 'Secondary isopropylamino group',
+      purpose: 'Protonated cationic amine forming the mandatory salt bridge with β-receptor Asp113.',
+      casual_sar_explanation: 'Bulky isopropyl group biases binding toward β-receptors over α-receptors.',
+      category: 'pharmacophore',
+      smarts: 'NC(C)C',
+      region: { x: 72, y: 30, width: 22, height: 28, isRing: false, label: 'Isopropylamino' },
+    },
+  ],
+
+  nifedipine: [
+    {
+      id: 'nif_dhp',
+      name: '1,4-Dihydropyridine ring (N1-H)',
+      purpose: 'Mandatory boat-shaped Cav1.2 pharmacophore with unsubstituted N1-H donor.',
+      casual_sar_explanation: 'N1-methylation or oxidation to pyridine (dehydronifedipine) completely abolishes CCB activity.',
+      category: 'pharmacophore',
+      smarts: 'C1=C(C)NC(C)=C(C1)',
+      region: { x: 30, y: 40, width: 36, height: 36, isRing: true, label: '1,4-DHP ring' },
+    },
+    {
+      id: 'nif_nitrophenyl',
+      name: '4-(2-Nitrophenyl) substituent',
+      purpose: 'Ortho-nitro group locks the phenyl ring perpendicular to the 1,4-DHP plane.',
+      casual_sar_explanation: 'Confers perpendicular bioactive geometry but makes nifedipine photolabile under UV light.',
+      category: 'binding',
+      smarts: 'c1ccccc1[N+](=O)[O-]',
+      region: { x: 32, y: 8, width: 32, height: 30, isRing: true, label: '2-Nitrophenyl' },
+    },
+    {
+      id: 'nif_esters',
+      name: 'Symmetric 3,5-dimethyl esters',
+      purpose: 'Dual electron-withdrawing esters stabilizing the DHP ring and Cav1.2 H-bonding.',
+      casual_sar_explanation: 'Symmetry gives ~10:1 vascular selectivity and short t1/2 (~2 h); breaking symmetry boosts arterial selectivity.',
+      category: 'binding',
+      smarts: '[CX3](=[OX1])OC',
+      region: { x: 68, y: 40, width: 25, height: 30, isRing: false, label: '3,5-Dimethyl esters' },
+    },
+  ],
+
+  captopril: [
+    {
+      id: 'cap_thiol',
+      name: 'Sulfhydryl (-SH) zinc warhead',
+      purpose: 'Coordinates the catalytic Zn2+ ion in the ACE active site directly without prodrug activation.',
+      casual_sar_explanation: 'Gives immediate oral activity (no ester prodrug needed) but causes thiol-linked rash and dysgeusia.',
+      category: 'pharmacophore',
+      smarts: '[SX2H]',
+      region: { x: 10, y: 35, width: 20, height: 25, isRing: false, label: 'Zinc-binding -SH' },
+    },
+    {
+      id: 'cap_proline',
+      name: 'L-Proline pyrrolidine ring',
+      purpose: 'Rigidifies the C-terminal peptide mimic to fit the ACE S2′ subsite.',
+      casual_sar_explanation: 'L-stereochemistry is essential for high-affinity ACE blockade.',
+      category: 'scaffold',
+      smarts: 'C1CCCN1',
+      region: { x: 45, y: 30, width: 28, height: 32, isRing: true, label: 'L-Proline ring' },
+    },
+    {
+      id: 'cap_carboxylate',
+      name: 'C-terminal carboxylic acid',
+      purpose: 'Forms an ionic salt bridge with conserved ACE Lys511/Tyr520.',
+      casual_sar_explanation: 'Mimics the C-terminal carboxylate of endogenous angiotensin I.',
+      category: 'pharmacophore',
+      smarts: 'C(=O)[OX2H]',
+      region: { x: 75, y: 35, width: 20, height: 25, isRing: false, label: 'C-terminal COOH' },
+    },
+  ],
+
+  valsartan: [
+    {
+      id: 'val_tetrazole',
+      name: 'Acidic tetrazole bioisostere',
+      purpose: 'Lipophilic carboxylic acid bioisostere (pKa ~4.9) forming a salt bridge with AT1 Lys199.',
+      casual_sar_explanation: 'Replaces losartan’s imidazole-5-CH2OH with an acidic tetrazole for high oral AT1 potency.',
+      category: 'pharmacophore',
+      smarts: '[#7]1~[#7]~[#7]~[#7]~[#6]1',
+      region: { x: 68, y: 55, width: 25, height: 28, isRing: true, label: 'Tetrazole' },
+    },
+    {
+      id: 'val_biphenyl',
+      name: 'Biphenyl spacer',
+      purpose: 'Rigid aromatic scaffold orienting the tetrazole and acyl-valine motifs in AT1.',
+      casual_sar_explanation: 'Conserved across most sartans to span the AT1 hydrophobic channel.',
+      category: 'scaffold',
+      smarts: 'c1ccc(-c2ccccc2)cc1',
+      region: { x: 40, y: 35, width: 32, height: 35, isRing: true, label: 'Biphenyl spacer' },
+    },
+    {
+      id: 'val_valine',
+      name: 'Acyl L-valine carboxylate',
+      purpose: 'Replaces the imidazole ring with an open-chain valine carboxylate for AT1 binding.',
+      casual_sar_explanation: 'Provides a second negative charge without needing CYP2C9 oxidation.',
+      category: 'binding',
+      smarts: 'C(C(C)C)C(=O)O',
+      region: { x: 10, y: 55, width: 28, height: 28, isRing: false, label: 'L-Valine COOH' },
+    },
+    {
+      id: 'val_pentanoyl',
+      name: 'N-Pentanoyl lipophilic chain',
+      purpose: 'Engages the AT1 lipophilic pocket normally occupied by Ang II Ile5.',
+      casual_sar_explanation: 'Anchors the non-heterocyclic valsartan scaffold into the receptor.',
+      category: 'binding',
+      smarts: 'CCCCC(=O)N',
+      region: { x: 12, y: 15, width: 28, height: 25, isRing: false, label: 'N-Pentanoyl tail' },
+    },
+  ],
+
+  irbesartan: [
+    {
+      id: 'irb_tetrazole',
+      name: 'Acidic tetrazole bioisostere',
+      purpose: 'Deprotonated AT1 Lys199 ionic anchor.',
+      casual_sar_explanation: 'Provides the primary anionic charge for insurmountable AT1 antagonism.',
+      category: 'pharmacophore',
+      smarts: '[#7]1~[#7]~[#7]~[#7]~[#6]1',
+      region: { x: 68, y: 55, width: 25, height: 28, isRing: true, label: 'Tetrazole' },
+    },
+    {
+      id: 'irb_biphenyl',
+      name: 'Biphenyl spacer',
+      purpose: 'Rigid aromatic linker spanning the AT1 transmembrane pocket.',
+      casual_sar_explanation: 'Maintains optimal geometry between the tetrazole and spiro-imidazolinone.',
+      category: 'scaffold',
+      smarts: 'c1ccc(-c2ccccc2)cc1',
+      region: { x: 42, y: 35, width: 30, height: 32, isRing: true, label: 'Biphenyl' },
+    },
+    {
+      id: 'irb_butyl',
+      name: '2-Butyl lipophilic chain',
+      purpose: 'Hydrophobic anchor mimicking the Ile5 side chain of angiotensin II.',
+      casual_sar_explanation: 'Directly active without needing a prodrug ester (unlike candesartan cilexetil).',
+      category: 'binding',
+      smarts: 'CCCC',
+      region: { x: 10, y: 18, width: 24, height: 22, isRing: false, label: '2-Butyl chain' },
+    },
+    {
+      id: 'irb_spiro_core',
+      name: 'Spirocyclopentane-imidazolinone',
+      purpose: 'Rigid spiro core replacing the free carboxylate/hydroxyl of losartan.',
+      casual_sar_explanation: 'Eliminates the need for CYP2C9 bioactivation while boosting oral bioavailability (~60–80%).',
+      category: 'scaffold',
+      smarts: 'O=C1C2(CCCC2)N=CN1',
+      region: { x: 12, y: 45, width: 28, height: 30, isRing: true, label: 'Spiro-imidazolinone' },
+    },
+  ],
+
+  candesartan_cilexetil: [
+    {
+      id: 'cand_tetrazole',
+      name: 'Acidic tetrazole bioisostere',
+      purpose: 'Anionic AT1 Lys199 salt-bridge anchor.',
+      casual_sar_explanation: 'Drives ultra-tight, slow-offset insurmountable AT1 blockade.',
+      category: 'pharmacophore',
+      smarts: '[#7]1~[#7]~[#7]~[#7]~[#6]1',
+      region: { x: 68, y: 55, width: 25, height: 28, isRing: true, label: 'Tetrazole' },
+    },
+    {
+      id: 'cand_benzimidazole',
+      name: '2-Ethoxybenzimidazole-7-carboxylate',
+      purpose: 'Rigid bicyclic core presenting a 7-carboxylate and 2-ethoxy H-bond acceptor.',
+      casual_sar_explanation: 'Unmasked 7-COOH creates a dianionic pharmacophore with ~10x higher AT1 affinity than losartan.',
+      category: 'scaffold',
+      smarts: 'CCOc1nc2cccc(C(=O)O)c2n1',
+      region: { x: 15, y: 25, width: 32, height: 35, isRing: true, label: 'Benzimidazole' },
+    },
+    {
+      id: 'cand_cilexetil',
+      name: 'Cilexetil carbonate prodrug ester',
+      purpose: 'Masks the polar 7-carboxylate to enable GI absorption; cleaved by intestinal esterases.',
+      casual_sar_explanation: 'Hydrolyzed completely during gut-wall transit to release active candesartan.',
+      category: 'prodrug',
+      smarts: 'OC(C)OC(=O)OC1CCCCC1',
+      region: { x: 10, y: 65, width: 32, height: 28, isRing: true, label: 'Cilexetil prodrug' },
+    },
+  ],
+
+  eprosartan: [
+    {
+      id: 'epro_benzoate',
+      name: '4-Carboxybenzyl group (non-biphenyl)',
+      purpose: 'Replaces the classic biphenyl-tetrazole with a simpler benzyl carboxylate.',
+      casual_sar_explanation: 'Unique non-biphenyl, non-tetrazole ARB that still engages AT1 Lys199.',
+      category: 'pharmacophore',
+      smarts: 'c1ccc(C(=O)O)cc1',
+      region: { x: 60, y: 40, width: 30, height: 32, isRing: true, label: '4-Carboxybenzyl' },
+    },
+    {
+      id: 'epro_thiophene',
+      name: 'Thiophene-2-methylene arm',
+      purpose: 'Lipophilic heteroaromatic ring engaging a secondary AT1 hydrophobic pocket.',
+      casual_sar_explanation: 'Compensates for the lack of a biphenyl-tetrazole scaffold.',
+      category: 'binding',
+      smarts: 'c1ccsc1',
+      region: { x: 10, y: 60, width: 25, height: 28, isRing: true, label: 'Thiophene ring' },
+    },
+    {
+      id: 'epro_acrylic',
+      name: 'α-Methylene acrylic acid',
+      purpose: 'Second acidic carboxylate orienting the thiophene arm for dual-site AT1 binding.',
+      casual_sar_explanation: 'Gives eprosartan a lower oral bioavailability (~13%) and zero CYP metabolism.',
+      category: 'pharmacophore',
+      smarts: 'C=C(C)C(=O)O',
+      region: { x: 35, y: 55, width: 25, height: 25, isRing: false, label: 'Acrylic acid' },
+    },
+    {
+      id: 'epro_imidazole_butyl',
+      name: '2-Butylimidazole core',
+      purpose: 'Central heteroaromatic scaffold with a 2-butyl lipophilic anchor.',
+      casual_sar_explanation: 'Retains the conserved 2-butyl imidazole core seen in losartan.',
+      category: 'scaffold',
+      smarts: 'CCCCc1nccn1',
+      region: { x: 20, y: 15, width: 30, height: 30, isRing: true, label: '2-Butylimidazole' },
+    },
+  ],
+
+  estradiol: [
+    {
+      id: 'e2_phenol',
+      name: 'Aromatic A-ring 3-phenolic OH',
+      purpose: 'Planar phenolic A-ring forming critical H-bonds with ER Glu353 and Arg394.',
+      casual_sar_explanation: 'Aromaticity and the 3-OH are mandatory for high-affinity estrogen receptor binding.',
+      category: 'pharmacophore',
+      smarts: 'Oc1ccccc1',
+      region: { x: 10, y: 35, width: 30, height: 35, isRing: true, label: 'A-ring 3-phenol' },
+    },
+    {
+      id: 'e2_17oh',
+      name: '17β-Hydroxyl group',
+      purpose: 'H-bonds with ER His524; rapidly oxidized by 17β-HSD2 to weak estrone (E1).',
+      casual_sar_explanation: 'First-pass 17β-HSD2 oxidation gives oral estradiol <5% bioavailability.',
+      category: 'metabolism',
+      smarts: '[OX2H][CH;R]',
+      region: { x: 70, y: 25, width: 22, height: 25, isRing: false, label: '17β-OH' },
+    },
+  ],
+
+  ethinyl_estradiol: [
+    {
+      id: 'ee_phenol',
+      name: 'Aromatic A-ring 3-phenolic OH',
+      purpose: 'Anchors into ER Glu353/Arg394 for full estrogen receptor agonism.',
+      casual_sar_explanation: 'Identical to estradiol’s A-ring, delivering potent systemic ER activation.',
+      category: 'pharmacophore',
+      smarts: 'Oc1ccccc1',
+      region: { x: 10, y: 35, width: 30, height: 35, isRing: true, label: 'A-ring 3-phenol' },
+    },
+    {
+      id: 'ee_17ethinyl',
+      name: '17α-Ethinyl group (-C≡CH)',
+      purpose: 'Sterically blocks 17β-HSD2 oxidation of C17-OH to unlock oral contraceptive efficacy.',
+      casual_sar_explanation: 'Converts the secondary 17β-OH into a non-oxidizable tertiary alcohol (~40–50% oral F).',
+      category: 'metabolism',
+      smarts: 'C#C',
+      region: { x: 70, y: 55, width: 22, height: 22, isRing: false, label: '17α-Ethinyl shield' },
+    },
+    {
+      id: 'ee_17oh',
+      name: 'Tertiary 17β-hydroxyl group',
+      purpose: 'Preserves ER His524 H-bonding while resisting hepatic 17β-HSD2 inactivation.',
+      casual_sar_explanation: 'Retains full agonist geometry without metabolic vulnerability.',
+      category: 'pharmacophore',
+      smarts: '[OX2H][CX4;R]',
+      region: { x: 70, y: 20, width: 22, height: 22, isRing: false, label: '17β-OH' },
+    },
+  ],
+
+  progesterone: [
+    {
+      id: 'prog_enone',
+      name: 'Ring A Δ4-3-ketone',
+      purpose: 'Essential H-bond acceptor engaging progesterone receptor Gln725 and Arg766.',
+      casual_sar_explanation: 'Required for PR binding; rapidly reduced in liver (poor oral bioavailability).',
+      category: 'pharmacophore',
+      smarts: 'O=C1CC[C;R]([CH3])[C;R]=C1',
+      region: { x: 10, y: 35, width: 30, height: 35, isRing: true, label: 'Δ4-3-Ketone' },
+    },
+    {
+      id: 'prog_c20ketone',
+      name: 'C17 Acetyl (C20-ketone)',
+      purpose: 'Positions the C20 carbonyl in the PR ligand-binding pocket for agonist helix-12 folding.',
+      casual_sar_explanation: 'Rapidly reduced at C20 by hepatic 20α-HSD, necessitating micronized or depot dosing.',
+      category: 'metabolism',
+      smarts: 'CC(=O)[CH;R]',
+      region: { x: 68, y: 20, width: 25, height: 25, isRing: false, label: 'C20-Ketone' },
+    },
+  ],
+
+  testosterone: [
+    {
+      id: 'test_enone',
+      name: 'Ring A Δ4-3-ketone',
+      purpose: 'Anchors AR Asn705/Arg752 and serves as the 5α-reductase substrate site (T -> DHT).',
+      casual_sar_explanation: 'Aromatized by CYP19 (aromatase) to estradiol or 5α-reduced to more potent DHT.',
+      category: 'pharmacophore',
+      smarts: 'O=C1CC[C;R]([CH3])[C;R]=C1',
+      region: { x: 10, y: 35, width: 30, height: 35, isRing: true, label: 'Δ4-3-Ketone' },
+    },
+    {
+      id: 'test_17oh',
+      name: '17β-Hydroxyl group',
+      purpose: 'Mandatory H-bond donor for AR activation; rapidly oxidized by 17β-HSD2.',
+      casual_sar_explanation: 'First-pass oxidation limits oral testosterone; 17α-methylation or esterification is used clinically.',
+      category: 'metabolism',
+      smarts: '[OX2H][CH;R]',
+      region: { x: 70, y: 25, width: 22, height: 25, isRing: false, label: '17β-OH' },
+    },
+  ],
+
+  finasteride: [
+    {
+      id: 'finast_azalactam',
+      name: '4-Aza Δ1-3-one lactam (Ring A)',
+      purpose: 'Mimics the testosterone enolate transition state and forms a covalent NADP-adduct in 5α-reductase.',
+      casual_sar_explanation: 'Turns the steroid into a tight-binding mechanism-based Type II 5α-reductase inhibitor.',
+      category: 'pharmacophore',
+      smarts: 'O=C1C=C[C;R]([CH3])[C;R][NH;R]1',
+      region: { x: 10, y: 35, width: 32, height: 35, isRing: true, label: '4-Aza lactam' },
+    },
+    {
+      id: 'finast_tbu_amide',
+      name: '17β-tert-Butyl carboxamide',
+      purpose: 'Bulky lipophilic tail that blocks AR agonism and boosts 5α-reductase affinity.',
+      casual_sar_explanation: 'Prevents unwanted androgenic signaling while anchoring in the enzyme pocket.',
+      category: 'binding',
+      smarts: 'CC(C)(C)NC(=O)',
+      region: { x: 68, y: 22, width: 26, height: 28, isRing: false, label: '17β-tBu-amide' },
+    },
+  ],
+
+  goserelin: [
+    {
+      id: 'gos_pyroglu',
+      name: 'N-terminal Pyroglutamate (pGlu1)',
+      purpose: 'Cyclic lactam cap protecting the N-terminus from aminopeptidase degradation.',
+      casual_sar_explanation: 'Conserved GnRH agonist N-terminal anchor required for receptor activation.',
+      category: 'scaffold',
+      smarts: 'O=C1CCC(N1)C(=O)',
+      region: { x: 10, y: 20, width: 25, height: 28, isRing: true, label: 'pGlu1 cap' },
+    },
+    {
+      id: 'gos_tbu_ser',
+      name: 'D-Ser(tBu)6 substitution',
+      purpose: 'Bulky D-amino acid at position 6 blocking endopeptidase cleavage and stabilizing the β-turn.',
+      casual_sar_explanation: 'Replaces native Gly6 to boost GnRH receptor affinity and resist proteolysis.',
+      category: 'metabolism',
+      smarts: 'CC(C)(C)OC[CH](N)C(=O)',
+      region: { x: 40, y: 25, width: 28, height: 30, isRing: false, label: 'D-Ser(tBu)6' },
+    },
+    {
+      id: 'gos_azagly',
+      name: 'C-terminal Aza-Gly10-NH2',
+      purpose: 'Semcarbazide bioisostere capping the C-terminus against carboxypeptidase cleavage.',
+      casual_sar_explanation: 'Turns native Gly10-NH2 into a protease-resistant depot-compatible agonist.',
+      category: 'metabolism',
+      smarts: 'NNC(=O)N',
+      region: { x: 70, y: 55, width: 24, height: 25, isRing: false, label: 'Aza-Gly10' },
+    },
+  ],
+
+  leuprolide: [
+    {
+      id: 'leu_pyroglu',
+      name: 'N-terminal Pyroglutamate (pGlu1)',
+      purpose: 'Cyclic N-terminal cap preventing aminopeptidase hydrolysis.',
+      casual_sar_explanation: 'Preserves the native GnRH receptor activation motif.',
+      category: 'scaffold',
+      smarts: 'O=C1CCC(N1)C(=O)',
+      region: { x: 10, y: 20, width: 25, height: 28, isRing: true, label: 'pGlu1 cap' },
+    },
+    {
+      id: 'leu_dleu6',
+      name: 'D-Leu6 substitution',
+      purpose: 'D-enantiomer at position 6 locking the bioactive β-turn and blocking endopeptidases.',
+      casual_sar_explanation: 'Increases GnRH receptor potency ~15-fold over endogenous GnRH.',
+      category: 'metabolism',
+      smarts: 'CC(C)CC(N)C(=O)',
+      region: { x: 40, y: 25, width: 26, height: 28, isRing: false, label: 'D-Leu6' },
+    },
+    {
+      id: 'leu_ethylamide',
+      name: 'Pro9-N-ethylamide (des-Gly10)',
+      purpose: 'Replaces Gly10-NH2 with an ethylamide cap to resist carboxypeptidase cleavage.',
+      casual_sar_explanation: 'Eliminates the C-terminal cleavage site while enhancing lipophilic receptor fit.',
+      category: 'metabolism',
+      smarts: 'CCNC(=O)C1CCCN1',
+      region: { x: 70, y: 50, width: 25, height: 28, isRing: true, label: 'Pro9-NHEt' },
+    },
+  ],
+
+  oxytocin: [
+    {
+      id: 'oxy_disulfide',
+      name: 'Cys1-Cys6 disulfide bridge',
+      purpose: 'Forms the 20-membered cyclic tocin ring essential for oxytocin receptor conformation.',
+      casual_sar_explanation: 'Reduction of this disulfide abolishes uterotonic and milk-letdown activity.',
+      category: 'scaffold',
+      smarts: '[#6][SX2][SX2][#6]',
+      region: { x: 35, y: 20, width: 28, height: 28, isRing: true, label: 'Cys1-Cys6 S-S' },
+    },
+    {
+      id: 'oxy_tyr2',
+      name: 'Tyr2 phenolic ring',
+      purpose: 'Essential aromatic H-bond donor anchoring into the oxytocin receptor transmembrane pocket.',
+      casual_sar_explanation: 'Required for receptor activation across both oxytocin and vasopressin peptides.',
+      category: 'pharmacophore',
+      smarts: 'Oc1ccc(CC)cc1',
+      region: { x: 10, y: 50, width: 25, height: 28, isRing: true, label: 'Tyr2 phenol' },
+    },
+    {
+      id: 'oxy_ile3',
+      name: 'Ile3 aliphatic side chain',
+      purpose: 'Aliphatic isoleucine at position 3 conferring uterotonic OT-receptor selectivity over AVP.',
+      casual_sar_explanation: 'Distinguishes oxytocin (Ile3/Leu8) from AVP (Phe3/Arg8).',
+      category: 'binding',
+      smarts: 'CCC(C)[CH](N)C(=O)',
+      region: { x: 65, y: 45, width: 26, height: 28, isRing: false, label: 'Ile3 selectivity' },
+    },
+  ],
+
+  desmopressin: [
+    {
+      id: 'ddavp_deamino',
+      name: '1-Deamino modification (Mpr1)',
+      purpose: 'Removes the Cys1 N-terminal amine to block aminopeptidase cleavage (t1/2 ~3 h).',
+      casual_sar_explanation: 'Extends antidiuretic duration to 8–12 h vs ~10–20 min for endogenous AVP.',
+      category: 'metabolism',
+      smarts: 'SCC[CX3](=[OX1])[NX3]',
+      region: { x: 15, y: 25, width: 28, height: 28, isRing: false, label: '1-Deamino Mpr1' },
+    },
+    {
+      id: 'ddavp_phe3',
+      name: 'Phe3 aromatic ring',
+      purpose: 'Hydrophobic phenyl ring anchoring into the vasopressin V2 binding pocket.',
+      casual_sar_explanation: 'Maintains high-affinity V2 receptor binding alongside Tyr2.',
+      category: 'binding',
+      smarts: 'NC(Cc1ccccc1)C(=O)',
+      region: { x: 45, y: 55, width: 26, height: 28, isRing: true, label: 'Phe3 ring' },
+    },
+    {
+      id: 'ddavp_darg8',
+      name: '8-D-Arginine (D-Arg8)',
+      purpose: 'Inverts L-Arg8 to D-Arg8, abolishing V1a vasoconstriction while preserving >2000:1 V2 selectivity.',
+      casual_sar_explanation: 'Prevents hypertensive pressor effects in central diabetes insipidus and vWD.',
+      category: 'pharmacophore',
+      smarts: 'NC(CCCN~C(~N)~N)C(=O)',
+      region: { x: 70, y: 20, width: 26, height: 28, isRing: false, label: '8-D-Arg' },
+    },
+  ],
+
+  exemestane: [
+    {
+      id: 'exem_dienone',
+      name: 'Δ1,4-Diene-3-one Ring A',
+      purpose: 'Planar conjugated enone mimicking androstenedione in the aromatase (CYP19) active site.',
+      casual_sar_explanation: 'Recognized as a steroid substrate by aromatase before covalent inactivation.',
+      category: 'scaffold',
+      smarts: 'O=C1C=C[C;R]([CH3])[C;R]=C1',
+      region: { x: 10, y: 35, width: 30, height: 35, isRing: true, label: 'Δ1,4-Dien-3-one' },
+    },
+    {
+      id: 'exem_6methylidene',
+      name: '6-Methylidene (=CH2) warhead',
+      purpose: 'CYP19 oxidizes the 6-methylidene to a reactive intermediate that covalently alkylates aromatase.',
+      casual_sar_explanation: 'Makes exemestane an irreversible steroidal "suicide" aromatase inactivator.',
+      category: 'pharmacophore',
+      smarts: 'C=C([C;R])[C;R]',
+      region: { x: 38, y: 62, width: 22, height: 22, isRing: false, label: '6-Methylidene' },
+    },
+    {
+      id: 'exem_17ketone',
+      name: 'C17-Ketone',
+      purpose: 'H-bond acceptor mimicking androstenedione’s C17 carbonyl in the CYP19 pocket.',
+      casual_sar_explanation: 'Essential for high-affinity steroidal aromatase recognition.',
+      category: 'binding',
+      smarts: 'O=C1CC[CH;R][C;R]1(C)',
+      region: { x: 68, y: 25, width: 25, height: 28, isRing: true, label: 'C17-Ketone' },
+    },
+  ],
 };
 
 /**
@@ -4083,6 +4686,28 @@ export const normalizeDrugKey = (structure: ChemicalStructure): string => {
   if (id.includes('potassium_perchlorate') || name.includes('potassium perchlorate')) return 'potassium_perchlorate';
   if (id.includes('sodium_iodide') || name.includes('sodium iodide')) return 'sodium_iodide';
   if (id.includes('apixaban') || name.includes('apixaban')) return 'apixaban';
+
+  // Final Exam & Exam 4 High-Yield Batch (specific matches before prefix matches)
+  if (id.includes('furosemide') || name.includes('furosemide')) return 'furosemide';
+  if (id.includes('spironolactone') || name.includes('spironolactone')) return 'spironolactone';
+  if (id.includes('acetazolamide') || name.includes('acetazolamide')) return 'acetazolamide';
+  if (id.includes('propranolol') || name.includes('propranolol')) return 'propranolol';
+  if (id === 'nifedipine' || name === 'nifedipine' || name.startsWith('nifedipine (')) return 'nifedipine';
+  if (id.includes('captopril') || name.includes('captopril')) return 'captopril';
+  if (id.includes('valsartan') || name.includes('valsartan')) return 'valsartan';
+  if (id.includes('irbesartan') || name.includes('irbesartan')) return 'irbesartan';
+  if (id.includes('candesartan_cilexetil') || name.includes('candesartan cilexetil')) return 'candesartan_cilexetil';
+  if (id.includes('eprosartan') || name.includes('eprosartan')) return 'eprosartan';
+  if (id.includes('ethinyl_estradiol') || name.includes('ethinyl estradiol')) return 'ethinyl_estradiol';
+  if (id === 'estradiol' || name === 'estradiol' || name.startsWith('estradiol (')) return 'estradiol';
+  if (id === 'progesterone' || name === 'progesterone' || name.startsWith('progesterone (')) return 'progesterone';
+  if (id === 'testosterone' || name === 'testosterone' || name.startsWith('testosterone (')) return 'testosterone';
+  if (id.includes('finasteride') || name.includes('finasteride')) return 'finasteride';
+  if (id.includes('goserelin') || name.includes('goserelin')) return 'goserelin';
+  if (id.includes('leuprolide') || name.includes('leuprolide')) return 'leuprolide';
+  if (id.includes('oxytocin') || name.includes('oxytocin')) return 'oxytocin';
+  if (id.includes('desmopressin') || name.includes('desmopressin')) return 'desmopressin';
+  if (id.includes('exemestane') || name.includes('exemestane')) return 'exemestane';
 
   return name.replace(/[^a-z0-9]/g, '');
 };
