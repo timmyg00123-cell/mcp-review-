@@ -8,6 +8,7 @@ import {
   getCumulativeQuestionBank,
   FINAL_EXAM_SYNTHESIS_QUESTIONS,
 } from '../src/data/cumulativeQuizData';
+import { buildCheatSheetMarkdown } from '../src/components/FinalExamCheatSheetModal';
 import type { ChemicalStructure, ReviewModule } from '../src/types/reviewModule';
 
 console.log('Testing Final Exam Blind Drill Builder & Cumulative Bank...');
@@ -205,6 +206,38 @@ for (const q of FINAL_EXAM_SYNTHESIS_QUESTIONS) {
     for (const word of tokens) {
       const re = new RegExp(`\\b${word}\\b`, 'i');
       assert.ok(!re.test(q.stem), `Synthesis question ${q.id} stem leaks "${word}"`);
+    }
+  }
+}
+
+// Task 4: Printable Cheat-Sheet Markdown export assertions
+const mdAll = buildCheatSheetMarkdown({ grouping: 'slide', filter: 'all', hideDrugNames: false });
+assert.ok(mdAll.includes('Prototypes & Chemical Structures'), 'Markdown must include header');
+assert.ok(mdAll.includes('Chlorothiazide'), 'Markdown must include Chlorothiazide');
+assert.ok(mdAll.includes('Levothyroxine'), 'Markdown must include Levothyroxine');
+
+const mdPrototypes = buildCheatSheetMarkdown({ grouping: 'class', filter: 'prototypes', hideDrugNames: false });
+assert.ok(mdPrototypes.includes('Captopril'), 'Prototypes filter must include Captopril');
+assert.ok(!mdPrototypes.includes('Ranolazine'), 'Prototypes filter must exclude non-prototype lookalikes');
+
+const mdProdrugs = buildCheatSheetMarkdown({ grouping: 'class', filter: 'prodrugs', hideDrugNames: false });
+assert.ok(mdProdrugs.includes('Clopidogrel'), 'Prodrugs filter must include Clopidogrel');
+assert.ok(mdProdrugs.includes('Benazepril'), 'Prodrugs filter must include Benazepril');
+assert.ok(!mdProdrugs.includes('**Lisinopril**'), 'Prodrugs filter must exclude active non-prodrug Lisinopril');
+assert.ok(!mdProdrugs.includes('**Captopril**'), 'Prodrugs filter must exclude active non-prodrug Captopril');
+
+const mdBlind = buildCheatSheetMarkdown({ grouping: 'slide', filter: 'all', hideDrugNames: true });
+assert.ok(mdBlind.includes('________________'), 'Blind worksheet mode must mask drug names with blanks');
+assert.ok(!mdBlind.includes('Chlorothiazide'), 'Blind worksheet must not reveal masked drug name');
+assert.ok(!mdBlind.includes('Levothyroxine'), 'Blind worksheet must not reveal masked Levothyroxine');
+assert.ok(!mdBlind.includes('Captopril'), 'Blind worksheet must not reveal masked Captopril');
+
+for (const card of cards) {
+  for (const s of card.structures) {
+    for (const token of extractStructureLeakTokens(s)) {
+      const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const rx = new RegExp(`\\b${escaped}\\b`, 'i');
+      assert.ok(!rx.test(mdBlind), `Blind worksheet must not leak "${token}" (${s.name})`);
     }
   }
 }

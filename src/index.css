@@ -161,3 +161,93 @@ dialog {
 html {
   scrollbar-gutter: stable;
 }
+
+@media print {
+  @page {
+    margin: 0.45in;
+  }
+
+  body.printing-final-cheatsheet {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    --structure-canvas-bg: #ffffff !important;
+    --structure-bond-stroke: #0f172a !important;
+  }
+
+  body.printing-final-cheatsheet .print-hide,
+  body.printing-final-cheatsheet #root > header,
+  body.printing-final-cheatsheet #root > nav,
+  body.printing-final-cheatsheet #root:not(:has(.print-sheet-root)) {
+    display: none !important;
+  }
+
+  body.printing-final-cheatsheet .print-modal-backdrop {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.printing-final-cheatsheet .print-modal-shell {
+    position: static !important;
+    max-width: none !important;
+    max-height: none !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  body.printing-final-cheatsheet .print-sheet-root {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  body.printing-final-cheatsheet .print-sheet-root * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.printing-final-cheatsheet .print-sheet-root h1,
+  body.printing-final-cheatsheet .print-sheet-root h3,
+  body.printing-final-cheatsheet .print-sheet-root h4,
+  body.printing-final-cheatsheet .print-sheet-root p,
+  body.printing-final-cheatsheet .print-sheet-root span,
+  body.printing-final-cheatsheet .print-sheet-root div {
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  body.printing-final-cheatsheet .print-sheet-root .print-pill {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+  body.printing-final-cheatsheet .print-group-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  body.printing-final-cheatsheet .print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+}
