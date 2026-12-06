@@ -1740,6 +1740,12 @@ export const anticoagulantsPages: ReviewPage[] = [
               'D. It is a synthetic polysaccharide that selectively enhances antithrombin III activity against thrombus-bound plasmin.',
             ],
             correctIndex: 1,
+            optionExplanations: [
+              'Incorrect. Streptokinase has no intrinsic serine protease activity; direct Arg560-Val561 cleavage is performed by urokinase or t-PA.',
+              'Correct! Streptokinase is a bacterial non-enzymatic protein that forms a 1:1 complex with plasminogen, allosterically exposing an active site that activates free plasminogen.',
+              'Incorrect. Streptokinase is a non-human bacterial protein from Group C Streptococcus that is non-fibrin-specific and highly antigenic.',
+              'Incorrect. Heparin and fondaparinux are polysaccharides that potentiate antithrombin III, whereas streptokinase is a fibrinolytic protein.',
+            ],
             explanation:
               'Streptokinase is a 47 kDa bacterial non-enzymatic protein isolated from Lancefield Group C beta-hemolytic Streptococcus. It possesses no intrinsic protease activity; instead, it binds equimolarly (1:1) with plasminogen, inducing an allosteric conformational shift that exposes the catalytic site. Because it is bacterial, it induces neutralizing antibodies; repeat administration within 6-12 months is contraindicated due to severe allergic risk and therapeutic failure.',
             highYieldPearl:
@@ -1762,6 +1768,12 @@ export const anticoagulantsPages: ReviewPage[] = [
               'D. Urokinase has 80-fold greater resistance to PAI-1 than native tissue plasminogen activator.',
             ],
             correctIndex: 2,
+            optionExplanations: [
+              'Incorrect. Streptokinase is of bacterial origin and induces neutralizing antibodies, whereas urokinase is an endogenous human enzyme.',
+              'Incorrect. Requiring a 1:1 stoichiometric complex with plasminogen is characteristic of streptokinase, not urokinase.',
+              'Correct! Urokinase is an endogenous human two-chain serine protease that directly cleaves Arg560-Val561 of plasminogen and is non-antigenic for repeat dosing.',
+              'Incorrect. 80-fold greater resistance to PAI-1 is a defining engineered feature of tenecteplase (TNK-tPA), not urokinase.',
+            ],
             explanation:
               'Urokinase (u-PA) is a native two-chain serine protease enzyme isolated from human neonatal kidney cells or human urine. Unlike streptokinase, urokinase DIRECTLY cleaves the Arg560-Val561 bond of plasminogen without requiring a cofactor complex. Because it is of human origin, it is non-antigenic (does not cause allergic reactions or neutralizing antibody formation), allowing repeat administration. Like streptokinase, it is non-fibrin specific.',
             highYieldPearl:

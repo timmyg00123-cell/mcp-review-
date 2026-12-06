@@ -1821,6 +1821,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Patients presenting with isolated vocal cord dysfunction and normal spirometry',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Single-inhaler triple therapy (LAMA + LABA + ICS) is indicated for patients with persistent COPD exacerbations or elevated blood eosinophils despite dual bronchodilation.',
+                'Incorrect. Acute asthma rescue requires a fast-acting SABA (e.g., albuterol) and systemic corticosteroids rather than maintenance triple-therapy inhalers.',
+                'Incorrect. Beta-blocker-induced bronchospasm is treated acutely with inhaled antimuscarinics (ipratropium) or high-dose beta-2 agonists, not chronic ICS/LAMA/LABA maintenance.',
+                'Incorrect. Vocal cord dysfunction with normal spirometry is managed with speech therapy and breathing techniques rather than inhaled bronchodilators or ICS.',
+              ],
               explanation:
                 'According to GOLD and GINA guidelines, adding an ICS to create triple therapy (LAMA + LABA + ICS) is indicated in COPD patients experiencing repeated exacerbations despite dual bronchodilation, especially those with eosinophilic inflammation (blood eosinophils >=300 cells/uL or >=100 with >=2 exacerbations/year).',
             },
@@ -1872,6 +1878,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Cyclopentanoperhydrophenanthrene steroid nucleus with 17-side chain',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! All adrenergic agonists share the beta-phenylethanolamine scaffold with an aromatic ring, (R)-beta-hydroxyl group, two-carbon ethyl linker, and terminal amine.',
+                'Incorrect. An amino alcohol ester with a quaternary ammonium cation describes inhaled muscarinic antagonists (LAMAs/SAMAs), not adrenergic agonists.',
+                'Incorrect. That scaffold is not the core pharmacophore of adrenergic bronchodilators.',
+                'Incorrect. A cyclopentanoperhydrophenanthrene nucleus is the steroid core of glucocorticoids, not adrenergic agonists.',
+              ],
               explanation:
                 'The core pharmacophore common to adrenergic agonists (Structures I–VII) is the beta-phenylethanolamine (aryl-beta-ethanolamine) scaffold. It consists of an aromatic catechol or bioisosteric aryl ring, an aliphatic two-carbon ethyl spacer, a chiral beta-hydroxyl group (which must have the (R)-absolute configuration for optimal receptor hydrogen bonding), and a terminal primary, secondary, or substituted nitrogen atom.',
             },
@@ -1893,6 +1905,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Structure IV',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Structure VII (norepinephrine) has an unsubstituted primary amine that binds both alpha and beta-1 adrenoceptors nonselectively.',
+                'Incorrect. Structure I (isoproterenol) has an N-isopropyl group that abolishes alpha-receptor activity.',
+                'Incorrect. Structure II (dobutamine) has a bulky N-aralkyl substituent conferring beta-1 selectivity.',
+                'Incorrect. Structure IV (salmeterol) has a long lipophilic phenylbutoxyhexyl chain conferring beta-2 selectivity.',
+              ],
               explanation:
                 'Structure VII (Norepinephrine) possesses an unsubstituted primary amino group (R = H). Due to the lack of steric bulk on the nitrogen atom, it readily fits into the binding pockets of both alpha-1, alpha-2, and beta-1 adrenergic receptors, acting as a nonselective alpha and beta adrenergic agonist that produces potent vasoconstriction and cardiac inotropic stimulation.',
             },
@@ -1914,6 +1932,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Structure VII',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Structure I (isoproterenol) carries a branched N-isopropyl group that eliminates alpha activity while activating both beta-1 and beta-2 receptors.',
+                'Incorrect. Structure II (dobutamine) is a selective beta-1 agonist used as an inotrope.',
+                'Incorrect. Structure VI (pirbuterol) has a bulky N-tert-butyl group that confers beta-2 selectivity.',
+                'Incorrect. Structure VII (norepinephrine) is a primary amine that stimulates alpha and beta-1 receptors with minimal beta-2 activity.',
+              ],
               explanation:
                 'Structure I (Isoproterenol) bears an N-isopropyl substituent. This branched alkyl group provides sufficient steric bulk to completely exclude the molecule from alpha-adrenergic receptors, but binds with high affinity to both beta-1 and beta-2 adrenergic receptors nonselectively, causing bronchodilation alongside pronounced tachycardia and cardiac arrhythmias.',
             },
@@ -1935,6 +1959,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Structure V',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Structure II (dobutamine) uses a bulky N-aralkyl group to selectively stimulate myocardial beta-1 receptors in acute heart failure and cardiogenic shock.',
+                'Incorrect. Structure I (isoproterenol) is a nonselective beta-1/beta-2 agonist that causes excessive tachycardia and vasodilation.',
+                'Incorrect. Structure III (olodaterol) is an inhaled selective beta-2 ultra-LABA for COPD.',
+                'Incorrect. Structure V (indacaterol) is an inhaled selective beta-2 ultra-LABA for COPD.',
+              ],
               explanation:
                 'Structure II (Dobutamine) possesses an extended aralkyl substituent (1-methyl-3-(4-hydroxyphenyl)propyl) on the nitrogen atom. This bulky moiety confers functional selectivity for myocardial beta-1 adrenergic receptors, increasing cardiac inotropy and stroke volume with relatively less chronotropy and minimal vascular beta-2 or alpha-1 effect at standard infusion doses.',
             },
@@ -1956,6 +1986,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Structures II, IV, and VII only',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Olodaterol (III), salmeterol (IV), indacaterol (V), and pirbuterol (VI) are selective beta-2 agonists used for bronchodilation.',
+                'Incorrect. Isoproterenol (I), dobutamine (II), and norepinephrine (VII) are nonselective or beta-1/alpha agonists, not selective beta-2 bronchodilators.',
+                'Incorrect. Isoproterenol (I) is nonselective (beta-1 + beta-2), whereas salmeterol (IV) and pirbuterol (VI) are selective beta-2 agonists.',
+                'Incorrect. Dobutamine (II) and norepinephrine (VII) lack beta-2 selectivity and are used for cardiovascular shock/HF.',
+              ],
               explanation:
                 'Structures III (Olodaterol), IV (Salmeterol), V (Indacaterol), and VI (Pirbuterol) are selective beta-2 agonists. They feature either bulky tertiary-butyl groups or extended lipophilic aralkyl chains that selectively fit the deeper hydrophobic exosite pocket present exclusively in the beta-2 adrenergic receptor, while their non-catechol aromatic rings prevent rapid COMT inactivation.',
             },
@@ -1977,6 +2013,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Structures III and VI are SABAs; Structures IV and V are once-daily ultra-LABAs',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Pirbuterol (VI) lasts 4-6 h (SABA), salmeterol (IV) lasts ~12 h (LABA), and olodaterol (III) and indacaterol (V) last 24 h (ultra-LABAs).',
+                'Incorrect. Salmeterol (IV) is a 12-hour LABA and pirbuterol (VI) is a 4-6 hour SABA, not the reverse.',
+                'Incorrect. Only pirbuterol (VI) is a SABA; salmeterol, olodaterol, and indacaterol are long- or ultra-long-acting.',
+                'Incorrect. Olodaterol (III) is a 24-hour ultra-LABA, whereas salmeterol (IV) is a twice-daily 12-hour LABA.',
+              ],
               explanation:
                 'Structure VI (Pirbuterol) has a duration of action of 4-6 hours (SABA). Structure IV (Salmeterol) features an extended phenylbutoxyhexyl chain that confers a 12-hour duration of action (LABA). Structures III (Olodaterol) and V (Indacaterol) possess lipophilic anchors that remain embedded in the cell membrane bilayer, providing sustained 24-hour bronchodilation suitable for once-daily dosing (ultra-LABA).',
             },
@@ -1998,6 +2040,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Only Structure VI is indicated for respiratory disorders',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Selective beta-2 agonists (III-VI) treat asthma/COPD, dobutamine (II) treats acute cardiogenic shock/HF, and norepinephrine (VII) treats septic/vasodilatory shock.',
+                'Incorrect. These clinical indications are inverted: III-V are respiratory bronchodilators, whereas II and VII are cardiovascular pressors/inotropes.',
+                'Incorrect. Catecholamines I, II, and VII are not used for once-daily asthma maintenance, and pirbuterol (VI) is a short-acting SABA.',
+                'Incorrect. Olodaterol (III), salmeterol (IV), and indacaterol (V) are also indicated for COPD and/or asthma.',
+              ],
               explanation:
                 'Structures III (Olodaterol), IV (Salmeterol), V (Indacaterol), and VI (Pirbuterol) are selective beta-2 bronchodilators indicated for asthma and/or COPD. In contrast, Structure II (Dobutamine) is an inotrope used in acute decompensated heart failure and cardiogenic shock, and Structure VII (Norepinephrine) is a first-line vasopressor used in septic and distributive shock.',
             },
@@ -2019,6 +2067,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Structures III, IV, and V are rapidly degraded by COMT due to their phenolic hydroxyl groups',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Catechols I, II, and VII undergo rapid COMT 3-O-methylation, whereas non-catechols III-VI resist COMT and bulky N-substituents sterically block MAO.',
+                'Incorrect. Structures III, IV, V, and VI lack an ortho-dihydroxy catechol ring and are not COMT substrates.',
+                'Incorrect. Structures I and II are rapidly metabolized by COMT, and non-catechol beta-2 agonists undergo hepatic conjugation or oxidation.',
+                'Incorrect. A single phenolic hydroxyl without an adjacent catechol hydroxyl is not a substrate for COMT methylation.',
+              ],
               explanation:
                 'Catechol-O-Methyltransferase (COMT) requires an intact catechol moiety (adjacent 3,4-dihydroxy groups on a phenyl ring). Structures I (Isoproterenol), II (Dobutamine), and VII (Norepinephrine) are rapidly methylated by COMT at the 3-hydroxyl group, rendering them orally inactive. In contrast, Structure IV (Salmeterol) has a 3-hydroxymethyl substitution, Structure VI (Pirbuterol) is a pyridine congener with a 3-hydroxymethyl, Structure V (Indacaterol) has an 8-hydroxycarbostyril ring, and Structure III (Olodaterol) has a benzoxazine ring; none are COMT substrates. Furthermore, bulky N-substituents (isopropyl, t-butyl, aralkyl) sterically hinder Monoamine Oxidase (MAO) oxidation.',
             },
@@ -2069,6 +2123,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Leukotriene receptor antagonists (LTRAs)',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Structures I-V competitively block acetylcholine at muscarinic receptors (notably airway and bladder M3 receptors).',
+                'Incorrect. Structures I-V block muscarinic acetylcholine receptors rather than activating beta-2 adrenoceptors.',
+                'Incorrect. PDE4 inhibitors like roflumilast elevate intracellular cAMP, whereas these agents are muscarinic antagonists.',
+                'Incorrect. LTRAs like montelukast block CysLT1 receptors rather than muscarinic acetylcholine receptors.',
+              ],
               explanation:
                 'All five structures are competitive muscarinic receptor antagonists (anticholinergics) that reversibly block acetylcholine binding at postganglionic muscarinic receptors (specifically M3 in bronchial and bladder smooth muscle).',
             },
@@ -2089,6 +2149,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'A four-ring steroid nucleus with a C17 dihydroxyacetone side chain',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! The classical muscarinic antagonist pharmacophore pairs a positively charged amine with a 2- to 4-carbon linker to bulky lipophilic rings and an optional H-bonding hydroxyl.',
+                'Incorrect. A catechol/phenylethanolamine core belongs to adrenergic agonists rather than muscarinic antagonists.',
+                'Incorrect. A dimethylxanthine purine bicycle describes theophylline, not muscarinic antagonists.',
+                'Incorrect. That steroid architecture describes corticosteroids like hydrocortisone, not anticholinergics.',
+              ],
               explanation:
                 'The anticholinergic pharmacophore requires a positively charged basic center (tertiary or quaternary amine) separated by an ester, ether, or carbon linker from a central carbon bearing two bulky lipophilic rings (phenyl, thienyl, or cyclohexyl) and often an auxiliary hydroxyl group that provides additional hydrogen bonding.',
             },
@@ -2109,6 +2175,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'The presence of multiple phenolic hydroxyl groups undergoing rapid phase II glucuronidation',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Tiotropium (III), umeclidinium (IV), and ipratropium (V) carry a permanently charged quaternary ammonium group that blocks BBB penetration and limits systemic absorption.',
+                'Incorrect. Ester hydrolysis occurs via plasma esterases in soft anticholinergics like aclidinium, not spontaneous gastric decarboxylation.',
+                'Incorrect. These anticholinergics do not contain primary sulfonamide groups.',
+                'Incorrect. Structures III-V do not rely on multiple phenolic hydroxyls for BBB exclusion.',
+              ],
               explanation:
                 'Structures III (Tiotropium), IV (Umeclidinium), and V (Ipratropium) possess a quaternary ammonium nitrogen cation that is permanently ionized across all physiological pH values. Because charged ions cannot passively diffuse through hydrophobic cell membranes, these molecules exhibit minimal oral absorption (<2%) and cannot cross the blood-brain barrier, preventing central anticholinergic toxicity (confusion, hallucinations) and localizing therapeutic relaxation to the bronchial tree.',
             },
@@ -2129,6 +2201,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Only Structure II is approved for chronic asthma',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Quaternary ammonium bronchodilators III-V treat asthma/COPD, whereas tertiary amines darifenacin (I) and trihexyphenidyl (II) treat overactive bladder and Parkinson disease.',
+                'Incorrect. These indications are reversed: III-V are inhaled bronchodilators, while I is for overactive bladder and II is antiparkinsonian.',
+                'Incorrect. Darifenacin (I) and trihexyphenidyl (II) are oral tertiary amines not formulated as COPD inhalers.',
+                'Incorrect. Trihexyphenidyl (II) is a centrally acting antiparkinsonian agent, not an asthma therapy.',
+              ],
               explanation:
                 'Tiotropium (III), Umeclidinium (IV), and Ipratropium (V) are quaternary ammonium bronchodilators administered via inhalation for asthma and COPD. Structure I (Darifenacin) is an orally administered tertiary amine M3-selective antagonist indicated for overactive bladder. Structure II (Trihexyphenidyl) is an orally active tertiary amine indicated as an anticholinergic antiparkinsonian agent that readily crosses the blood-brain barrier to correct dopamine/acetylcholine imbalance in the basal ganglia.',
             },
@@ -2149,6 +2227,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Replacing all basic amines with neutral amides to prevent receptor dissociation',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Soft anticholinergics like aclidinium contain an ester that is rapidly hydrolyzed by plasma esterases upon systemic absorption, minimizing systemic anticholinergic toxicity.',
+                'Incorrect. Blocking CYP metabolism would prolong systemic exposure rather than achieving rapid soft-drug inactivation.',
+                'Incorrect. Soft anticholinergics are small molecules designed for rapid plasma esterase cleavage, not PEGylated polymers.',
+                'Incorrect. A positively charged quaternary ammonium is required for muscarinic receptor binding and lung retention.',
+              ],
               explanation:
                 'Soft anticholinergic design (exemplified by Aclidinium) incorporates an ester linkage that is stable in the airway to provide sustained local bronchodilation, but is rapidly hydrolyzed by non-specific plasma esterases upon entering systemic circulation into an inactive acid and alcohol metabolite. This rapid plasma inactivation yields an ultra-low systemic bioavailability (<0.1%) and virtually eliminates systemic anticholinergic side effects (tachycardia, dry mouth, urinary retention).',
             },
@@ -2169,6 +2253,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Estrogenic steroid synthesized in the adrenal medulla; stimulates sympathetic discharge',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Hydrocortisone (cortisol) is the endogenous glucocorticoid synthesized in the zona fasciculata that regulates intermediary metabolism and suppresses immune/inflammatory pathways.',
+                'Incorrect. Aldosterone is the primary mineralocorticoid produced in the zona glomerulosa.',
+                'Incorrect. Adrenal androgens (e.g., DHEA) are produced in the zona reticularis, whereas hydrocortisone is a glucocorticoid.',
+                'Incorrect. The adrenal medulla secretes catecholamines (epinephrine/norepinephrine), not estrogenic steroids.',
+              ],
               explanation:
                 'Hydrocortisone (cortisol) is the primary endogenous glucocorticoid synthesized in the zona fasciculata of the adrenal cortex under ACTH control. Glucocorticoids regulate intermediary carbohydrate and protein metabolism (gluconeogenesis, glycogen synthesis) and mediate essential anti-inflammatory, anti-allergic, and immunosuppressive actions.',
             },
@@ -2189,6 +2279,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'The C11 substituent is completely irrelevant for glucocorticoid receptor binding',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Direct GR binding requires an 11-beta-hydroxyl group (hydrogen bonding to Asn564), so 11-keto cortisone must be reduced by hepatic 11beta-HSD1 to active hydrocortisone.',
+                'Incorrect. Hydrocortisone (cortisol) is the active hormone, while cortisone is its inactive 11-keto prodrug/metabolite.',
+                'Incorrect. An 11-keto group cannot form the essential hydrogen bond with Asn564 in the GR ligand-binding pocket.',
+                'Incorrect. The C11-beta-hydroxyl is one of the essential pharmacophoric contact points required for GR activation.',
+              ],
               explanation:
                 'An 11-beta-hydroxyl group is an absolute requirement for direct glucocorticoid receptor (GR) binding, where it forms a critical hydrogen bond with Asn564 in the ligand-binding pocket. Cortisone possesses an 11-keto group and cannot bind GR; it is an inactive prodrug that must be reduced to an 11-beta-hydroxyl by 11beta-hydroxysteroid dehydrogenase type 1 (11beta-HSD1) in the liver to become biologically active cortisol (hydrocortisone).',
             },
@@ -2209,6 +2305,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'A quaternary ammonium cation at C3 and a carboxylate at C20',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Hydrocortisone anchors into the GR ligand-binding domain via H-bonds at its 3-keto, 11-beta-hydroxyl, 20-keto, and 21-hydroxyl groups.',
+                'Incorrect. A C3 phenolic hydroxyl and C17-alpha-ethinyl group are characteristic of estrogens like ethinyl estradiol, not hydrocortisone.',
+                'Incorrect. Hydrocortisone contains hydroxyl and carbonyl oxygens at C11 and C21 rather than an amine or ether.',
+                'Incorrect. Hydrocortisone is a neutral pregnane steroid without a quaternary ammonium or C20 carboxylate.',
+              ],
               explanation:
                 'X-ray crystallography reveals that the GR ligand-binding pocket recognizes cortisol via four key hydrogen-bonding anchors: the 3-keto group (interacting with Gln642 and Arg611), the 11-beta-hydroxyl group (interacting with Asn564), the 20-carbonyl, and the 21-hydroxyl group (interacting with Thr739). Chemical alterations at these positions dramatically alter receptor affinity.',
             },
@@ -2229,6 +2331,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Direct irreversible covalent inactivation of bacterial lipopolysaccharide endotoxins',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Corticosteroids suppress airway inflammation by transactivating Annexin A1 to inhibit cPLA2 and transrepressing NF-kB and AP-1 cytokine transcription.',
+                'Incorrect. Corticosteroids act via intracellular nuclear glucocorticoid receptors rather than blocking cell-surface CysLT1 or H1 receptors.',
+                'Incorrect. Corticosteroids work through genomic transactivation and transrepression rather than directly gating potassium channels.',
+                'Incorrect. Corticosteroids modulate host inflammatory gene expression and do not covalently inactivate bacterial endotoxins.',
+              ],
               explanation:
                 'Corticosteroids exert their potent anti-inflammatory effects in asthma and COPD through both transactivation and transrepression: (1) Transactivation induces Annexin A1 (lipocortin-1), which directly inhibits cytosolic Phospholipase A2 (cPLA2), preventing the liberation of arachidonic acid and halting synthesis of prostaglandins, thromboxanes, and leukotrienes; (2) Monomeric transrepression physically binds and inhibits NF-kB and AP-1, shutting down transcription of inflammatory cytokines (IL-1, IL-4, IL-5, IL-13, TNF-alpha), chemokines, and inducible enzymes (COX-2, iNOS).',
             },
@@ -2708,6 +2816,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Beclomethasone 17-monopropionate requires 11beta-HSD2 oxidation in the lung to gain anti-inflammatory activity',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Airway esterases activate BDP to 17-BMP, hepatic 11beta-HSD1 reduces prednisone to prednisolone, and CYP3A4 inactivates fluticasone propionate to its 17beta-carboxylic acid.',
+                'Incorrect. Both BDP and prednisone are prodrugs that require metabolic conversion to active 17-BMP and prednisolone, respectively.',
+                'Incorrect. These corticosteroids undergo specific enzymatic esterase, 11beta-HSD1, and CYP3A4 biotransformations.',
+                'Incorrect. 11beta-HSD2 oxidizes active 11-beta-OH steroids to inactive 11-keto forms, whereas 17-BMP already possesses an 11-beta-OH group.',
+              ],
               explanation:
                 'Three hallmark biotransformations govern clinical steroid therapy: (1) Inhaled Beclomethasone dipropionate (BDP) is a prodrug rapidly hydrolyzed by human airway carboxylesterases at C21 to generate Beclomethasone 17-monopropionate (17-BMP), which exhibits a 25-fold higher affinity for the glucocorticoid receptor than parent BDP; (2) Orally administered Prednisone is an inactive prodrug bearing an 11-keto group that must be stereospecifically reduced by hepatic 11beta-HSD1 to active Prednisolone (11beta-OH); and (3) Fluticasone propionate is a soft steroid whose 17beta-carbothioate fluoromethyl ester is rapidly hydrolyzed upon systemic entry by hepatic CYP3A4 into an inactive 17beta-carboxylic acid metabolite.',
             },
@@ -2900,6 +3014,12 @@ export function getRespiratoryReviewPages(): ReviewPage[] {
                 'Both drugs have identical water solubilities and can be interchanged freely between IV and inhalation routes',
               ],
               correctIndex: 0,
+              optionExplanations: [
+                'Correct! Hydrocortisone sodium succinate uses an ionizable C21 succinate salt for >500 mg/mL IV solubility, whereas lipophilic beclomethasone dipropionate partitions into airway tissue with low systemic exposure.',
+                'Incorrect. The C21 sodium succinate salt makes hydrocortisone sodium succinate highly water-soluble (>500 mg/mL) for aqueous IV injection.',
+                'Incorrect. Beclomethasone dipropionate is specifically formulated for safe, localized inhalation therapy in asthma.',
+                'Incorrect. Their C21/C17 substituents give them opposite solubility profiles tailored specifically to IV versus inhaled delivery.',
+              ],
               explanation:
                 'Hydrocortisone sodium succinate is esterified at C21 with succinic acid; the remaining free carboxyl group forms a sodium salt that ionizes at physiological pH (pKa ~4.5), yielding extreme aqueous solubility (>500 mg/mL) suitable for rapid intravenous bolus or infusion in life-threatening status asthmaticus or adrenal crisis. In contrast, Beclomethasone dipropionate is a highly lipophilic diester designed for dry powder or metered-dose inhalation: high lipophilicity enhances cellular uptake and airway retention, while extensive hepatic first-pass clearance of swallowed aerosol protects against systemic toxicity.',
             },

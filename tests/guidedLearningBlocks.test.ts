@@ -18,6 +18,7 @@ import {
   mergeActiveAndHoveredHighlights,
   computeGhostBondAnchor,
   getGhostPillTransform,
+  staggerGhostBondAnchors,
 } from '../src/components/SmilesCanvas';
 import {
   PerturbationLabCard,
@@ -602,6 +603,40 @@ assert.strictEqual(
   getGhostPillTransform(50, 92),
   'translate(-50%, -50%)',
   'Center-bottom ghost pill must center horizontally in the bottom margin'
+);
+
+const staggeredThreePills = staggerGhostBondAnchors([
+  { x2Pct: 50, y2Pct: 8 },
+  { x2Pct: 50, y2Pct: 8 },
+  { x2Pct: 50, y2Pct: 8 },
+]);
+assert.strictEqual(staggeredThreePills[0].y2Pct, 8);
+assert.strictEqual(staggeredThreePills[1].y2Pct, 92);
+assert.ok(
+  Math.abs(staggeredThreePills[2].x2Pct - 50) >= 26 &&
+    staggeredThreePills[2].x2Pct >= 8 &&
+    staggeredThreePills[2].x2Pct <= 92,
+  '3rd colliding ghost pill must nudge horizontally away and stay clamped to [8, 92]'
+);
+for (let i = 0; i < staggeredThreePills.length; i++) {
+  for (let j = 0; j < i; j++) {
+    const a = staggeredThreePills[i];
+    const b = staggeredThreePills[j];
+    assert.ok(
+      !(Math.abs(a.y2Pct - b.y2Pct) < 10 && Math.abs(a.x2Pct - b.x2Pct) < 26),
+      `Staggered pills ${i} and ${j} must not collide`
+    );
+  }
+}
+
+const edgeStaggered = staggerGhostBondAnchors([
+  { x2Pct: 90, y2Pct: 8 },
+  { x2Pct: 90, y2Pct: 8 },
+  { x2Pct: 90, y2Pct: 8 },
+]);
+assert.ok(
+  edgeStaggered[2].x2Pct <= 64 && edgeStaggered[2].x2Pct >= 8,
+  'Right-edge 3rd colliding pill must nudge left when nudging right would clamp into collision'
 );
 
 // 7. MoietyRoleCard deduplication of summary vs clinicalImpact

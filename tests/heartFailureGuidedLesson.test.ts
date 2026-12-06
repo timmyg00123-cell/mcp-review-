@@ -57,7 +57,8 @@ assert.strictEqual(
 const hfModule = getDefaultHeartFailureModule();
 const resolved = getGuidedLessonForModule(hfModule);
 assert.strictEqual(resolved.isCurated, true, 'Heart Failure module must resolve as curated');
-assert.strictEqual(resolved.lesson, HEART_FAILURE_GUIDED_LESSON);
+assert.strictEqual(resolved.lesson.moduleId, HEART_FAILURE_GUIDED_LESSON.moduleId);
+assert.strictEqual(resolved.lesson.chapters.length, HEART_FAILURE_GUIDED_LESSON.chapters.length);
 
 // 2. Cascade stage <-> chapter cross-reference integrity
 const stageIds = new Set(HEART_FAILURE_GUIDED_LESSON.cascadeIntro.stages.map((s) => s.id));

@@ -69,6 +69,55 @@ export function getGhostPillTransform(x2Pct: number, y2Pct: number): string {
   return `translate(${tx}, ${ty})`;
 }
 
+/**
+ * Staggers ghost-bond pill endpoints so multiple pills in the same margin band do not overlap:
+ * first flips between top (8%) and bottom (92%), then nudges horizontally away if both bands collide.
+ */
+export function staggerGhostBondAnchors<T extends { x2Pct: number; y2Pct: number }>(
+  anchors: T[]
+): T[] {
+  for (let i = 1; i < anchors.length; i++) {
+    const prior = anchors.slice(0, i);
+    const collides = (x: number, y: number) =>
+      prior.some((b) => Math.abs(y - b.y2Pct) < 10 && Math.abs(x - b.x2Pct) < 26);
+
+    const a = anchors[i];
+    if (!collides(a.x2Pct, a.y2Pct)) continue;
+
+    const flippedY = a.y2Pct <= 50 ? 92 : 8;
+    if (!collides(a.x2Pct, flippedY)) {
+      a.y2Pct = flippedY;
+      continue;
+    }
+
+    const blocker = prior.find(
+      (b) => Math.abs(a.y2Pct - b.y2Pct) < 10 && Math.abs(a.x2Pct - b.x2Pct) < 26
+    )!;
+    const primaryDir =
+      a.x2Pct > blocker.x2Pct ? 1 : a.x2Pct < blocker.x2Pct ? -1 : blocker.x2Pct >= 50 ? -1 : 1;
+    const clampX = (x: number) => Math.min(92, Math.max(8, x));
+    const candidates = [
+      clampX(blocker.x2Pct + primaryDir * 26),
+      clampX(blocker.x2Pct - primaryDir * 26),
+      clampX(a.x2Pct + primaryDir * 26),
+      clampX(a.x2Pct - primaryDir * 26),
+    ];
+    const freeSameY = candidates.find((cx) => !collides(cx, a.y2Pct));
+    if (freeSameY !== undefined) {
+      a.x2Pct = freeSameY;
+    } else {
+      const freeFlippedY = candidates.find((cx) => !collides(cx, flippedY));
+      if (freeFlippedY !== undefined) {
+        a.x2Pct = freeFlippedY;
+        a.y2Pct = flippedY;
+      } else {
+        a.x2Pct = candidates[0];
+      }
+    }
+  }
+  return anchors;
+}
+
 export interface ResolvedHighlight {
   smarts?: string;
   color: string;
@@ -591,9 +640,9 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
       })
       .map(({ region, leftPct, topPct }) => {
         const { x2Pct, y2Pct: rawY2 } = computeGhostBondAnchor(leftPct, topPct);
-        // Avoid the top-right active pharmacophore badge when a single region is active
+        // Avoid the top-right active pharmacophore badge ("Name" or "N groups")
         const y2Pct =
-          activePharmacophores.length === 1 && rawY2 <= 15 && x2Pct >= 58 ? 92 : rawY2;
+          activePharmacophores.length >= 1 && rawY2 <= 15 && x2Pct >= 58 ? 92 : rawY2;
         return {
           regionId: region.id,
           x1Pct: leftPct,
@@ -606,17 +655,8 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
         };
       });
 
-    // Stagger pills horizontally/vertically if two land in the same margin band close together
-    for (let i = 0; i < rawAnchors.length; i++) {
-      for (let j = 0; j < i; j++) {
-        const a = rawAnchors[i];
-        const b = rawAnchors[j];
-        if (Math.abs(a.y2Pct - b.y2Pct) < 10 && Math.abs(a.x2Pct - b.x2Pct) < 26) {
-          a.y2Pct = a.y2Pct <= 50 ? 92 : 8;
-        }
-      }
-    }
-    return rawAnchors;
+    // Stagger pills horizontally/vertically if two or more land in the same margin band close together
+    return staggerGhostBondAnchors(rawAnchors);
   }, [hotspots, showTargetBindings, hoveredRegionId, activeRegionIds, activePharmacophores.length]);
 
   // Serialized key to avoid redundant useEffect executions when array reference changes but content does not

@@ -394,6 +394,12 @@ export const heartFailurePages: ReviewPage[] = [
               'Cardiac non-dihydropyridine calcium channel blockers and Class I/III cardiac antiarrhythmics',
             ],
             correctIndex: 3,
+            optionExplanations: [
+              'Incorrect. Loop and thiazide diuretics are standard decongestive therapy used to relieve volume overload in heart failure.',
+              'Incorrect. Evidence-based beta-blockers like carvedilol and metoprolol succinate reduce mortality in chronic HFrEF.',
+              'Incorrect. ACE inhibitors and ARBs are foundational RAAS blockers that improve survival and reduce cardiac remodeling in heart failure.',
+              'Correct! Non-dihydropyridine CCBs depress contractility in HFrEF, and most Class I/III antiarrhythmics carry proarrhythmic mortality risk.',
+            ],
             overallExplanation:
               'Non-dihydropyridine calcium channel blockers (Verapamil, Diltiazem) have potent negative inotropic actions that can precipitate acute cardiovascular collapse in systolic heart failure. Similarly, Class I and III antiarrhythmics (except amiodarone/dofetilide when strictly indicated) increase mortality due to proarrhythmic risk.',
             highYieldPearl:
@@ -409,11 +415,17 @@ export const heartFailurePages: ReviewPage[] = [
             questionStem: 'What are the chemical and mechanistic classes of Digoxin [Structure I]?',
             options: [
               'Synthetic catecholamine; beta-1 adrenoceptor agonist',
-              'Cardiac O-glycoside; cardiac Na+/K+-ATPase membrane pump inhibitor',
-              'Aryloxypropanolamine; phosphodiesterase-3 inhibitor',
               'Bipyridine derivative; funny current (If) channel blocker',
+              'Aryloxypropanolamine; phosphodiesterase-3 inhibitor',
+              'Cardiac O-glycoside; cardiac Na+/K+-ATPase membrane pump inhibitor',
             ],
-            correctIndex: 1,
+            correctIndex: 3,
+            optionExplanations: [
+              'Incorrect. That describes dobutamine, whereas digoxin is a plant-derived cardiac glycoside.',
+              'Incorrect. Bipyridines are PDE3 inhibitors (milrinone) and If blockers are benzazepinones (ivabradine), not digoxin.',
+              'Incorrect. Aryloxypropanolamines are beta-blockers, and digoxin does not inhibit PDE3.',
+              'Correct! Digoxin is a plant-derived cardiac O-glycoside that selectively inhibits the cardiac Na+/K+-ATPase pump.',
+            ],
             overallExplanation:
               'Digoxin is a plant-derived cardiac O-glycoside consisting of a steroid aglycone (digoxigenin) connected at C3 via a beta-glycosidic linkage to a trisaccharide glycone (three D-digitoxose units). It selectively inhibits the extracellular face of the cardiac Na+/K+-ATPase pump.',
             highYieldPearl:
@@ -495,6 +507,12 @@ export const heartFailurePages: ReviewPage[] = [
               'Neither moiety binds Na+/K+-ATPase; activity is mediated by the lactone alone',
             ],
             correctIndex: 1,
+            optionExplanations: [
+              'Incorrect. These roles are reversed: the aglycone mediates target binding while the glycone governs pharmacokinetics.',
+              'Correct! The steroid aglycone binds Na+/K+-ATPase for pharmacodynamic activity, while the trisaccharide glycone controls tissue distribution and half-life.',
+              'Incorrect. The aglycone alone can bind and inhibit Na+/K+-ATPase even without the sugar chain.',
+              'Incorrect. An isolated lactone lacks activity; the full cis/trans/cis steroid aglycone with C14-beta OH and C17 lactone is required for pump binding.',
+            ],
             structuralWorkbench: DIGOXIN_WORKBENCH_DATA,
             overallExplanation:
               'The aglycone (digoxigenin) directly binds the alpha-subunit pocket of Na+/K+-ATPase. The glycone (trisaccharide) is not essential for binding but dramatically slows dissociation, governs tissue distribution, and gives digoxin its 36-48 hour elimination half-life.',
@@ -580,6 +598,12 @@ export const heartFailurePages: ReviewPage[] = [
               'Steroid with fully saturated C17 lactone ring lacking double bonds',
             ],
             correctIndex: 1,
+            optionExplanations: [
+              'Incorrect. Planar trans/trans/trans steroid cores lack cardiotonic Na+/K+-ATPase binding affinity.',
+              'Correct! Positive inotropic cardiotonic activity requires the U-shaped cis/trans/cis core, C14-beta OH, and an unsaturated C17 lactone or nitrile bioisostere.',
+              'Incorrect. Inverting the C17 substituent to the alpha-orientation abolishes positive inotropic activity.',
+              'Incorrect. Saturating the C17 lactone double bond eliminates the conjugated electron system needed for potency.',
+            ],
             overallExplanation:
               'Positive inotropic activity requires the unique U-shaped cis/trans/cis (A/B cis, B/C trans, C/D cis) steroid core, a C14-beta hydroxyl group, and an unsaturated electron-rich group at C17 (such as the natural butyrolactone or a synthetic conjugated nitrile bioisostere). Planar glucocorticoids, inverted alpha-isomers, and saturated lactones are inactive.',
             highYieldPearl:
@@ -594,12 +618,18 @@ export const heartFailurePages: ReviewPage[] = [
             type: 'multiple-choice',
             questionStem: 'Identify the chemical and mechanistic classes of Drug I (Dobutamine), Drug II (Metoprolol), and Drug III (Carvedilol):',
             options: [
-              'I = Catecholethylamine (Beta-1 agonist); II = Aryloxypropanolamine (Beta-1 blocker); III = Carbazole aryloxypropanolamine (Non-selective Beta + Alpha-1 blocker)',
+              'I = Dihydropyridine CCB; II = Nitrate vasodilator; III = Cardiac glycoside',
               'I = Aryloxypropanolamine (Beta-1 blocker); II = Catecholamine (Beta-1 agonist); III = Bipyridine (PDE3 inhibitor)',
               'I = Imidazole ARB; II = Sulfhydryl ACE inhibitor; III = Benzazepinone',
-              'I = Dihydropyridine CCB; II = Nitrate vasodilator; III = Cardiac glycoside',
+              'I = Catecholethylamine (Beta-1 agonist); II = Aryloxypropanolamine (Beta-1 blocker); III = Carbazole aryloxypropanolamine (Non-selective Beta + Alpha-1 blocker)',
             ],
-            correctIndex: 0,
+            correctIndex: 3,
+            optionExplanations: [
+              'Incorrect. All three agents are adrenergic modulators, not CCBs, nitrates, or cardiac glycosides.',
+              'Incorrect. Dobutamine (I) is the catecholethylamine beta-1 agonist, Metoprolol (II) is the beta-1 blocker, and Carvedilol (III) is not a bipyridine.',
+              'Incorrect. Those classes correspond to losartan, captopril, and ivabradine rather than dobutamine, metoprolol, and carvedilol.',
+              'Correct! Dobutamine is a catecholethylamine beta-1 agonist, metoprolol is a cardioselective aryloxypropanolamine beta-1 blocker, and carvedilol is a carbazole-containing non-selective beta/alpha-1 blocker.',
+            ],
             overallExplanation:
               'Drug I (Dobutamine) is a catecholethylamine beta-1 agonist. Drug II (Metoprolol) is a cardioselective beta-1 blocker. Drug III (Carvedilol) is a non-selective beta-blocker with a carbazole ring and alpha-1 antagonist vasodilatory activity.',
             highYieldPearl: 'Carvedilol = beta-1 + beta-2 + alpha-1 blocker + antioxidant.',
@@ -619,6 +649,12 @@ export const heartFailurePages: ReviewPage[] = [
               'Both Drug II and Drug III',
             ],
             correctIndex: 0,
+            optionExplanations: [
+              'Correct! Dobutamine stimulates myocardial beta-1 receptors to raise cAMP and intracellular calcium, providing acute positive inotropic support.',
+              'Incorrect. Metoprolol is a beta-1 antagonist with negative inotropic effects acutely.',
+              'Incorrect. Carvedilol blocks beta-1, beta-2, and alpha-1 receptors and is a negative inotrope in the acute setting.',
+              'Incorrect. Both metoprolol and carvedilol are beta-blockers used for chronic HFrEF rather than acute positive inotropic resuscitation.',
+            ],
             overallExplanation:
               'Dobutamine (Drug I) directly stimulates myocardial beta-1 adrenoceptors to increase intracellular cAMP and calcium transients, providing rapid positive inotropic support in acute cardiogenic shock. Metoprolol and Carvedilol are beta-blockers and are negative inotropes in the acute setting.',
             highYieldPearl: 'Dobutamine is a positive inotrope used parenterally in acute decompensated HF.',
@@ -638,6 +674,12 @@ export const heartFailurePages: ReviewPage[] = [
               'All three drugs equally',
             ],
             correctIndex: 2,
+            optionExplanations: [
+              'Incorrect. Dobutamine is a catecholamine beta-1 agonist without intrinsic carbazole antioxidant cardioprotection.',
+              'Incorrect. Metoprolol is a selective beta-1 blocker lacking an antioxidant carbazole ring.',
+              'Correct! Carvedilol contains a carbazole ring that scavenges reactive oxygen species and prevents myocardial lipid peroxidation.',
+              'Incorrect. Only carvedilol possesses the carbazole heterocycle responsible for potent free-radical scavenging.',
+            ],
             overallExplanation:
               'Carvedilol (Drug III) contains a carbazole heterocycle that potently scavenges oxygen free radicals, suppresses lipid peroxidation in myocardial cell membranes, and prevents apoptosis in the failing heart.',
             highYieldPearl: 'Carvedilol’s carbazole ring confers potent antioxidant cardioprotection.',
@@ -657,6 +699,12 @@ export const heartFailurePages: ReviewPage[] = [
               'None of the above',
             ],
             correctIndex: 2,
+            optionExplanations: [
+              'Incorrect. Dobutamine does not produce alpha-1-mediated vasodilation as its primary mechanism.',
+              'Incorrect. Metoprolol is a selective beta-1 antagonist with no alpha-1 adrenergic blockade.',
+              'Correct! Carvedilol blocks vascular alpha-1 adrenoceptors via its methoxyphenoxyethylamine moiety, reducing systemic vascular resistance and afterload.',
+              'Incorrect. Carvedilol directly antagonizes alpha-1 adrenoceptors to produce arterial vasodilation.',
+            ],
             overallExplanation:
               'Carvedilol blocks vascular alpha-1 adrenoceptors via its phenoxyethylamine moiety, causing systemic arterial vasodilation and afterload reduction without reflex tachycardia (since beta receptors are simultaneously blocked).',
             highYieldPearl: 'Carvedilol vasodilates via alpha-1 blockade, reducing cardiac afterload.',
@@ -676,6 +724,12 @@ export const heartFailurePages: ReviewPage[] = [
               'Drug I and Drug III only',
             ],
             correctIndex: 1,
+            optionExplanations: [
+              'Incorrect. Dobutamine is a positive chronotrope/inotrope that increases mortality with chronic use.',
+              'Correct! Metoprolol succinate and carvedilol slow heart rate, blunt chronic sympathetic cardiotoxicity, and reduce mortality in chronic HFrEF.',
+              'Incorrect. Dobutamine is reserved for acute IV inotropic support and does not improve long-term survival.',
+              'Incorrect. Dobutamine lacks long-term survival benefit, whereas metoprolol succinate improves chronic HFrEF survival.',
+            ],
             overallExplanation:
               'Metoprolol succinate (Drug II) and Carvedilol (Drug III) are guideline-directed beta-blockers proven in landmark trials (MERIT-HF, COPERNICUS) to reduce mortality in HFrEF by slowing heart rate and mitigating catecholamine-induced cardiotoxicity. Dobutamine increases mortality when used chronically.',
             highYieldPearl: 'Beta-blockers (Metoprolol succinate, Carvedilol, Bisoprolol) provide mortality benefit in chronic HFrEF.',
@@ -839,6 +893,12 @@ export const heartFailurePages: ReviewPage[] = [
               'Suicide substrates that form irreversible crosslinks with the catalytic domain',
             ],
             correctIndex: 1,
+            optionExplanations: [
+              'Incorrect. ARBs and sacubitrilat bind reversibly and competitively rather than irreversibly.',
+              'Correct! Losartan and valsartan are reversible competitive AT1 antagonists, and sacubitrilat is a reversible competitive neprilysin inhibitor.',
+              'Incorrect. None of these agents activate phosphodiesterases or form covalent bonds with their targets.',
+              'Incorrect. Neither AT1 receptor blockers nor sacubitrilat act as mechanism-based suicide inhibitors.',
+            ],
             overallExplanation:
               'Losartan and Valsartan are reversible competitive AT1 receptor antagonists mimicking the C-terminus of Angiotensin II. Sacubitrilat is a reversible competitive zinc-metalloprotease inhibitor of Neprilysin.',
             highYieldPearl: 'ARBs and Sacubitrilat act as reversible competitive peptidomimetic blockers.',
@@ -858,6 +918,12 @@ export const heartFailurePages: ReviewPage[] = [
               'All three molecules',
             ],
             correctIndex: 2,
+            optionExplanations: [
+              'Incorrect. Losartan is not an ester prodrug; it is active as parent and oxidized via CYP2C9/3A4 to EXP-3174.',
+              'Incorrect. Valsartan is administered as an active free acid rather than an ester prodrug.',
+              'Correct! Sacubitril is an ethyl ester prodrug cleaved by hepatic carboxylesterases (CES1) to the active neprilysin inhibitor sacubitrilat.',
+              'Incorrect. Only sacubitril is formulated as an ester prodrug.',
+            ],
             overallExplanation:
               'Sacubitril is an ethyl ester prodrug. Its ethyl ester group masks the zinc-binding carboxylate, enhancing oral bioavailability. In the body, hepatic carboxylesterases (CES1) cleave the ethyl ester to generate the active diacid Sacubitrilat (LBQ657).',
             highYieldPearl: 'Sacubitril is an ester prodrug; Valsartan is an active drug.',
@@ -877,6 +943,12 @@ export const heartFailurePages: ReviewPage[] = [
               'Digoxin only',
             ],
             correctIndex: 0,
+            optionExplanations: [
+              'Correct! Losartan is oxidized to EXP-3174 (10-40x more potent) and sacubitril is hydrolyzed to active sacubitrilat.',
+              'Incorrect. Valsartan is active as the parent drug and is eliminated largely unchanged.',
+              'Incorrect. Sacubitril requires ester hydrolysis to become active, and losartan relies heavily on its more potent metabolite EXP-3174.',
+              'Incorrect. Digoxin is largely excreted unchanged and is not bioactivated to a more potent metabolite.',
+            ],
             overallExplanation:
               'Both Losartan and Sacubitril yield active metabolites: Losartan’s 5-hydroxymethyl group is oxidized by CYP2C9/3A4 to EXP-3174 (a 5-carboxylic acid metabolite 10-40x more potent with a longer half-life). Sacubitril is hydrolyzed to Sacubitrilat, the active neprilysin inhibitor.',
             highYieldPearl: 'Losartan produces EXP-3174 (10-40x more potent); Sacubitril produces Sacubitrilat.',
@@ -896,6 +968,12 @@ export const heartFailurePages: ReviewPage[] = [
               'Metoprolol; because Metoprolol stabilizes the ester prodrug',
             ],
             correctIndex: 1,
+            optionExplanations: [
+              'Incorrect. Entresto pairs sacubitril with valsartan, not losartan, and potassium effects are not the reason ACE inhibitors are contraindicated.',
+              'Correct! Entresto pairs sacubitril with valsartan because dual inhibition of ACE and neprilysin blocks bradykinin degradation and causes life-threatening angioedema.',
+              'Incorrect. Captopril is an ACE inhibitor and is strictly contraindicated with sacubitril.',
+              'Incorrect. Metoprolol is a beta-blocker, not an ARB, and is not part of Entresto.',
+            ],
             overallExplanation:
               'Entresto combines Valsartan with Sacubitril. An ACE inhibitor (like enalapril) cannot be combined with a neprilysin inhibitor because both enzymes degrade bradykinin; dual inhibition leads to dangerous angioedema. A 36-hour washout period is mandated when switching between an ACE inhibitor and Entresto.',
             highYieldPearl: 'NEVER combine an ACE inhibitor with Sacubitril: dual inhibition of bradykinin breakdown causes life-threatening angioedema.',
@@ -936,6 +1014,12 @@ export const heartFailurePages: ReviewPage[] = [
               'Allosteric inhibitors of aldosterone synthase',
             ],
             correctIndex: 0,
+            optionExplanations: [
+              'Correct! Captopril, lisinopril, and fosinoprilat reversibly and competitively chelate the catalytic Zn2+ ion of ACE.',
+              'Incorrect. Direct renin inhibitors like aliskiren target renin, whereas these drugs reversibly inhibit ACE.',
+              'Incorrect. AT1 receptor blockers (ARBs) antagonize Angiotensin II receptors rather than inhibiting ACE.',
+              'Incorrect. ACE inhibitors lower aldosterone indirectly by reducing Angiotensin II formation, not by allosterically inhibiting aldosterone synthase.',
+            ],
             overallExplanation:
               'Captopril, Lisinopril, and Fosinopril are reversible competitive inhibitors of ACE, a zinc metalloprotease. They chelate the catalytic Zn2+ ion and block cleavage of Angiotensin I to Angiotensin II.',
             highYieldPearl: 'ACE is a zinc metalloprotease; all ACE inhibitors bind the active-site Zn2+ ion.',
@@ -955,6 +1039,12 @@ export const heartFailurePages: ReviewPage[] = [
               'All three share an identical sulfhydryl zinc-binding group',
             ],
             correctIndex: 0,
+            optionExplanations: [
+              'Correct! Captopril uses a sulfhydryl group, lisinopril uses a carboxylate, and fosinoprilat uses a phosphinate to coordinate ACE catalytic Zn2+.',
+              'Incorrect. Captopril is the sulfhydryl ACE inhibitor and lisinopril is the dicarboxylate.',
+              'Incorrect. Fosinopril is the phosphinate, captopril is the sulfhydryl, and lisinopril is the dicarboxylate.',
+              'Incorrect. Only captopril contains a sulfhydryl (-SH) zinc-binding group.',
+            ],
             structuralWorkbench: ACE_INHIBITOR_WORKBENCH_DATA,
             overallExplanation:
               'Captopril coordinates Zn2+ via a sulfhydryl (-SH) group. Lisinopril coordinates Zn2+ via a carboxylate (-COO-) group. Fosinoprilat coordinates Zn2+ via a phosphinate (-PO2-) group.',
@@ -975,6 +1065,12 @@ export const heartFailurePages: ReviewPage[] = [
               'All three are ester prodrugs',
             ],
             correctIndex: 1,
+            optionExplanations: [
+              'Incorrect. Captopril is an active drug rather than a prodrug, and lisinopril is orally absorbed as a di-zwitterion.',
+              'Correct! Fosinopril is an acyloxyalkyl ester prodrug, whereas lisinopril uses its lysine amine to form an internal zwitterion for oral absorption without esterification.',
+              'Incorrect. Those prodrug statuses are reversed: fosinopril is the ester prodrug and lisinopril is active as administered.',
+              'Incorrect. Captopril and lisinopril are both active as administered; only fosinopril is an ester prodrug.',
+            ],
             overallExplanation:
               'Fosinopril is formulated as an acyloxyalkyl ester prodrug to mask the charged phosphinic acid. In contrast, Lisinopril contains a basic lysine amino group that forms an internal di-zwitterion with its carboxylic acids, allowing sufficient oral absorption (~25%) without ester prodrug modification.',
             highYieldPearl: 'Lisinopril and Captopril are active drugs; Enalapril and Fosinopril are ester prodrugs.',
@@ -994,6 +1090,12 @@ export const heartFailurePages: ReviewPage[] = [
               'Enalaprilat',
             ],
             correctIndex: 0,
+            optionExplanations: [
+              'Correct! Captopril has a <2-hour half-life due to thiol disulfide dimerization, and its free sulfhydryl (-SH) group causes skin rash and dysgeusia.',
+              'Incorrect. Lisinopril has a 12-hour half-life for once-daily dosing and lacks a sulfhydryl group.',
+              'Incorrect. Fosinopril is a longer-acting phosphinate prodrug without the sulfhydryl-associated rash and metallic taste.',
+              'Incorrect. Enalaprilat is an IV dicarboxylate ACE inhibitor lacking a free sulfhydryl group.',
+            ],
             overallExplanation:
               'Captopril has the shortest duration of action (< 2 hours half-life) because its free thiol rapidly forms inactive disulfide dimers. The sulfhydryl group (-SH) is also directly responsible for the high incidence of skin rashes and metallic taste (dysgeusia). Dicarboxylate and phosphinate ACE inhibitors avoid these adverse effects.',
             highYieldPearl: 'Captopril’s free sulfhydryl group causes skin rash and metallic taste.',

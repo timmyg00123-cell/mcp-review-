@@ -570,7 +570,7 @@ export function attributeSentencesToMoieties(
   return { sentencesByMoietyId, pkNoteByMoietyId };
 }
 
-function findMoietyContrast(
+export function findMoietyContrast(
   entry: PrototypeContrastEntry | undefined,
   phId: string,
   phName: string
@@ -841,13 +841,26 @@ function buildComparisonTableBlock(
   };
 }
 
+function resolveChapterGroupKey(struct: ChemicalStructure, consolidate: boolean): string {
+  const raw = (struct.pharmacologicalClass && struct.pharmacologicalClass.trim()) || '';
+  if (!consolidate) {
+    return raw || 'General Class';
+  }
+  const broad = (struct.broadPharmacologicClass && struct.broadPharmacologicClass.trim()) || '';
+  if (broad) return broad;
+  if (!raw) return 'General Class';
+  const stripped = raw.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  return stripped || raw;
+}
+
 export function buildFallbackGuidedLesson(module: ReviewModule): GuidedModuleLesson {
   const structures = extractStructures(module);
+  const shouldConsolidateChapters = structures.length > 25;
 
-  // Group structures by pharmacologicalClass || 'General Class'
+  // Group structures by normalized pharmacologicalClass || 'General Class'
   const grouped = new Map<string, ChemicalStructure[]>();
   for (const struct of structures) {
-    const groupKey = (struct.pharmacologicalClass && struct.pharmacologicalClass.trim()) || 'General Class';
+    const groupKey = resolveChapterGroupKey(struct, shouldConsolidateChapters);
     const existing = grouped.get(groupKey);
     if (existing) {
       existing.push(struct);

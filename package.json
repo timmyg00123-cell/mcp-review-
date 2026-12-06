@@ -13,6 +13,7 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test:guided": "tsx tests/smartsDictionary.test.ts && tsx tests/heartFailureGuidedLesson.test.ts && tsx tests/guidedLessonFallback.test.ts && tsx tests/guidedLearningBlocks.test.ts && tsx tests/guidedLearningView.test.ts",
+    "test:decks": "tsx tests/reviewDecksAudit.test.ts && tsx tests/questionViewIntegration.test.ts && tsx tests/componentDragDropLogic.test.ts",
     "deploy:vercel": "vercel --prod"
   },
   "dependencies": {

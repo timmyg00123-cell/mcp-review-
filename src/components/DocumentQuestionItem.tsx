@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { AntiplateletQuestion } from '../data/antiplateletQuizData';
 import {
   ChemicalStructure,
@@ -46,6 +46,10 @@ import {
   formatTargetBullet,
   extractRomanOrShortLabel,
 } from '../utils/documentLabel';
+import {
+  shuffleMcqOptions,
+  resolveQuestionStructures,
+} from '../utils/questionNormalization';
 
 interface DocumentQuestionItemProps {
   question: AntiplateletQuestion;
@@ -192,10 +196,16 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
     resetChips();
   };
 
+  const {
+    options: displayOptions,
+    optionExplanations: displayOptionExplanations,
+    correctIndex: resolvedCorrectIndex,
+  } = useMemo(() => shuffleMcqOptions(question), [question]);
+
   const handleSelectMc = (optIdx: number) => {
     updateMcSelection(optIdx);
     if (!examModeActive) {
-      if (optIdx === question.correctIndex) {
+      if (optIdx === resolvedCorrectIndex) {
         setIsSolved(true);
         setFeedbackMessage('Correct answer!');
       } else {
@@ -278,90 +288,11 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
   ).length;
 
   // Resolve the specific structure(s) to analyze for this question (memoized to eliminate regex recalculations)
-  const structuresToAnalyze = React.useMemo((): ChemicalStructure[] => {
-    const candidatePool = [
-      ...(question.structuresDisplayed || []),
-      ...(allSectionStructures || []),
-      ...(allModuleStructures || []),
-    ];
-
-    // Deduplicate candidate pool
-    const pool: ChemicalStructure[] = [];
-    const seen = new Set<string>();
-    for (const str of candidatePool) {
-      const key = (str.document_label || str.id || str.name).toLowerCase();
-      if (!seen.has(key)) {
-        seen.add(key);
-        pool.push(str);
-      }
-    }
-
-    // 1. If question explicitly specifies referenced_structures, filter from pool
-    if (Array.isArray(question.referenced_structures) && question.referenced_structures.length > 0) {
-      const refs = question.referenced_structures.map((r) => r.trim().toLowerCase());
-      const filtered = pool.filter((s) => {
-        const idLower = (s.id || '').trim().toLowerCase();
-        const docLabelLower = (s.document_label || '').trim().toLowerCase();
-        const nameLower = (s.name || '').trim().toLowerCase();
-        return refs.includes(idLower) || refs.includes(docLabelLower) || refs.includes(nameLower);
-      });
-      if (filtered.length > 0) {
-        return filtered;
-      }
-    }
-
-    // 2. If question already has specific structuresDisplayed
-    if (question.structuresDisplayed && question.structuresDisplayed.length > 0) {
-      return question.structuresDisplayed;
-    }
-
-    if (pool.length === 0) {
-      return [];
-    }
-
-    const textToSearch = `${question.title || ''} ${question.questionStem || ''}`;
-    const matched: ChemicalStructure[] = [];
-
-    for (const str of pool) {
-      const nameRegex = new RegExp(`\\b${str.name}\\b`, 'i');
-      const tradeRegex = str.tradeName ? new RegExp(`\\b${str.tradeName}\\b`, 'i') : null;
-      const label = str.document_label || str.id;
-      const escapedLabel = label ? label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
-      const docLabelRegex = escapedLabel
-        ? new RegExp(`\\b(Antiplatelet|Drug|Structure|Molecule|Compound)?\\s*${escapedLabel}\\b`, 'i')
-        : null;
-      const idRegex = str.id
-        ? new RegExp(`\\b(Antiplatelet|Drug|Structure|Molecule|Compound)?\\s*${str.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i')
-        : null;
-
-      if (
-        nameRegex.test(textToSearch) ||
-        (tradeRegex && tradeRegex.test(textToSearch)) ||
-        (docLabelRegex && docLabelRegex.test(textToSearch)) ||
-        (idRegex && idRegex.test(textToSearch))
-      ) {
-        if (
-          !matched.some(
-            (m) => m.id === str.id || m.name.toLowerCase() === str.name.toLowerCase()
-          )
-        ) {
-          matched.push(str);
-        }
-      }
-    }
-
-    // 3. For matching questions, if no specific structures matched via regex and no structuresDisplayed/referenced_structures were provided, fall back to allSectionStructures or allModuleStructures
-    if (question.type === 'matching' && matched.length === 0) {
-      if (allSectionStructures && allSectionStructures.length > 0) {
-        return allSectionStructures;
-      }
-      if (allModuleStructures && allModuleStructures.length > 0) {
-        return allModuleStructures;
-      }
-    }
-
-    return matched;
-  }, [question, allSectionStructures, allModuleStructures]);
+  const structuresToAnalyze = useMemo(
+    (): ChemicalStructure[] =>
+      resolveQuestionStructures(question, allSectionStructures, allModuleStructures),
+    [question, allSectionStructures, allModuleStructures]
+  );
 
   // Pass options array through deduplication filter based on name/ID to prevent Cartesian explosions
   const uniqueStructureOptions = React.useMemo(() => {
@@ -959,7 +890,7 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
           )}
 
           {/* MULTIPLE CHOICE TYPE */}
-          {question.type === 'multiple-choice' && question.options && (
+          {question.type === 'multiple-choice' && displayOptions.length > 0 && (
             <div className="space-y-3 pt-1">
               <div className="flex items-center justify-between text-xs pb-1 border-b border-slate-200/80 dark:border-slate-800">
                 <span className="font-semibold text-slate-700 dark:text-slate-300">
@@ -978,9 +909,9 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {question.options.map((opt, optIdx) => {
+                {displayOptions.map((opt, optIdx) => {
                   const isSelected = mcSelection === optIdx;
-                  const isCorrect = question.correctIndex === optIdx;
+                  const isCorrect = resolvedCorrectIndex === optIdx;
 
                   let style =
                     'bg-slate-50 dark:bg-slate-800/50 border-slate-200/70 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-600';
@@ -1034,19 +965,19 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
               {showFeedback && mcSelection !== null && (
                 <div
                   className={`p-3 rounded-xl border text-xs flex items-start gap-2.5 animate-fadeIn ${
-                    mcSelection === question.correctIndex
+                    mcSelection === resolvedCorrectIndex
                       ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200'
                       : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800 text-rose-950 dark:text-rose-200'
                   }`}
                 >
-                  {mcSelection === question.correctIndex ? (
+                  {mcSelection === resolvedCorrectIndex ? (
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   ) : (
                     <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                   )}
                   <div className="space-y-1 flex-1 leading-relaxed">
                     <div className="font-bold">
-                      {mcSelection === question.correctIndex
+                      {mcSelection === resolvedCorrectIndex
                         ? `✓ Correct Choice (${String.fromCharCode(65 + mcSelection)})`
                         : blindPreReveal
                         ? `✕ Incorrect Choice (${String.fromCharCode(65 + mcSelection)}) — Try another option or click Reveal Answer above.`
@@ -1054,7 +985,7 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
                     </div>
                     {!blindPreReveal && (
                       <p className="text-slate-700 dark:text-slate-300 text-pretty">
-                        {question.optionExplanations?.[mcSelection] ||
+                        {displayOptionExplanations?.[mcSelection] ||
                           question.overallExplanation}
                       </p>
                     )}
@@ -1397,26 +1328,33 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
 
           {/* For Multiple Choice: Correct Choice Banner + Option Explanations */}
           {question.type === 'multiple-choice' &&
-            question.correctIndex !== undefined && (
+            (resolvedCorrectIndex >= 0 ||
+              (displayOptionExplanations && displayOptionExplanations.length > 0)) && (
               <div className="space-y-2.5">
-                <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 rounded-lg text-xs text-emerald-950 dark:text-emerald-200">
-                  <span className="font-bold uppercase tracking-wider block text-[11px] text-emerald-700 dark:text-emerald-400 mb-1">
-                    Correct Answer:
-                  </span>
-                  <div className="font-semibold text-sm">
-                    {question.options
-                      ? maskDrugNamesForExam(question.options[question.correctIndex], maskCandidateStructures, isExamMode)
-                      : ''}
+                {resolvedCorrectIndex >= 0 && (
+                  <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 rounded-lg text-xs text-emerald-950 dark:text-emerald-200">
+                    <span className="font-bold uppercase tracking-wider block text-[11px] text-emerald-700 dark:text-emerald-400 mb-1">
+                      Correct Answer:
+                    </span>
+                    <div className="font-semibold text-sm">
+                      {displayOptions[resolvedCorrectIndex]
+                        ? maskDrugNamesForExam(
+                            displayOptions[resolvedCorrectIndex].replace(/^[A-F]\.\s*/, ''),
+                            maskCandidateStructures,
+                            isExamMode
+                          )
+                        : ''}
+                    </div>
                   </div>
-                </div>
+                )}
 
-                {question.optionExplanations &&
-                  question.optionExplanations.length > 0 && (
+                {displayOptionExplanations &&
+                  displayOptionExplanations.length > 0 && (
                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
                       <span className="font-bold uppercase tracking-wider text-[10px] text-slate-500 block">
                         Option-by-Option Breakdown:
                       </span>
-                      {question.optionExplanations.map((exp, idx) => (
+                      {displayOptionExplanations.map((exp, idx) => (
                         <div
                           key={`q${question.id || 'q'}-exp-${idx}`}
                           className="flex items-start gap-2 text-slate-700 dark:text-slate-300"

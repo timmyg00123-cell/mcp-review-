@@ -564,6 +564,14 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Sodium and chloride channels',
               ],
               correctAnswer: 'Sodium channel',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Drugs I through V are Class I antiarrhythmics that primarily block voltage-gated cardiac sodium channels (Nav1.5).',
+                'Incorrect. Potassium channel blockade is the primary mechanism of Class III antiarrhythmics (e.g., amiodarone, sotalol).',
+                'Incorrect. Calcium channel blockade is the primary mechanism of Class IV antiarrhythmics (verapamil, diltiazem).',
+                'Incorrect. Chloride channels are not the primary pharmacological target of Class I antiarrhythmic drugs.',
+                'Incorrect. Class I antiarrhythmics target cardiac sodium channels rather than chloride channels.',
+              ],
               explanation:
                 'Drugs I through V are Class I antiarrhythmic agents whose primary pharmacodynamic mechanism is voltage-gated cardiac sodium channel (Nav1.5) blockade.',
             },
@@ -574,6 +582,14 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'What phase of the cardiac action potential is primarily blocked by the provided drugs?',
               options: ['Phase 0', 'Phase 1', 'Phase 2', 'Phase 3', 'Phase 4'],
               correctAnswer: 'Phase 0',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Blocking fast inward Na+ current (INa) depresses the slope and Vmax of Phase 0 rapid depolarization.',
+                'Incorrect. Phase 1 early repolarization is mediated primarily by transient outward potassium current (Ito).',
+                'Incorrect. Phase 2 plateau is maintained by inward L-type calcium current (ICa,L) balanced against potassium efflux.',
+                'Incorrect. Phase 3 rapid repolarization is driven by delayed rectifier potassium currents (IKr/IKs).',
+                'Incorrect. Phase 4 pacemaker depolarization in nodal cells is driven by If and calcium currents rather than fast Nav1.5 channels.',
+              ],
               explanation:
                 'Class I sodium channel blockers suppress inward fast INa current, thereby depressing the slope and Vmax of Phase 0 rapid depolarization.',
             },
@@ -584,6 +600,14 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Which of the listed antiarrhythmic drugs weakly impact(s) the depolarization phase of cardiac muscles (Class IB)?',
               options: ['Drug I', 'Drug II (Lidocaine)', 'Drug III', 'Drug IV', 'Drug V'],
               correctAnswer: 'Drug II (Lidocaine)',
+              correctIndex: 1,
+              optionExplanations: [
+                'Incorrect. Drug I (propafenone) is a Class IC agent that strongly depresses Phase 0 depolarization.',
+                'Correct! Drug II (lidocaine) is a Class IB agent with rapid channel dissociation (<1 s) and minimal effect on Phase 0 depolarization in normal myocardium.',
+                'Incorrect. Drug III (procainamide) is a Class IA agent with moderate Phase 0 depression.',
+                'Incorrect. Drug IV (disopyramide) is a Class IA agent with moderate Phase 0 depression.',
+                'Incorrect. Drug V (flecainide) is a Class IC agent that strongly depresses Phase 0 depolarization.',
+              ],
               explanation:
                 'Drug II (Lidocaine) is a Class IB antiarrhythmic. Class IB agents dissociate rapidly from sodium channels (tau < 1s) and have minimal/weak impact on Phase 0 depolarization velocity in normal myocardium.',
             },
@@ -594,6 +618,14 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Which of the listed antiarrhythmic drugs strongly affect(s) the depolarization phase of cardiac muscles (Class IC) and is(are) potentially associated with beta-blocking side effects (bradycardia and bronchospasm)?',
               options: ['Drug I (Propafenone)', 'Drug II', 'Drug III', 'Drug IV', 'Drug V'],
               correctAnswer: 'Drug I (Propafenone)',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Drug I (propafenone) is a Class IC blocker with slow channel recovery and an aryloxypropanolamine backbone conferring beta-blocking side effects.',
+                'Incorrect. Drug II (lidocaine) is a Class IB agent without beta-blocking activity.',
+                'Incorrect. Drug III (procainamide) is a Class IA agent without beta-blocking activity.',
+                'Incorrect. Drug IV (disopyramide) is a Class IA agent with anticholinergic rather than beta-blocking side effects.',
+                'Incorrect. Drug V (flecainide) is a Class IC agent, but it lacks the aryloxypropanolamine beta-blocking side effects of propafenone.',
+              ],
               explanation:
                 'Drug I (Propafenone) is a Class IC drug with slow channel dissociation kinetics (marked Phase 0 depression). Its aryloxypropanolamine backbone gives it structural homology with propranolol, imparting significant beta-blocking properties.',
             },
@@ -604,6 +636,14 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Which of the listed antiarrhythmic drugs moderately affect(s) sodium channels of cardiac muscles (Class IA) and is(are) potentially associated with strong anticholinergic side effects (dry mouth, blurred vision, urinary retention, and constipation)?',
               options: ['Drug I', 'Drug II', 'Drug III', 'Drug IV (Disopyramide)', 'Drug V'],
               correctAnswer: 'Drug IV (Disopyramide)',
+              correctIndex: 3,
+              optionExplanations: [
+                'Incorrect. Drug I (propafenone) is a Class IC agent with beta-blocking rather than strong antimuscarinic effects.',
+                'Incorrect. Drug II (lidocaine) is a Class IB agent lacking antimuscarinic activity.',
+                'Incorrect. Drug III (procainamide) is a Class IA agent associated with drug-induced lupus rather than prominent anticholinergic toxicity.',
+                'Correct! Drug IV (disopyramide) is a Class IA agent with strong antimuscarinic activity causing dry mouth, blurred vision, urinary retention, and constipation.',
+                'Incorrect. Drug V (flecainide) is a Class IC agent without strong anticholinergic effects.',
+              ],
               explanation:
                 'Drug IV (Disopyramide) is a Class IA antiarrhythmic agent with marked antimuscarinic (atropine-like) activity causing urinary retention, dry mouth, blurred vision, and worsening of glaucoma.',
             },
@@ -639,6 +679,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Prolong: All drugs; Shorten: None',
               ],
               correctAnswer: 'Prolong: Drugs III & IV (Class IA); Shorten: Drug II (Class IB); Unchanged: Drugs I & V (Class IC)',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Class IA (Drugs III & IV) prolongs APD via IKr block, Class IB (Drug II) shortens APD, and Class IC (Drugs I & V) leaves APD largely unchanged.',
+                'Incorrect. Class IB (Drug II) shortens rather than prolongs APD, while Class IA (Drugs III & IV) prolongs it.',
+                'Incorrect. Class IC (Drugs I & V) has minimal effect on APD, whereas Class IA (Drugs III & IV) prolongs APD.',
+                'Incorrect. Class I subclasses have distinct APD effects: IA prolongs, IB shortens, and IC is neutral.',
+              ],
               explanation:
                 'Class IA (Procainamide, Disopyramide) prolongs APD via secondary IKr block. Class IB (Lidocaine) shortens APD by blocking late inward INa. Class IC (Propafenone, Flecainide) has negligible impact on APD.',
             },
@@ -649,6 +696,14 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Which of the listed antiarrhythmic drugs is associated with the issue of acetylation polymorphism?',
               options: ['Drug I', 'Drug II', 'Drug III (Procainamide)', 'Drug IV', 'Drug V'],
               correctAnswer: 'Drug III (Procainamide)',
+              correctIndex: 2,
+              optionExplanations: [
+                'Incorrect. Drug I (propafenone) exhibits CYP2D6 polymorphism rather than NAT2 acetylation polymorphism.',
+                'Incorrect. Drug II (lidocaine) undergoes hepatic CYP N-dealkylation rather than NAT2 acetylation.',
+                'Correct! Drug III (procainamide) is acetylated by polymorphic NAT2 to NAPA, and slow acetylators develop drug-induced lupus erythematosus faster.',
+                'Incorrect. Drug IV (disopyramide) undergoes CYP3A4 N-dealkylation rather than NAT2 acetylation.',
+                'Incorrect. Drug V (flecainide) exhibits CYP2D6 polymorphism rather than NAT2 acetylation polymorphism.',
+              ],
               explanation:
                 'Drug III (Procainamide) is metabolized by hepatic N-acetyltransferase 2 (NAT2) into N-acetylprocainamide (NAPA). Slow acetylators develop drug-induced systemic lupus erythematosus (SLE) much faster than rapid acetylators.',
             },
@@ -659,6 +714,14 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Which of the above drugs is(are) more likely to be used for acute indications? (Hint: short acting drugs)',
               options: ['Drug I', 'Drug II (Lidocaine)', 'Drug III', 'Drug IV', 'Drug V'],
               correctAnswer: 'Drug II (Lidocaine)',
+              correctIndex: 1,
+              optionExplanations: [
+                'Incorrect. Drug I (propafenone) is an oral Class IC agent for chronic arrhythmia maintenance.',
+                'Correct! Drug II (lidocaine) has a short half-life (1.5-2 h) and high first-pass clearance, making it an IV agent for acute ventricular arrhythmias.',
+                'Incorrect. Drug III (procainamide) has a longer duration and is not the prototypical ultra-short-acting IV Class IB agent.',
+                'Incorrect. Drug IV (disopyramide) is an oral Class IA agent for maintenance therapy.',
+                'Incorrect. Drug V (flecainide) is a long-acting oral Class IC agent.',
+              ],
               explanation:
                 'Drug II (Lidocaine) has a rapid onset, short half-life (1.5-2 hours), and high first-pass clearance, making it exclusively an IV agent for acute termination of ventricular arrhythmias.',
             },
@@ -674,6 +737,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Drug IV (Disopyramide)',
               ],
               correctAnswer: 'Drugs I (Propafenone) and V (Flecainide)',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Both propafenone (Drug I) and flecainide (Drug V) are metabolized by polymorphic CYP2D6, prolonging half-life in poor metabolizers.',
+                'Incorrect. Lidocaine (Drug II) is primarily cleared by CYP1A2/CYP3A4 N-deethylation rather than polymorphic CYP2D6.',
+                'Incorrect. Procainamide (Drug III) is subject to NAT2 acetylation polymorphism rather than CYP2D6.',
+                'Incorrect. Disopyramide (Drug IV) is primarily metabolized by CYP3A4 and excreted renally.',
+              ],
               explanation:
                 'Propafenone and Flecainide undergo substantial CYP2D6-mediated metabolism. Poor metabolizers exhibit 3-5x longer half-lives and elevated plasma concentrations compared to extensive metabolizers.',
             },
@@ -689,6 +759,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'None of the above',
               ],
               correctAnswer: 'Drugs III and IV (Class IA)',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Class IA agents (procainamide and disopyramide) also block delayed rectifier K+ channels (IKr), prolonging the QT interval.',
+                'Incorrect. Lidocaine (Drug II) is a Class IB agent without clinically significant IKr potassium channel blockade.',
+                'Incorrect. Flecainide (Drug V) is a Class IC agent without prominent Class IA/III potassium channel blockade.',
+                'Incorrect. Class IA agents (Drugs III and IV) notably possess secondary potassium channel blocking activity.',
+              ],
               explanation:
                 'Class IA agents (Procainamide, Disopyramide, Quinidine) block voltage-gated delayed rectifier K+ channels (IKr), causing QT prolongation.',
             },
@@ -699,6 +776,14 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Drug III and IV may qualitatively precipitate TdP ventricular tachycardia (QT prolongation). Which of the following can be used to reverse this potential effect?',
               options: ['CaCO3', 'MgSO4', 'CaSO4', 'NaHCO3', 'Na2SO4'],
               correctAnswer: 'MgSO4',
+              correctIndex: 1,
+              optionExplanations: [
+                'Incorrect. Calcium carbonate is an oral antacid/calcium supplement and does not treat Torsades de Pointes.',
+                'Correct! Intravenous magnesium sulfate (MgSO4) is the first-line agent to terminate drug-induced Torsades de Pointes by suppressing early afterdepolarizations.',
+                'Incorrect. Calcium sulfate is not used to treat Torsades de Pointes.',
+                'Incorrect. Sodium bicarbonate treats Class I sodium-channel-blocker QRS widening, not Class IA/III QT-prolongation-induced TdP.',
+                'Incorrect. Sodium sulfate is not an antiarrhythmic rescue agent for Torsades de Pointes.',
+              ],
               explanation:
                 'Intravenous Magnesium Sulfate (MgSO4) is the drug of choice for treating drug-induced Torsades de Pointes (TdP) by stabilizing cardiac cell membranes and suppressing early afterdepolarizations (EADs).',
             },
@@ -714,6 +799,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'The anti-arrhythmic activity of these drugs is potentiated under alkaline conditions (TRUE)',
               ],
               correctAnswer: 'All listed drugs are acidic molecules and prepared as salts to enhance their solubility for oral/parenteral administration (FALSE: they are all basic amines)',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! This statement is false because Class I antiarrhythmics are basic amines (prepared as HCl/phosphate/sulfate salts), not acidic molecules.',
+                'Incorrect. This statement is true because Drugs I, II, and III undergo amide hydrolysis or oxidative N-dealkylation.',
+                'Incorrect. This statement is true because procainamide (Drug III) carries a high risk of drug-induced lupus erythematosus.',
+                'Incorrect. This statement is true because alkaline pH increases the unionized drug fraction able to access the sodium channel.',
+              ],
               explanation:
                 'All listed Class I drugs are basic amine molecules (tertiary or secondary amines) that are prepared as hydrochloride, phosphate, or sulfate salts to enhance aqueous solubility.',
             },
@@ -762,6 +854,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Drug I is metabolized to procainamide (FALSE)',
               ],
               correctAnswer: 'Drug I is an ether derivative with a primary (1o) amine and high oral bioavailability, whereas Drug II is an amide with a tertiary (3o) amine and poor oral bioavailability due to high first-pass clearance (TRUE)',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Mexiletine (Drug I) is an orally bioavailable primary-amine ether, whereas lidocaine (Drug II) is an IV tertiary-amine amide with high first-pass clearance.',
+                'Incorrect. Mexiletine is orally administered while lidocaine is given parenterally, not the reverse.',
+                'Incorrect. Both mexiletine and lidocaine are Class IB agents that shorten action potential duration.',
+                'Incorrect. Mexiletine is metabolized via hepatic CYP2D6/1A2 hydroxylation and deamination, not converted to procainamide.',
+              ],
               explanation:
                 'Mexiletine is an orally bioavailable 1-aryloxy-2-aminopropane (primary amine ether), whereas Lidocaine is an amide derivative with high hepatic first-pass clearance requiring IV administration.',
             },
@@ -777,6 +876,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Cardiac glycosides / Inotropic agents',
               ],
               correctAnswer: 'Aryloxypropanolamines / Beta-adrenergic receptor antagonists (Class II antiarrhythmics); Sotalol is also Class III',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Propranolol, metoprolol, and esmolol are aryloxypropanolamine Class II beta-blockers, and sotalol combines beta-blockade (Class II) with IKr block (Class III).',
+                'Incorrect. Dihydropyridines (e.g., nifedipine, amlodipine) are vascular-selective calcium channel blockers, not beta-blockers.',
+                'Incorrect. Quinoline alkaloids (quinidine) are Class IA sodium channel blockers, not beta-blockers.',
+                'Incorrect. Cardiac glycosides (digoxin) inhibit Na+/K+-ATPase and are not beta-adrenergic antagonists.',
+              ],
               explanation:
                 'Propranolol, Metoprolol, and Esmolol are aryloxypropanolamine beta-adrenergic blockers (Class II). Sotalol is an arylethanolamine with dual Class II and Class III (IKr blocking) activities.',
             },
@@ -787,6 +893,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Which of the listed antiarrhythmic drugs is(are) more likely to be used in emergency arrhythmic events? (Hint: ultra-short duration)',
               options: ['Drug I (Propranolol)', 'Drug II (Metoprolol)', 'Drug III (Esmolol)', 'Drug IV (Sotalol)'],
               correctAnswer: 'Drug III (Esmolol)',
+              correctIndex: 2,
+              optionExplanations: [
+                'Incorrect. Propranolol has a 3-6 hour half-life and is not an ultra-short-acting titratable IV ester.',
+                'Incorrect. Metoprolol has a 3-7 hour half-life and lacks an ultra-labile ester group.',
+                'Correct! Esmolol (Drug III) has an ultra-short ~9-minute half-life via rapid RBC esterase hydrolysis, ideal for emergency IV titration.',
+                'Incorrect. Sotalol has a long ~12-hour renal half-life and is not an ultra-short-acting emergency beta-blocker.',
+              ],
               explanation:
                 'Esmolol (Drug III) has an ultrashort elimination half-life of 9 minutes due to rapid hydrolysis by erythrocyte esterases, making it ideal for intravenous titration in emergency arrhythmias.',
             },
@@ -802,6 +915,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'None of the above',
               ],
               correctAnswer: 'Drugs I (Propranolol) and IV (Sotalol) — non-selective beta blockers',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Propranolol (Drug I) and sotalol (Drug IV) are non-selective beta-blockers that block bronchial beta-2 receptors and can trigger severe bronchospasm in asthma.',
+                'Incorrect. Metoprolol (Drug II) is cardioselective (beta-1) and is preferred over non-selective agents when beta-blockade is needed in airway disease.',
+                'Incorrect. Esmolol (Drug III) is cardioselective (beta-1) with an ultra-short half-life.',
+                'Incorrect. Non-selective beta-blockers (propranolol and sotalol) should be avoided in patients with asthma.',
+              ],
               explanation:
                 'Non-selective beta blockers antagonize bronchial beta-2 receptors, inducing life-threatening bronchoconstriction in patients with asthma or severe COPD.',
             },
@@ -812,6 +932,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Which of the above drugs has(have) quinidine-like antiarrhythmic effect (membrane stabilizing activity)?',
               options: ['Drug I (Propranolol)', 'Drug II', 'Drug III', 'Drug IV'],
               correctAnswer: 'Drug I (Propranolol)',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Propranolol (Drug I) exhibits quinidine-like membrane stabilizing activity by weakly blocking cardiac sodium channels at high concentrations.',
+                'Incorrect. Metoprolol (Drug II) lacks clinically significant membrane stabilizing activity.',
+                'Incorrect. Esmolol (Drug III) lacks membrane stabilizing activity.',
+                'Incorrect. Sotalol (Drug IV) has Class III IKr potassium channel blockade rather than quinidine-like sodium channel membrane stabilization.',
+              ],
               explanation:
                 'Propranolol exhibits membrane stabilizing activity (MSA), weakly blocking cardiac sodium channels at elevated concentrations in a quinidine-like manner.',
             },
@@ -822,6 +949,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Which of the above drugs has(have) potassium-channel blocking activity (can be classified as Class III)?',
               options: ['Drug I', 'Drug II', 'Drug III', 'Drug IV (Sotalol)'],
               correctAnswer: 'Drug IV (Sotalol)',
+              correctIndex: 3,
+              optionExplanations: [
+                'Incorrect. Propranolol (Drug I) is a Class II beta-blocker with weak MSA, not a Class III IKr potassium channel blocker.',
+                'Incorrect. Metoprolol (Drug II) is a selective Class II beta-1 blocker without IKr potassium channel blockade.',
+                'Incorrect. Esmolol (Drug III) is an ultra-short-acting Class II beta-1 blocker without IKr blockade.',
+                'Correct! Sotalol (Drug IV) contains a methanesulfonanilide moiety that potently blocks IKr potassium channels, giving it Class III antiarrhythmic activity.',
+              ],
               explanation:
                 'Sotalol contains a methanesulfonanilide group that potently inhibits rapid delayed rectifier K+ channels (IKr), giving it prominent Class III electrophysiologic properties.',
             },
@@ -832,6 +966,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Which of the above drugs may precipitate "Torsades de pointes" ventricular tachycardia (QT prolongation)?',
               options: ['Drug I', 'Drug II', 'Drug III', 'Drug IV (Sotalol)'],
               correctAnswer: 'Drug IV (Sotalol)',
+              correctIndex: 3,
+              optionExplanations: [
+                'Incorrect. Propranolol (Drug I) does not prolong the QT interval or characteristically precipitate Torsades de Pointes.',
+                'Incorrect. Metoprolol (Drug II) does not block IKr or prolong the QT interval.',
+                'Incorrect. Esmolol (Drug III) does not prolong repolarization or cause Torsades de Pointes.',
+                'Correct! Sotalol (Drug IV) blocks IKr potassium channels to prolong the QT interval and can precipitate Torsades de Pointes.',
+              ],
               explanation:
                 'By prolonging repolarization via IKr blockade, Sotalol widens the QT interval and carries a significant risk of triggering Torsades de Pointes.',
             },
@@ -848,6 +989,14 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'The ester functionality at the para-position of the benzene ring',
               ],
               correctAnswer: 'The ester functionality at the para-position of the benzene ring',
+              correctIndex: 4,
+              optionExplanations: [
+                'Incorrect. The N-isopropyl group is common to many beta-blockers and confers beta-receptor affinity rather than ultra-short esterase clearance.',
+                'Incorrect. The aryloxypropanolamine linker is shared by propranolol and metoprolol and is not responsible for esmolol rapid cleavage.',
+                'Incorrect. The secondary amine is required for receptor binding and does not cause ultra-short metabolism.',
+                'Incorrect. A disubstituted benzene ring alone does not confer rapid blood-esterase hydrolysis.',
+                'Correct! The para-methyl ester substituent is rapidly hydrolyzed by red blood cell esterases to an inactive carboxylic acid, giving esmolol a ~9-minute half-life.',
+              ],
               explanation:
                 'The methyl ester group on the para-substituent is rapidly cleaved by cytosolic red blood cell esterases into a free carboxylic acid metabolite with negligible beta-blocking activity.',
             },
@@ -882,6 +1031,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Because its secondary basic amine is substituted with an isopropyl moiety',
               ],
               correctAnswer: 'Because it is substituted with a relatively bulky group at the para-position of the benzene ring, and therefore, it is cardioselective (beta-1)',
+              correctIndex: 2,
+              optionExplanations: [
+                'Incorrect. The methoxy group alone is not the primary determinant; rather, it is the steric bulk at the para position that confers beta-1 selectivity.',
+                'Incorrect. Lacking a naphthalene ring does not by itself confer beta-1 cardioselectivity.',
+                'Correct! Metoprolol has a bulky para-methoxyethyl substituent on the phenoxy ring that confers beta-1 cardioselectivity and spares bronchial beta-2 receptors.',
+                'Incorrect. The N-isopropyl secondary amine is shared with non-selective propranolol and does not confer beta-1 selectivity.',
+              ],
               explanation:
                 'Para-substitution on the phenoxy ring fits into the unique binding pocket of the beta-1 receptor, conferring cardioselectivity and sparing pulmonary beta-2 receptors at standard therapeutic doses.',
             },
@@ -928,6 +1084,14 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'They are classified as Class IV antiarrhythmic drugs (TRUE)',
               ],
               correctAnswer: 'Both are Ca channel blockers with preferential action on vascular smooth muscles over cardiac nodes (FALSE: they preferentially depress cardiac SA/AV nodes)',
+              correctIndex: 1,
+              optionExplanations: [
+                'Incorrect. This statement is true: verapamil is a phenylalkylamine and diltiazem is a benzothiazepine.',
+                'Correct! This statement is false because verapamil and diltiazem preferentially depress cardiac SA and AV nodal tissue rather than peripheral vascular smooth muscle.',
+                'Incorrect. This statement is true: both verapamil and diltiazem undergo oxidative N- and O-dealkylation.',
+                'Incorrect. This statement is true: diltiazem activity is stereochemistry-dependent, requiring the cis-(2S,3S)/(2R,3R) isomer.',
+                'Incorrect. This statement is true: both verapamil and diltiazem are Class IV antiarrhythmic calcium channel blockers.',
+              ],
               explanation:
                 'Non-dihydropyridines (Verapamil and Diltiazem) exert potent negative dromotropic, chronotropic, and inotropic effects on cardiac SA/AV nodal tissues, unlike dihydropyridines (e.g. amlodipine) which selectively dilate peripheral vasculature.',
             },
@@ -943,6 +1107,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Quinidine shortens action potential duration (FALSE)',
               ],
               correctAnswer: 'Quinidine is a dextrorotatory quinoline alkaloid with 4 chiral centers, undergoes 3-hydroxylation to an active metabolite, causes cinchonism, and has its more basic nitrogen on the quinuclidine ring (pKa ~8.8 vs ~4.2) (TRUE)',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Quinidine is a dextrorotatory quinoline alkaloid with 4 chiral centers, active 3-hydroxy metabolite, cinchonism toxicity, and a more basic quinuclidine amine (pKa ~8.8).',
+                'Incorrect. The aliphatic quinuclidine tertiary amine (pKa ~8.8) is much more basic than the aromatic quinoline nitrogen (pKa ~4.2).',
+                'Incorrect. Quinidine has 4 chiral centers (3R, 4S, 8R, 9S) and forms active 3-hydroxyquinidine via CYP3A4.',
+                'Incorrect. Quinidine is a Class IA agent that prolongs action potential duration via IKr potassium channel blockade.',
+              ],
               explanation:
                 'Quinidine has 4 chiral carbons (3R, 4S, 8R, 9S). Its quinuclidine tertiary amine is aliphatic and strongly basic (pKa 8.8), whereas the aromatic quinoline nitrogen is weakly basic (pKa 4.2). Hepatic CYP3A4 produces active 3-hydroxyquinidine.',
             },
@@ -978,6 +1149,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Neither drug has a tertiary amine center',
               ],
               correctAnswer: 'Drug I is a xylene amide whereas Drug II is a p-amino benzamide; Drug II is associated with drug-induced lupus erythematosus in slow acetylators',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Lidocaine (Drug I) is a xylene amide whereas procainamide (Drug II) is a p-aminobenzamide associated with drug-induced lupus in slow NAT2 acetylators.',
+                'Incorrect. Both lidocaine and procainamide are amide derivatives rather than an ester or carbamate.',
+                'Incorrect. Lidocaine (Class IB) shortens APD, whereas procainamide (Class IA) prolongs APD.',
+                'Incorrect. Both lidocaine and procainamide possess a basic diethylamino tertiary amine center.',
+              ],
               explanation:
                 'Drug I is Lidocaine (xylene amide, Class IB). Drug II is Procainamide (p-amino benzamide, Class IA). Procainamide undergoes NAT2 acetylation and provokes drug-induced lupus in slow acetylators.',
             },
@@ -993,6 +1171,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'It moderately depresses Phase 0 and prolongs APD/QT interval (TRUE)',
               ],
               correctAnswer: 'Replacement of the amide bond with an ester bond increases the duration of action (FALSE: ester creates procaine, which is rapidly cleaved by plasma pseudocholinesterase)',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! This statement is false because replacing the amide with an ester yields procaine, which is rapidly hydrolyzed by plasma pseudocholinesterase and has a shorter duration.',
+                'Incorrect. This statement is true: procainamide undergoes N-acetylation to active N-acetylprocainamide (NAPA).',
+                'Incorrect. This statement is true: NAT2 genetic polymorphism causes slow vs rapid acetylator phenotypes.',
+                'Incorrect. This statement is true: procainamide is a Class IA agent that moderately depresses Phase 0 and prolongs APD/QT.',
+              ],
               explanation:
                 'Replacing the amide with an ester yields Procaine, which is destroyed within minutes by ubiquitous pseudocholinesterases. The amide linkage was engineered specifically to increase metabolic stability.',
             },
@@ -1008,6 +1193,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Drug II has no effect on Phase 0 depolarization',
               ],
               correctAnswer: 'Drug I (amino butamide, Class IA) dissociates faster from sodium channels than Drug II (Class IC), and Drug I has anticholinergic side effects while Drug II has beta-blocking side effects',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Disopyramide (Class IA) dissociates faster than propafenone (Class IC), and causes anticholinergic effects while propafenone causes beta-blocking effects.',
+                'Incorrect. Disopyramide causes anticholinergic urinary retention, whereas propafenone causes beta-blocking side effects.',
+                'Incorrect. Disopyramide is Class IA (intermediate kinetics) and propafenone is Class IC (slow kinetics), not Class IB.',
+                'Incorrect. Propafenone (Class IC) strongly depresses Phase 0 depolarization.',
+              ],
               explanation:
                 'Disopyramide (Class IA) has intermediate dissociation kinetics (1-10s) and potent antimuscarinic side effects. Propafenone (Class IC) has very slow dissociation (>10s) and propranolol-like beta-blocking side effects.',
             },
@@ -1040,6 +1232,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Amiodarone does not cross into any lipid tissues (FALSE)',
               ],
               correctAnswer: 'Amiodarone is a 2-butylbenzofuran derivative, acts as a multi-channel blocker (predominantly Class III), causes thyroid toxicity via iodine release, has huge lipophilicity (t1/2 ~58 days), and forms active desethylamiodarone (TRUE)',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Amiodarone is a lipophilic 2-butylbenzofuran multi-channel blocker (Class III) with a ~58-day half-life, iodine-related thyroid toxicity, and active desethylamiodarone metabolite.',
+                'Incorrect. Amiodarone has an extremely long elimination half-life of 40-58 days due to extensive adipose tissue accumulation.',
+                'Incorrect. Amiodarone potently blocks IKr potassium channels as its hallmark Class III mechanism.',
+                'Incorrect. Amiodarone is highly lipophilic and accumulates extensively in adipose and peripheral tissues.',
+              ],
               explanation:
                 'Amiodarone has multi-channel blocking action, enormous volume of distribution (>60 L/kg), extreme lipophilicity, t1/2 of 40-58 days, and forms active desethylamiodarone (DEA) via CYP3A4.',
             },
@@ -1055,6 +1254,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'All three are antiarrhythmics targeting cardiac potassium channels',
               ],
               correctAnswer: 'Fosinopril -> Fosinoprilat (ACE inhibitor for HF); Sacubitril -> Sacubitrilat/LBQ657 (Neprilysin inhibitor for HFrEF); Olmesartan medoxomil -> Olmesartan (ARB for HF/hypertension)',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Fosinopril yields fosinoprilat (ACEi for HF), sacubitril yields sacubitrilat (NEP inhibitor for HFrEF), and olmesartan medoxomil yields olmesartan (ARB for HF/HTN).',
+                'Incorrect. None of these three cardiovascular prodrugs are sodium channel blockers.',
+                'Incorrect. All three are ester prodrugs requiring enzymatic cleavage to liberate their active acid pharmacophores.',
+                'Incorrect. These agents target ACE, neprilysin, and AT1 receptors rather than cardiac potassium channels.',
+              ],
               explanation:
                 'Fosinopril is cleaved by intestinal/hepatic esterases into Fosinoprilat (phosphinate ACE inhibitor). Sacubitril is cleaved by CES1 into Sacubitrilat (LBQ657, neprilysin inhibitor). Olmesartan medoxomil is cleaved by intestinal esterases into Olmesartan (AT1 receptor blocker).',
             },
@@ -1093,6 +1299,14 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'All of the above',
               ],
               correctAnswer: 'All of the above',
+              correctIndex: 4,
+              optionExplanations: [
+                'Incorrect. While masking polar acids improves oral absorption, prodrug esterification also prolongs duration and improves chemical stability.',
+                'Incorrect. Prodrug formulation contributes to prolonged duration, along with improved oral absorption and chemical stability.',
+                'Incorrect. Chemical stability is improved, but oral bioavailability and duration of action are also key rationales.',
+                'Incorrect. Prolonging duration of action is also a valid benefit alongside oral absorption and stability.',
+                'Correct! Ester prodrugs mask ionized carboxylate/phosphinate groups to enhance oral absorption, prolong duration of action, and improve chemical stability.',
+              ],
               explanation:
                 'Esterification masks hydrophilic ionized carboxylic or phosphinic acid groups, markedly increasing lipophilicity (logP), gastrointestinal membrane permeation, oral bioavailability, and shelf stability.',
             },
@@ -1108,6 +1322,13 @@ export function getAntiarrhythmicReviewPages(): ReviewPage[] {
                 'Disopyramide is an ACE inhibitor and Flecainide is a cardiac glycoside',
               ],
               correctAnswer: 'Disopyramide (Amino butamide / Class IA / Mono-N-dealkylated), Verapamil (Phenylalkylamine / Class IV / Norverapamil), Diltiazem (Benzothiazepine / Class IV / Desacetyldiltiazem), Dronedarone (Benzofuran sulfonamide / Class III / N-debutyl), Flecainide (Fluorinated benzamide / Class IC / m-O-dealkyl), Quinidine (Quinoline alkaloid / Class IA / 3-Hydroxyquinidine)',
+              correctIndex: 0,
+              optionExplanations: [
+                'Correct! Every drug in this row is accurately matched to its chemical class, Vaughan Williams class, and primary active metabolite.',
+                'Incorrect. These six agents span Classes IA, IC, III, and IV with distinct chemical scaffolds and active metabolites.',
+                'Incorrect. Verapamil is a phenylalkylamine (Class IV) and diltiazem is a benzothiazepine (Class IV).',
+                'Incorrect. Disopyramide is a Class IA amino butamide and flecainide is a Class IC fluorinated benzamide.',
+              ],
               explanation:
                 'This comprehensive synthesis encapsulates the medicinal chemistry classification, electrophysiological pharmacology, and hepatic metabolic fates of all primary antiarrhythmic agents across Classes I through IV.',
             },

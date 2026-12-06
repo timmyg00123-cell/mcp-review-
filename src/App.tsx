@@ -50,6 +50,7 @@ import { resolveDrug3DEntry } from './data/drug3dCatalog';
 import { yieldToMainThread, runWhenIdle } from './utils/scheduler';
 import { processFileAndGenerateQuestions } from './services/lectureIngestion';
 import { evaluateWorkbenchAnswer } from './utils/workbenchEvaluator';
+import { shuffleMcqOptions } from './utils/questionNormalization';
 import { isStudentMode } from './utils/envMode';
 import { harvestCumulativeFlashcards } from './utils/cumulativeStructureHarvester';
 import { getTop200Flashcards } from './utils/topDrugsTaxonomy';
@@ -860,7 +861,7 @@ function AppContent() {
         const sel = sessionProgress.mcAnswers[q.id];
         if (sel !== undefined && sel !== null) {
           isAnswered = true;
-          if (sel === q.correctIndex) earned += 1;
+          if (sel === shuffleMcqOptions(q).correctIndex) earned += 1;
         }
       }
 

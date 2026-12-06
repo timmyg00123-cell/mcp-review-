@@ -105,6 +105,8 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
                 'Rigid bicyclic heteroaromatic scaffold bearing 5-fluoro and 1-(2-fluorobenzyl) substituents that occupies the sGC regulatory pocket.',
               clinicalImpact:
                 'Maintains optimal dipole geometry and metabolic stability (fluorine blocks aromatic hydroxylation).',
+              whyItMatters:
+                'Adding the 5-fluoro on the pyrazolopyridine blocks CYP aromatic hydroxylation, extending t1/2 from ~6–12 h (riociguat) to ~30 h for once-daily HFrEF dosing.',
               exampleDrugs: ['Vericiguat', 'Riociguat'],
             },
             {
@@ -117,6 +119,8 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
                 'Hydrogen-bonding donor/acceptor array that mediates heme-independent stimulation of sGC, boosting cGMP synthesis even under oxidative stress.',
               clinicalImpact:
                 'Directly restores cGMP-dependent vasodilation and reduces hospitalization in worsening HFrEF.',
+              whyItMatters:
+                'Directly stimulates oxidized/heme-free sGC in failing myocardium where nitric oxide bioavailability is depleted.',
               exampleDrugs: ['Vericiguat', 'Riociguat'],
             },
             {
@@ -129,6 +133,8 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
                 'Polar carbamate handle serving as the primary site for UGT-catalyzed N-glucuronidation.',
               clinicalImpact:
                 'Yields predictable renal/fecal clearance (~30 h t1/2) with minimal CYP interactions, but carries a boxed warning for embryo-fetal toxicity (teratogenicity).',
+              whyItMatters:
+                'Shifting clearance from CYP1A1 (riociguat, smoking-sensitive) to UGT N-glucuronidation avoids major CYP drug-drug interactions in polypharmacy HFrEF patients.',
               exampleDrugs: ['Vericiguat', 'Riociguat'],
             },
           ],
@@ -177,6 +183,8 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
                 'Three D-digitoxose sugars linked via β-glycosidic bonds; not strictly required for pump binding but govern tissue distribution and slow dissociation.',
               clinicalImpact:
                 'Drives 2-compartment kinetics (Vd ~450 L, slow blood-to-myocardium equilibration) and ~80% unchanged renal elimination (t1/2 36-48 h).',
+              whyItMatters:
+                'Controls tissue distribution and renal clearance; loss of the sugars (aglycone alone) causes rapid elimination and brief, unusable inotropy.',
               exampleDrugs: ['Digoxin', 'Digitoxin'],
             },
             {
@@ -189,6 +197,8 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
                 'A/B cis, B/C trans, and C/D cis junctions (enforced by C14 β-OH) bend the steroid into a rigid U-shape complementary to the Na⁺/K⁺-ATPase pocket.',
               clinicalImpact:
                 'Essential for target recognition; planar trans/trans/trans steroids (glucocorticoids, cholesterol) cannot bind the pump.',
+              whyItMatters:
+                'The bent cis/trans/cis ring junction creates the exact 3D U-shape needed to wedge into the extracellular Na+/K+-ATPase α-subunit.',
               exampleDrugs: ['Digoxin', 'Digitoxin', 'Ouabain'],
             },
             {
@@ -201,6 +211,8 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
                 'Planar conjugated carbonyl system providing essential H-bond acceptor and Michael-like dipole geometry inside the α-subunit cleft.',
               clinicalImpact:
                 'Gut flora (Eggerthella lenta) can reduce this double bond to inactive dihydrodigoxin in ~10% of patients.',
+              whyItMatters:
+                'The conjugated C=C-C=O dipole is mandatory for pump inhibition; saturation by gut bacteria abolishes positive inotropy.',
               exampleDrugs: ['Digoxin', 'Digitoxin', 'Ouabain'],
             },
           ],
@@ -523,6 +535,8 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
                 'Planar biaryl scaffold bridging the 4-pyridyl and 2-pyridone rings to mimic the purine base of cAMP.',
               clinicalImpact:
                 'Provides rigid π-stacking inside the PDE3 catalytic pocket.',
+              whyItMatters:
+                'Planar biaryl geometry mimics the purine ring of cAMP to anchor competitive PDE3 inhibition.',
               exampleDrugs: ['Milrinone', 'Inamrinone'],
             },
             {
@@ -535,6 +549,8 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
                 'Bidirectional H-bond donor/acceptor lactam mimicking the Watson-Crick edge of cAMP.',
               clinicalImpact:
                 'Anchors Milrinone in the PDE3 active site for competitive cAMP blockade.',
+              whyItMatters:
+                'Donates and accepts hydrogen bonds at the PDE3 invariant glutamine, directly competing with endogenous cAMP.',
               exampleDrugs: ['Milrinone', 'Inamrinone'],
             },
             {
@@ -547,6 +563,8 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
                 'Electron-withdrawing polar nitrile substituent engaging key pocket residues and boosting PDE3 selectivity over PDE4.',
               clinicalImpact:
                 'Confers high inodilator potency without needing a bulky lipophilic tail.',
+              whyItMatters:
+                'Swapping inamrinone’s amino group for a C5-carbonitrile boosts PDE3 potency ~10–30x and eliminates thrombocytopenia risk.',
               exampleDrugs: ['Milrinone'],
             },
             {
@@ -559,6 +577,8 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
                 'Weakly basic pyridine nitrogen enables salt formation with lactic acid for IV delivery while keeping polarity high (cLogP -0.03).',
               clinicalImpact:
                 'Drives ~80-85% unchanged renal excretion (t1/2 ~2 h); requires renal—not hepatic—dose adjustment.',
+              whyItMatters:
+                'Weakly basic pyridine allows IV lactate salt formulation while keeping cLogP near 0 for rapid renal clearance.',
               exampleDrugs: ['Milrinone', 'Inamrinone'],
             },
           ],
@@ -712,6 +732,8 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
                 'Strained bicyclic benzocyclobutane scaffold positioning the molecule inside the intracellular HCN4 channel pore.',
               clinicalImpact:
                 'Essential steric anchor for open-state use-dependent If blockade.',
+              whyItMatters:
+                'Fits deep inside the intracellular HCN4 channel pore during hyperpolarization for selective heart-rate reduction without negative inotropy.',
               exampleDrugs: ['Ivabradine'],
             },
             {
@@ -724,6 +746,8 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
                 'Basic tertiary amine (protonated at physiological pH) required for electrostatic HCN4 pore blockade; CYP3A4 N-demethylation produces the equipotent active metabolite (S-18982).',
               clinicalImpact:
                 'N-demethylation extends effective clinical half-life from ~2 h (parent) to ~11 h.',
+              whyItMatters:
+                'Protonated amine provides the cationic pore-blocking interaction, while CYP3A4 N-demethylation yields an equipotent active metabolite.',
               exampleDrugs: ['Ivabradine', 'S-18982 (Active Metabolite)'],
             },
             {
@@ -736,6 +760,8 @@ export const HEART_FAILURE_GUIDED_LESSON: GuidedModuleLesson = {
                 'Lactam-containing 7-membered benzoazepinone bearing aryl methoxy substituents; CYP3A4 O-demethylation generates inactive metabolites.',
               clinicalImpact:
                 'Extensive CYP3A4 metabolism creates strong contraindications with potent CYP3A4 inhibitors (e.g., azoles, ritonavir, diltiazem).',
+              whyItMatters:
+                '7-Membered lactam orientates the dimethoxyaryl ring in HCN4, but its methoxy groups are major CYP3A4 O-demethylation liabilities.',
               exampleDrugs: ['Ivabradine', 'Zatebradine'],
             },
           ],

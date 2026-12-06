@@ -62,6 +62,16 @@ export const KNOWN_DRUG_SMILES: Record<string, string> = {
   losartan: 'CCCCC1=NC(=C(N1CC2=CC=C(C=C2)C3=CC=CC=C3C4=NNN=N4)CO)Cl',
   propranolol: 'CC(C)NCC(O)COc1cccc2ccccc12',
   furosemide: 'NS(=O)(=O)c1cc(C(=O)O)c(NCc2ccco2)cc1Cl',
+  nifedipine: 'CC1=C(C(C(=C(N1)C)C(=O)OC)C2=CC=CC=C2[N+](=O)[O-])C(=O)OC',
+  arginine_vasopressin: 'C1CC(N(C1)C(=O)C2CSSCC(C(=O)NC(C(=O)NC(C(=O)NC(C(=O)NC(C(=O)N2)CC(=O)N)CCC(=O)N)CC3=CC=CC=C3)CC4=CC=C(C=C4)O)N)C(=O)NC(CCCN=C(N)N)C(=O)NCC(=O)N',
+  hydrochlorothiazide: 'NS(=O)(=O)C1=CC2=C(NCNS2(=O)=O)C=C1Cl',
+
+  // Endocrine & Reproductive Prototypes (Exam 4)
+  spironolactone: 'CC(=O)S[C@H]1CC2=CC(=O)CC[C@]2(C)[C@H]3CC[C@]4(CCC(=O)O4)[C@@]3(C)CC1',
+  estradiol: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=C3C=CC(=C4)O',
+  testosterone: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C',
+  levothyroxine: 'N[C@@H](CC1=CC(=C(C(=C1)I)OC2=CC(=C(C(=C2)I)O)I)I)C(=O)O',
+  methimazole: 'CN1C=CN=C1S',
 };
 
 /**
