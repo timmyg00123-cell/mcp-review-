@@ -14,7 +14,10 @@ import {
   DEFAULT_FLASHCARD_DISPLAY_SETTINGS,
 } from './StructureFlashcardCardFace';
 import { TopDrugClinicalCard } from './TopDrugClinicalCard';
-import { resolveTopDrugClinicalMonograph } from '../data/topDrugsClinicalData';
+import {
+  resolveTopDrugClinicalMonograph,
+  getTopDrugClinicalMonograph,
+} from '../data/topDrugsClinicalData';
 import {
   generateClinicalPreflipQuestion,
   type ClinicalQuestionDomain,
@@ -49,6 +52,18 @@ import {
   Check,
 } from 'lucide-react';
 
+export type SessionSectionFilter =
+  | { type: 'taxonomy'; classNumber: number; label: string }
+  | { type: 'curriculum'; moduleId: string; label: string };
+
+export interface FlashcardActiveStateSnapshot {
+  activeCardId: string | null;
+  activeQueueIds: string[];
+  currentIndex: number;
+  masteredIds: Set<string>;
+  suspendedIds: Set<string>;
+}
+
 export interface StructureFlashcardDeckProps {
   cards: FlashcardItem[];
   onSessionComplete: (struggledCards: FlashcardItem[], fullDeck: FlashcardItem[]) => void;
@@ -56,6 +71,12 @@ export interface StructureFlashcardDeckProps {
   storageKey?: string;
   renderMode?: 'structure' | 'clinical';
   initialFilterMode?: DeckFilterMode;
+  targetCardId?: string | null;
+  onTargetCardHandled?: () => void;
+  includeUncategorizedInTaxonomy?: boolean;
+  sessionSectionFilter?: SessionSectionFilter | null;
+  onClearSessionSectionFilter?: () => void;
+  onActiveStateChange?: (state: FlashcardActiveStateSnapshot) => void;
 }
 
 export interface ModuleCategory {
@@ -300,17 +321,29 @@ function buildCandidateQueue(
   selectedClasses: Set<number>,
   subclass: string | null,
   sort: FlashcardSortMode,
-  availFilters: ModuleCategory[]
+  availFilters: ModuleCategory[],
+  includeUncategorized = false,
+  sessionSectionFilter?: SessionSectionFilter | null
 ): FlashcardItem[] {
   const unSuspended = cards.filter((c) => !c.isSuspended);
   let filtered: FlashcardItem[] = [];
-  if (mode === 'curriculum') {
+  if (sessionSectionFilter) {
+    if (sessionSectionFilter.type === 'taxonomy') {
+      filtered = unSuspended.filter(
+        (c) => c.structure?.therapeuticClassNumber === sessionSectionFilter.classNumber
+      );
+    } else {
+      filtered = unSuspended.filter((c) =>
+        c.moduleIds.includes(sessionSectionFilter.moduleId)
+      );
+    }
+  } else if (mode === 'curriculum') {
     filtered = unSuspended.filter((c) =>
       cardMatchesModuleFilter(c, moduleF, availFilters)
     );
   } else {
     filtered = unSuspended.filter((c) =>
-      cardMatchesTaxonomyMultiFilter(c, selectedClasses, subclass)
+      cardMatchesTaxonomyMultiFilter(c, selectedClasses, subclass, includeUncategorized)
     );
   }
   return sortFlashcards(filtered, sort);
@@ -337,6 +370,12 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
   storageKey = FLASHCARD_STORAGE_KEY,
   renderMode = 'structure',
   initialFilterMode = 'curriculum',
+  targetCardId = null,
+  onTargetCardHandled,
+  includeUncategorizedInTaxonomy = false,
+  sessionSectionFilter = null,
+  onClearSessionSectionFilter,
+  onActiveStateChange,
 }) => {
   // Master working deck initialized with persisted local storage progress
   const [deck, setDeck] = useState<FlashcardItem[]>(() =>
@@ -448,12 +487,15 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
       initialClasses,
       null,
       'class-number',
-      filters
+      filters,
+      includeUncategorizedInTaxonomy,
+      sessionSectionFilter
     );
   });
 
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isFlipped, setIsFlipped] = useState<boolean>(false);
+  const [jumpedCard, setJumpedCard] = useState<FlashcardItem | null>(null);
 
   // Pre-flip drill domain selection & gentle confirmation popover state
   const [activeDrillDomains, setActiveDrillDomains] = useState<ClinicalQuestionDomain[]>(() =>
@@ -506,11 +548,14 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
       selectedClassNumbers,
       selectedSubclass,
       sortBy,
-      availableFilters
+      availableFilters,
+      includeUncategorizedInTaxonomy,
+      sessionSectionFilter
     );
     setActiveQueue(filtered);
     setCurrentIndex(0);
     setIsFlipped(false);
+    setJumpedCard(null);
   }, [
     cards,
     storageKey,
@@ -520,9 +565,14 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
     selectedSubclass,
     sortBy,
     availableFilters,
+    includeUncategorizedInTaxonomy,
+    sessionSectionFilter,
   ]);
 
-  // Sync state if cards prop identity or storageKey updates
+  // Track last queue-rebuild signature so targetCardId reconciles cleanly even when sessionSectionFilter clears in the same commit
+  const lastRebuiltTargetRef = useRef<string | null>(null);
+
+  // Sync state if cards prop identity, storageKey, or sessionSectionFilter updates
   useEffect(() => {
     const withProgress = applyProgressToCards(cards, undefined, storageKey);
     setDeck(withProgress);
@@ -539,12 +589,78 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
       selectedClassNumbers,
       selectedSubclass,
       sortBy,
-      filters
+      filters,
+      includeUncategorizedInTaxonomy,
+      sessionSectionFilter
     );
     setActiveQueue(nextQueue);
-    setCurrentIndex(0);
     setIsFlipped(false);
-  }, [cards, storageKey]);
+
+    if (targetCardId) {
+      lastRebuiltTargetRef.current = targetCardId;
+      const queueIdx = nextQueue.findIndex((c) => c.structureId === targetCardId);
+      if (queueIdx !== -1) {
+        setJumpedCard(null);
+        setCurrentIndex(queueIdx);
+      } else {
+        const fromDeck =
+          withProgress.find((c) => c.structureId === targetCardId) ??
+          cards.find((c) => c.structureId === targetCardId);
+        setCurrentIndex(0);
+        setJumpedCard(fromDeck ?? null);
+      }
+      onTargetCardHandled?.();
+    } else {
+      setCurrentIndex(0);
+      setJumpedCard(null);
+    }
+  }, [cards, storageKey, includeUncategorizedInTaxonomy, sessionSectionFilter]);
+
+  // Handle targetCardId jumps when queue did not just rebuild in the same commit
+  useEffect(() => {
+    if (!targetCardId) return;
+    if (lastRebuiltTargetRef.current === targetCardId) {
+      lastRebuiltTargetRef.current = null;
+      return;
+    }
+
+    const queueIdx = activeQueue.findIndex(
+      (c, idx) => idx >= currentIndex && c.structureId === targetCardId
+    );
+    if (queueIdx !== -1) {
+      setJumpedCard(null);
+      setCurrentIndex(queueIdx);
+      setIsFlipped(false);
+    } else {
+      const fromDeck =
+        deck.find((c) => c.structureId === targetCardId) ??
+        cards.find((c) => c.structureId === targetCardId);
+      if (fromDeck) {
+        setJumpedCard(fromDeck);
+        setIsFlipped(false);
+      }
+    }
+    onTargetCardHandled?.();
+  }, [targetCardId, activeQueue, currentIndex, deck, cards, onTargetCardHandled]);
+
+  // Report live active state snapshot to parent (PracticeLabView) for search/rail status badges
+  useEffect(() => {
+    if (!onActiveStateChange) return;
+    const activeCard = jumpedCard ?? activeQueue[currentIndex] ?? null;
+    const masteredIds = new Set<string>();
+    const suspendedIds = new Set<string>();
+    for (const c of deck) {
+      if (c.state === 'mastered') masteredIds.add(c.structureId);
+      if (c.isSuspended) suspendedIds.add(c.structureId);
+    }
+    onActiveStateChange({
+      activeCardId: activeCard?.structureId ?? null,
+      activeQueueIds: activeQueue.map((c) => c.structureId),
+      currentIndex,
+      masteredIds,
+      suspendedIds,
+    });
+  }, [onActiveStateChange, jumpedCard, activeQueue, currentIndex, deck]);
 
   // Handle multi-class selection change from filter drawer or quick actions
   const handleClassSelectionChange = useCallback(
@@ -576,7 +692,9 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
         nextSet,
         nextSubclass,
         sortBy,
-        availableFilters
+        availableFilters,
+        includeUncategorizedInTaxonomy,
+        sessionSectionFilter
       );
 
       setActiveQueue(nextQueue);
@@ -619,7 +737,9 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
       selectedClassNumbers,
       selectedSubclass,
       sortBy,
-      availableFilters
+      availableFilters,
+      includeUncategorizedInTaxonomy,
+      sessionSectionFilter
     );
     setActiveQueue(nextQueue);
     setCurrentIndex(0);
@@ -645,7 +765,9 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
       selectedClassNumbers,
       subclass,
       sortBy,
-      availableFilters
+      availableFilters,
+      includeUncategorizedInTaxonomy,
+      sessionSectionFilter
     );
     setActiveQueue(nextQueue);
     setCurrentIndex(0);
@@ -662,7 +784,9 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
       selectedClassNumbers,
       selectedSubclass,
       newSort,
-      availableFilters
+      availableFilters,
+      includeUncategorizedInTaxonomy,
+      sessionSectionFilter
     );
     setActiveQueue(nextQueue);
     setCurrentIndex(0);
@@ -712,7 +836,9 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
       selectedClassNumbers,
       selectedSubclass,
       sortBy,
-      availableFilters
+      availableFilters,
+      includeUncategorizedInTaxonomy,
+      sessionSectionFilter
     );
     setActiveQueue(nextQueue);
     setCurrentIndex(0);
@@ -737,14 +863,17 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
       allClasses,
       null,
       sortBy,
-      availableFilters
+      availableFilters,
+      includeUncategorizedInTaxonomy,
+      null
     );
+    onClearSessionSectionFilter?.();
     setActiveQueue(nextQueue);
     setCurrentIndex(0);
     setIsFlipped(false);
   };
 
-  const currentCard = activeQueue[currentIndex] as FlashcardItem | undefined;
+  const currentCard = (jumpedCard ?? activeQueue[currentIndex]) as FlashcardItem | undefined;
 
   const currentDrugName = currentCard
     ? currentCard.drugName || currentCard.structure?.name || ''
@@ -779,7 +908,12 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
     const matches =
       filterMode === 'curriculum'
         ? cardMatchesModuleFilter(c, moduleFilter, availableFilters)
-        : cardMatchesTaxonomyMultiFilter(c, selectedClassNumbers, selectedSubclass);
+        : cardMatchesTaxonomyMultiFilter(
+            c,
+            selectedClassNumbers,
+            selectedSubclass,
+            includeUncategorizedInTaxonomy
+          );
     return matches && (c.state === 'review' || c.state === 'mastered');
   }).length;
 
@@ -810,6 +944,13 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
         prevDeck.map((c) => (c.structureId === nextCard.structureId ? nextCard : c))
       );
 
+      // If grading a transient jumped card, dismiss it without skipping the user's untouched queue position
+      if (jumpedCard) {
+        setJumpedCard(null);
+        setIsFlipped(false);
+        return;
+      }
+
       // In-session re-queuing
       const updatedQueue = reQueueActiveSession(
         activeQueue,
@@ -823,7 +964,7 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
       setIsFlipped(false);
       setCurrentIndex((prev) => prev + 1);
     },
-    [currentCard, activeQueue, currentIndex, storageKey]
+    [currentCard, jumpedCard, activeQueue, currentIndex, storageKey]
   );
 
   // Suspend card toggle
@@ -836,6 +977,22 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
     setDeck((prevDeck) =>
       prevDeck.map((c) => (c.structureId === updated.structureId ? updated : c))
     );
+
+    if (jumpedCard) {
+      if (updated.isSuspended) {
+        setActiveQueue((prev) =>
+          prev.filter((c, idx) => idx < currentIndex || c.structureId !== updated.structureId)
+        );
+        setJumpedCard(null);
+        setIsFlipped(false);
+      } else {
+        setJumpedCard(updated);
+        setActiveQueue((prev) =>
+          prev.map((c) => (c.structureId === updated.structureId ? updated : c))
+        );
+      }
+      return;
+    }
 
     if (updated.isSuspended) {
       // Remove subsequent occurrences from current active queue
@@ -850,7 +1007,7 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
         prev.map((c, idx) => (idx === currentIndex ? updated : c))
       );
     }
-  }, [currentCard, activeQueue, currentIndex, storageKey]);
+  }, [currentCard, jumpedCard, activeQueue, currentIndex, storageKey]);
 
   // Finish session early
   const handleFinishEarly = useCallback(() => {
@@ -870,7 +1027,8 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
           target.tagName === 'TEXTAREA' ||
           target.tagName === 'SELECT' ||
           target.isContentEditable ||
-          target.getAttribute('contenteditable') === 'true')
+          target.getAttribute('contenteditable') === 'true' ||
+          target.closest('[data-selector-rail="true"]'))
       ) {
         return;
       }
@@ -922,8 +1080,8 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
     };
   }, [isFlipped, handleGrade, renderMode]);
 
-  // Dedicated Empty Filter view when active filters yield 0 matching cards
-  if (activeQueue.length === 0) {
+  // Dedicated Empty Filter view when active filters yield 0 matching cards (unless viewing a jumped card)
+  if (!jumpedCard && activeQueue.length === 0) {
     return (
       <div className="w-full max-w-2xl mx-auto p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl text-center flex flex-col items-center text-slate-900 dark:text-slate-100">
         <div className="w-16 h-16 rounded-full bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
@@ -989,8 +1147,8 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
     );
   }
 
-  // Session completion view when active queue is exhausted
-  if (!currentCard || currentIndex >= activeQueue.length) {
+  // Session completion view when active queue is exhausted (unless viewing a jumped card)
+  if (!currentCard || (!jumpedCard && currentIndex >= activeQueue.length)) {
     const struggled = deck.filter((c) => (c.struggleCount ?? 0) > 0);
     return (
       <div className="w-full max-w-2xl mx-auto p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl text-center flex flex-col items-center text-slate-900 dark:text-slate-100">
@@ -1480,8 +1638,52 @@ export const StructureFlashcardDeck: React.FC<StructureFlashcardDeckProps> = ({
         )}
       </div>
 
+      {/* Session Section Focus Banner (non-persisted) */}
+      {sessionSectionFilter && (
+        <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/35 text-xs text-indigo-700 dark:text-indigo-200">
+          <span>
+            <strong>Class Focus:</strong> Studying <strong>{sessionSectionFilter.label}</strong> (saved class filters preserved)
+          </span>
+          {onClearSessionSectionFilter && (
+            <button
+              type="button"
+              onClick={onClearSessionSectionFilter}
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-700 dark:text-indigo-200 font-semibold transition-colors cursor-pointer"
+            >
+              <span>Clear Focus</span>
+              <X className="w-3 h-3" />
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Transient Search Jump Banner (non-destructive) */}
+      {jumpedCard && (
+        <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/35 text-xs text-amber-800 dark:text-amber-200">
+          <span>
+            <strong>Jumped via Search:</strong> Reviewing <strong>{jumpedCard.drugName}</strong> without disturbing your queue position.
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setJumpedCard(null);
+              setIsFlipped(false);
+            }}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/20 hover:bg-amber-500/30 font-semibold transition-colors cursor-pointer"
+          >
+            <span>Return to Queue</span>
+            <X className="w-3 h-3" />
+          </button>
+        </div>
+      )}
+
       {/* Card Body: Clinical Monograph or Chemical Structure Card Face */}
-      {renderMode === 'clinical' ? (
+      {renderMode === 'clinical' &&
+      Boolean(
+        getTopDrugClinicalMonograph(
+          currentCard ? currentCard.drugName || currentCard.structure.name : ''
+        )
+      ) ? (
         <TopDrugClinicalCard
           monograph={resolveTopDrugClinicalMonograph(
             currentCard ? currentCard.drugName || currentCard.structure.name : ''

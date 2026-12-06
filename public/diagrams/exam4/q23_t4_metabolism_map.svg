@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 680" width="100%" height="100%" style="background:#0f172a; font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Title Banner -->
+  <rect x="25" y="15" width="1000" height="42" rx="8" fill="#1e1b4b" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="525" y="42" fill="#c7d2fe" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="1">
+    THYROXINE (T₄) PERIPHERAL METABOLIC TRANSFORMATION &amp; CLEARANCE PATHWAYS
+  </text>
+
+  <!-- Central T4 Structure Card -->
+  <rect x="365" y="240" width="320" height="190" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5" filter="url(#shadow)"/>
+  <rect x="375" y="250" width="300" height="28" rx="6" fill="#0369a1"/>
+  <text x="525" y="269" fill="#f0f9ff" font-size="14" font-weight="800" text-anchor="middle">
+    THYROXINE (T₄, Levothyroxine)
+  </text>
+
+  <!-- Simplified T4 Molecule Schematic in Center -->
+  <text x="525" y="315" fill="#f8fafc" font-size="13" font-family="monospace" font-weight="700" text-anchor="middle">
+    HO — [Ring B: 3',5'-I₂] — O — [Ring A: 3,5-I₂] — CH₂CH(NH₂)COOH
+  </text>
+  <text x="525" y="345" fill="#bae6fd" font-size="11" text-anchor="middle">
+    • Outer Ring (Phenolic): 3', 5' Iodines | 4'-OH Group
+  </text>
+  <text x="525" y="365" fill="#bae6fd" font-size="11" text-anchor="middle">
+    • Inner Ring (Tyrosyl): 3, 5 Iodines | Diphenyl Ether Bridge
+  </text>
+  <text x="525" y="385" fill="#bae6fd" font-size="11" text-anchor="middle">
+    • Alanine Side Chain: -CH₂-CH(NH₂)-COOH
+  </text>
+  <rect x="425" y="400" width="200" height="20" rx="4" fill="#0c4a6e"/>
+  <text x="525" y="414" fill="#7dd3fc" font-size="10" font-weight="700" text-anchor="middle">Primary Secreted Hormone (11:1 T₄:T₃)</text>
+
+  <!-- ================= PATHWAY 1: Outer-Ring 5'-Deiodination (to T3) ================= -->
+  <!-- Upper Left Arrow & Box -->
+  <path d="M 400 240 L 260 140" stroke="#10b981" stroke-width="3" fill="none"/>
+  <polygon points="260,140 268,148 274,138" fill="#10b981"/>
+  <!-- Badge 1 -->
+  <circle cx="310" cy="180" r="18" fill="#e11d48" stroke="#fff" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="310" y="186" fill="#fff" font-size="15" font-weight="900" text-anchor="middle">1</text>
+  <!-- Target Box -->
+  <rect x="50" y="75" width="250" height="75" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="175" y="100" fill="#a7f3d0" font-size="12" font-weight="800" text-anchor="middle">3,5,3'-Triiodothyronine (T₃)</text>
+  <text x="175" y="120" fill="#ecfdf5" font-size="10.5" text-anchor="middle">• Outer-Ring (5'-) Deiodination</text>
+  <text x="175" y="136" fill="#6ee7b7" font-size="10" font-weight="700" text-anchor="middle">ACTIVE HORMONE (D1 &amp; D2 Enzymes)</text>
+
+  <!-- ================= PATHWAY 2: Inner-Ring 5-Deiodination (to rT3) ================= -->
+  <!-- Upper Right Arrow & Box -->
+  <path d="M 650 240 L 790 140" stroke="#f43f5e" stroke-width="3" fill="none"/>
+  <polygon points="790,140 776,138 782,148" fill="#f43f5e"/>
+  <!-- Badge 2 -->
+  <circle cx="740" cy="180" r="18" fill="#e11d48" stroke="#fff" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="740" y="186" fill="#fff" font-size="15" font-weight="900" text-anchor="middle">2</text>
+  <!-- Target Box -->
+  <rect x="750" y="75" width="250" height="75" rx="10" fill="#881337" stroke="#fb7185" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="875" y="100" fill="#fecdd3" font-size="12" font-weight="800" text-anchor="middle">Reverse T₃ (rT₃; 3,3',5'-T₃)</text>
+  <text x="875" y="120" fill="#fff1f2" font-size="10.5" text-anchor="middle">• Inner-Ring (5-) Deiodination</text>
+  <text x="875" y="136" fill="#fda4af" font-size="10" font-weight="700" text-anchor="middle">INACTIVE METABOLITE (D3 Enzyme)</text>
+
+  <!-- ================= PATHWAY 3: Phenolic 4'-O-Glucuronidation ================= -->
+  <!-- Middle Left Arrow & Box -->
+  <path d="M 365 310 L 260 310" stroke="#a855f7" stroke-width="3" fill="none"/>
+  <polygon points="260,310 270,305 270,315" fill="#a855f7"/>
+  <!-- Badge 3 -->
+  <circle cx="305" cy="310" r="18" fill="#e11d48" stroke="#fff" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="305" y="316" fill="#fff" font-size="15" font-weight="900" text-anchor="middle">3</text>
+  <!-- Target Box -->
+  <rect x="30" y="270" width="220" height="75" rx="10" fill="#3b0764" stroke="#c084fc" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="140" y="295" fill="#f3e8ff" font-size="12" font-weight="800" text-anchor="middle">T₄-O-Glucuronide</text>
+  <text x="140" y="315" fill="#e9d5ff" font-size="10.5" text-anchor="middle">• Phenolic 4'-OH UDP-Glucuronosyl</text>
+  <text x="140" y="331" fill="#d8b4fe" font-size="10" font-weight="700" text-anchor="middle">Primary Biliary Excretion Route</text>
+
+  <!-- ================= PATHWAY 4: Phenolic 4'-O-Sulfonation ================= -->
+  <!-- Middle Right Arrow & Box -->
+  <path d="M 685 310 L 790 310" stroke="#f59e0b" stroke-width="3" fill="none"/>
+  <polygon points="790,310 780,305 780,315" fill="#f59e0b"/>
+  <!-- Badge 4 -->
+  <circle cx="745" cy="310" r="18" fill="#e11d48" stroke="#fff" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="745" y="316" fill="#fff" font-size="15" font-weight="900" text-anchor="middle">4</text>
+  <!-- Target Box -->
+  <rect x="800" y="270" width="220" height="75" rx="10" fill="#451a03" stroke="#fbbf24" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="910" y="295" fill="#fef3c7" font-size="12" font-weight="800" text-anchor="middle">T₄-O-Sulfate</text>
+  <text x="910" y="315" fill="#fde68a" font-size="10.5" text-anchor="middle">• Phenolic 4'-OH Sulfotransferase</text>
+  <text x="910" y="331" fill="#fef08a" font-size="10" font-weight="700" text-anchor="middle">Rapid Clearance / Deiodination</text>
+
+  <!-- ================= PATHWAY 5: Alanine Decarboxylation (Tetrac / T4A) ================= -->
+  <!-- Lower Left Arrow & Box -->
+  <path d="M 400 430 L 280 500" stroke="#06b6d4" stroke-width="3" fill="none"/>
+  <polygon points="280,500 293,495 288,505" fill="#06b6d4"/>
+  <!-- Badge 5 -->
+  <circle cx="330" cy="470" r="18" fill="#e11d48" stroke="#fff" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="330" y="476" fill="#fff" font-size="15" font-weight="900" text-anchor="middle">5</text>
+  <!-- Target Box -->
+  <rect x="40" y="480" width="240" height="75" rx="10" fill="#083344" stroke="#22d3ee" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="160" y="505" fill="#cffafe" font-size="12" font-weight="800" text-anchor="middle">Tetraiodothyroacetic Acid</text>
+  <text x="160" y="525" fill="#e0f2fe" font-size="10.5" text-anchor="middle">• Tetrac (T₄A) / Decarboxylation</text>
+  <text x="160" y="541" fill="#67e8f9" font-size="10" font-weight="700" text-anchor="middle">Oxidative Side-Chain Cleavage</text>
+
+  <!-- ================= PATHWAY 6: Transamination to Pyruvic Intermediate ================= -->
+  <!-- Lower Right Arrow & Box -->
+  <path d="M 650 430 L 770 500" stroke="#3b82f6" stroke-width="3" fill="none"/>
+  <polygon points="770,500 762,505 757,495" fill="#3b82f6"/>
+  <!-- Badge 6 -->
+  <circle cx="720" cy="470" r="18" fill="#e11d48" stroke="#fff" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="720" y="476" fill="#fff" font-size="15" font-weight="900" text-anchor="middle">6</text>
+  <!-- Target Box -->
+  <rect x="770" y="480" width="240" height="75" rx="10" fill="#172554" stroke="#60a5fa" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="890" y="505" fill="#dbeafe" font-size="12" font-weight="800" text-anchor="middle">Tetraiodothyropyruvic Acid</text>
+  <text x="890" y="525" fill="#eff6ff" font-size="10.5" text-anchor="middle">• Alanine Transamination</text>
+  <text x="890" y="541" fill="#93c5fd" font-size="10" font-weight="700" text-anchor="middle">Keto-Acid Intermediate Formation</text>
+
+  <!-- ================= PATHWAY 7: Diphenyl Ether Cleavage ================= -->
+  <!-- Top Center Arrow & Box -->
+  <path d="M 525 240 L 525 155" stroke="#ec4899" stroke-width="3" fill="none"/>
+  <polygon points="525,155 520,165 530,165" fill="#ec4899"/>
+  <!-- Badge 7 -->
+  <circle cx="525" cy="195" r="18" fill="#e11d48" stroke="#fff" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="525" y="201" fill="#fff" font-size="15" font-weight="900" text-anchor="middle">7</text>
+  <!-- Target Box -->
+  <rect x="390" y="80" width="270" height="65" rx="10" fill="#500724" stroke="#f472b6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="525" y="105" fill="#fce7f3" font-size="12" font-weight="800" text-anchor="middle">Ether Bond Scission</text>
+  <text x="525" y="125" fill="#fbcfe8" font-size="10.5" text-anchor="middle">• Cleavage to DIT &amp; Diiodophenol</text>
+
+  <!-- ================= PATHWAY 8: Sequential Monodeiodination Cascade ================= -->
+  <!-- Bottom Center Arrow & Box -->
+  <path d="M 525 430 L 525 515" stroke="#14b8a6" stroke-width="3" fill="none"/>
+  <polygon points="525,515 520,505 530,505" fill="#14b8a6"/>
+  <!-- Badge 8 -->
+  <circle cx="525" cy="470" r="18" fill="#e11d48" stroke="#fff" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="525" y="476" fill="#fff" font-size="15" font-weight="900" text-anchor="middle">8</text>
+  <!-- Target Box -->
+  <rect x="365" y="525" width="320" height="75" rx="10" fill="#042f2e" stroke="#2dd4bf" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="525" y="550" fill="#ccfbf1" font-size="12" font-weight="800" text-anchor="middle">Stepwise Degradative Deiodination</text>
+  <text x="525" y="570" fill="#f0fdfa" font-size="10.5" text-anchor="middle">• Sequential Monodeiodinations: T₃ / rT₃ → T₂ → T₁ → T₀</text>
+  <text x="525" y="586" fill="#5eead4" font-size="10" font-weight="700" text-anchor="middle">Complete Iodide Recycling &amp; Elimination</text>
+
+  <!-- Bottom Legend Bar -->
+  <rect x="25" y="625" width="1000" height="35" rx="6" fill="#1e293b"/>
+  <text x="525" y="647" fill="#94a3b8" font-size="11" font-weight="600" text-anchor="middle">
+    Numbers 1–8 correspond to Question 23 matching targets: Activation (1), Inactivation (2), Glucuronidation (3), Sulfation (4), Tetrac (5), Transamination (6), Ether Cleavage (7), and Stepwise Degradation (8).
+  </text>
+</svg>

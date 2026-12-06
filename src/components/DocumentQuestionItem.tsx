@@ -547,7 +547,11 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
                           : 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
                       }`}
                     >
-                      Rank {currentRank}
+                      {currentRank === 1 && question.rankingLabels?.top
+                        ? question.rankingLabels.top
+                        : currentRank === orderedRankingItems.length && question.rankingLabels?.bottom
+                        ? question.rankingLabels.bottom
+                        : `Rank ${currentRank}`}
                     </span>
                     <span className="text-xs font-medium text-slate-800 dark:text-slate-200 leading-snug">
                       {item.label}
@@ -726,6 +730,25 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
       {/* 2. QUESTION BODY                                                   */}
       {/* ------------------------------------------------------------------ */}
       <div className="p-4 sm:p-5 space-y-4">
+          {/* ============================================================== */}
+          {/* OPTIONAL DIAGRAM FIGURE (For Biochemical / Pathway Matching)   */}
+          {/* ============================================================== */}
+          {question.diagramUrl && (
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 p-3 sm:p-4 text-center">
+              <img
+                src={question.diagramUrl}
+                alt={question.diagramAlt || question.title || 'Biochemical Diagram'}
+                className="max-h-96 mx-auto rounded-lg object-contain shadow-xs border border-slate-200 dark:border-slate-700 bg-white"
+                loading="lazy"
+              />
+              {question.diagramAlt && (
+                <p className="mt-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+                  {question.diagramAlt}
+                </p>
+              )}
+            </div>
+          )}
+
           {/* ============================================================== */}
           {/* INTERSTITIAL STRUCTURE VIGNETTES (For Non-Matching Questions)  */}
           {/* ============================================================== */}

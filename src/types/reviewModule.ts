@@ -216,6 +216,9 @@ export interface AntiplateletQuestion {
   subStatements?: SubStatement[];
   rankingPrompt?: string;
   rankingItems?: RankingItem[];
+  rankingLabels?: { top: string; bottom: string };
+  diagramUrl?: string;
+  diagramAlt?: string;
   structuralWorkbench?: StructuralWorkbenchData;
   overallExplanation?: string;
   highYieldPearl?: string;
@@ -266,6 +269,12 @@ export interface ReviewModule {
   isBuiltIn?: boolean;
   createdAt?: string;
   version?: string;
+  sarSummaryCard?: {
+    title: string;
+    subtitle?: string;
+    pearls: string[];
+    matrixFilterCategory?: string;
+  };
   chemicalStructures?: ChemicalStructure[];
   structures?: ChemicalStructure[];
   pages: ReviewPage[];

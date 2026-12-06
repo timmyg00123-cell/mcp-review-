@@ -59,7 +59,8 @@ export const ORGAN_SYSTEM_CLUSTERS: OrganSystemCluster[] = [
 export function cardMatchesTaxonomyMultiFilter(
   card: FlashcardItem,
   selectedClassNumbers: Set<number>,
-  selectedSubclass?: string | null
+  selectedSubclass?: string | null,
+  includeUncategorized = false
 ): boolean {
   if (!selectedClassNumbers || selectedClassNumbers.size === 0) {
     return false;
@@ -70,7 +71,10 @@ export function cardMatchesTaxonomyMultiFilter(
     if (!selectedClassNumbers.has(classNum)) {
       return false;
     }
-  } else {
+  } else if (
+    !includeUncategorized ||
+    selectedClassNumbers.size < ALL_THERAPEUTIC_CLASS_NUMBERS.length
+  ) {
     return false;
   }
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import type {
   StruggleDiagnosticReport,
   FlashcardItem,
@@ -10,13 +10,25 @@ import { harvestCumulativeFlashcards } from '../utils/cumulativeStructureHarvest
 import { getTop200Flashcards } from '../utils/topDrugsTaxonomy';
 import { generateStruggleReport } from '../utils/struggleDiagnosticService';
 import {
+  buildAllDrugsDeck,
+  buildDrugSearchCatalog,
+  resolveCardStatus,
+  type DrugSearchEntry,
+} from '../utils/drugDeckSearch';
+import {
   FLASHCARD_STORAGE_KEY,
   TOP200_CLINICAL_STORAGE_KEY,
   TOP200_ACTIVE_MODE_STORAGE_KEY,
 } from '../utils/spacedRepetitionService';
 import { CumulativePracticeTestView } from './CumulativePracticeTestView';
-import { StructureFlashcardDeck } from './StructureFlashcardDeck';
+import {
+  StructureFlashcardDeck,
+  type SessionSectionFilter,
+  type FlashcardActiveStateSnapshot,
+} from './StructureFlashcardDeck';
 import { StruggleDiagnosticOverview } from './StruggleDiagnosticOverview';
+import { DrugDeckSearchBar } from './DrugDeckSearchBar';
+import { CumulativeDeckSelectorRail } from './CumulativeDeckSelectorRail';
 import {
   GraduationCap,
   X,
@@ -27,12 +39,15 @@ import {
   RotateCcw,
   ArrowRight,
   ShieldAlert,
+  Compass,
 } from 'lucide-react';
 
 export type PracticeLabTab = 'practice-test' | 'flashcards' | 'diagnostics';
-export type FlashcardDeckMode = 'curriculum' | 'top200';
+export type FlashcardDeckMode = 'curriculum' | 'top200' | 'all';
 export type Top200CardSubMode = 'structure' | 'clinical';
 export { TOP200_ACTIVE_MODE_STORAGE_KEY };
+
+const DECK_SELECTOR_RAIL_STORAGE_KEY = 'mcp_deck_selector_rail_open';
 
 export interface PracticeLabViewProps {
   initialTab?: PracticeLabTab;
@@ -40,6 +55,8 @@ export interface PracticeLabViewProps {
   activeExam?: ExamDefinition;
   examModules?: ReviewModule[];
   initialDeckMode?: FlashcardDeckMode;
+  targetCardId?: string | null;
+  onTargetCardHandled?: () => void;
   onClose?: () => void;
 }
 
@@ -57,12 +74,45 @@ export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
   activeExam,
   examModules,
   initialDeckMode = 'curriculum',
+  targetCardId = null,
+  onTargetCardHandled,
   onClose,
 }) => {
   const [activeTab, setActiveTab] = useState<PracticeLabTab>(initialTab);
   const [activeReport, setActiveReport] = useState<StruggleDiagnosticReport | null>(null);
   const [drillCandidateIds, setDrillCandidateIds] = useState<string[]>([]);
   const [deckMode, setDeckMode] = useState<FlashcardDeckMode>(initialDeckMode);
+  const [pendingTargetCardId, setPendingTargetCardId] = useState<string | null>(targetCardId);
+  const [sessionSectionFilter, setSessionSectionFilter] = useState<SessionSectionFilter | null>(null);
+  const [isSelectorRailOpen, setIsSelectorRailOpen] = useState<boolean>(() => {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      try {
+        return window.localStorage.getItem(DECK_SELECTOR_RAIL_STORAGE_KEY) === 'true';
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  });
+  const [deckActiveState, setDeckActiveState] = useState<FlashcardActiveStateSnapshot>({
+    activeCardId: null,
+    activeQueueIds: [],
+    currentIndex: 0,
+    masteredIds: new Set<string>(),
+    suspendedIds: new Set<string>(),
+  });
+
+  const handleToggleSelectorRail = useCallback(() => {
+    setIsSelectorRailOpen((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(DECK_SELECTOR_RAIL_STORAGE_KEY, String(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  }, []);
   // Active sub-mode when deckMode === 'top200': 'structure' | 'clinical'
   // Persisted to localStorage: 'mcp_top200_active_mode' (via TOP200_ACTIVE_MODE_STORAGE_KEY)
   const [top200SubMode, setTop200SubMode] = useState<Top200CardSubMode>(() => {
@@ -94,12 +144,25 @@ export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
     return activeExam || getExamDefinition(activeExamId);
   }, [activeExam, activeExamId]);
 
-  // Update active tab if initialTab changes
+  // Update active tab / deck mode / external jump target when props update
   useEffect(() => {
     if (initialTab) {
       setActiveTab(initialTab);
     }
   }, [initialTab]);
+
+  useEffect(() => {
+    if (initialDeckMode) {
+      setDeckMode(initialDeckMode);
+    }
+  }, [initialDeckMode]);
+
+  useEffect(() => {
+    if (targetCardId) {
+      setPendingTargetCardId(targetCardId);
+      setActiveTab('flashcards');
+    }
+  }, [targetCardId]);
 
   // Harvest curriculum chemical structures for flashcard deck, scoped to active exam
   const harvestedCards = useMemo(() => {
@@ -111,10 +174,94 @@ export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
     return getTop200Flashcards();
   }, []);
 
+  // Comprehensive deduplicated union of Curriculum + Top 200 drugs
+  const allDrugsCards = useMemo(() => {
+    return buildAllDrugsDeck(harvestedCards, top200Cards);
+  }, [harvestedCards, top200Cards]);
+
   // Active flashcards passed to deck depending on selected preset
   const activeFlashcards = useMemo(() => {
+    if (deckMode === 'all') return allDrugsCards;
     return deckMode === 'top200' ? top200Cards : harvestedCards;
-  }, [deckMode, top200Cards, harvestedCards]);
+  }, [deckMode, allDrugsCards, top200Cards, harvestedCards]);
+
+  const currentDeckCardIds = useMemo(
+    () => new Set(activeFlashcards.map((c) => c.structureId)),
+    [activeFlashcards]
+  );
+
+  // Unified cross-deck search & selector rail catalog
+  const searchCatalog = useMemo(() => {
+    return buildDrugSearchCatalog(harvestedCards, top200Cards);
+  }, [harvestedCards, top200Cards]);
+
+  const getCardStatus = useCallback(
+    (entry: DrugSearchEntry) =>
+      resolveCardStatus(entry, {
+        activeDeckMode: deckMode,
+        currentDeckCardIds,
+        activeQueueIds: deckActiveState.activeQueueIds,
+        currentIndex: deckActiveState.currentIndex,
+        masteredIds: deckActiveState.masteredIds,
+        suspendedIds: deckActiveState.suspendedIds,
+      }),
+    [deckMode, currentDeckCardIds, deckActiveState]
+  );
+
+  const handleJumpToDrug = useCallback(
+    (entry: DrugSearchEntry, targetDeck: 'current' | 'native' | 'all') => {
+      setSessionSectionFilter(null);
+      if (targetDeck === 'all') {
+        setDeckMode('all');
+        setPendingTargetCardId(entry.id);
+        return;
+      }
+      if (targetDeck === 'native') {
+        const nextMode: FlashcardDeckMode = entry.decks.includes('top200')
+          ? 'top200'
+          : 'curriculum';
+        setDeckMode(nextMode);
+        // Resolve the matching card ID inside the destination deck
+        const destPool = nextMode === 'top200' ? top200Cards : harvestedCards;
+        const match =
+          destPool.find((c) => c.structureId === entry.id) ??
+          destPool.find(
+            (c) => c.drugName.toLowerCase().trim() === entry.genericName.toLowerCase().trim()
+          );
+        setPendingTargetCardId(match?.structureId ?? entry.id);
+        return;
+      }
+      // targetDeck === 'current'
+      const match =
+        activeFlashcards.find((c) => c.structureId === entry.id) ??
+        activeFlashcards.find(
+          (c) => c.drugName.toLowerCase().trim() === entry.genericName.toLowerCase().trim()
+        );
+      setPendingTargetCardId(match?.structureId ?? entry.id);
+    },
+    [top200Cards, harvestedCards, activeFlashcards]
+  );
+
+  const handleStudySection = useCallback((entry: DrugSearchEntry) => {
+    if (entry.sectionType === 'taxonomy' && entry.sectionClassNumber !== undefined) {
+      setSessionSectionFilter({
+        type: 'taxonomy',
+        classNumber: entry.sectionClassNumber,
+        label: entry.sectionLabel,
+      });
+    } else if (entry.sectionModuleId) {
+      setSessionSectionFilter({
+        type: 'curriculum',
+        moduleId: entry.sectionModuleId,
+        label: entry.sectionLabel,
+      });
+    }
+  }, []);
+
+  const handleDeckTargetHandled = useCallback(() => {
+    setPendingTargetCardId(null);
+    onTargetCardHandled?.();
+  }, [onTargetCardHandled]);
 
   // Base question bank scoped to the active exam
   const baseQuestions = useMemo(() => {
@@ -383,7 +530,10 @@ export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
                       type="button"
                       role="tab"
                       aria-selected={deckMode === 'curriculum'}
-                      onClick={() => setDeckMode('curriculum')}
+                      onClick={() => {
+                        setDeckMode('curriculum');
+                        setSessionSectionFilter(null);
+                      }}
                       className={`px-3 py-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer ${
                         deckMode === 'curriculum'
                           ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 font-semibold shadow-xs'
@@ -406,7 +556,10 @@ export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
                       type="button"
                       role="tab"
                       aria-selected={deckMode === 'top200'}
-                      onClick={() => setDeckMode('top200')}
+                      onClick={() => {
+                        setDeckMode('top200');
+                        setSessionSectionFilter(null);
+                      }}
                       className={`px-3 py-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer ${
                         deckMode === 'top200'
                           ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 font-semibold shadow-xs'
@@ -424,20 +577,61 @@ export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
                         {top200Cards.length}
                       </span>
                     </button>
+
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={deckMode === 'all'}
+                      onClick={() => {
+                        setDeckMode('all');
+                        setSessionSectionFilter(null);
+                      }}
+                      className={`px-3 py-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer ${
+                        deckMode === 'all'
+                          ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 font-semibold shadow-xs'
+                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                      }`}
+                    >
+                      <span>All Drugs</span>
+                      <span
+                        className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono font-bold ${
+                          deckMode === 'all'
+                            ? 'bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300'
+                            : 'bg-slate-200/60 dark:bg-slate-700/50 text-slate-500 dark:text-slate-400'
+                        }`}
+                      >
+                        {allDrugsCards.length}
+                      </span>
+                    </button>
                   </div>
                 </div>
 
-                <div className="text-xs text-slate-500 dark:text-slate-400">
-                  {deckMode === 'curriculum' ? (
-                    <span>Exam-aligned chemical structures harvested across review modules</span>
-                  ) : (
-                    <span>Standalone 39-class national outpatient pharmacy catalog (250 drugs)</span>
-                  )}
+                {/* Compact Brand/Generic Search Bar + Deck Navigator Rail Toggle */}
+                <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+                  <DrugDeckSearchBar
+                    catalog={searchCatalog}
+                    getStatus={getCardStatus}
+                    onSelectCard={handleJumpToDrug}
+                    compact
+                  />
+                  <button
+                    type="button"
+                    onClick={handleToggleSelectorRail}
+                    className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+                      isSelectorRailOpen
+                        ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-200/80 dark:hover:bg-slate-700'
+                    }`}
+                    title="Toggle collapsible 7-item All-Drugs Deck Navigator"
+                  >
+                    <Compass className="w-3.5 h-3.5" />
+                    <span className="hidden md:inline">Deck Navigator</span>
+                  </button>
                 </div>
               </div>
 
-              {/* Segmented Mode Switcher for Top 200 Drugs */}
-              {deckMode === 'top200' && (
+              {/* Segmented Mode Switcher for Top 200 & All Drugs */}
+              {(deckMode === 'top200' || deckMode === 'all') && (
                 <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
@@ -488,16 +682,33 @@ export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
               )}
             </div>
 
+            <CumulativeDeckSelectorRail
+              isOpen={isSelectorRailOpen}
+              catalog={searchCatalog}
+              activeCardId={deckActiveState.activeCardId}
+              currentDeckCardIds={currentDeckCardIds}
+              getStatus={getCardStatus}
+              onJumpToCard={handleJumpToDrug}
+              onStudySection={handleStudySection}
+              onClose={handleToggleSelectorRail}
+            />
+
             <StructureFlashcardDeck
-              key={`${deckMode}-${deckMode === 'top200' ? top200SubMode : 'structure'}`}
+              key={`${deckMode}-${deckMode === 'top200' || deckMode === 'all' ? top200SubMode : 'structure'}`}
               cards={activeFlashcards}
               storageKey={
                 deckMode === 'top200' && top200SubMode === 'clinical'
                   ? TOP200_CLINICAL_STORAGE_KEY
                   : FLASHCARD_STORAGE_KEY
               }
-              renderMode={deckMode === 'top200' ? top200SubMode : 'structure'}
-              initialFilterMode={deckMode === 'top200' ? 'taxonomy' : 'curriculum'}
+              renderMode={deckMode === 'top200' || deckMode === 'all' ? top200SubMode : 'structure'}
+              initialFilterMode={deckMode === 'curriculum' ? 'curriculum' : 'taxonomy'}
+              includeUncategorizedInTaxonomy={deckMode === 'all'}
+              targetCardId={pendingTargetCardId}
+              onTargetCardHandled={handleDeckTargetHandled}
+              sessionSectionFilter={sessionSectionFilter}
+              onClearSessionSectionFilter={() => setSessionSectionFilter(null)}
+              onActiveStateChange={setDeckActiveState}
               onSessionComplete={handleFlashcardSessionComplete}
               onClose={onClose}
             />
