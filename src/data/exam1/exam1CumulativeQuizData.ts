@@ -29,6 +29,8 @@ const fluticasone_propionate = EXAM_1_STRUCTURES['fluticasone_propionate'];
 const fluticasone_furoate = EXAM_1_STRUCTURES['fluticasone_furoate'];
 const mometasone_furoate = EXAM_1_STRUCTURES['mometasone_furoate'];
 const ciclesonide = EXAM_1_STRUCTURES['ciclesonide'];
+const betamethasone_17_propionate = EXAM_1_STRUCTURES['betamethasone_17_propionate'];
+const clobetasol_propionate = EXAM_1_STRUCTURES['clobetasol_propionate'];
 const zileuton = EXAM_1_STRUCTURES['zileuton'];
 const montelukast = EXAM_1_STRUCTURES['montelukast'];
 const zafirlukast = EXAM_1_STRUCTURES['zafirlukast'];
@@ -106,6 +108,7 @@ export const CUMULATIVE_QUESTIONS_EXAM_1: CumulativeQuestion[] = [
       budesonide,
       fluticasone_propionate,
       mometasone_furoate,
+      betamethasone_17_propionate,
     ],
     correctStructureIds: ['ciclesonide'],
     rationales: {
@@ -117,6 +120,8 @@ export const CUMULATIVE_QUESTIONS_EXAM_1: CumulativeQuestion[] = [
         'Fluticasone propionate is a potent, active 17beta-fluoromethyl carbothioate steroid that binds glucocorticoid receptors directly upon inhalation without requiring activation.',
       mometasone_furoate:
         'Mometasone furoate is an active glucocorticoid containing a lipophilic 17alpha-furoate ester and 9alpha,21-dichloro modifications; it is not an inactive soft steroid ester prodrug.',
+      betamethasone_17_propionate:
+        'Betamethasone 17-propionate is an active 17alpha-monoester retaining a free C21-OH (unlike C21-isobutyrate ciclesonide or 21-chloro clobetasol propionate) and directly engages the glucocorticoid receptor.',
     },
     highYieldPearl:
       'Ciclesonide is a soft steroid prodrug formulated as a C21-isobutyrate ester. It has negligible binding affinity for glucocorticoid receptors until bronchial carboxylesterases in lung tissue cleave the isobutyrate to yield des-ciclesonide (active metabolite with ~100-fold higher affinity). Because oropharyngeal tissue possesses minimal carboxylesterase activity, swallowed and deposited drug remains inert, virtually eliminating local hoarseness, dysphonia, and oral candidiasis.',
@@ -629,5 +634,38 @@ export const CUMULATIVE_QUESTIONS_EXAM_1: CumulativeQuestion[] = [
     },
     highYieldPearl:
       'Tolvaptan (Samsca) carries two strict FDA Boxed Warnings: (1) mandatory hospital initiation to prevent Osmotic Demyelination Syndrome (central pontine myelinolysis) caused by sodium correction exceeding 10-12 mEq/L in 24 hours; and (2) limitation of treatment duration to <= 30 days because clinical trials demonstrated severe, potentially fatal drug-induced liver injury.',
+  },
+];
+
+/**
+ * Supplemental Final-Exam parity questions for Exam 1 structures (preserved outside
+ * CUMULATIVE_QUESTIONS_EXAM_1 so legacy 16-question/4-per-type invariants remain intact).
+ */
+export const EXAM_1_SUPPLEMENTAL_QUESTIONS: CumulativeQuestion[] = [
+  {
+    id: 'cumul1_supp_q1_c21_oh_vs_c21_cl_corticosteroids',
+    type: 'comparative-sar',
+    moduleIds: ['respiratory_antiinflammatories_mcp2'],
+    stem:
+      'Compare the two 9alpha-fluoro, 16beta-methyl, 17alpha-propionate corticosteroid analogs below with standard inhaled glucocorticoids. Select the pair of structures that share the exact same 9alpha-fluoro-16beta-methyl-17alpha-propionate steroid core and differ solely at C21—one retaining a free 21-hydroxyl group (21-OH active 17-monoester) and the other substituting a 21-chloro atom (21-Cl) to achieve super-high topical Class I potency:',
+    candidateStructures: [
+      betamethasone_17_propionate,
+      clobetasol_propionate,
+      budesonide,
+      fluticasone_propionate,
+    ],
+    correctStructureIds: ['betamethasone_17_propionate', 'clobetasol_propionate'],
+    rationales: {
+      betamethasone_17_propionate:
+        'Betamethasone 17-propionate is the active 17alpha-monoester containing a 9alpha-fluoro, 16beta-methyl, and a free C21-hydroxyl (-CH2OH) group.',
+      clobetasol_propionate:
+        'Clobetasol propionate is the 21-chloro (21-Cl) derivative of betamethasone 17-propionate; replacing the C21-OH with C21-Cl sharply increases lipophilicity and GR affinity for Class I superpotent topical efficacy while abolishing mineralocorticoid activity.',
+      budesonide:
+        'Budesonide is a non-halogenated 16alpha,17alpha-butylidene acetal corticosteroid lacking 9alpha-fluorine, 16beta-methyl, and 17alpha-propionate groups.',
+      fluticasone_propionate:
+        'Fluticasone propionate is a 6alpha,9alpha-difluoro, 16alpha-methyl soft steroid featuring a 17beta-fluoromethyl carbothioate ester rather than a C21-OH/C21-Cl 20-ketone.',
+    },
+    highYieldPearl:
+      'C21 substitution governs glucocorticoid potency and route: Betamethasone 17-propionate retains a free 21-OH (active 17-monoester), whereas Clobetasol propionate swaps 21-OH for 21-Cl to maximize lipophilic GR binding and topical potency.',
   },
 ];

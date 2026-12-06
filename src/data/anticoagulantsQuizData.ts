@@ -488,12 +488,46 @@ export const UROKINASE_STRUCTURE: ChemicalStructure = {
   },
 };
 
+export const HEPARIN_PENTASACCHARIDE_STRUCTURE: ChemicalStructure = {
+  ...FONDAPARINUX_STRUCTURE,
+  id: 'heparin_pentasaccharide',
+  name: 'Heparin (DEFGH Pentasaccharide Core)',
+  genericName: 'Unfractionated Heparin (DEFGH ATIII-binding sequence)',
+  brandNames: ['Heparin Sodium'],
+  tradeName: 'Heparin Sodium (DEFGH Core)',
+  document_label: 'Heparin (DEFGH ATIII-Binding Pentasaccharide)',
+  chemicalClass: 'Heterogeneous Sulfated Glycosaminoglycan (DEFGH Pentasaccharide Core)',
+  pharmacologicalClass: 'Indirect Anticoagulant (ATIII Activator of Factor Xa & Thrombin)',
+  target: 'Antithrombin III (ATIII) / Factor Xa & Factor IIa (Thrombin)',
+  route: 'IV / Subcutaneous',
+  keyFunctionalGroups: [
+    'D-E-F-G-H sulfated pentasaccharide sequence (essential for ATIII binding)',
+    'Critical Unit F 3-O-sulfate ester',
+    'N-sulfamido and O-sulfate polyanionic groups',
+    'Long polysaccharide chain (>=18 saccharides required to bridge ATIII to thrombin)',
+  ],
+  pkPdHighlights: {
+    onset: 'Immediate (IV) / 20-60 min (SC)',
+    duration: '2-6 hours (dose-dependent)',
+    halfLife: '1-2 hours (non-linear clearance via reticuloendothelial/endothelial uptake)',
+    elimination: 'Reticuloendothelial uptake & desulfation + renal excretion of fragments',
+    bioactivation: 'Active as administered; reversed by protamine sulfate',
+  },
+  sarNotes:
+    'Natural UFH contains the conserved DEFGH pentasaccharide sequence (with the strictly essential Unit F 3-O-sulfate) required to induce the allosteric conformational change in ATIII for Factor Xa inhibition. Unlike fondaparinux (5 sugars), UFH chains >=18 saccharides long also provide a template bridge to simultaneously bind and inhibit thrombin (IIa).',
+  moa_summary:
+    'Binds Antithrombin III via the DEFGH pentasaccharide sequence to accelerate inactivation of Factor Xa (~1000-fold) and bridges ATIII to thrombin (Factor IIa) via longer >=18-unit chains.',
+  majorToxicityOrLimitation:
+    'Hemorrhage, Heparin-Induced Thrombocytopenia (HIT via PF4 binding), and osteoporosis with chronic use.',
+};
+
 export const anticoagulantsChemicalStructures: ChemicalStructure[] = [
   ARGATROBAN_STRUCTURE,
   DABIGATRAN_STRUCTURE,
   DABIGATRAN_ETEXILATE_STRUCTURE,
   APIXABAN_STRUCTURE,
   RIVAROXABAN_STRUCTURE,
+  HEPARIN_PENTASACCHARIDE_STRUCTURE,
   FONDAPARINUX_STRUCTURE,
   WARFARIN_STRUCTURE,
   ALTEPLASE_STRUCTURE,

@@ -327,6 +327,45 @@ export const heartFailureStructures: Record<string, ChemicalStructure> = {
     moa_summary: 'Inhibits PDE3 to block cAMP degradation, increasing myocardial calcium influx (positive inotropy) and inducing systemic vascular relaxation (reduced preload and afterload).',
     pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/4197/PNG',
   },
+  dopamine: {
+    id: 'dopamine',
+    name: 'Dopamine',
+    genericName: 'Dopamine',
+    document_label: 'Drug II (Dopamine)',
+    tradeName: 'Intropin',
+    cid: 681,
+    smiles: 'NCCc1ccc(O)c(O)c1',
+    canonical_smiles: 'NCCc1ccc(O)c(O)c1',
+    canonicalSmiles: 'NCCc1ccc(O)c(O)c1',
+    mw: 153.18,
+    chemicalClass: 'Catecholethylamine (Phenylethylamine; lacks beta-OH)',
+    pharmacologicalClass: 'Endogenous Catecholamine Vasopressor / D1-Beta1-Alpha1 Agonist',
+    target: 'D1 (low dose), Beta-1 (intermediate dose), Alpha-1 (high dose) Receptors',
+    target_receptor: 'Dopaminergic D1 & Adrenergic Beta-1/Alpha-1 GPCRs',
+    reversibility: 'Reversible',
+    drug_state: 'Active Drug',
+    route: 'IV Infusion',
+    keyFunctionalGroups: [
+      '3,4-Dihydroxyphenyl (catechol) ring',
+      'Primary ethylamine (-CH2CH2NH2)',
+      'Absence of benzylic beta-hydroxyl group (precursor to norepinephrine)',
+    ],
+    pkPdHighlights: {
+      onset: '2-5 minutes (IV)',
+      duration: '< 10 minutes after infusion stops',
+      halfLife: '~2 minutes',
+      elimination: 'Rapidly metabolized by MAO and COMT; converted to norepinephrine by dopamine beta-hydroxylase',
+      bioactivation: 'Active as administered; orally inactive due to MAO/COMT first-pass metabolism and high polarity',
+    },
+    sarNotes:
+      'Simplest endogenous catecholamine lacking the beta-OH group of norepinephrine/epinephrine and lacking N-alkyl substituents. Poorly crosses the BBB due to polar catechol hydroxyls and protonated amine.',
+    moa_summary:
+      'Dose-dependent agonist: stimulates renal/mesenteric D1 receptors at low doses, cardiac beta-1 receptors at intermediate doses (inotropic/chronotropic), and vascular alpha-1 receptors at high doses (vasoconstriction).',
+    majorToxicityOrLimitation:
+      'Tachyarrhythmias, myocardial ischemia, and tissue necrosis upon extravasation (treat with phentolamine).',
+    pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/681/PNG',
+    pubchemUrl: 'https://pubchem.ncbi.nlm.nih.gov/compound/681',
+  },
 };
 
 export const heartFailurePages: ReviewPage[] = [
@@ -641,6 +680,77 @@ export const heartFailurePages: ReviewPage[] = [
               'Metoprolol succinate (Drug II) and Carvedilol (Drug III) are guideline-directed beta-blockers proven in landmark trials (MERIT-HF, COPERNICUS) to reduce mortality in HFrEF by slowing heart rate and mitigating catecholamine-induced cardiotoxicity. Dobutamine increases mortality when used chronically.',
             highYieldPearl: 'Beta-blockers (Metoprolol succinate, Carvedilol, Bisoprolol) provide mortality benefit in chronic HFrEF.',
             sourceReference: 'Review for Heart Failure, Slide 2, Question 11',
+            sourcePageNumber: 2,
+          },
+        ],
+      },
+      {
+        sectionTitle: 'Metoprolol vs Dopamine Comparative Battery (Slide 28)',
+        structures: [
+          heartFailureStructures.metoprolol,
+          heartFailureStructures.dopamine,
+        ],
+        questions: [
+          {
+            id: 22,
+            title: 'Metoprolol (I) vs Dopamine (II) 8-Statement True/False Battery',
+            category: 'Medicinal Chemistry & Pharmacology',
+            type: 'sub-statements',
+            questionStem: 'Consider Drug I (Metoprolol) and Drug II (Dopamine) and state whether each of the 8 statements is True or False:',
+            subStatements: [
+              {
+                id: '22a',
+                text: 'Chemically, Drug I is an aryloxypropanolamine whereas Drug II is a catecholethylamine.',
+                isCorrect: true,
+                explanation: 'True: Metoprolol contains the -OCH2CH(OH)CH2NH- linker; Dopamine is 3,4-dihydroxyphenylethylamine.',
+              },
+              {
+                id: '22b',
+                text: 'Mechanistically, Drug I is a selective beta-1 antagonist whereas Drug II is a dose-dependent D1, beta-1, and alpha-1 agonist.',
+                isCorrect: true,
+                explanation: 'True: Metoprolol blocks beta-1; Dopamine stimulates D1 (low), beta-1 (mid), and alpha-1 (high dose).',
+              },
+              {
+                id: '22c',
+                text: 'Both molecules are positive inotropic agents.',
+                isCorrect: false,
+                explanation: 'False: Metoprolol (I) is a negative inotrope; only Dopamine (II) increases contractility.',
+              },
+              {
+                id: '22d',
+                text: 'Drug I is orally active whereas Drug II is administered parenterally (IV infusion) due to rapid COMT and MAO metabolism.',
+                isCorrect: true,
+                explanation: 'True: Dopamine has negligible oral bioavailability and a ~2 min IV half-life.',
+              },
+              {
+                id: '22e',
+                text: 'Drug I is used chronically to improve survival in HFrEF, whereas Drug II is restricted to acute hemodynamic support in shock.',
+                isCorrect: true,
+                explanation: 'True: Metoprolol succinate reduces HFrEF mortality; Dopamine supports acute hypotension/cardiogenic shock.',
+              },
+              {
+                id: '22f',
+                text: 'Both drugs are rapidly inactivated by Catechol-O-Methyltransferase (COMT).',
+                isCorrect: false,
+                explanation: 'False: Only Dopamine (II) has a catechol ring required for COMT; Metoprolol lacks a catechol and is metabolized by CYP2D6.',
+              },
+              {
+                id: '22g',
+                text: 'Drug II possesses a chiral beta-hydroxyl group, whereas Drug I is achiral.',
+                isCorrect: false,
+                explanation: 'False (inverted): Dopamine LACKS a beta-OH group (achiral); Metoprolol possesses a chiral C2-OH in its propanolamine chain!',
+              },
+              {
+                id: '22h',
+                text: 'Drug I is contraindicated for initiation during acute decompensated pulmonary edema, while Drug II extravasation is treated locally with phentolamine.',
+                isCorrect: true,
+                explanation: 'True: Beta-blockers worsen acute decompensated pump failure; alpha-blocker phentolamine reverses dopamine-induced alpha-1 ischemic necrosis.',
+              },
+            ],
+            overallExplanation:
+              'True: a, b, d, e, h. False: c (Metoprolol is negative inotrope), f (only Dopamine is COMT substrate), g (Dopamine lacks beta-OH and is achiral; Metoprolol is chiral).',
+            highYieldPearl: 'Dopamine lacks the benzylic beta-OH of NE/Epi and is achiral; Metoprolol lacks the catechol ring (immune to COMT).',
+            sourceReference: 'Review for Heart Failure, Slide 28, Metoprolol vs Dopamine Battery',
             sourcePageNumber: 2,
           },
         ],

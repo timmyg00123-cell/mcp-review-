@@ -50,6 +50,13 @@ const candesartan_cilexetil = EXAM_2_STRUCTURES['candesartan_cilexetil'];
 const fenofibrate = EXAM_2_STRUCTURES['fenofibrate'];
 const gemfibrozil = EXAM_2_STRUCTURES['gemfibrozil'];
 const ezetimibe = EXAM_2_STRUCTURES['ezetimibe'];
+const acebutolol = EXAM_2_STRUCTURES['acebutolol'];
+const celiprolol = EXAM_2_STRUCTURES['celiprolol'];
+const atenolol_acid = EXAM_2_STRUCTURES['atenolol_acid'];
+const riociguat = EXAM_2_STRUCTURES['riociguat'];
+const isosorbide_dinitrate = EXAM_2_STRUCTURES['isosorbide_dinitrate'];
+const hydralazine = EXAM_2_STRUCTURES['hydralazine'];
+const clevidipine = EXAM_2_STRUCTURES['clevidipine'];
 
 export const CUMULATIVE_QUESTIONS_EXAM_2: CumulativeQuestion[] = [
   // 1. Type D: Severe Sulfa Allergy & Loop Diuretics
@@ -645,5 +652,67 @@ export const CUMULATIVE_QUESTIONS_EXAM_2: CumulativeQuestion[] = [
     },
     highYieldPearl:
       'Bilateral Renal Artery Stenosis Hemodynamics: When renal perfusion pressure is severely reduced by bilateral stenosis, GFR is maintained exclusively by Angiotensin II-mediated constriction of the EFFERENT arteriole. Blocking RAAS (ACEIs, ARBs, DRIs) dilates the efferent arteriole, causing intraglomerular hydrostatic pressure to collapse and inducing acute renal failure.',
+  },
+];
+
+/**
+ * Supplemental Final-Exam parity questions for Exam 2 structures (preserved outside
+ * CUMULATIVE_QUESTIONS_EXAM_2 so legacy 16-question invariants remain intact).
+ */
+export const EXAM_2_SUPPLEMENTAL_QUESTIONS: CumulativeQuestion[] = [
+  {
+    id: 'cumul2_supp_q1_celiprolol_acebutolol_isa',
+    type: 'comparative-sar',
+    moduleIds: ['antihypertensives_2_mcp2'],
+    stem:
+      'Evaluate the para-substituted aryloxypropanolamines and carboxylic acid metabolite below. Select all candidate structures that act as cardioselective beta-1 adrenergic antagonists possessing intrinsic sympathomimetic activity (ISA)—either via a para-butyramide substituent (metabolized to active diacetolol) or a para-diethylurea with vasodilatory beta-2 partial agonism:',
+    candidateStructures: [
+      celiprolol,
+      acebutolol,
+      propranolol,
+      atenolol,
+      atenolol_acid,
+    ],
+    correctStructureIds: ['celiprolol', 'acebutolol'],
+    rationales: {
+      celiprolol:
+        'Celiprolol is a third-generation cardioselective beta-1 antagonist bearing a para-diethylurea (-NHCONEt2) and tert-butylamine that confers vasodilatory/bronchodilatory beta-2 partial agonism (ISA) and low CNS entry.',
+      acebutolol:
+        'Acebutolol is a cardioselective beta-1 blocker with a para-butyramide substituent (-NHCOPr) and ortho-acetyl group that exhibits partial agonist ISA and forms the active metabolite diacetolol.',
+      propranolol:
+        'Propranolol is a lipophilic, non-selective beta-1/beta-2 antagonist with zero intrinsic sympathomimetic activity (no ISA).',
+      atenolol:
+        'Atenolol is a hydrophilic, cardioselective beta-1 antagonist lacking ISA (pure antagonist).',
+      atenolol_acid:
+        'Atenolol acid is the inactive zwitterionic para-phenylacetic acid hydrolysis analog of atenolol whose anionic carboxylate abolishes beta-1 antagonist potency.',
+    },
+    highYieldPearl:
+      'Cardioselective Beta-1 Blockers with ISA: Acebutolol (para-butyramide -> active diacetolol) and Celiprolol (para-diethylurea + tert-butylamine -> beta-1 blockade + beta-2 partial agonism). Neutral para-amides preserve affinity whereas para-COOH (atenolol acid) abolishes beta-1 blockade.',
+  },
+  {
+    id: 'cumul2_supp_q2_riociguat_sgc_stimulation',
+    type: 'case-to-structures',
+    moduleIds: ['antihypertensives_3_mcp2'],
+    stem:
+      'A 49-year-old patient with chronic thromboembolic pulmonary hypertension (CTEPH) and pulmonary arterial hypertension (PAH) requires an oral pyrazolopyridine pyrimidinyl carbamate that directly stimulates heme-containing soluble guanylate cyclase (sGC) independently of nitric oxide while also stabilizing NO-sGC binding to elevate cGMP. Because of synergistic hypotension risk, it is strictly contraindicated with organic nitrates or PDE5 inhibitors and carries a REMS pregnancy warning. Select the matching structure:',
+    candidateStructures: [
+      riociguat,
+      isosorbide_dinitrate,
+      hydralazine,
+      clevidipine,
+    ],
+    correctStructureIds: ['riociguat'],
+    rationales: {
+      riociguat:
+        'Riociguat is an oral direct soluble guanylate cyclase (sGC) stimulator with a dual mechanism (direct sGC stimulation + NO sensitization) indicated for PAH and CTEPH; co-administration with nitrates or PDE5 inhibitors causes severe hypotension, and it is a REMS teratogen.',
+      isosorbide_dinitrate:
+        'Isosorbide dinitrate is an organic nitrate prodrug bioactivated by mitochondrial ALDH2 to release nitric oxide rather than directly stimulating sGC.',
+      hydralazine:
+        'Hydralazine is an arylhydrazine direct arteriolar vasodilator inactivated by hepatic NAT2 acetylation (associated with drug-induced lupus in slow acetylators).',
+      clevidipine:
+        'Clevidipine is an ultrashort-acting IV 1,4-dihydropyridine L-type calcium channel blocker cleared by blood/tissue esterases via its remote butyryloxymethyl double ester.',
+    },
+    highYieldPearl:
+      'Riociguat directly stimulates sGC and sensitizes sGC to endogenous NO. Never combine with organic nitrates or PDE5 inhibitors (additive cGMP elevation -> refractory hypotension); mandatory pregnancy REMS.',
   },
 ];

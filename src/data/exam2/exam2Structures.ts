@@ -3945,6 +3945,241 @@ export const EXAM_2_STRUCTURES: Record<string, ChemicalStructure> = {
     pngUrl: "",
     pubchemUrl: ""
   },
+  norepinephrine: {
+    id: "norepinephrine",
+    name: "Norepinephrine",
+    genericName: "Norepinephrine",
+    tradeName: "Levophed",
+    document_label: "Structure II (Norepinephrine)",
+    smiles: "NC[C@H](O)c1ccc(O)c(O)c1",
+    canonical_smiles: "NC[C@H](O)c1ccc(O)c(O)c1",
+    canonicalSmiles: "NC[C@H](O)c1ccc(O)c(O)c1",
+    cid: 439260,
+    mw: 169.18,
+    logP: -1.2,
+    chemicalClass: "Catecholamine / Arylethanolamine",
+    pharmacologicalClass: "Nonselective Alpha and Beta-1 Adrenergic Agonist (Vasopressor)",
+    target: "Alpha-1, Alpha-2, Beta-1 Adrenoceptors (Minimal Beta-2)",
+    target_receptor: "Vascular smooth muscle and cardiac adrenoceptors",
+    reversibility: "Reversible Agonist",
+    drug_state: "Active drug",
+    route: "IV Infusion",
+    keyFunctionalGroups: [
+      "3,4-Dihydroxybenzene (catechol ring)",
+      "(R)-beta-hydroxyl group",
+      "Primary amino group (-NH2)",
+      "2-Carbon ethyl spacer",
+    ],
+    pkPdHighlights: {
+      onset: "Immediate upon IV infusion",
+      duration: "1-2 minutes after discontinuation",
+      halfLife: "<3 minutes",
+      elimination: "Neuronal reuptake (NET) and metabolism by COMT and MAO",
+      bioactivation: "Active as administered",
+    },
+    sarNotes:
+      "Primary amine lacking N-alkyl substitution. Comfortably accommodates the small binding pocket of alpha adrenoceptors and beta-1 receptors, but lacks the steric bulk required to activate beta-2 receptors. Clinically indicated for shock as a potent vasopressor, NOT a beta-blocker.",
+    moa_summary:
+      "Potent alpha-1 and beta-1 agonist producing intense peripheral arterial vasoconstriction and inotropic cardiac stimulation with negligible beta-2 bronchodilation.",
+    pngUrl: "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/439260/PNG",
+    pubchemUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/439260",
+  },
+  atenolol_acid: {
+    id: "atenolol_acid",
+    name: "Atenolol Acid (p-Hydroxyphenylacetic Acid Analog)",
+    genericName: "Atenolol carboxylic acid",
+    document_label: "Structure III (Atenolol acid)",
+    cid: 62936,
+    smiles: "O=C(O)Cc1ccc(OCC(O)CNC(C)C)cc1",
+    canonical_smiles: "O=C(O)Cc1ccc(OCC(O)CNC(C)C)cc1",
+    canonicalSmiles: "O=C(O)Cc1ccc(OCC(O)CNC(C)C)cc1",
+    mw: 267.32,
+    chemicalClass: "Aryloxypropanolamine Phenylacetic Acid",
+    pharmacologicalClass: "Inactive Hydrophilic Carboxylic Acid Metabolite / Analog",
+    target: "Beta-1 Adrenergic Receptor (Loss of Affinity / Inactive Acid)",
+    reversibility: "Reversible",
+    drug_state: "Inactive Metabolite",
+    route: "Metabolite / Hydrolysis Analog",
+    keyFunctionalGroups: [
+      "Aryloxypropanolamine core",
+      "Para-phenylacetic acid (-CH2COOH)",
+      "Secondary isopropylamine",
+      "Beta-hydroxyl group",
+    ],
+    pkPdHighlights: {
+      onset: "N/A (inactive/minimal receptor potency)",
+      duration: "Rapidly cleared renally as zwitterion/anion",
+      halfLife: "Renal clearance dependent",
+      elimination: "Excreted unchanged in urine due to high polarity",
+      bioactivation: "Formed via amide hydrolysis of atenolol carbamoylmethyl group",
+    },
+    sarNotes:
+      "Replacing the neutral H-bond-donor/acceptor para-acetamide (-CH2CONH2) of atenolol with an ionized carboxylic acid (-CH2COOH) creates a zwitterion that loses beta-1 receptor affinity and cannot cross the blood-brain barrier.",
+    moa_summary:
+      "Hydrophilic amide-hydrolysis analog of atenolol demonstrating how an anionic para-carboxylic acid abolishes beta-adrenergic antagonist potency relative to the neutral acetamide.",
+    majorToxicityOrLimitation: "Loss of beta-blocking pharmacologic activity.",
+    pngUrl: "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/62936/PNG",
+    pubchemUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/62936",
+  },
+  acebutolol: {
+    id: "acebutolol",
+    name: "Acebutolol",
+    genericName: "Acebutolol",
+    brandNames: ["Sectral"],
+    tradeName: "Sectral",
+    document_label: "Structure IV (Acebutolol)",
+    cid: 1978,
+    smiles: "CCCC(=O)Nc1ccc(OCC(O)CNC(C)C)c(C(C)=O)c1",
+    canonical_smiles: "CCCC(=O)Nc1ccc(OCC(O)CNC(C)C)c(C(C)=O)c1",
+    canonicalSmiles: "CCCC(=O)Nc1ccc(OCC(O)CNC(C)C)c(C(C)=O)c1",
+    mw: 336.43,
+    chemicalClass: "Acyl-substituted Aryloxypropanolamine",
+    pharmacologicalClass: "Cardioselective Beta-1 Blocker with ISA",
+    target: "Beta-1 Adrenergic Receptor",
+    reversibility: "Reversible",
+    drug_state: "Active Drug (also forms active metabolite diacetolol)",
+    route: "Oral",
+    keyFunctionalGroups: [
+      "Aryloxypropanolamine core",
+      "Para-butyramide (-NHCOPr)",
+      "Ortho-acetyl group (-COCH3)",
+      "Secondary isopropylamine",
+    ],
+    pkPdHighlights: {
+      onset: "1-3 hours",
+      duration: "12-24 hours",
+      halfLife: "3-4 hours (parent); 8-13 hours (active metabolite diacetolol)",
+      elimination: "Hepatic amidase hydrolysis & N-acetylation to diacetolol; renal/fecal excretion",
+      bioactivation: "Converted to active N-acetyl metabolite diacetolol (retains beta-1 selectivity and ISA)",
+    },
+    sarNotes:
+      "Para-butyramide substituent provides cardioselective beta-1 blockade while contributing partial agonist intrinsic sympathomimetic activity (ISA), reducing resting bradycardia compared with atenolol or propranolol.",
+    moa_summary:
+      "Cardioselective beta-1 adrenergic antagonist with partial agonist ISA and weak membrane-stabilizing activity.",
+    majorToxicityOrLimitation:
+      "Positive ANA titers / drug-induced lupus risk (rare); caution in severe bradycardia or decompensated heart failure.",
+    pngUrl: "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/1978/PNG",
+    pubchemUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/1978",
+  },
+  celiprolol: {
+    id: "celiprolol",
+    name: "Celiprolol",
+    genericName: "Celiprolol",
+    brandNames: ["Cardem", "Selectol"],
+    tradeName: "Selectol",
+    document_label: "Structure II (Celiprolol)",
+    cid: 2663,
+    smiles: "CCN(CC)C(=O)Nc1ccc(OCC(O)CNC(C)(C)C)c(C(C)=O)c1",
+    canonical_smiles: "CCN(CC)C(=O)Nc1ccc(OCC(O)CNC(C)(C)C)c(C(C)=O)c1",
+    canonicalSmiles: "CCN(CC)C(=O)Nc1ccc(OCC(O)CNC(C)(C)C)c(C(C)=O)c1",
+    mw: 379.5,
+    chemicalClass: "Urea-substituted Aryloxypropanolamine",
+    pharmacologicalClass: "Cardioselective Beta-1 Antagonist with Beta-2 Partial Agonism (Vasodilatory ISA)",
+    target: "Beta-1 Adrenergic Receptor (Antagonist) & Beta-2 Adrenergic Receptor (Partial Agonist)",
+    reversibility: "Reversible",
+    drug_state: "Active Drug",
+    route: "Oral",
+    keyFunctionalGroups: [
+      "Aryloxypropanolamine core",
+      "Para-diethylurea (-NHCONEt2)",
+      "Ortho-acetyl group (-COCH3)",
+      "Secondary tert-butylamine",
+    ],
+    pkPdHighlights: {
+      onset: "1-2 hours",
+      duration: "24 hours (once daily)",
+      halfLife: "5-6 hours",
+      elimination: "Excreted largely unchanged in urine and feces (~50% oral bioavailability)",
+      bioactivation: "Active as administered",
+    },
+    sarNotes:
+      "Combines a bulky para-diethylurea substituent (beta-1 selectivity + vasodilatory/bronchodilatory beta-2 partial agonism) with a tert-butylamino group (enhancing beta-2 affinity) and hydrophilic profile limiting CNS penetration.",
+    moa_summary:
+      "Third-generation cardioselective beta-1 antagonist that also exerts beta-2 partial agonism, lowering peripheral vascular resistance without worsening bronchospasm.",
+    majorToxicityOrLimitation: "Hypotension, dizziness, and reduced absorption with food.",
+    pngUrl: "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/2663/PNG",
+    pubchemUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/2663",
+  },
+  riociguat: {
+    id: "riociguat",
+    name: "Riociguat",
+    genericName: "Riociguat",
+    brandNames: ["Adempas"],
+    tradeName: "Adempas",
+    document_label: "Structure IV (Riociguat)",
+    cid: 11304743,
+    smiles: "CN(C1=C(N=C(N=C1N)C2=NN(C3=C2C=CC=N3)CC4=CC=CC=C4F)N)C(=O)OC",
+    canonical_smiles: "CN(C1=C(N=C(N=C1N)C2=NN(C3=C2C=CC=N3)CC4=CC=CC=C4F)N)C(=O)OC",
+    canonicalSmiles: "CN(C1=C(N=C(N=C1N)C2=NN(C3=C2C=CC=N3)CC4=CC=CC=C4F)N)C(=O)OC",
+    mw: 422.42,
+    chemicalClass: "Pyrazolopyridine Pyrimidinyl Carbamate",
+    pharmacologicalClass: "Direct Soluble Guanylate Cyclase (sGC) Stimulator",
+    target: "Soluble Guanylate Cyclase (sGC)",
+    reversibility: "Reversible (Allosteric)",
+    drug_state: "Active Drug",
+    route: "Oral",
+    keyFunctionalGroups: [
+      "Pyrazolopyridine core",
+      "2-Fluorobenzyl substituent",
+      "Diaminopyrimidine ring",
+      "Methyl carbamate ester",
+    ],
+    pkPdHighlights: {
+      onset: "0.5-1.5 hours",
+      duration: "8 hours (TID dosing)",
+      halfLife: "7 hours (healthy) / 12 hours (PAH patients)",
+      elimination: "CYP1A1/CYP3A4/CYP2C8/CYP2J2 hepatic metabolism to active M1 (BAY 60-4552); renal/biliary excretion",
+      bioactivation: "Active as administered; M1 metabolite retains ~10-33% potency",
+    },
+    sarNotes:
+      "Dual mechanism: directly stimulates heme-containing sGC independently of NO and sensitizes sGC to low endogenous NO levels via the pyrazolopyridine-diaminopyrimidine scaffold.",
+    moa_summary:
+      "Directly stimulates soluble guanylate cyclase (sGC) and stabilizes NO-sGC binding to elevate intracellular cGMP and produce pulmonary/systemic arterial vasodilation.",
+    majorToxicityOrLimitation:
+      "REMS teratogenicity (strictly contraindicated in pregnancy), severe hypotension (contraindicated with nitrates or PDE5 inhibitors), and hemoptysis.",
+    pngUrl: "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/11304743/PNG",
+    pubchemUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/11304743",
+  },
+  eprosartan: {
+    id: "eprosartan",
+    name: "Eprosartan",
+    genericName: "Eprosartan",
+    brandNames: ["Teveten"],
+    tradeName: "Teveten",
+    document_label: "Structure IV (Eprosartan)",
+    cid: 60879,
+    smiles: "CCCCC1=NC=C(N1CC2=CC=C(C=C2)C(=O)O)/C=C(\\CC3=CC=CS3)/C(=O)O",
+    canonical_smiles: "CCCCC1=NC=C(N1CC2=CC=C(C=C2)C(=O)O)/C=C(\\CC3=CC=CS3)/C(=O)O",
+    canonicalSmiles: "CCCCC1=NC=C(N1CC2=CC=C(C=C2)C(=O)O)/C=C(\\CC3=CC=CS3)/C(=O)O",
+    mw: 424.51,
+    chemicalClass: "Non-biphenyl Thienyl-acrylic Imidazole ARB",
+    pharmacologicalClass: "Angiotensin II Type 1 (AT1) Receptor Antagonist",
+    target: "Angiotensin II Type 1 (AT1) Receptor",
+    reversibility: "Reversible (Competitive / Surmountable)",
+    drug_state: "Active Drug (Not a prodrug)",
+    route: "Oral",
+    keyFunctionalGroups: [
+      "1,5-Disubstituted imidazole core",
+      "4-Carboxybenzyl group (non-biphenyl, non-tetrazole acidic pharmacophore)",
+      "Alpha-thienylmethyl acrylic acid moiety",
+      "n-Butyl lipophilic chain",
+    ],
+    pkPdHighlights: {
+      onset: "1-2 hours",
+      duration: "24 hours",
+      halfLife: "5-9 hours (terminal ~20 hours)",
+      elimination: "Excreted largely unchanged (~90% biliary/fecal, ~7% renal) with minimal CYP metabolism",
+      bioactivation: "Active as administered (contains two free carboxylic acids; ~13% oral bioavailability)",
+    },
+    sarNotes:
+      "Distinctive non-biphenyl, non-tetrazole ARB. Replaces the classic biphenyl-tetrazole scaffold of losartan with a dicarboxylic acid architecture (p-carboxybenzyl + thienylacrylic acid) that mimics the C-terminal Phe8 and Tyr4 residues of Angiotensin II.",
+    moa_summary:
+      "Selectively and competitively blocks AT1 receptors to inhibit Angiotensin II-mediated vasoconstriction, aldosterone secretion, and sympathetic norepinephrine release.",
+    majorToxicityOrLimitation:
+      "Fetal toxicity (boxed warning in pregnancy), hyperkalemia, hypotension, and acute renal failure in bilateral renal artery stenosis.",
+    pngUrl: "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/60879/PNG",
+    pubchemUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/60879",
+  },
 };
 
 export const DIURETICS_STRUCTURES: Record<string, ChemicalStructure> = Object.fromEntries(
@@ -3961,7 +4196,8 @@ export const SYMPATHOLYTICS_STRUCTURES: Record<string, ChemicalStructure> = Obje
     'propranolol', 'metoprolol', 'atenolol', 'esmolol', 'carvedilol', 'labetalol',
     'pindolol', 'nadolol', 'clonidine', 'guanfacine', 'methyldopa',
     'alpha_methylnorepinephrine', 'prazosin', 'terazosin', 'doxazosin',
-    'tamsulosin', 'reserpine', 'guanethidine', 'nebivolol'
+    'tamsulosin', 'reserpine', 'guanethidine', 'nebivolol',
+    'norepinephrine', 'atenolol_acid', 'acebutolol', 'celiprolol'
   ].includes(k))
 );
 
@@ -3971,7 +4207,8 @@ export const VASODILATORS_STRUCTURES: Record<string, ChemicalStructure> = Object
     'nimodipine', 'verapamil', 'diltiazem', 'hydralazine', 'minoxidil',
     'minoxidil_sulfate', 'sodium_nitroprusside', 'nitroglycerin', 'diazoxide',
     'isradipine', 'ranolazine', 'milrinone', 'isosorbide_dinitrate',
-    'nifedipine_oxidized', 'dhp_n_methyl', 'dhp_unsubstituted_phenyl', 'dhp_free_acid'
+    'nifedipine_oxidized', 'dhp_n_methyl', 'dhp_unsubstituted_phenyl', 'dhp_free_acid',
+    'riociguat'
   ].includes(k))
 );
 
@@ -3980,7 +4217,8 @@ export const RAAS_STRUCTURES: Record<string, ChemicalStructure> = Object.fromEnt
     'aliskiren', 'captopril', 'enalapril', 'enalaprilat', 'lisinopril',
     'fosinopril', 'ramipril', 'quinapril', 'benazepril', 'losartan',
     'exp3174', 'valsartan', 'candesartan_cilexetil', 'candesartan',
-    'olmesartan_medoxomil', 'olmesartan', 'telmisartan', 'irbesartan'
+    'olmesartan_medoxomil', 'olmesartan', 'telmisartan', 'irbesartan',
+    'eprosartan'
   ].includes(k))
 );
 
