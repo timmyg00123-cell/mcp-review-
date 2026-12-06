@@ -33,4 +33,21 @@ assert.ok(content.includes('StruggleDiagnosticOverview'), 'Must integrate Strugg
 // 6. Verify Top 200 catalog deck integration
 assert.ok(content.includes('getTop200Flashcards'), 'Must integrate getTop200Flashcards');
 
+// 7. Verify Final Exam Blind Structure Drill & Cheat-Sheet integration (Task 5)
+assert.ok(content.includes('blind-drill'), 'Must support blind-drill sub-tab');
+assert.ok(content.includes('FinalExamBlindDrill'), 'Must integrate FinalExamBlindDrill');
+assert.ok(content.includes('FinalExamCheatSheetModal'), 'Must integrate FinalExamCheatSheetModal');
+
+const blindDrillPath = 'src/components/FinalExamBlindDrill.tsx';
+assert.ok(fs.existsSync(blindDrillPath), 'src/components/FinalExamBlindDrill.tsx must exist');
+const blindDrillContent = fs.readFileSync(blindDrillPath, 'utf-8');
+assert.ok(blindDrillContent.includes('export const FinalExamBlindDrill'), 'Must export FinalExamBlindDrill');
+assert.ok(blindDrillContent.includes('mcp_final_drill_mode'), 'Must persist drill mode in mcp_final_drill_mode');
+assert.ok(blindDrillContent.includes('mcp_final_drill_missed_v1'), 'Must persist missed cards in mcp_final_drill_missed_v1');
+
+const appContent = fs.readFileSync('src/App.tsx', 'utf-8');
+assert.ok(appContent.includes('FinalExamCheatSheetModal'), 'App.tsx must mount FinalExamCheatSheetModal');
+assert.ok(appContent.includes('Cheat-Sheet / Print'), 'App.tsx must expose Cheat-Sheet / Print button');
+assert.ok(appContent.includes('final_exam_mcp2'), 'App.tsx must gate Cheat-Sheet launcher on final_exam_mcp2');
+
 console.log('✓ PracticeLabView component contracts verified.\n');

@@ -90,6 +90,11 @@ const PharmacophoreExplorerSidebar = React.lazy(() =>
 const PracticeLabView = React.lazy(() =>
   import('./components/PracticeLabView').then((m) => ({ default: m.PracticeLabView }))
 );
+const FinalExamCheatSheetModal = React.lazy(() =>
+  import('./components/FinalExamCheatSheetModal').then((m) => ({
+    default: m.FinalExamCheatSheetModal,
+  }))
+);
 const GuidedLearningView = lazy(() => import('./components/GuidedLearningView').then((m) => ({ default: m.GuidedLearningView })));
 import { GlobalPharmacophore } from './utils/globalPharmacophores';
 import {
@@ -150,6 +155,7 @@ import {
   Network,
   Activity,
   Table,
+  Printer,
 } from 'lucide-react';
 
 type AppTab = 'document-review' | 'matrix' | 'pubchem-inspector' | 'knowledge-graph' | 'dashboard' | '3d-lab' | 'practice-lab' | 'guided-learning';
@@ -536,6 +542,7 @@ function AppContent() {
   const handleSwitchExam = (newExamId: string) => {
     setActiveExamId(newExamId);
     saveActiveExamId(newExamId);
+    setPracticeLabLaunch({});
 
     const targetExamMods = modules.filter((m) => getModuleExamId(m) === newExamId);
     if (targetExamMods.length > 0 && getModuleExamId(activeModule) !== newExamId) {
@@ -1250,8 +1257,10 @@ function AppContent() {
     return list.length > 0 ? list : allModuleStructures;
   }, [currentPage, allModuleStructures]);
 
+  const [isCheatSheetOpen, setIsCheatSheetOpen] = useState(false);
+
   const [practiceLabLaunch, setPracticeLabLaunch] = useState<{
-    tab?: 'practice-test' | 'flashcards' | 'diagnostics';
+    tab?: 'practice-test' | 'flashcards' | 'diagnostics' | 'blind-drill';
     deckMode?: DrugDeckMode;
     targetCardId?: string | null;
   }>({});
@@ -1608,10 +1617,22 @@ function AppContent() {
                 <h1 className="text-xl sm:text-2xl font-serif font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
                   {activeModule.title}
                 </h1>
-                <div className="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200 dark:border-slate-800 mt-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200 dark:border-slate-800 mt-2">
                   <span>{activeModule.course}</span>
                   <span>{activeModule.semester}</span>
-                  <span className="font-mono">{activeModule.code || 'MCP'}</span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono">{activeModule.code || 'MCP'}</span>
+                    {activeModule.id === 'final_exam_mcp2' && examStatus !== 'active' && (
+                      <button
+                        type="button"
+                        onClick={() => setIsCheatSheetOpen(true)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-2xs transition-colors cursor-pointer"
+                      >
+                        <Printer className="w-3.5 h-3.5" />
+                        <span>Cheat-Sheet / Print</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -2160,6 +2181,18 @@ function AppContent() {
             onSaveModule={handleSaveEditedModule}
             onDeleteModule={handleDeleteCustomModule}
             onResetBuiltIn={handleResetBuiltIn}
+          />
+        </React.Suspense>
+      )}
+
+      {/* ---------------------------------------------------- */}
+      {/* FINAL EXAM PRINTABLE CHEAT-SHEET MODAL               */}
+      {/* ---------------------------------------------------- */}
+      {isCheatSheetOpen && (
+        <React.Suspense fallback={null}>
+          <FinalExamCheatSheetModal
+            isOpen={isCheatSheetOpen}
+            onClose={() => setIsCheatSheetOpen(false)}
           />
         </React.Suspense>
       )}

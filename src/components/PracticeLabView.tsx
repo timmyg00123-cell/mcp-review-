@@ -29,6 +29,8 @@ import {
 import { StruggleDiagnosticOverview } from './StruggleDiagnosticOverview';
 import { DrugDeckSearchBar } from './DrugDeckSearchBar';
 import { CumulativeDeckSelectorRail } from './CumulativeDeckSelectorRail';
+import { FinalExamBlindDrill } from './FinalExamBlindDrill';
+import { FinalExamCheatSheetModal } from './FinalExamCheatSheetModal';
 import {
   GraduationCap,
   X,
@@ -40,9 +42,10 @@ import {
   ArrowRight,
   ShieldAlert,
   Compass,
+  EyeOff,
 } from 'lucide-react';
 
-export type PracticeLabTab = 'practice-test' | 'flashcards' | 'diagnostics';
+export type PracticeLabTab = 'practice-test' | 'flashcards' | 'diagnostics' | 'blind-drill';
 export type FlashcardDeckMode = 'curriculum' | 'top200' | 'all';
 export type Top200CardSubMode = 'structure' | 'clinical';
 export { TOP200_ACTIVE_MODE_STORAGE_KEY };
@@ -69,7 +72,7 @@ export interface PracticeLabViewProps {
  * 3. Struggle Diagnostics: Friction-point breakdown & 1-click targeted remediation drills
  */
 export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
-  initialTab = 'practice-test',
+  initialTab,
   activeExamId = 'exam_3',
   activeExam,
   examModules,
@@ -78,7 +81,12 @@ export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
   onTargetCardHandled,
   onClose,
 }) => {
-  const [activeTab, setActiveTab] = useState<PracticeLabTab>(initialTab);
+  const [activeTab, setActiveTab] = useState<PracticeLabTab>(() => {
+    if (initialTab) return initialTab;
+    if (targetCardId) return 'flashcards';
+    return activeExamId === 'final_exam' ? 'blind-drill' : 'practice-test';
+  });
+  const [isCheatSheetOpen, setIsCheatSheetOpen] = useState(false);
   const [activeReport, setActiveReport] = useState<StruggleDiagnosticReport | null>(null);
   const [drillCandidateIds, setDrillCandidateIds] = useState<string[]>([]);
   const [deckMode, setDeckMode] = useState<FlashcardDeckMode>(initialDeckMode);
@@ -150,6 +158,12 @@ export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
       setActiveTab(initialTab);
     }
   }, [initialTab]);
+
+  useEffect(() => {
+    if (!initialTab && !targetCardId && activeExamId === 'final_exam') {
+      setActiveTab('blind-drill');
+    }
+  }, [activeExamId, initialTab, targetCardId]);
 
   useEffect(() => {
     if (initialDeckMode) {
@@ -353,7 +367,14 @@ export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
     setActiveTab('practice-test');
   };
 
-  const tabs: Array<{
+  const blindDrillTab = {
+    id: 'blind-drill' as PracticeLabTab,
+    label: 'Blind Structure Drill',
+    icon: EyeOff,
+    badge: '38 Slides',
+  };
+
+  const standardTabs: Array<{
     id: PracticeLabTab;
     label: string;
     icon: React.ComponentType<{ className?: string }>;
@@ -378,6 +399,11 @@ export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
       badge: activeReport ? `${activeReport.scorePercentage}%` : undefined,
     },
   ];
+
+  const tabs =
+    activeExamId === 'final_exam'
+      ? [blindDrillTab, ...standardTabs]
+      : [...standardTabs, blindDrillTab];
 
   return (
     <div className="flex-1 flex flex-col min-h-0 bg-slate-50/50 dark:bg-slate-950/50 overflow-hidden">
@@ -479,6 +505,11 @@ export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
       {/* ACTIVE TAB CONTENT                                   */}
       {/* ==================================================== */}
       <section aria-label="Practice Lab Content" className="flex-1 overflow-y-auto min-h-0 bg-slate-50/50 dark:bg-slate-950/50">
+        {/* TAB 0: BLIND STRUCTURE & COMPARE DRILL */}
+        {activeTab === 'blind-drill' && (
+          <FinalExamBlindDrill onOpenCheatSheet={() => setIsCheatSheetOpen(true)} />
+        )}
+
         {/* TAB 1: PRACTICE TEST VIEW */}
         {activeTab === 'practice-test' && (
           <div className="p-3 sm:p-6 space-y-4">
@@ -768,6 +799,11 @@ export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
           </div>
         )}
       </section>
+
+      <FinalExamCheatSheetModal
+        isOpen={isCheatSheetOpen}
+        onClose={() => setIsCheatSheetOpen(false)}
+      />
     </div>
   );
 };
