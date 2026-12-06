@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { getDefaultFinalExamModule, FINAL_EXAM_SLIDE_METADATA } from '../src/data/finalExamReviewModule';
+import { FINAL_EXAM_STRUCTURES } from '../src/data/finalExamStructures';
+import { getCumulativeQuestionBank } from '../src/data/cumulativeQuizData';
 import { EXAM_1_STRUCTURES } from '../src/data/exam1/exam1Structures';
 import { EXAM_1_SUPPLEMENTAL_QUESTIONS } from '../src/data/exam1/exam1CumulativeQuizData';
 import {
@@ -167,6 +169,50 @@ const hfQ22 = hfMod.pages.flatMap((p) => p.sections.flatMap((s) => s.questions))
 assert.ok(hfQ22 && hfQ22.subStatements?.length === 8, 'Heart Failure module must include 8-statement Metoprolol vs Dopamine Q22');
 assert.equal(HEPARIN_PENTASACCHARIDE_STRUCTURE.id, 'heparin_pentasaccharide');
 assert.equal(HEPARIN_PENTASACCHARIDE_STRUCTURE.pubchemAudit?.status, 'verified');
+assert.notEqual(
+  HEPARIN_PENTASACCHARIDE_STRUCTURE.cid,
+  5282448,
+  'HEPARIN_PENTASACCHARIDE_STRUCTURE must not inherit Fondaparinux CID 5282448'
+);
+assert.notEqual(
+  HEPARIN_PENTASACCHARIDE_STRUCTURE.pubchemAudit?.pubChemUrl,
+  'https://pubchem.ncbi.nlm.nih.gov/compound/5282448',
+  'HEPARIN_PENTASACCHARIDE_STRUCTURE pubchemAudit.pubChemUrl must not be Fondaparinux URL'
+);
+assert.notEqual(
+  FINAL_EXAM_STRUCTURES.heparin_pentasaccharide.cid,
+  5282448,
+  'FINAL_EXAM_STRUCTURES.heparin_pentasaccharide must not inherit Fondaparinux CID 5282448'
+);
+assert.notEqual(
+  FINAL_EXAM_STRUCTURES.heparin_pentasaccharide.pubchemAudit?.pubChemUrl,
+  'https://pubchem.ncbi.nlm.nih.gov/compound/5282448',
+  'FINAL_EXAM_STRUCTURES.heparin_pentasaccharide pubchemAudit.pubChemUrl must not be Fondaparinux URL'
+);
+
+const finalBankIds = new Set(getCumulativeQuestionBank('final_exam').map((q) => q.id));
+for (const suppId of [
+  'cumul1_supp_q1_c21_oh_vs_c21_cl_corticosteroids',
+  'cumul2_supp_q1_celiprolol_acebutolol_isa',
+  'cumul2_supp_q2_riociguat_sgc_stimulation',
+]) {
+  assert.ok(finalBankIds.has(suppId), `final_exam bank must include ${suppId}`);
+}
+assert.ok(
+  getCumulativeQuestionBank('exam_1', { includeSupplemental: true }).some(
+    (q) => q.id === 'cumul1_supp_q1_c21_oh_vs_c21_cl_corticosteroids'
+  ),
+  'exam_1 includeSupplemental must return C21-OH vs C21-Cl supplemental question'
+);
+assert.ok(
+  getCumulativeQuestionBank('exam_2', { includeSupplemental: true }).some(
+    (q) => q.id === 'cumul2_supp_q1_celiprolol_acebutolol_isa'
+  ) &&
+    getCumulativeQuestionBank('exam_2', { includeSupplemental: true }).some(
+      (q) => q.id === 'cumul2_supp_q2_riociguat_sgc_stimulation'
+    ),
+  'exam_2 includeSupplemental must return Celiprolol/Acebutolol ISA and Riociguat questions'
+);
 
 const exam4ThyroidDisplayedIds = new Set(
   (exam4MasterReviewModule.pages[2]?.sections[0]?.structures || []).map((st) => st.id)

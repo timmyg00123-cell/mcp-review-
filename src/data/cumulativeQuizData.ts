@@ -510,8 +510,14 @@ export const CUMULATIVE_QUESTIONS: CumulativeQuestion[] = [
   },
 ];
 
-import { CUMULATIVE_QUESTIONS_EXAM_2 as EXAM_2_QUESTIONS } from './exam2/exam2CumulativeQuizData';
-import { CUMULATIVE_QUESTIONS_EXAM_1 as EXAM_1_QUESTIONS } from './exam1/exam1CumulativeQuizData';
+import {
+  CUMULATIVE_QUESTIONS_EXAM_2 as EXAM_2_QUESTIONS,
+  EXAM_2_SUPPLEMENTAL_QUESTIONS,
+} from './exam2/exam2CumulativeQuizData';
+import {
+  CUMULATIVE_QUESTIONS_EXAM_1 as EXAM_1_QUESTIONS,
+  EXAM_1_SUPPLEMENTAL_QUESTIONS,
+} from './exam1/exam1CumulativeQuizData';
 
 export const CUMULATIVE_QUESTIONS_EXAM_3: CumulativeQuestion[] = CUMULATIVE_QUESTIONS;
 export let CUMULATIVE_QUESTIONS_EXAM_2: CumulativeQuestion[] = EXAM_2_QUESTIONS;
@@ -691,12 +697,18 @@ export function setExam1QuestionBank(questions: CumulativeQuestion[]): void {
 /**
  * Accessor function returning the complete curated cross-curriculum cumulative question bank,
  * scoped by examId ('exam_1', 'exam_2', 'exam_3', 'final_exam'). Defaults to 'exam_3'.
+ * Pass `{ includeSupplemental: true }` to include Exam 1/2 Final-Exam parity backfill questions.
  */
-export function getCumulativeQuestionBank(examId: string = 'exam_3'): CumulativeQuestion[] {
+export function getCumulativeQuestionBank(
+  examId: string = 'exam_3',
+  opts?: { includeSupplemental?: boolean }
+): CumulativeQuestion[] {
   if (examId === 'final_exam') {
     const combined = [
       ...CUMULATIVE_QUESTIONS_EXAM_1,
+      ...EXAM_1_SUPPLEMENTAL_QUESTIONS,
       ...CUMULATIVE_QUESTIONS_EXAM_2,
+      ...EXAM_2_SUPPLEMENTAL_QUESTIONS,
       ...CUMULATIVE_QUESTIONS_EXAM_3,
       ...FINAL_EXAM_SYNTHESIS_QUESTIONS,
     ];
@@ -710,10 +722,14 @@ export function getCumulativeQuestionBank(examId: string = 'exam_3'): Cumulative
     });
   }
   if (examId === 'exam_2') {
-    return CUMULATIVE_QUESTIONS_EXAM_2;
+    return opts?.includeSupplemental
+      ? [...CUMULATIVE_QUESTIONS_EXAM_2, ...EXAM_2_SUPPLEMENTAL_QUESTIONS]
+      : CUMULATIVE_QUESTIONS_EXAM_2;
   }
   if (examId === 'exam_1') {
-    return CUMULATIVE_QUESTIONS_EXAM_1;
+    return opts?.includeSupplemental
+      ? [...CUMULATIVE_QUESTIONS_EXAM_1, ...EXAM_1_SUPPLEMENTAL_QUESTIONS]
+      : CUMULATIVE_QUESTIONS_EXAM_1;
   }
   return CUMULATIVE_QUESTIONS_EXAM_3;
 }

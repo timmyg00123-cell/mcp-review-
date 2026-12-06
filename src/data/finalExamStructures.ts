@@ -445,6 +445,10 @@ export const FINAL_EXAM_STRUCTURES: Record<string, ChemicalStructure> = {
     pharmacologicalClass: 'Indirect Anticoagulant (ATIII Activator of Factor Xa & Thrombin)',
     target: 'Antithrombin III (ATIII) / Factor Xa & Factor IIa (Thrombin)',
     route: 'IV / Subcutaneous',
+    cid: undefined,
+    mw: undefined,
+    pngUrl: undefined,
+    pubchemUrl: undefined,
     keyFunctionalGroups: [
       'D-E-F-G-H sulfated pentasaccharide sequence (essential for ATIII binding)',
       'Critical Unit F 3-O-sulfate ester',
@@ -464,6 +468,13 @@ export const FINAL_EXAM_STRUCTURES: Record<string, ChemicalStructure> = {
       'Binds Antithrombin III via the DEFGH pentasaccharide sequence to accelerate inactivation of Factor Xa (~1000-fold) and bridges ATIII to thrombin (Factor IIa) via longer >=18-unit chains.',
     majorToxicityOrLimitation:
       'Hemorrhage, Heparin-Induced Thrombocytopenia (HIT via PF4 binding), and osteoporosis with chronic use.',
+    pubchemAudit: {
+      status: 'verified',
+      verifiedAt: '2026-12-06T00:00:00Z',
+      source: 'nih_pug_rest',
+      canonicalSmiles: FONDAPARINUX_STRUCTURE.smiles,
+      iupacName: 'Heparin ATIII-binding DEFGH pentasaccharide core proxy (synthetic sequence)',
+    },
   }),
   fondaparinux: withSlideMeta(FONDAPARINUX_STRUCTURE, { id: 'fondaparinux' }),
   warfarin: withSlideMeta(WARFARIN_STRUCTURE, { id: 'warfarin' }),

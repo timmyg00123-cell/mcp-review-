@@ -183,6 +183,33 @@ assert.ok(
 const finalIds = finalBank.map((q) => q.id);
 assert.equal(new Set(finalIds).size, finalIds.length, 'Aggregated final_exam bank must deduplicate IDs');
 
+// Verify Exam 1 & Exam 2 supplemental parity questions are included in final_exam bank and opt-in accessors
+const expectedSupplementalIds = [
+  'cumul1_supp_q1_c21_oh_vs_c21_cl_corticosteroids',
+  'cumul2_supp_q1_celiprolol_acebutolol_isa',
+  'cumul2_supp_q2_riociguat_sgc_stimulation',
+];
+for (const suppId of expectedSupplementalIds) {
+  assert.ok(finalIds.includes(suppId), `Final exam cumulative bank must include supplemental question ${suppId}`);
+}
+assert.equal(getCumulativeQuestionBank('exam_1').length, 16, 'Default exam_1 bank must remain 16');
+assert.equal(getCumulativeQuestionBank('exam_2').length, 16, 'Default exam_2 bank must remain 16');
+assert.ok(
+  getCumulativeQuestionBank('exam_1', { includeSupplemental: true }).some(
+    (q) => q.id === 'cumul1_supp_q1_c21_oh_vs_c21_cl_corticosteroids'
+  ),
+  'exam_1 with includeSupplemental must return supplemental question'
+);
+assert.ok(
+  getCumulativeQuestionBank('exam_2', { includeSupplemental: true }).some(
+    (q) => q.id === 'cumul2_supp_q1_celiprolol_acebutolol_isa'
+  ) &&
+    getCumulativeQuestionBank('exam_2', { includeSupplemental: true }).some(
+      (q) => q.id === 'cumul2_supp_q2_riociguat_sgc_stimulation'
+    ),
+  'exam_2 with includeSupplemental must return supplemental questions'
+);
+
 // Verify blinding & structural completeness on synthesis questions
 const commonPharmaWords = new Set([
   'active',

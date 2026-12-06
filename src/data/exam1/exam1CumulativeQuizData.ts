@@ -647,7 +647,7 @@ export const EXAM_1_SUPPLEMENTAL_QUESTIONS: CumulativeQuestion[] = [
     type: 'comparative-sar',
     moduleIds: ['respiratory_antiinflammatories_mcp2'],
     stem:
-      'Compare the two 9alpha-fluoro, 16beta-methyl, 17alpha-propionate corticosteroid analogs below with standard inhaled glucocorticoids. Select the pair of structures that share the exact same 9alpha-fluoro-16beta-methyl-17alpha-propionate steroid core and differ solely at C21—one retaining a free 21-hydroxyl group (21-OH active 17-monoester) and the other substituting a 21-chloro atom (21-Cl) to achieve super-high topical Class I potency:',
+      'Compare the two 9alpha-fluoro, 16beta-methyl, 17alpha-monoester corticosteroid analogs below with standard inhaled glucocorticoids. Select the pair of structures that share the exact same 9alpha-fluoro-16beta-methyl-17alpha-esterified steroid core and differ solely at C21—one retaining a free 21-hydroxyl group (21-OH active 17-monoester) and the other substituting a 21-chloro atom (21-Cl) to achieve super-high topical Class I potency:',
     candidateStructures: [
       betamethasone_17_propionate,
       clobetasol_propionate,
