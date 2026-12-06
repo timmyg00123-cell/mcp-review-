@@ -21,6 +21,8 @@ export interface InteractiveRegion {
   smarts: string;
   color: string;
   hint?: string;
+  preserveSmarts?: boolean;
+  roleType?: 'PD' | 'PK' | 'PRODRUG' | 'TOXICITY' | 'CORE' | string;
 }
 
 export interface ResolvedHighlight {
@@ -29,6 +31,8 @@ export interface ResolvedHighlight {
   name?: string;
   id?: string;
   isHovered?: boolean;
+  preserveSmarts?: boolean;
+  roleType?: 'PD' | 'PK' | 'PRODRUG' | 'TOXICITY' | 'CORE' | string;
 }
 
 export interface MergeHighlightsInput {
@@ -144,10 +148,17 @@ export function resolveRenderableSmiles(smiles: string, preserveCounterion = fal
 
 const DEFAULT_HIGHLIGHT_PALETTE = ['#2563eb', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4'];
 
+function getHighlightPaintPriority(item: { isHovered?: boolean; roleType?: string }): number {
+  if (item.isHovered) return 2;
+  if (item.roleType === 'CORE') return 0;
+  return 1;
+}
+
 /**
  * Merges active pharmacophores, highlightSmarts, active interactive regions,
  * and hovered pharmacophore/region into an ordered highlight list.
- * Hovered items are always placed last (and flagged isHovered) so they render on top.
+ * Paint order is sorted so CORE regions paint first, PD/PK/PRODRUG/TOXICITY
+ * paint on top, and hovered items always paint last.
  */
 export function mergeActiveAndHoveredHighlights({
   activePharmacophoresProp,
@@ -169,6 +180,8 @@ export function mergeActiveAndHoveredHighlights({
           color: item.color || DEFAULT_HIGHLIGHT_PALETTE[idx % DEFAULT_HIGHLIGHT_PALETTE.length],
           name: item.name || item.label,
           id: item.id,
+          preserveSmarts: item.preserveSmarts,
+          roleType: item.roleType,
         });
       });
   }
@@ -194,6 +207,8 @@ export function mergeActiveAndHoveredHighlights({
           color: region.color,
           name: region.label,
           id: region.id,
+          preserveSmarts: region.preserveSmarts,
+          roleType: region.roleType,
         });
       }
     });
@@ -211,6 +226,8 @@ export function mergeActiveAndHoveredHighlights({
           name: hoveredRegion.label,
           id: hoveredRegion.id,
           isHovered: true,
+          preserveSmarts: hoveredRegion.preserveSmarts,
+          roleType: hoveredRegion.roleType,
         });
       }
     }
@@ -230,10 +247,12 @@ export function mergeActiveAndHoveredHighlights({
       name: hoveredPharmacophore.name || existing?.name,
       id: hoveredPharmacophore.id || existing?.id,
       isHovered: true,
+      preserveSmarts: existing?.preserveSmarts,
+      roleType: existing?.roleType,
     });
   }
 
-  return list;
+  return list.sort((a, b) => getHighlightPaintPriority(a) - getHighlightPaintPriority(b));
 }
 
 /**
@@ -340,6 +359,37 @@ function findSubstructMatchesForSmarts(
   }
 
   return [];
+}
+
+/**
+ * Resolves substructure matches for a moiety/pharmacophore.
+ * When preserveSmarts is true and rawFallbackSmarts is non-empty, tries rawFallbackSmarts first
+ * and falls back to correctedSmarts only if get_qmol fails or returns 0 matches.
+ */
+export function resolveSubstructMatchesForTarget(
+  rdkit: MainModule,
+  mol: Mol,
+  labelOrId: string | undefined,
+  rawSmartsInput: string | undefined,
+  preserveSmarts = false
+): Array<{ atoms?: number[]; bonds?: number[] }> {
+  const rawFallbackSmarts = (rawSmartsInput || '').trim();
+  const correctedSmarts = getCorrectedSmarts(labelOrId, rawFallbackSmarts).trim();
+
+  const primarySmarts =
+    preserveSmarts && rawFallbackSmarts
+      ? rawFallbackSmarts
+      : correctedSmarts || rawFallbackSmarts;
+  const secondarySmarts =
+    preserveSmarts && rawFallbackSmarts ? correctedSmarts : rawFallbackSmarts;
+
+  if (!primarySmarts) return [];
+
+  let matches = findSubstructMatchesForSmarts(rdkit, mol, primarySmarts);
+  if (matches.length === 0 && secondarySmarts && secondarySmarts !== primarySmarts) {
+    matches = findSubstructMatchesForSmarts(rdkit, mol, secondarySmarts);
+  }
+  return matches;
 }
 
 /**
@@ -570,16 +620,13 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
       // Composite Reducer: Iterate and merge highlights across all active groups
       activePharmacophores.forEach((pharma) => {
         if (!mol) return;
-        const rawFallbackSmarts = (pharma.smarts || '').trim();
-        const correctedSmarts = getCorrectedSmarts(pharma.name || pharma.id, rawFallbackSmarts).trim();
-        const primarySmarts = correctedSmarts || rawFallbackSmarts;
-
-        if (!primarySmarts) return;
-
-        let matches = findSubstructMatchesForSmarts(rdkit, mol, primarySmarts);
-        if (matches.length === 0 && rawFallbackSmarts && rawFallbackSmarts !== primarySmarts) {
-          matches = findSubstructMatchesForSmarts(rdkit, mol, rawFallbackSmarts);
-        }
+        const matches = resolveSubstructMatchesForTarget(
+          rdkit,
+          mol,
+          pharma.name || pharma.id,
+          pharma.smarts,
+          pharma.preserveSmarts
+        );
 
         if (matches.length > 0) {
           const rgba = hexToRgba(pharma.color || '#2563eb', pharma.isHovered ? 0.55 : 0.35);
@@ -607,17 +654,20 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
       const nextRegionMatches: Record<string, { atoms: number[]; bonds: number[] }> = {};
 
       if (interactiveRegions && interactiveRegions.length > 0) {
-        interactiveRegions.forEach((region) => {
+        const orderedRegions = [...interactiveRegions].sort(
+          (a, b) =>
+            getHighlightPaintPriority({ roleType: a.roleType }) -
+            getHighlightPaintPriority({ roleType: b.roleType })
+        );
+        orderedRegions.forEach((region) => {
           if (!mol) return;
-          const rawSmarts = (region.smarts || '').trim();
-          const correctedSmarts = getCorrectedSmarts(region.label || region.id, rawSmarts).trim();
-          const primarySmarts = correctedSmarts || rawSmarts;
-          if (!primarySmarts) return;
-
-          let matches = findSubstructMatchesForSmarts(rdkit, mol, primarySmarts);
-          if (matches.length === 0 && rawSmarts && rawSmarts !== primarySmarts) {
-            matches = findSubstructMatchesForSmarts(rdkit, mol, rawSmarts);
-          }
+          const matches = resolveSubstructMatchesForTarget(
+            rdkit,
+            mol,
+            region.label || region.id,
+            region.smarts,
+            region.preserveSmarts
+          );
 
           if (matches.length > 0) {
             const regionAtomSet = new Set<number>();

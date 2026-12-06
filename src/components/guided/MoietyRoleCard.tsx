@@ -30,6 +30,19 @@ export interface MoietyRoleCardProps {
   matchedStructure?: ChemicalStructure;
   comparisonPool?: ChemicalStructure[];
   onOpenIn3DLab?: (structure: ChemicalStructure) => void;
+  initialShowAllHighlights?: boolean;
+  initialSelectedIds?: string[];
+}
+
+export function isInteractiveMoiety(moiety: { smarts?: string; isConceptual?: boolean }): boolean {
+  return !moiety.isConceptual && Boolean(moiety.smarts && moiety.smarts.trim().length > 0);
+}
+
+export function shouldExpandMoietyDetails(opts: {
+  isSelected: boolean;
+  showAllHighlights: boolean;
+}): boolean {
+  return opts.isSelected;
 }
 
 type RoleFilter = 'All' | 'PD' | 'PK';
@@ -99,10 +112,12 @@ export const MoietyRoleCard: React.FC<MoietyRoleCardProps> = ({
   matchedStructure,
   comparisonPool = [],
   onOpenIn3DLab,
+  initialShowAllHighlights = false,
+  initialSelectedIds = [],
 }) => {
   const [roleFilter, setRoleFilter] = useState<RoleFilter>('All');
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [showAllHighlights, setShowAllHighlights] = useState<boolean>(false);
+  const [selectedIds, setSelectedIds] = useState<string[]>(initialSelectedIds);
+  const [showAllHighlights, setShowAllHighlights] = useState<boolean>(initialShowAllHighlights);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
   const [isDossierOpen, setIsDossierOpen] = useState<boolean>(false);
@@ -124,22 +139,27 @@ export const MoietyRoleCard: React.FC<MoietyRoleCardProps> = ({
 
   const interactiveRegions = useMemo<InteractiveRegion[]>(() => {
     return filteredMoieties
-      .filter((m) => Boolean(m.smarts && m.smarts.trim().length > 0))
+      .filter(isInteractiveMoiety)
       .map((m) => ({
         id: m.id,
         label: m.label,
         smarts: m.smarts!.trim(),
         color: m.colorHex,
         hint: m.summary,
+        preserveSmarts: m.preserveSmarts,
+        roleType: m.roleType,
       }));
   }, [filteredMoieties]);
 
   const activeRegionIds = useMemo<string[]>(() => {
+    const visibleInteractiveIds = filteredMoieties
+      .filter(isInteractiveMoiety)
+      .map((m) => m.id);
     if (showAllHighlights) {
-      return filteredMoieties.map((m) => m.id);
+      return visibleInteractiveIds;
     }
-    const visibleIds = new Set(filteredMoieties.map((m) => m.id));
-    return selectedIds.filter((id) => visibleIds.has(id));
+    const visibleSet = new Set(visibleInteractiveIds);
+    return selectedIds.filter((id) => visibleSet.has(id));
   }, [filteredMoieties, selectedIds, showAllHighlights]);
 
   const lightboxStructure = useMemo<ChemicalStructure>(
@@ -312,41 +332,45 @@ export const MoietyRoleCard: React.FC<MoietyRoleCardProps> = ({
 
         <div className="space-y-3 lg:col-span-6">
           {filteredMoieties.map((moiety) => {
-            const isSelected = activeRegionIds.includes(moiety.id);
-            const isHovered = hoveredId === moiety.id;
-            return (
-              <button
-                key={moiety.id}
-                type="button"
-                onClick={() => toggleMoiety(moiety.id)}
-                onMouseEnter={() => setHoveredId(moiety.id)}
-                onMouseLeave={() => setHoveredId((prev) => (prev === moiety.id ? null : prev))}
-                className={`w-full rounded-xl border p-3.5 text-left transition-all ${
-                  isSelected
-                    ? 'border-indigo-500 bg-indigo-50/50 ring-2 ring-indigo-500/20 dark:border-indigo-400 dark:bg-indigo-950/30'
-                    : isHovered
-                      ? 'border-indigo-300 bg-indigo-50/30 ring-1 ring-indigo-400/30 dark:border-indigo-500/60 dark:bg-indigo-950/20'
-                      : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-slate-700'
-                }`}
-              >
+            const interactive = isInteractiveMoiety(moiety);
+            const isSelected = interactive && selectedIds.includes(moiety.id);
+            const isHovered = interactive && hoveredId === moiety.id;
+            const isExpanded = shouldExpandMoietyDetails({ isSelected, showAllHighlights });
+
+            const cardBody = (
+              <>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span
-                      className="h-3 w-3 shrink-0 rounded-full border border-black/10"
-                      style={{ backgroundColor: moiety.colorHex }}
-                      aria-hidden="true"
-                    />
+                    {interactive && (
+                      <span
+                        className="h-3 w-3 shrink-0 rounded-full border border-black/10"
+                        style={{ backgroundColor: moiety.colorHex }}
+                        aria-hidden="true"
+                      />
+                    )}
                     <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                       {moiety.label}
                     </span>
                   </div>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold uppercase ${
-                      ROLE_BADGE_STYLES[moiety.roleType]
-                    }`}
-                  >
-                    {moiety.roleType}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {!interactive && (
+                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                        Conceptual / Domain
+                      </span>
+                    )}
+                    {moiety.vsPrototype && !isExpanded && (
+                      <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                        {`vs. ${moiety.vsPrototype.prototypeName}`}
+                      </span>
+                    )}
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[11px] font-bold uppercase ${
+                        ROLE_BADGE_STYLES[moiety.roleType]
+                      }`}
+                    >
+                      {moiety.roleType}
+                    </span>
+                  </div>
                 </div>
 
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
@@ -358,6 +382,24 @@ export const MoietyRoleCard: React.FC<MoietyRoleCardProps> = ({
                   </span>
                   {moiety.clinicalImpact}
                 </p>
+
+                {isExpanded && moiety.whyItMatters && (
+                  <div className="mt-2 rounded-lg border border-indigo-200/80 bg-indigo-50/60 p-2.5 text-xs leading-relaxed text-slate-700 dark:border-indigo-800/70 dark:bg-indigo-950/40 dark:text-slate-300">
+                    <span className="font-semibold text-indigo-900 dark:text-indigo-200">
+                      Why it matters:{' '}
+                    </span>
+                    {moiety.whyItMatters}
+                  </div>
+                )}
+
+                {isExpanded && moiety.vsPrototype && (
+                  <div className="mt-2 rounded-lg border border-sky-200/80 bg-sky-50/60 p-2.5 text-xs leading-relaxed text-slate-700 dark:border-sky-800/70 dark:bg-sky-950/40 dark:text-slate-300">
+                    <span className="font-semibold text-sky-900 dark:text-sky-200">
+                      {`vs. ${moiety.vsPrototype.prototypeName}: `}
+                    </span>
+                    {moiety.vsPrototype.difference}
+                  </div>
+                )}
 
                 {moiety.exampleDrugs && moiety.exampleDrugs.length > 0 && (
                   <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2 dark:border-slate-800/80">
@@ -374,6 +416,36 @@ export const MoietyRoleCard: React.FC<MoietyRoleCardProps> = ({
                     ))}
                   </div>
                 )}
+              </>
+            );
+
+            if (!interactive) {
+              return (
+                <div
+                  key={moiety.id}
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 text-left dark:border-slate-800 dark:bg-slate-900/50"
+                >
+                  {cardBody}
+                </div>
+              );
+            }
+
+            return (
+              <button
+                key={moiety.id}
+                type="button"
+                onClick={() => toggleMoiety(moiety.id)}
+                onMouseEnter={() => setHoveredId(moiety.id)}
+                onMouseLeave={() => setHoveredId((prev) => (prev === moiety.id ? null : prev))}
+                className={`w-full rounded-xl border p-3.5 text-left transition-all ${
+                  isSelected
+                    ? 'border-indigo-500 bg-indigo-50/50 ring-2 ring-indigo-500/20 dark:border-indigo-400 dark:bg-indigo-950/30'
+                    : isHovered
+                      ? 'border-indigo-300 bg-indigo-50/30 ring-1 ring-indigo-400/30 dark:border-indigo-500/60 dark:bg-indigo-950/20'
+                      : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-slate-700'
+                }`}
+              >
+                {cardBody}
               </button>
             );
           })}

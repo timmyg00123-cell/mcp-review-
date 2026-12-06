@@ -9,7 +9,12 @@ import type {
   RadialMapBlock,
 } from '../src/types/guidedLesson';
 import { CascadeSpineBar } from '../src/components/guided/CascadeSpineBar';
-import { MoietyRoleCard } from '../src/components/guided/MoietyRoleCard';
+import {
+  MoietyRoleCard,
+  isInteractiveMoiety,
+  shouldExpandMoietyDetails,
+} from '../src/components/guided/MoietyRoleCard';
+import { mergeActiveAndHoveredHighlights } from '../src/components/SmilesCanvas';
 import {
   PerturbationLabCard,
   buildStateComparisonTable,
@@ -138,6 +143,217 @@ assert.ok(
 assert.ok(
   moietyExamplesHtml.includes('Riociguat'),
   'MoietyRoleCard must render example drug chips when exampleDrugs are provided'
+);
+
+// 2b. MoietyRoleCard helpers: isInteractiveMoiety & shouldExpandMoietyDetails
+assert.strictEqual(
+  isInteractiveMoiety({ smarts: 'c1ccccc1' }),
+  true,
+  'Moiety with non-empty SMARTS and without isConceptual must be interactive'
+);
+assert.strictEqual(
+  isInteractiveMoiety({ smarts: undefined }),
+  false,
+  'Moiety without SMARTS must not be interactive'
+);
+assert.strictEqual(
+  isInteractiveMoiety({ smarts: '   ' }),
+  false,
+  'Moiety with whitespace-only SMARTS must not be interactive'
+);
+assert.strictEqual(
+  isInteractiveMoiety({ smarts: 'c1ccccc1', isConceptual: true }),
+  false,
+  'Moiety with isConceptual: true must not be interactive even when SMARTS is provided'
+);
+
+assert.strictEqual(
+  shouldExpandMoietyDetails({ isSelected: false, showAllHighlights: false }),
+  false,
+  'Details must stay collapsed when neither selected nor showAllHighlights'
+);
+assert.strictEqual(
+  shouldExpandMoietyDetails({ isSelected: false, showAllHighlights: true }),
+  false,
+  'Details must stay collapsed when showAllHighlights is true without selection'
+);
+assert.strictEqual(
+  shouldExpandMoietyDetails({ isSelected: true, showAllHighlights: false }),
+  true,
+  'Details must expand when isSelected is true'
+);
+assert.strictEqual(
+  shouldExpandMoietyDetails({ isSelected: true, showAllHighlights: true }),
+  true,
+  'Details must expand when isSelected is true regardless of showAllHighlights'
+);
+
+// 2c. MoietyRoleCard SSR: conceptual moiety renders as static <div> with "Conceptual / Domain", not <button>
+const conceptualBlock: MoietyRoleBlock = {
+  type: 'moiety-role',
+  id: 'moiety-conceptual-test',
+  title: 'Conceptual & Prototype Contrast Test',
+  drugName: 'Dobutamine',
+  smiles: 'CC(CCc1ccc(O)cc1)NCCc1ccc(O)c(O)c1',
+  moieties: [
+    {
+      id: 'conceptual-no-smarts',
+      label: 'Racemic Stereochemistry Balance',
+      roleType: 'PD',
+      colorHex: '#10b981',
+      smarts: undefined,
+      summary: 'Mixed (-)/(+) enantiomer activity yields net beta-1 inotropy.',
+      clinicalImpact: 'Minimal net alpha-1 vasoconstriction.',
+    },
+    {
+      id: 'conceptual-flagged',
+      label: 'Clinical Hemodynamic Profile',
+      roleType: 'PK',
+      colorHex: '#f59e0b',
+      smarts: 'c1ccccc1',
+      isConceptual: true,
+      summary: 'Short IV half-life (~2 min) permits rapid titration.',
+      clinicalImpact: 'Requires continuous infusion.',
+    },
+    {
+      id: 'interactive-prototype-contrast',
+      label: 'N-Aralkyl Bulk',
+      roleType: 'PD',
+      colorHex: '#2563eb',
+      smarts: 'NCCc1ccc(O)cc1',
+      summary: 'Bulky phenylethyl substituent biases binding toward beta-1 receptors.',
+      clinicalImpact: 'Reduces alpha-1 pressor liability compared with norepinephrine.',
+      whyItMatters: 'Beta-1 selectivity boosts contractility with less afterload increase.',
+      vsPrototype: {
+        prototypeName: 'Epinephrine',
+        difference: 'Replaces small N-methyl with bulky N-4-hydroxyphenylethyl group.',
+      },
+      preserveSmarts: true,
+    },
+  ],
+};
+
+const conceptualHtml = decodeHtml(
+  renderToStaticMarkup(React.createElement(MoietyRoleCard, { block: conceptualBlock }))
+);
+const buttonContents = [...conceptualHtml.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g)].map(
+  (m) => m[1]
+);
+assert.ok(
+  conceptualHtml.includes('Conceptual / Domain'),
+  'Conceptual moiety must render "Conceptual / Domain" badge'
+);
+assert.ok(
+  /<div[^>]*class="[^"]*rounded-xl[^"]*"[^>]*>[\s\S]*?Racemic Stereochemistry Balance[\s\S]*?Conceptual \/ Domain/.test(
+    conceptualHtml
+  ),
+  'Conceptual moiety without SMARTS must render inside a static <div>'
+);
+assert.ok(
+  buttonContents.every((c) => !c.includes('Racemic Stereochemistry Balance')),
+  'Conceptual moiety without SMARTS must not render inside a <button>'
+);
+assert.ok(
+  buttonContents.every((c) => !c.includes('Clinical Hemodynamic Profile')),
+  'Moiety with isConceptual: true must not render inside a <button>'
+);
+assert.ok(
+  buttonContents.some((c) => c.includes('N-Aralkyl Bulk')),
+  'Interactive moiety must render inside a <button>'
+);
+
+// Collapsed card (default) with vsPrototype shows compact badge and hides expanded details
+assert.ok(
+  conceptualHtml.includes('vs. Epinephrine'),
+  'Collapsed card with vsPrototype must show compact "vs. Epinephrine" badge'
+);
+assert.ok(
+  !conceptualHtml.includes('Why it matters:') &&
+    !conceptualHtml.includes(conceptualBlock.moieties[2].whyItMatters!),
+  'Collapsed card must hide full whyItMatters callout'
+);
+assert.ok(
+  !conceptualHtml.includes(conceptualBlock.moieties[2].vsPrototype!.difference),
+  'Collapsed card must hide full vsPrototype.difference callout'
+);
+
+// 2d. showAllHighlights toggled without selection still hides whyItMatters & vsPrototype.difference
+const showAllUnselectedHtml = decodeHtml(
+  renderToStaticMarkup(
+    React.createElement(MoietyRoleCard, {
+      block: conceptualBlock,
+      initialShowAllHighlights: true,
+    })
+  )
+);
+assert.ok(
+  showAllUnselectedHtml.includes('vs. Epinephrine'),
+  'When showAllHighlights is toggled without selection, compact "vs. Epinephrine" badge must remain visible'
+);
+assert.ok(
+  !showAllUnselectedHtml.includes('Why it matters:') &&
+    !showAllUnselectedHtml.includes(conceptualBlock.moieties[2].whyItMatters!) &&
+    !showAllUnselectedHtml.includes(conceptualBlock.moieties[2].vsPrototype!.difference),
+  'When showAllHighlights is toggled without selection, whyItMatters and vsPrototype.difference must stay hidden'
+);
+
+// 2e. Selected card expands whyItMatters and vsPrototype.difference
+const selectedCardHtml = decodeHtml(
+  renderToStaticMarkup(
+    React.createElement(MoietyRoleCard, {
+      block: conceptualBlock,
+      initialSelectedIds: ['interactive-prototype-contrast'],
+    })
+  )
+);
+assert.ok(
+  selectedCardHtml.includes('Why it matters:') &&
+    selectedCardHtml.includes(conceptualBlock.moieties[2].whyItMatters!),
+  'Selected card must expand "Why it matters:" callout'
+);
+assert.ok(
+  selectedCardHtml.includes('vs. Epinephrine:') &&
+    selectedCardHtml.includes(conceptualBlock.moieties[2].vsPrototype!.difference),
+  'Selected card must expand full vsPrototype difference callout'
+);
+
+// 2f. SmilesCanvas mergeActiveAndHoveredHighlights paint order: CORE first, PD/PK/PRODRUG/TOXICITY on top, hovered last
+const paintOrderHighlights = mergeActiveAndHoveredHighlights({
+  interactiveRegions: [
+    { id: 'pd-1', label: 'PD Group', smarts: 'O', color: '#10b981', roleType: 'PD', preserveSmarts: true },
+    { id: 'core-1', label: 'Core Scaffold', smarts: 'c1ccccc1', color: '#0ea5e9', roleType: 'CORE' },
+    { id: 'pk-1', label: 'PK Handle', smarts: 'N', color: '#f59e0b', roleType: 'PK' },
+  ],
+  activeRegionIds: ['pd-1', 'core-1', 'pk-1'],
+  hoveredRegionId: 'core-1',
+});
+assert.deepStrictEqual(
+  paintOrderHighlights.map((h) => h.id),
+  ['pd-1', 'pk-1', 'core-1'],
+  'Hovered region must paint last even when its roleType is CORE'
+);
+const nonHoveredPaintOrder = mergeActiveAndHoveredHighlights({
+  interactiveRegions: [
+    { id: 'pd-1', label: 'PD Group', smarts: 'O', color: '#10b981', roleType: 'PD', preserveSmarts: true },
+    { id: 'core-1', label: 'Core Scaffold', smarts: 'c1ccccc1', color: '#0ea5e9', roleType: 'CORE' },
+    { id: 'pk-1', label: 'PK Handle', smarts: 'N', color: '#f59e0b', roleType: 'PK' },
+  ],
+  activeRegionIds: ['pd-1', 'core-1', 'pk-1'],
+});
+assert.deepStrictEqual(
+  nonHoveredPaintOrder.map((h) => h.id),
+  ['core-1', 'pd-1', 'pk-1'],
+  'CORE region must paint first, followed by PD/PK regions in order'
+);
+assert.strictEqual(
+  nonHoveredPaintOrder[1].preserveSmarts,
+  true,
+  'preserveSmarts must propagate onto ResolvedHighlight'
+);
+assert.strictEqual(
+  nonHoveredPaintOrder[0].roleType,
+  'CORE',
+  'roleType must propagate onto ResolvedHighlight'
 );
 
 // 3. PerturbationLabCard

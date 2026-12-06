@@ -490,7 +490,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       purpose:
         'Substrate for mitochondrial aldehyde dehydrogenase (ALDH2); bioactivated via 3-electron reduction to 1,2-glyceryl dinitrate and nitric oxide (NO).',
       category: 'prodrug',
-      smarts: 'O[N+](=O)[O-]',
+      smarts: '[CH2]O[N+](=O)[O-]',
       region: { x: 10, y: 16, width: 28, height: 34, isRing: false, label: 'Nitrate Ester C1 (ALDH2 Nitric Oxide Donor)' },
     },
     {
@@ -499,7 +499,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       purpose:
         'Subject to nitrate tolerance; continuous exposure oxidizes ALDH2 active-site cysteines into disulfides, shutting down bioactivation.',
       category: 'prodrug',
-      smarts: 'O[N+](=O)[O-]',
+      smarts: '[CH](O[N+](=O)[O-])(C)C',
       region: { x: 38, y: 20, width: 28, height: 34, isRing: false, label: 'Nitrate Ester C2 (Secondary Bioactivation Site)' },
     },
     {
@@ -858,7 +858,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       purpose:
         'Planar bicyclic heteroaromatic core replacing fungal decalin; provides extensive hydrophobic and pi-stacking interactions.',
       category: 'binding',
-      smarts: 'c1ccc2[nH]ccc2c1',
+      smarts: 'c1ccc2c(c1)cc[nX3]2',
       region: { x: 28, y: 28, width: 40, height: 40, isRing: true, label: 'Indole Heteroaromatic Core (Pi-Stacking Anchor)' },
     },
     {
@@ -876,7 +876,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       purpose:
         'Branched lipophilic group filling a dedicated hydrophobic pocket near Val residues of the enzyme active site.',
       category: 'binding',
-      smarts: 'CC(C)n1',
+      smarts: 'CC(C)[nX3]',
       region: { x: 20, y: 12, width: 32, height: 28, isRing: false, label: 'N-Isopropyl Substituent (Valine Pocket Filler)' },
     },
   ],
@@ -925,7 +925,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       purpose:
         'Lipophilic branched alkyl group filling a dedicated hydrophobic subpocket at the pyrrole C5 position.',
       category: 'binding',
-      smarts: 'CC(C)c1',
+      smarts: 'CC(C)c',
       region: { x: 10, y: 16, width: 32, height: 30, isRing: false, label: 'Isopropyl Substituent (Hydrophobic Anchor)' },
     },
   ],
@@ -1071,14 +1071,2895 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       region: { x: 25, y: 70, width: 35, height: 25, isRing: false, label: '3,5-Diamino Groups' },
     },
   ],
+
+  // =========================================================================
+  // RESPIRATORY & AUTONOMIC AGENTS (Beta-Agonists, Anticholinergics, Corticosteroids, PDE/LT/Chromones)
+  // =========================================================================
+
+  // Epinephrine (CID 5816)
+  epinephrine: [
+    {
+      id: 'epi_catechol',
+      name: '3,4-Dihydroxybenzene (Catechol Ring)',
+      purpose:
+        'Essential hydrogen-bonding donor/acceptor pair engaging Ser204/Ser207 on TM5 of alpha and beta adrenoceptors; rapid substrate for COMT 3-O-methylation.',
+      category: 'binding',
+      smarts: 'c1ccc(O)c(O)c1',
+      region: { x: 10, y: 24, width: 36, height: 50, isRing: true, label: '3,4-Dihydroxybenzene (Catechol Ring)' },
+    },
+    {
+      id: 'epi_beta_oh',
+      name: '(R)-beta-Hydroxyl (3-Point Binding Anchor)',
+      purpose:
+        'Chiral secondary alcohol required by the Easson-Stedman 3-point attachment hypothesis for high-affinity adrenoceptor activation.',
+      category: 'binding',
+      smarts: '[OX2H][CH]([CH2][NH])c',
+      region: { x: 44, y: 18, width: 26, height: 32, isRing: false, label: '(R)-beta-Hydroxyl (3-Point Binding Anchor)' },
+    },
+    {
+      id: 'epi_n_methyl',
+      name: 'Secondary Methylamino Group (Nonselective Amine)',
+      purpose:
+        'Small N-methyl cationic anchor forming an ionic salt bridge with Asp113; permits binding to alpha-1, alpha-2, beta-1, and beta-2 receptors.',
+      category: 'binding',
+      smarts: '[CH3][NH][CH2]',
+      region: { x: 66, y: 34, width: 28, height: 32, isRing: false, label: 'Secondary Methylamino Group (Nonselective Amine)' },
+    },
+    {
+      id: 'epi_linker',
+      name: '2-Carbon Ethanolamine Linker (Receptor Ruler)',
+      purpose:
+        'Optimal two-carbon ethyl spacing between the aromatic catechol and basic nitrogen required for sympathomimetic agonist geometry.',
+      category: 'stability',
+      smarts: '[NH][CH2][CH]c',
+      region: { x: 44, y: 48, width: 28, height: 28, isRing: false, label: '2-Carbon Ethanolamine Linker (Receptor Ruler)' },
+    },
+  ],
+
+  // Norepinephrine (CID 439260)
+  norepinephrine: [
+    {
+      id: 'norepi_catechol',
+      name: '3,4-Dihydroxybenzene (Catechol Ring)',
+      purpose:
+        'Hydrogen-bonding catechol nucleus mediating adrenoceptor affinity; rapidly inactivated by hepatic/synaptic COMT.',
+      category: 'binding',
+      smarts: 'c1ccc(O)c(O)c1',
+      region: { x: 10, y: 24, width: 36, height: 50, isRing: true, label: '3,4-Dihydroxybenzene (Catechol Ring)' },
+    },
+    {
+      id: 'norepi_beta_oh',
+      name: '(R)-beta-Hydroxyl (3-Point Binding Anchor)',
+      purpose:
+        'Chiral beta-hydroxyl forming a key stereospecific hydrogen bond on TM6/TM7 (Easson-Stedman hypothesis).',
+      category: 'binding',
+      smarts: '[OX2H][CH]([CH2][NH2])c',
+      region: { x: 44, y: 18, width: 26, height: 32, isRing: false, label: '(R)-beta-Hydroxyl (3-Point Binding Anchor)' },
+    },
+    {
+      id: 'norepi_primary_amine',
+      name: 'Primary Amine (-NH2, Alpha/Beta-1 Selective)',
+      purpose:
+        'Unsubstituted primary amine fits the compact alpha and myocardial beta-1 pockets with negligible beta-2 bronchodilator activity; rapid MAO substrate.',
+      category: 'binding',
+      smarts: '[NH2][CH2]',
+      region: { x: 68, y: 34, width: 26, height: 30, isRing: false, label: 'Primary Amine (-NH2, Alpha/Beta-1 Selective)' },
+    },
+    {
+      id: 'norepi_linker',
+      name: '2-Carbon Ethanolamine Linker (Receptor Ruler)',
+      purpose:
+        'Two-carbon phenethylamine spacer maintaining the precise distance between the catechol ring and protonated amine.',
+      category: 'stability',
+      smarts: '[NH2][CH2][CH]c',
+      region: { x: 44, y: 48, width: 28, height: 28, isRing: false, label: '2-Carbon Ethanolamine Linker (Receptor Ruler)' },
+    },
+  ],
+
+  // Isoproterenol (CID 3779)
+  isoproterenol: [
+    {
+      id: 'iso_catechol',
+      name: '3,4-Dihydroxybenzene (Catechol Ring)',
+      purpose:
+        'Endogenous-like catechol moiety providing potent beta-1/beta-2 stimulation while remaining vulnerable to COMT methylation.',
+      category: 'binding',
+      smarts: 'c1ccc(O)c(O)c1',
+      region: { x: 10, y: 24, width: 34, height: 50, isRing: true, label: '3,4-Dihydroxybenzene (Catechol Ring)' },
+    },
+    {
+      id: 'iso_beta_oh',
+      name: '(R)-beta-Hydroxyl (Easson-Stedman Anchor)',
+      purpose:
+        'Chiral benzylic alcohol essential for high-affinity beta-adrenoceptor agonism.',
+      category: 'binding',
+      smarts: '[OX2H][CH]([CH2][NH])c',
+      region: { x: 42, y: 18, width: 24, height: 32, isRing: false, label: '(R)-beta-Hydroxyl (Easson-Stedman Anchor)' },
+    },
+    {
+      id: 'iso_isopropyl',
+      name: 'N-Isopropyl Substituent (Beta-Receptor Selectivity)',
+      purpose:
+        'Branched N-isopropyl group sterically precludes alpha-receptor binding, yielding nonselective beta-1/beta-2 agonism and hindering MAO deamination.',
+      category: 'binding',
+      smarts: '[NH][CH]([CH3])[CH3]',
+      region: { x: 66, y: 26, width: 28, height: 44, isRing: false, label: 'N-Isopropyl Substituent (Beta-Receptor Selectivity)' },
+    },
+    {
+      id: 'iso_amine',
+      name: 'Secondary Amine (Cationic Salt Bridge)',
+      purpose:
+        'Protonated secondary amine forming the mandatory electrostatic salt bridge with conserved Asp113.',
+      category: 'binding',
+      smarts: '[CH][NH][CH2]',
+      region: { x: 52, y: 46, width: 22, height: 26, isRing: false, label: 'Secondary Amine (Cationic Salt Bridge)' },
+    },
+  ],
+
+  // Dobutamine (CID 36811)
+  dobutamine: [
+    {
+      id: 'dobu_catechol',
+      name: '3,4-Dihydroxybenzene (Catechol Ring)',
+      purpose:
+        'Catechol moiety anchoring myocardial beta-1 receptor binding; rapidly cleared by hepatic COMT.',
+      category: 'binding',
+      smarts: 'c1ccc(O)c(O)c1',
+      region: { x: 8, y: 24, width: 30, height: 46, isRing: true, label: '3,4-Dihydroxybenzene (Catechol Ring)' },
+    },
+    {
+      id: 'dobu_aralkyl_tail',
+      name: '4-(4-Hydroxyphenyl)butan-2-yl Tail (Beta-1 Selectivity)',
+      purpose:
+        'Bulky aralkyl N-substituent conferring selective myocardial beta-1 inotropic activity without bronchodilator utility.',
+      category: 'binding',
+      smarts: '[CH3][CH]([CH2][CH2]c1ccc(O)cc1)[NH]',
+      region: { x: 54, y: 20, width: 40, height: 52, isRing: true, label: '4-(4-Hydroxyphenyl)butan-2-yl Tail (Beta-1 Selectivity)' },
+    },
+    {
+      id: 'dobu_amine',
+      name: 'Secondary Amine (Cationic Anchor)',
+      purpose:
+        'Protonated secondary amine establishing the electrostatic interaction with beta-1 Asp113.',
+      category: 'binding',
+      smarts: '[CH2][NH][CH]',
+      region: { x: 40, y: 36, width: 18, height: 24, isRing: false, label: 'Secondary Amine (Cationic Anchor)' },
+    },
+    {
+      id: 'dobu_linker',
+      name: '2-Arylethylamine Linker (COMT-Susceptible Scaffold)',
+      purpose:
+        'Phenethylamine bridge lacking the aliphatic beta-hydroxyl of classical catecholamines, relying on the aralkyl phenol for compensatory binding.',
+      category: 'stability',
+      smarts: '[NH][CH2][CH2]c1ccc(O)c(O)c1',
+      region: { x: 26, y: 42, width: 28, height: 28, isRing: false, label: '2-Arylethylamine Linker (COMT-Susceptible Scaffold)' },
+    },
+  ],
+
+  // Albuterol / Salbutamol (CID 2083)
+  albuterol: [
+    {
+      id: 'alb_saligenin',
+      name: 'Saligenin Nucleus (COMT-Resistant Catechol Mimic)',
+      purpose:
+        'Replaces the catechol 3-OH with a 3-hydroxymethyl group, preserving Ser204/Ser207 hydrogen bonding while completely preventing COMT methylation (oral & 4-6 h duration).',
+      category: 'pk',
+      smarts: 'c1ccc(O)c(CO)c1',
+      region: { x: 8, y: 20, width: 38, height: 54, isRing: true, label: 'Saligenin Nucleus (COMT-Resistant Catechol Mimic)' },
+    },
+    {
+      id: 'alb_tert_butyl',
+      name: 'N-tert-Butyl Group (Beta-2 Selectivity Shield)',
+      purpose:
+        'Sterically bulky tert-butyl substituent fits the wider beta-2 hydrophobic pocket while clashing with beta-1 (~29x beta-2 selectivity) and blocking MAO deamination.',
+      category: 'binding',
+      smarts: '[NH][C]([CH3])([CH3])[CH3]',
+      region: { x: 64, y: 22, width: 30, height: 48, isRing: false, label: 'N-tert-Butyl Group (Beta-2 Selectivity Shield)' },
+    },
+    {
+      id: 'alb_beta_oh',
+      name: '(R)-beta-Hydroxyl (3-Point H-Bond Anchor)',
+      purpose:
+        'Stereospecific beta-alcohol required for high-affinity beta-2 agonism under the Easson-Stedman hypothesis.',
+      category: 'binding',
+      smarts: '[OX2H][CH]([CH2][NH])c',
+      region: { x: 42, y: 18, width: 22, height: 32, isRing: false, label: '(R)-beta-Hydroxyl (3-Point H-Bond Anchor)' },
+    },
+    {
+      id: 'alb_amine',
+      name: 'Secondary Amine (Ionic Asp113 Anchor)',
+      purpose:
+        'Cationic amine forming a high-affinity salt bridge with conserved Asp113 in TM3 of the beta-2 adrenoceptor.',
+      category: 'binding',
+      smarts: '[C][NH][CH2]',
+      region: { x: 52, y: 46, width: 20, height: 26, isRing: false, label: 'Secondary Amine (Ionic Asp113 Anchor)' },
+    },
+  ],
+
+  // Levalbuterol / R-Albuterol (CID 123600)
+  levalbuterol: [
+    {
+      id: 'lev_saligenin',
+      name: 'Saligenin Nucleus (COMT-Resistant Catechol Mimic)',
+      purpose:
+        '3-Hydroxymethyl-4-hydroxyphenyl scaffold impervious to COMT inactivation while sustaining beta-2 receptor hydrogen bonding.',
+      category: 'pk',
+      smarts: 'c1ccc(O)c(CO)c1',
+      region: { x: 8, y: 20, width: 38, height: 54, isRing: true, label: 'Saligenin Nucleus (COMT-Resistant Catechol Mimic)' },
+    },
+    {
+      id: 'lev_tert_butyl',
+      name: 'N-tert-Butyl Group (Beta-2 Selectivity Shield)',
+      purpose:
+        'Bulky N-tert-butyl substituent conferring beta-2 subtype selectivity and complete resistance to MAO oxidative deamination.',
+      category: 'binding',
+      smarts: '[NH][C]([CH3])([CH3])[CH3]',
+      region: { x: 64, y: 22, width: 30, height: 48, isRing: false, label: 'N-tert-Butyl Group (Beta-2 Selectivity Shield)' },
+    },
+    {
+      id: 'lev_eutomer_oh',
+      name: '(R)-beta-Hydroxyl Stereocenter (Pure Eutomer Anchor)',
+      purpose:
+        'Optically pure (R)-eutomer center conferring ~100-fold higher beta-2 affinity than the (S)-distomer and eliminating (S)-associated airway hyperreactivity.',
+      category: 'binding',
+      smarts: '[OX2H][CH]([CH2][NH])c',
+      region: { x: 42, y: 18, width: 22, height: 32, isRing: false, label: '(R)-beta-Hydroxyl Stereocenter (Pure Eutomer Anchor)' },
+    },
+    {
+      id: 'lev_amine',
+      name: 'Secondary Amine (Ionic Asp113 Anchor)',
+      purpose:
+        'Protonated secondary amine anchoring the ligand to Asp113 inside the beta-2 TM3 pocket.',
+      category: 'binding',
+      smarts: '[C][NH][CH2]',
+      region: { x: 52, y: 46, width: 20, height: 26, isRing: false, label: 'Secondary Amine (Ionic Asp113 Anchor)' },
+    },
+  ],
+
+  // Pirbuterol (CID 4845)
+  pirbuterol: [
+    {
+      id: 'pirb_pyridine',
+      name: 'Pyridine Bioisosteric Ring (sp2 Nitrogen)',
+      purpose:
+        'Endocyclic sp2 pyridine nitrogen replaces one benzene CH of albuterol, maintaining beta-2 potency and polarity while resisting COMT.',
+      category: 'stability',
+      smarts: 'c1ccncc1',
+      region: { x: 10, y: 24, width: 30, height: 44, isRing: true, label: 'Pyridine Bioisosteric Ring (sp2 Nitrogen)' },
+    },
+    {
+      id: 'pirb_3_ch2oh',
+      name: '3-Hydroxymethyl Group (COMT-Resistant Mimic)',
+      purpose:
+        'Ortho-hydroxymethyl substituent on the pyridine ring mimicking the saligenin 3-CH2OH to evade COMT 3-O-methylation.',
+      category: 'pk',
+      smarts: '[OX2H][CH2]c1ncccc1',
+      region: { x: 8, y: 10, width: 32, height: 32, isRing: false, label: '3-Hydroxymethyl Group (COMT-Resistant Mimic)' },
+    },
+    {
+      id: 'pirb_4_oh',
+      name: '4-Pyridinol Hydroxyl (Ser204 H-Bond Donor)',
+      purpose:
+        'Phenolic-like pyridinol OH forming an indispensable hydrogen bond with Ser204/Ser207 on TM5 of the beta-2 receptor.',
+      category: 'binding',
+      smarts: '[OX2H]c1cccnc1',
+      region: { x: 8, y: 58, width: 30, height: 28, isRing: false, label: '4-Pyridinol Hydroxyl (Ser204 H-Bond Donor)' },
+    },
+    {
+      id: 'pirb_tert_butyl',
+      name: 'N-tert-Butyl Group (Beta-2 Selectivity Shield)',
+      purpose:
+        'Sterically demanding N-tert-butyl substituent conferring high beta-2 selectivity and resistance to MAO.',
+      category: 'binding',
+      smarts: '[NH][C]([CH3])([CH3])[CH3]',
+      region: { x: 64, y: 24, width: 30, height: 46, isRing: false, label: 'N-tert-Butyl Group (Beta-2 Selectivity Shield)' },
+    },
+    {
+      id: 'pirb_beta_oh',
+      name: 'beta-Hydroxyl (Ethanolamine H-Bond Anchor)',
+      purpose:
+        'Aliphatic beta-hydroxyl forming the third point of receptor attachment in the ethanolamine pharmacophore.',
+      category: 'binding',
+      smarts: '[OX2H][CH]([CH2][NH])c',
+      region: { x: 42, y: 20, width: 22, height: 32, isRing: false, label: 'beta-Hydroxyl (Ethanolamine H-Bond Anchor)' },
+    },
+  ],
+
+  // Salmeterol (CID 5152)
+  salmeterol: [
+    {
+      id: 'salm_saligenin',
+      name: 'Saligenin Head Group (COMT-Resistant Warhead)',
+      purpose:
+        'Active beta-2 agonist pharmacophore head that repeatedly stimulates the orthosteric site while anchored by the lipophilic tail.',
+      category: 'binding',
+      smarts: 'c1ccc(O)c(CO)c1',
+      region: { x: 6, y: 24, width: 26, height: 48, isRing: true, label: 'Saligenin Head Group (COMT-Resistant Warhead)' },
+    },
+    {
+      id: 'salm_tail',
+      name: '11-Atom Lipophilic Phenylalkoxyalkyl Tail (Exosite Anchor)',
+      purpose:
+        'Extended lipophilic aryloxyalkyl chain that anchors irreversibly into a hydrophobic exosite adjacent to the beta-2 receptor, yielding 12-hour LABA duration.',
+      category: 'pk',
+      smarts: 'CCCCCOCCCCc1ccccc1',
+      region: { x: 52, y: 20, width: 44, height: 52, isRing: true, label: '11-Atom Lipophilic Phenylalkoxyalkyl Tail (Exosite Anchor)' },
+    },
+    {
+      id: 'salm_beta_oh',
+      name: '(R)-beta-Hydroxyl (3-Point H-Bond Anchor)',
+      purpose:
+        'Chiral beta-hydroxyl mediating stereoselective TM6/TM7 interaction.',
+      category: 'binding',
+      smarts: '[OX2H][CH]([CH2][NH])c',
+      region: { x: 30, y: 18, width: 18, height: 28, isRing: false, label: '(R)-beta-Hydroxyl (3-Point H-Bond Anchor)' },
+    },
+    {
+      id: 'salm_amine',
+      name: 'Secondary Amine (Ionic Asp113 Anchor)',
+      purpose:
+        'Cationic secondary amine forming an ionic salt bridge with Asp113.',
+      category: 'binding',
+      smarts: '[CH2][NH][CH2]',
+      region: { x: 36, y: 48, width: 16, height: 24, isRing: false, label: 'Secondary Amine (Ionic Asp113 Anchor)' },
+    },
+  ],
+
+  // Formoterol (CID 3410)
+  formoterol: [
+    {
+      id: 'form_formamido',
+      name: '3-Formamido Group (COMT-Resistant Formanilide)',
+      purpose:
+        'Replaces the catechol 3-OH with -NH-CHO, preserving H-bond donor capacity while completely preventing COMT methylation.',
+      category: 'pk',
+      smarts: '[OX1]=[CH][NH]c1ccccc1',
+      region: { x: 8, y: 14, width: 32, height: 34, isRing: false, label: '3-Formamido Group (COMT-Resistant Formanilide)' },
+    },
+    {
+      id: 'form_phenol',
+      name: '4-Phenolic Hydroxyl (Ser204 H-Bond Donor)',
+      purpose:
+        'Essential phenolic OH donating a hydrogen bond to Ser204 in the beta-2 TM5 binding pocket.',
+      category: 'binding',
+      smarts: '[OX2H]c1ccc([CH])cc1',
+      region: { x: 8, y: 50, width: 30, height: 34, isRing: false, label: '4-Phenolic Hydroxyl (Ser204 H-Bond Donor)' },
+    },
+    {
+      id: 'form_aralkyl',
+      name: 'N-(4-Methoxyphenyl)isopropyl Tail (Membrane Microdepot)',
+      purpose:
+        'Moderately lipophilic aralkyl tail partitions into the plasmalemma lipid bilayer, enabling rapid 1-3 min onset plus 12-hour sustained bronchodilation.',
+      category: 'pk',
+      smarts: 'COc1ccc(CC(C)[NH])cc1',
+      region: { x: 56, y: 20, width: 38, height: 52, isRing: true, label: 'N-(4-Methoxyphenyl)isopropyl Tail (Membrane Microdepot)' },
+    },
+    {
+      id: 'form_beta_oh',
+      name: 'beta-Hydroxyl (Ethanolamine H-Bond Anchor)',
+      purpose:
+        'Aliphatic beta-hydroxyl engaging the stereospecific adrenoceptor H-bond network.',
+      category: 'binding',
+      smarts: '[OX2H][CH]([CH2][NH])c',
+      region: { x: 38, y: 24, width: 18, height: 30, isRing: false, label: 'beta-Hydroxyl (Ethanolamine H-Bond Anchor)' },
+    },
+  ],
+
+  // Indacaterol (CID 6918554)
+  indacaterol: [
+    {
+      id: 'inda_carbostyril',
+      name: '8-Hydroxyquinolin-2(1H)-one Core (Carbostyril Catechol Mimic)',
+      purpose:
+        'Bicyclic 8-hydroxycarbostyril ring mimics the catechol hydrogen-bonding network with high intrinsic efficacy while completely resisting COMT.',
+      category: 'binding',
+      smarts: 'O=c1ccc2cccc(O)c2[nH]1',
+      region: { x: 6, y: 20, width: 34, height: 54, isRing: true, label: '8-Hydroxyquinolin-2(1H)-one Core (Carbostyril Catechol Mimic)' },
+    },
+    {
+      id: 'inda_diethylindan',
+      name: '5,6-Diethylindan-2-yl Tail (Lipid Raft Ultra-LABA Anchor)',
+      purpose:
+        'Rigid, highly lipophilic bicyclic indane tail partitions deeply into membrane lipid rafts, creating a 24-hour once-daily microdepot with 5-min onset.',
+      category: 'pk',
+      smarts: 'CCc1cc2CC([NH])Cc2cc1CC',
+      region: { x: 58, y: 20, width: 36, height: 54, isRing: true, label: '5,6-Diethylindan-2-yl Tail (Lipid Raft Ultra-LABA Anchor)' },
+    },
+    {
+      id: 'inda_beta_oh',
+      name: '(R)-beta-Hydroxyl (Easson-Stedman Anchor)',
+      purpose:
+        'Chiral beta-hydroxyl forming the stereoselective H-bond anchor distinct from the carbostyril 8-OH.',
+      category: 'binding',
+      smarts: '[OX2H][CH]([CH2][NH])c',
+      region: { x: 38, y: 18, width: 20, height: 30, isRing: false, label: '(R)-beta-Hydroxyl (Easson-Stedman Anchor)' },
+    },
+    {
+      id: 'inda_amine',
+      name: 'Secondary Amine (Ionic Asp113 Anchor)',
+      purpose:
+        'Protonated secondary amine establishing the electrostatic bond with TM3 Asp113.',
+      category: 'binding',
+      smarts: '[CH][NH][CH2]',
+      region: { x: 46, y: 46, width: 16, height: 26, isRing: false, label: 'Secondary Amine (Ionic Asp113 Anchor)' },
+    },
+  ],
+
+  // Olodaterol (CID 11504295)
+  olodaterol: [
+    {
+      id: 'olo_benzoxazinone',
+      name: '6-Hydroxy-2H-1,4-benzoxazin-3(4H)-one Core (COMT-Resistant)',
+      purpose:
+        'Rigid bicyclic benzoxazinone catechol isostere forming optimal TM5 H-bonds with complete resistance to COMT methylation.',
+      category: 'binding',
+      smarts: 'O=C1COc2c(N1)cc(O)cc2',
+      region: { x: 6, y: 20, width: 34, height: 54, isRing: true, label: '6-Hydroxy-2H-1,4-benzoxazin-3(4H)-one Core (COMT-Resistant)' },
+    },
+    {
+      id: 'olo_tail',
+      name: '4-Methoxyphenyl-gem-dimethyl Tail (MAO-Shielded Depot)',
+      purpose:
+        'gem-Dimethyl branched lipophilic aralkyl tail shields the amine from MAO cleavage and sustains 24-hour once-daily beta-2 agonism.',
+      category: 'pk',
+      smarts: 'COc1ccc(CC(C)(C)[NH])cc1',
+      region: { x: 56, y: 20, width: 38, height: 52, isRing: true, label: '4-Methoxyphenyl-gem-dimethyl Tail (MAO-Shielded Depot)' },
+    },
+    {
+      id: 'olo_beta_oh',
+      name: '(R)-beta-Hydroxyl (3-Point Receptor Anchor)',
+      purpose:
+        'Stereospecific beta-hydroxyl required for high-affinity beta-2 agonism.',
+      category: 'binding',
+      smarts: '[OX2H][CH]([CH2][NH])c',
+      region: { x: 38, y: 18, width: 20, height: 30, isRing: false, label: '(R)-beta-Hydroxyl (3-Point Receptor Anchor)' },
+    },
+    {
+      id: 'olo_amine',
+      name: 'Secondary Amine (Ionic Salt Bridge)',
+      purpose:
+        'Cationic amine forming an ionic interaction with Asp113 of the beta-2 receptor.',
+      category: 'binding',
+      smarts: '[C][NH][CH2]',
+      region: { x: 46, y: 46, width: 16, height: 26, isRing: false, label: 'Secondary Amine (Ionic Salt Bridge)' },
+    },
+  ],
+
+  // Vilanterol (CID 10184665)
+  vilanterol: [
+    {
+      id: 'vila_saligenin',
+      name: 'Saligenin Head Group (COMT-Resistant Warhead)',
+      purpose:
+        'Albuterol-like saligenin core mediating selective beta-2 activation without COMT vulnerability.',
+      category: 'binding',
+      smarts: 'c1ccc(O)c(CO)c1',
+      region: { x: 6, y: 24, width: 26, height: 48, isRing: true, label: 'Saligenin Head Group (COMT-Resistant Warhead)' },
+    },
+    {
+      id: 'vila_dichlorobenzyl',
+      name: '2,6-Dichlorobenzyl Ether Terminal Ring (Exosite Anchor)',
+      purpose:
+        'Lipophilic dihaloaromatic cap engaging the beta-2 hydrophobic exosite for 24-hour ultra-LABA retention.',
+      category: 'binding',
+      smarts: 'Clc1cccc(Cl)c1CO',
+      region: { x: 68, y: 20, width: 28, height: 52, isRing: true, label: '2,6-Dichlorobenzyl Ether Terminal Ring (Exosite Anchor)' },
+    },
+    {
+      id: 'vila_linker',
+      name: 'Polyether-Alkyl Linker (CYP3A4 Soft-Drug Cleavage Site)',
+      purpose:
+        'Extended 2-ethoxyethyl-hexyloxy chain providing ideal exosite spacing while allowing rapid CYP3A4 O-dealkylation of swallowed drug (<1% oral F).',
+      category: 'pk',
+      smarts: 'COCCOCCCCCC[NH]',
+      region: { x: 34, y: 36, width: 34, height: 30, isRing: false, label: 'Polyether-Alkyl Linker (CYP3A4 Soft-Drug Cleavage Site)' },
+    },
+    {
+      id: 'vila_beta_oh',
+      name: '(R)-beta-Hydroxyl (Easson-Stedman Anchor)',
+      purpose:
+        'Stereospecific beta-alcohol forming a key H-bond inside the orthosteric pocket.',
+      category: 'binding',
+      smarts: '[OX2H][CH]([CH2][NH])c',
+      region: { x: 26, y: 18, width: 16, height: 28, isRing: false, label: '(R)-beta-Hydroxyl (Easson-Stedman Anchor)' },
+    },
+  ],
+
+  // Ipratropium bromide (CID 25897919)
+  ipratropium: [
+    {
+      id: 'ipra_tropane',
+      name: 'Quaternary Ammonium Tropane Core (Permanent Cation)',
+      purpose:
+        'Permanent pH-independent +1 charge prevents oral absorption (<2%) and BBB penetration, restricting anticholinergic action to the airways.',
+      category: 'pk',
+      smarts: '[N+1]1[CH]2CC[CH]1C[CH]C2',
+      region: { x: 10, y: 22, width: 34, height: 52, isRing: true, label: 'Quaternary Ammonium Tropane Core (Permanent Cation)' },
+    },
+    {
+      id: 'ipra_isopropyl',
+      name: 'N-Isopropyl Substituent (Quaternizing Group)',
+      purpose:
+        'N-isopropyl quaternization of atropine yields a non-selective M1/M2/M3 SAMA with rapid 15-min onset and 4-6 h duration.',
+      category: 'binding',
+      smarts: '[N+1][CH]([CH3])[CH3]',
+      region: { x: 8, y: 10, width: 26, height: 28, isRing: false, label: 'N-Isopropyl Substituent (Quaternizing Group)' },
+    },
+    {
+      id: 'ipra_tropic_ester',
+      name: 'Tropic Acid Ester Linkage (M3 Binding & Hydrolysis Site)',
+      purpose:
+        'Aromatic ester mimicking acetylcholine dipole spacing for muscarinic blockade; hydrolyzed by tissue/plasma esterases.',
+      category: 'binding',
+      smarts: 'OC(=O)[CH]([CH2][OH])c1ccccc1',
+      region: { x: 46, y: 24, width: 46, height: 52, isRing: true, label: 'Tropic Acid Ester Linkage (M3 Binding & Hydrolysis Site)' },
+    },
+    {
+      id: 'ipra_hydroxymethyl',
+      name: 'Hydroxymethyl Group (H-Bond Donor)',
+      purpose:
+        'Primary alcohol on the tropate alpha-carbon contributing an extra hydrogen bond inside the muscarinic binding pocket.',
+      category: 'binding',
+      smarts: '[OX2H][CH2][CH]C(=O)',
+      region: { x: 54, y: 12, width: 26, height: 26, isRing: false, label: 'Hydroxymethyl Group (H-Bond Donor)' },
+    },
+  ],
+
+  // Tiotropium bromide (CID 5487427)
+  tiotropium: [
+    {
+      id: 'tio_scopine',
+      name: 'Quaternary N,N-Dimethylscopine Core (Permanent Cation)',
+      purpose:
+        'Permanently charged bicyclic scopine head blocks BBB penetration and systemic absorption while anchoring to Asp147 of M3.',
+      category: 'pk',
+      smarts: 'C[N+]1(C)[CH;R][CH2;R][CH;R][CH2;R][CH;R]1',
+      region: { x: 8, y: 20, width: 36, height: 54, isRing: true, label: 'Quaternary N,N-Dimethylscopine Core (Permanent Cation)' },
+    },
+    {
+      id: 'tio_epoxide',
+      name: 'Scopine Epoxide Bridge (Rigidified Ring)',
+      purpose:
+        'Conformationally locks the bicyclic tropane cage and provides polar H-bond acceptor character distinguishing scopine from atropine.',
+      category: 'stability',
+      smarts: '[C;R]1[O;R][C;R]1',
+      region: { x: 12, y: 58, width: 22, height: 24, isRing: true, label: 'Scopine Epoxide Bridge (Rigidified Ring)' },
+    },
+    {
+      id: 'tio_dithienyl',
+      name: 'Di-(2-thienyl)glycolate Ester (M3 Kinetic Selectivity)',
+      purpose:
+        'Bulky lipophilic bis-thiophene rings lodge tightly in the M3 hydrophobic cleft, producing kinetic selectivity (M3 t1/2 ~35 h vs M2 ~3.6 h).',
+      category: 'binding',
+      smarts: 'OC(=O)C(O)(c1cccs1)c2cccs2',
+      region: { x: 46, y: 20, width: 48, height: 56, isRing: true, label: 'Di-(2-thienyl)glycolate Ester (M3 Kinetic Selectivity)' },
+    },
+    {
+      id: 'tio_alpha_oh',
+      name: 'alpha-Hydroxyl Group (M3 Hydrogen-Bond Donor)',
+      purpose:
+        'Tertiary glycolate OH forms a critical hydrogen bond with Asn507 in the M3 binding pocket, slowing receptor off-rate.',
+      category: 'binding',
+      smarts: '[OX2H][CX4](C(=O)O)(c)c',
+      region: { x: 48, y: 12, width: 24, height: 26, isRing: false, label: 'alpha-Hydroxyl Group (M3 Hydrogen-Bond Donor)' },
+    },
+  ],
+
+  // Aclidinium bromide (CID 11434515)
+  aclidinium: [
+    {
+      id: 'acli_quinuclidine',
+      name: 'Quinuclidine Quaternary Nitrogen (Permanent Cation)',
+      purpose:
+        'Symmetrical bicyclic quaternary ammonium cation anchoring the M3 receptor Asp147 salt bridge while preventing CNS entry.',
+      category: 'binding',
+      smarts: '[N+1]12CCC(CC1)CC2',
+      region: { x: 26, y: 24, width: 28, height: 48, isRing: true, label: 'Quinuclidine Quaternary Nitrogen (Permanent Cation)' },
+    },
+    {
+      id: 'acli_dithienyl',
+      name: 'Dithienyl Glycolate Ester (Soft-Drug Hydrolysis Site)',
+      purpose:
+        'Potent M3 antagonist ester designed for ultra-rapid plasma butyrylcholinesterase cleavage (t1/2 ~2.4 min), minimizing systemic dry mouth.',
+      category: 'pk',
+      smarts: 'OC(=O)C(O)(c1cccs1)c2cccs2',
+      region: { x: 54, y: 20, width: 42, height: 54, isRing: true, label: 'Dithienyl Glycolate Ester (Soft-Drug Hydrolysis Site)' },
+    },
+    {
+      id: 'acli_phenoxypropyl',
+      name: 'Phenoxypropyl Substituent (Lipophilic Tail)',
+      purpose:
+        'N-Phenoxypropyl quaternizing tail enhances M3 receptor occupancy and pulmonary tissue retention.',
+      category: 'binding',
+      smarts: '[N+1]CCCOc1ccccc1',
+      region: { x: 4, y: 24, width: 26, height: 48, isRing: true, label: 'Phenoxypropyl Substituent (Lipophilic Tail)' },
+    },
+    {
+      id: 'acli_alpha_oh',
+      name: 'alpha-Hydroxyl Group (M3 Hydrogen-Bond Donor)',
+      purpose:
+        'Glycolate tertiary hydroxyl anchoring M3 Asn507 for high-affinity muscarinic blockade.',
+      category: 'binding',
+      smarts: '[OX2H][CX4](C(=O)O)(c)c',
+      region: { x: 56, y: 12, width: 22, height: 24, isRing: false, label: 'alpha-Hydroxyl Group (M3 Hydrogen-Bond Donor)' },
+    },
+  ],
+
+  // Umeclidinium bromide (CID 11519070)
+  umeclidinium: [
+    {
+      id: 'ume_quinuclidine',
+      name: 'Quaternary Quinuclidine Nitrogen (Permanent Cation)',
+      purpose:
+        'Permanent cationic bicyclic head restricts distribution to the lung and engages M3 Asp147.',
+      category: 'pk',
+      smarts: '[N+1]12CCC(CC1)CC2',
+      region: { x: 26, y: 24, width: 28, height: 48, isRing: true, label: 'Quaternary Quinuclidine Nitrogen (Permanent Cation)' },
+    },
+    {
+      id: 'ume_benzhydrol',
+      name: '1,1-Diphenylmethanol Motif (Esterase-Resistant)',
+      purpose:
+        'Direct C-C linkage replaces the labile ester of tiotropium/aclidinium, conferring complete resistance to plasma esterases for 24-hour once-daily LAMA activity.',
+      category: 'stability',
+      smarts: 'OC(c1ccccc1)c2ccccc2',
+      region: { x: 54, y: 20, width: 42, height: 54, isRing: true, label: '1,1-Diphenylmethanol Motif (Esterase-Resistant)' },
+    },
+    {
+      id: 'ume_benzyloxyethyl',
+      name: '2-(Benzyloxy)ethyl Substituent (M3 Auxiliary Pocket)',
+      purpose:
+        'Lipophilic N-substituent occupying the M3 receptor auxiliary pocket to slow receptor dissociation.',
+      category: 'binding',
+      smarts: '[N+1][C;R]CCOCc1ccccc1',
+      region: { x: 4, y: 24, width: 28, height: 48, isRing: true, label: '2-(Benzyloxy)ethyl Substituent (M3 Auxiliary Pocket)' },
+    },
+    {
+      id: 'ume_carbinol',
+      name: 'Tertiary Carbinol (-OH, M3 H-Bond Anchor)',
+      purpose:
+        'Tertiary hydroxyl group donating a high-affinity hydrogen bond to M3 Asn507.',
+      category: 'binding',
+      smarts: '[OX2H][CX4](c)(c)[C;R]',
+      region: { x: 56, y: 12, width: 22, height: 24, isRing: false, label: 'Tertiary Carbinol (-OH, M3 H-Bond Anchor)' },
+    },
+  ],
+
+  // Glycopyrrolate / Glycopyrronium (CID 3494)
+  glycopyrrolate: [
+    {
+      id: 'glyco_pyrrolidinium',
+      name: 'Quaternary 1,1-Dimethylpyrrolidinium (Permanent Cation)',
+      purpose:
+        'Permanently charged 5-membered pyrrolidinium ring blocks BBB entry and limits oral bioavailability.',
+      category: 'pk',
+      smarts: 'C[N+]1(C)CCCC1',
+      region: { x: 8, y: 24, width: 32, height: 48, isRing: true, label: 'Quaternary 1,1-Dimethylpyrrolidinium (Permanent Cation)' },
+    },
+    {
+      id: 'glyco_ester',
+      name: 'Cyclopentylmandelate Ester (M3 Pharmacophore)',
+      purpose:
+        'Bulky hydrophobic-polar ester acyl moiety conferring potent competitive antagonism at airway M3 receptors.',
+      category: 'binding',
+      smarts: 'OC(=O)C(O)(c1ccccc1)C2CCCC2',
+      region: { x: 44, y: 20, width: 50, height: 56, isRing: true, label: 'Cyclopentylmandelate Ester (M3 Pharmacophore)' },
+    },
+    {
+      id: 'glyco_cyclopentyl',
+      name: 'Cyclopentyl Ring (Lipophilic Pocket Anchor)',
+      purpose:
+        'Alicyclic cyclopentyl ring optimizing van der Waals complementarity in the muscarinic hydrophobic subpocket.',
+      category: 'binding',
+      smarts: 'C1CCCC1',
+      region: { x: 66, y: 52, width: 26, height: 32, isRing: true, label: 'Cyclopentyl Ring (Lipophilic Pocket Anchor)' },
+    },
+    {
+      id: 'glyco_oh',
+      name: 'Tertiary Hydroxyl Group (H-Bond Donor)',
+      purpose:
+        'Mandelate alpha-hydroxyl enhancing M3 binding affinity via hydrogen bonding.',
+      category: 'binding',
+      smarts: '[OX2H][CX4](C(=O)O)(c)C',
+      region: { x: 46, y: 12, width: 22, height: 24, isRing: false, label: 'Tertiary Hydroxyl Group (H-Bond Donor)' },
+    },
+  ],
+
+  // Darifenacin (CID 444031)
+  darifenacin: [
+    {
+      id: 'dari_diphenylacetamide',
+      name: 'Diphenylacetamide Moiety (Bladder M3 Anchor)',
+      purpose:
+        'Neutral amide-diphenyl pharmacophore conferring 9-12x selectivity for bladder M3 receptors over M1/M2 (OAB therapy, not asthma/COPD).',
+      category: 'binding',
+      smarts: 'NC(=O)C(c1ccccc1)c2ccccc2',
+      region: { x: 8, y: 20, width: 40, height: 54, isRing: true, label: 'Diphenylacetamide Moiety (Bladder M3 Anchor)' },
+    },
+    {
+      id: 'dari_pyrrolidine',
+      name: 'Pyrrolidine Tertiary Amine (Oral Bioavailable Scaffold)',
+      purpose:
+        'Ionizable tertiary amine (unlike quaternary LAMAs) enabling oral absorption and systemic detrusor M3 blockade.',
+      category: 'pk',
+      smarts: 'C1CCNC1',
+      region: { x: 46, y: 30, width: 22, height: 38, isRing: true, label: 'Pyrrolidine Tertiary Amine (Oral Bioavailable Scaffold)' },
+    },
+    {
+      id: 'dari_dihydrobenzofuran',
+      name: 'Dihydrobenzofuran Substituent (M3 Selectivity Tail)',
+      purpose:
+        'Bicyclic aryl-ether tail engaging the M3 exosite pocket to drive M3 subtype selectivity.',
+      category: 'binding',
+      smarts: 'CCc1ccc2OCCc2c1',
+      region: { x: 66, y: 22, width: 30, height: 50, isRing: true, label: 'Dihydrobenzofuran Substituent (M3 Selectivity Tail)' },
+    },
+  ],
+
+  // Trihexyphenidyl (CID 5572)
+  trihexyphenidyl: [
+    {
+      id: 'trihex_piperidine',
+      name: 'Piperidine Tertiary Amine (CNS-Penetrant Base)',
+      purpose:
+        'Lipophilic tertiary amine exists partially unionized at pH 7.4, readily crossing the BBB for central antiparkinsonian action (not inhaled COPD therapy).',
+      category: 'pk',
+      smarts: 'C1CCNCC1',
+      region: { x: 64, y: 24, width: 30, height: 48, isRing: true, label: 'Piperidine Tertiary Amine (CNS-Penetrant Base)' },
+    },
+    {
+      id: 'trihex_cyclohexyl',
+      name: 'Cyclohexyl Ring (Lipophilic BBB Penetrant)',
+      purpose:
+        'High-logP alicyclic ring driving central nervous system penetration and hydrophobic M1/M3 pocket binding.',
+      category: 'pk',
+      smarts: 'C1CCCCC1',
+      region: { x: 8, y: 50, width: 30, height: 36, isRing: true, label: 'Cyclohexyl Ring (Lipophilic BBB Penetrant)' },
+    },
+    {
+      id: 'trihex_phenyl',
+      name: 'Phenyl Ring (Aromatic Receptor Contact)',
+      purpose:
+        'Planar aromatic ring pairing with the cyclohexyl ring to occupy the muscarinic antagonist hydrophobic pocket.',
+      category: 'binding',
+      smarts: 'c1ccccc1',
+      region: { x: 8, y: 14, width: 30, height: 34, isRing: true, label: 'Phenyl Ring (Aromatic Receptor Contact)' },
+    },
+    {
+      id: 'trihex_propanol',
+      name: 'Tertiary Amino-Propanol Linker (H-Bond Donor)',
+      purpose:
+        'Three-carbon amino-alcohol bridge providing the hydrogen-bond donor and optimal N-to-O distance for muscarinic blockade.',
+      category: 'binding',
+      smarts: '[OX2H]C(c)(C)[CH2][CH2]N',
+      region: { x: 36, y: 28, width: 30, height: 34, isRing: false, label: 'Tertiary Amino-Propanol Linker (H-Bond Donor)' },
+    },
+  ],
+
+  // Atropine (Prototype Tertiary Anticholinergic)
+  atropine: [
+    {
+      id: 'atro_tropane',
+      name: 'Tertiary Tropane Core (BBB-Penetrant Scaffold)',
+      purpose:
+        'Unquaternized tertiary amine penetrates the blood-brain barrier and systemic circulation, causing CNS delirium and dry mouth (motivating quaternization to ipratropium).',
+      category: 'pk',
+      smarts: 'CN1C2CCC1CC(C2)',
+      region: { x: 10, y: 24, width: 34, height: 50, isRing: true, label: 'Tertiary Tropane Core (BBB-Penetrant Scaffold)' },
+    },
+    {
+      id: 'atro_tropic_ester',
+      name: 'Tropic Acid Ester (Muscarinic Pharmacophore)',
+      purpose:
+        'Aromatic ester moiety providing competitive blockade across M1-M5 muscarinic acetylcholine receptors.',
+      category: 'binding',
+      smarts: 'OC(=O)C(CO)c1ccccc1',
+      region: { x: 46, y: 24, width: 46, height: 50, isRing: true, label: 'Tropic Acid Ester (Muscarinic Pharmacophore)' },
+    },
+    {
+      id: 'atro_hydroxymethyl',
+      name: 'Hydroxymethyl Group (H-Bond Donor)',
+      purpose:
+        'Primary alcohol on the tropate chiral carbon forming a key H-bond in the muscarinic orthosteric site.',
+      category: 'binding',
+      smarts: '[OX2H][CH2][CH](C(=O)O)c',
+      region: { x: 52, y: 12, width: 24, height: 24, isRing: false, label: 'Hydroxymethyl Group (H-Bond Donor)' },
+    },
+  ],
+
+  // Hydrocortisone / Cortisol (CID 5754)
+  hydrocortisone: [
+    {
+      id: 'hydro_enone',
+      name: 'Delta-4-3-ketone Ring A (Endogenous Enone)',
+      purpose:
+        'Conjugated A-ring C3-ketone and C4=C5 double bond forming an indispensable hydrogen bond with Arg611 and Gln570 in the glucocorticoid receptor.',
+      category: 'binding',
+      smarts: 'O=C1CC[C;R]([CH3])[C;R]=C1',
+      region: { x: 6, y: 34, width: 28, height: 48, isRing: true, label: 'Delta-4-3-ketone Ring A (Endogenous Enone)' },
+    },
+    {
+      id: 'hydro_17_oh',
+      name: '17alpha-Hydroxyl Group (GR Pocket Contact)',
+      purpose:
+        'Eliminates pure mineralocorticoid selectivity and contributes to glucocorticoid potency in the D-ring pocket.',
+      category: 'binding',
+      smarts: '[OX2H][C;R](C(=O)CO)',
+      region: { x: 58, y: 42, width: 22, height: 28, isRing: false, label: '17alpha-Hydroxyl Group (GR Pocket Contact)' },
+    },
+    {
+      id: 'hydro_c21_ketol',
+      name: 'C21-Hydroxyl-20-ketone Side Chain (GR & Prodrug Site)',
+      purpose:
+        'Dihydroxyacetone side chain participating in H-bonding at the GR D-ring subpocket and serving as the esterification site for water-soluble IV prodrugs.',
+      category: 'binding',
+      smarts: '[OX2H][CH2;!R]C(=O)',
+      region: { x: 70, y: 14, width: 26, height: 34, isRing: false, label: 'C21-Hydroxyl-20-ketone Side Chain (GR & Prodrug Site)' },
+    },
+    {
+      id: 'hydro_steroid_core',
+      name: 'Pregnane Steroid Core (Tetracyclic Framework)',
+      purpose:
+        'Rigid trans-fused 6-6-6-5 cyclopentanoperhydrophenanthrene skeleton orienting the Ring A enone, C11beta-OH, and C17/C21 pharmacophores in 3D space.',
+      category: 'stability',
+      smarts: '[#6;R]1~[#6;R]~[#6;R]~[#6;R]2~[#6;R](~[#6;R]~1)~[#6;R]~[#6;R]~[#6;R]1~[#6;R]~2~[#6;R]~[#6;R]~[#6;R]2~[#6;R]~[#6;R]~[#6;R]~[#6;R]~1~2',
+      region: { x: 24, y: 28, width: 48, height: 50, isRing: true, label: 'Pregnane Steroid Core (Tetracyclic Framework)' },
+    },
+  ],
+
+  // Cortisone (CID 222786)
+  cortisone: [
+    {
+      id: 'cort_11_ketone',
+      name: '11-Ketone Prodrug Motif (Requires 11beta-HSD1)',
+      purpose:
+        'Inert 11-ketone cannot donate the required H-bond to GR Asn564; must be reduced by hepatic 11beta-HSD1 into active hydrocortisone (ineffective topically).',
+      category: 'prodrug',
+      smarts: 'O=[C;R]([CH;R])[CH2;R][CX4H0;R]',
+      region: { x: 42, y: 16, width: 26, height: 32, isRing: false, label: '11-Ketone Prodrug Motif (Requires 11beta-HSD1)' },
+    },
+    {
+      id: 'cort_enone',
+      name: 'Delta-4-3-ketone Ring A',
+      purpose:
+        'Conjugated A-ring enone anchoring Arg611/Gln570 upon bioactivation to cortisol.',
+      category: 'binding',
+      smarts: 'O=C1CC[C;R]([CH3])[C;R]=C1',
+      region: { x: 6, y: 34, width: 28, height: 48, isRing: true, label: 'Delta-4-3-ketone Ring A' },
+    },
+    {
+      id: 'cort_17_oh',
+      name: '17alpha-Hydroxyl Group',
+      purpose:
+        'Alpha-oriented C17 hydroxyl supporting glucocorticoid receptor fit.',
+      category: 'binding',
+      smarts: '[OX2H][C;R](C(=O)CO)',
+      region: { x: 58, y: 44, width: 22, height: 28, isRing: false, label: '17alpha-Hydroxyl Group' },
+    },
+    {
+      id: 'cort_c21_ketol',
+      name: 'C21-Hydroxyl-20-ketone Side Chain',
+      purpose:
+        'Alpha-ketol side chain engaging the GR D-ring polar subpocket.',
+      category: 'binding',
+      smarts: '[OX2H][CH2;!R]C(=O)',
+      region: { x: 70, y: 14, width: 26, height: 34, isRing: false, label: 'C21-Hydroxyl-20-ketone Side Chain' },
+    },
+  ],
+
+  // Prednisolone (CID 5755)
+  prednisolone: [
+    {
+      id: 'predl_dienone',
+      name: 'Delta-1,4-diene-3-one Ring A (4x GR Potency)',
+      purpose:
+        'C1=C2 unsaturation flattens Ring A, increasing glucocorticoid potency ~4-fold while decreasing mineralocorticoid salt retention and slowing A-ring reduction.',
+      category: 'binding',
+      smarts: 'O=C1C=C[C;R]([CH3])[C;R]=C1',
+      region: { x: 6, y: 34, width: 28, height: 48, isRing: true, label: 'Delta-1,4-diene-3-one Ring A (4x GR Potency)' },
+    },
+    {
+      id: 'predl_17_oh',
+      name: '17alpha-Hydroxyl Group',
+      purpose:
+        'C17alpha-hydroxyl stabilizing the glucocorticoid receptor ligand-binding domain.',
+      category: 'binding',
+      smarts: '[OX2H][C;R](C(=O)CO)',
+      region: { x: 58, y: 44, width: 22, height: 28, isRing: false, label: '17alpha-Hydroxyl Group' },
+    },
+    {
+      id: 'predl_c21_ketol',
+      name: 'C21-Hydroxyl-20-ketone Side Chain',
+      purpose:
+        'C20-ketone and C21-alcohol mediating polar contacts in the D-ring pocket.',
+      category: 'binding',
+      smarts: '[OX2H][CH2;!R]C(=O)',
+      region: { x: 70, y: 14, width: 26, height: 34, isRing: false, label: 'C21-Hydroxyl-20-ketone Side Chain' },
+    },
+    {
+      id: 'predl_steroid_core',
+      name: 'Pregnane Steroid Core (Tetracyclic Framework)',
+      purpose:
+        'Active glucocorticoid tetracyclic scaffold requiring no hepatic 11beta-HSD1 bioactivation (safe in hepatic failure).',
+      category: 'stability',
+      smarts: '[#6;R]1~[#6;R]~[#6;R]~[#6;R]2~[#6;R](~[#6;R]~1)~[#6;R]~[#6;R]~[#6;R]1~[#6;R]~2~[#6;R]~[#6;R]~[#6;R]2~[#6;R]~[#6;R]~[#6;R]~[#6;R]~1~2',
+      region: { x: 24, y: 28, width: 48, height: 50, isRing: true, label: 'Pregnane Steroid Core (Tetracyclic Framework)' },
+    },
+  ],
+
+  // Prednisone (CID 5865)
+  prednisone: [
+    {
+      id: 'predn_dienone',
+      name: 'Delta-1,4-diene-3-one Ring A',
+      purpose:
+        'Flattened cross-conjugated dienone conferring 4x anti-inflammatory potency once reduced to prednisolone.',
+      category: 'binding',
+      smarts: 'O=C1C=C[C;R]([CH3])[C;R]=C1',
+      region: { x: 6, y: 34, width: 28, height: 48, isRing: true, label: 'Delta-1,4-diene-3-one Ring A' },
+    },
+    {
+      id: 'predn_11_ketone',
+      name: '11-Ketone Prodrug Motif (Requires 11beta-HSD1)',
+      purpose:
+        'Inactive 11-ketone prodrug reduced by hepatic 11beta-HSD1 to active 11beta-OH prednisolone; use prednisolone directly in severe liver disease.',
+      category: 'prodrug',
+      smarts: 'O=[C;R]([CH;R])[CH2;R][CX4H0;R]',
+      region: { x: 42, y: 16, width: 26, height: 32, isRing: false, label: '11-Ketone Prodrug Motif (Requires 11beta-HSD1)' },
+    },
+    {
+      id: 'predn_17_oh',
+      name: '17alpha-Hydroxyl Group',
+      purpose:
+        'C17alpha-hydroxyl contributing to glucocorticoid selectivity.',
+      category: 'binding',
+      smarts: '[OX2H][C;R](C(=O)CO)',
+      region: { x: 58, y: 44, width: 22, height: 28, isRing: false, label: '17alpha-Hydroxyl Group' },
+    },
+    {
+      id: 'predn_c21_ketol',
+      name: 'C21-Hydroxyl-20-ketone Side Chain',
+      purpose:
+        'Polar alpha-ketol side chain engaging the D-ring pocket.',
+      category: 'binding',
+      smarts: '[OX2H][CH2;!R]C(=O)',
+      region: { x: 70, y: 14, width: 26, height: 34, isRing: false, label: 'C21-Hydroxyl-20-ketone Side Chain' },
+    },
+  ],
+
+  // Methylprednisolone (CID 6741)
+  methylprednisolone: [
+    {
+      id: 'mepred_methyl',
+      name: '6alpha-Methyl Group (Zero Salt Retention)',
+      purpose:
+        'Methyl substitution sterically hinders metabolic reduction and virtually abolishes mineralocorticoid salt retention (5x GR potency, 0x MR).',
+      category: 'pk',
+      smarts: '[CH3][CH;R][C;R](O)C(=O)CO',
+      region: { x: 26, y: 66, width: 24, height: 24, isRing: false, label: '6alpha-Methyl Group (Zero Salt Retention)' },
+    },
+    {
+      id: 'mepred_dienone',
+      name: 'Delta-1,4-diene-3-one Ring A',
+      purpose:
+        'Planar A-ring dienone boosting GR affinity and slowing hepatic A-ring reduction.',
+      category: 'binding',
+      smarts: 'O=C1C=C[C;R]([CH3])[C;R]=C1',
+      region: { x: 6, y: 34, width: 28, height: 48, isRing: true, label: 'Delta-1,4-diene-3-one Ring A' },
+    },
+    {
+      id: 'mepred_11_oh',
+      name: '11beta-Hydroxyl Group (Asn564 H-Bond Donor)',
+      purpose:
+        'Essential 11beta-OH donating a hydrogen bond to GR Asn564 without requiring hepatic activation.',
+      category: 'binding',
+      smarts: '[OX2H][CH;R][CH2;R][C;R]([CH3])',
+      region: { x: 40, y: 16, width: 24, height: 28, isRing: false, label: '11beta-Hydroxyl Group (Asn564 H-Bond Donor)' },
+    },
+    {
+      id: 'mepred_c21_ketol',
+      name: 'C21-Hydroxyl-20-ketone Side Chain',
+      purpose:
+        'C20-ketone and C21-alcohol mediating D-ring hydrogen bonding and IV succinate prodrug esterification.',
+      category: 'binding',
+      smarts: '[OX2H][CH2;!R]C(=O)',
+      region: { x: 70, y: 14, width: 26, height: 34, isRing: false, label: 'C21-Hydroxyl-20-ketone Side Chain' },
+    },
+  ],
+
+  // Dexamethasone (CID 5743)
+  dexamethasone: [
+    {
+      id: 'dex_9_fluoro',
+      name: '9alpha-Fluoro Substituent (25x Potency Enhancer)',
+      purpose:
+        'Strongly electronegative 9alpha-fluorine inductively acidifies the adjacent 11beta-OH, strengthening its H-bond to Asn564 (~25-30x GR potency).',
+      category: 'binding',
+      smarts: '[F][C;R]([CH;R][OH])',
+      region: { x: 34, y: 50, width: 22, height: 26, isRing: false, label: '9alpha-Fluoro Substituent (25x Potency Enhancer)' },
+    },
+    {
+      id: 'dex_16_methyl',
+      name: '16alpha-Methyl Group (Eliminates MR Binding)',
+      purpose:
+        'Sterically blocks mineralocorticoid receptor binding induced by 9alpha-F, yielding potent anti-inflammatory activity with zero Na+ retention.',
+      category: 'stability',
+      smarts: '[CH3][CH;R][C;R](O)C(=O)CO',
+      region: { x: 58, y: 60, width: 26, height: 26, isRing: false, label: '16alpha-Methyl Group (Eliminates MR Binding)' },
+    },
+    {
+      id: 'dex_dienone',
+      name: 'Delta-1,4-diene-3-one Ring A',
+      purpose:
+        'Cross-conjugated dienone flattening Ring A for optimal GR Arg611/Gln570 engagement.',
+      category: 'binding',
+      smarts: 'O=C1C=C[C;R]([CH3])[C;R]=C1',
+      region: { x: 6, y: 34, width: 28, height: 48, isRing: true, label: 'Delta-1,4-diene-3-one Ring A' },
+    },
+    {
+      id: 'dex_11_oh',
+      name: '11beta-Hydroxyl Group (Acidified H-Bond Donor)',
+      purpose:
+        'Inductively activated 11beta-OH donating a reinforced H-bond to GR Asn564.',
+      category: 'binding',
+      smarts: '[OX2H][CH;R][CH2;R][C;R]([CH3])',
+      region: { x: 40, y: 16, width: 24, height: 28, isRing: false, label: '11beta-Hydroxyl Group (Acidified H-Bond Donor)' },
+    },
+  ],
+
+  // Aldosterone (CID 5839)
+  aldosterone: [
+    {
+      id: 'aldo_18_aldehyde',
+      name: '18-Aldehyde Group (3000x MR Selectivity)',
+      purpose:
+        'Unique C18-aldehyde (cyclizing as a hemiacetal with 11beta-OH in solution) conferring 3000x mineralocorticoid potency over cortisol.',
+      category: 'binding',
+      smarts: '[CH](=O)[C;R]',
+      region: { x: 48, y: 12, width: 24, height: 26, isRing: false, label: '18-Aldehyde Group (3000x MR Selectivity)' },
+    },
+    {
+      id: 'aldo_enone',
+      name: 'Delta-4-3-ketone Ring A',
+      purpose:
+        'Endogenous A-ring enone anchoring the mineralocorticoid receptor.',
+      category: 'binding',
+      smarts: 'O=C1CC[C;R]([CH3])[C;R]=C1',
+      region: { x: 6, y: 34, width: 28, height: 48, isRing: true, label: 'Delta-4-3-ketone Ring A' },
+    },
+    {
+      id: 'aldo_11_oh',
+      name: '11beta-Hydroxyl Group',
+      purpose:
+        'Participates in intramolecular hemiacetal equilibrium with the C18-aldehyde and MR hydrogen bonding.',
+      category: 'binding',
+      smarts: '[OX2H][CH;R]',
+      region: { x: 38, y: 16, width: 22, height: 28, isRing: false, label: '11beta-Hydroxyl Group' },
+    },
+    {
+      id: 'aldo_c21_ketol',
+      name: 'C21-Hydroxyl-20-ketone Side Chain',
+      purpose:
+        'Polar D-ring corticoid side chain engaging the MR binding cavity.',
+      category: 'binding',
+      smarts: '[OX2H][CH2;!R]C(=O)',
+      region: { x: 70, y: 14, width: 26, height: 34, isRing: false, label: 'C21-Hydroxyl-20-ketone Side Chain' },
+    },
+  ],
+
+  // Triamcinolone acetonide (CID 6436)
+  triamcinolone_acetonide: [
+    {
+      id: 'triam_acetonide',
+      name: '16alpha,17alpha-Acetonide Ketal (Lipophilic ICS Depot)',
+      purpose:
+        'Cyclic isopropylidene ketal masks polar 16alpha,17alpha-OH groups, dramatically boosting lipophilicity and airway/topical potency while abolishing Na+ retention.',
+      category: 'pk',
+      smarts: 'CC1(C)O[C;R][C;R]O1',
+      region: { x: 62, y: 36, width: 32, height: 42, isRing: true, label: '16alpha,17alpha-Acetonide Ketal (Lipophilic ICS Depot)' },
+    },
+    {
+      id: 'triam_9_fluoro',
+      name: '9alpha-Fluoro Substituent',
+      purpose:
+        'Inductively strengthens 11beta-OH hydrogen bonding to GR Asn564.',
+      category: 'binding',
+      smarts: '[F][C;R]([CH;R][OH])',
+      region: { x: 34, y: 50, width: 22, height: 26, isRing: false, label: '9alpha-Fluoro Substituent' },
+    },
+    {
+      id: 'triam_11_oh',
+      name: '11beta-Hydroxyl Group',
+      purpose:
+        'Essential GR hydrogen-bond donor reinforced by the 9alpha-fluorine.',
+      category: 'binding',
+      smarts: '[OX2H][CH;R][CH2;R][C;R]([CH3])',
+      region: { x: 40, y: 16, width: 24, height: 28, isRing: false, label: '11beta-Hydroxyl Group' },
+    },
+    {
+      id: 'triam_dienone',
+      name: 'Delta-1,4-diene-3-one Ring A',
+      purpose:
+        'Flattened A-ring dienone enhancing glucocorticoid receptor affinity.',
+      category: 'binding',
+      smarts: 'O=C1C=C[C;R]([CH3])[C;R]=C1',
+      region: { x: 6, y: 34, width: 28, height: 48, isRing: true, label: 'Delta-1,4-diene-3-one Ring A' },
+    },
+  ],
+
+  // Beclomethasone dipropionate (CID 21700)
+  beclomethasone_dipropionate: [
+    {
+      id: 'beclo_c21_propionate',
+      name: 'C21-Propionate Ester (Prodrug Leaving Group)',
+      purpose:
+        'Hydrolyzed in the lung by airway carboxylesterases to generate active beclomethasone 17-monopropionate (17-BMP, ~25x higher GR affinity).',
+      category: 'prodrug',
+      smarts: 'CCC(=O)O[CH2]C(=O)',
+      region: { x: 70, y: 12, width: 28, height: 34, isRing: false, label: 'C21-Propionate Ester (Prodrug Leaving Group)' },
+    },
+    {
+      id: 'beclo_17_propionate',
+      name: '17alpha-Propionate Ester (Active 17-BMP Anchor)',
+      purpose:
+        'Retained lipophilic C17alpha-propionate fills the GR hydrophobic pocket for high local airway anti-inflammatory potency.',
+      category: 'binding',
+      smarts: 'CCC(=O)O[C;R](C(=O))',
+      region: { x: 58, y: 56, width: 32, height: 32, isRing: false, label: '17alpha-Propionate Ester (Active 17-BMP Anchor)' },
+    },
+    {
+      id: 'beclo_9_chloro',
+      name: '9alpha-Chloro Substituent',
+      purpose:
+        'Electron-withdrawing 9alpha-chlorine inductively increases 11beta-OH acidity and GR binding affinity.',
+      category: 'binding',
+      smarts: 'Cl[C;R]([CH;R][OH])',
+      region: { x: 34, y: 50, width: 22, height: 26, isRing: false, label: '9alpha-Chloro Substituent' },
+    },
+    {
+      id: 'beclo_16_methyl',
+      name: '16beta-Methyl Group (Eliminates MR Binding)',
+      purpose:
+        'Sterically blocks mineralocorticoid receptor interaction and retards ester hydrolysis at C17.',
+      category: 'stability',
+      smarts: '[CH3][CH;R][C;R](OC(=O)CC)',
+      region: { x: 52, y: 68, width: 22, height: 22, isRing: false, label: '16beta-Methyl Group (Eliminates MR Binding)' },
+    },
+    {
+      id: 'beclo_11_oh',
+      name: '11beta-Hydroxyl Group',
+      purpose:
+        'Inductively activated 11beta-OH donating a hydrogen bond to GR Asn564.',
+      category: 'binding',
+      smarts: '[OX2H][CH;R][CH2;R][C;R]([CH3])',
+      region: { x: 40, y: 16, width: 22, height: 26, isRing: false, label: '11beta-Hydroxyl Group' },
+    },
+  ],
+
+  // Fluticasone propionate (CID 444036)
+  fluticasone_propionate: [
+    {
+      id: 'flup_carbothioate',
+      name: '17beta-(Fluoromethylthio)carbonyl (Soft-Drug Carbothioate)',
+      purpose:
+        'Confers exceptional local GR affinity (3x dexamethasone), then undergoes >99% hepatic CYP3A4 cleavage of the S-CH2F thioester to an inactive 17beta-acid (<1% oral F).',
+      category: 'pk',
+      smarts: 'C(=O)SCF',
+      region: { x: 70, y: 16, width: 26, height: 32, isRing: false, label: '17beta-(Fluoromethylthio)carbonyl (Soft-Drug Carbothioate)' },
+    },
+    {
+      id: 'flup_propionate',
+      name: '17alpha-Propionate Ester (GR Pocket Fit)',
+      purpose:
+        'Lipophilic 17alpha-ester occupying the hydrophobic subpocket of the airway glucocorticoid receptor.',
+      category: 'binding',
+      smarts: 'CCC(=O)O[C;R](C(=O)S)',
+      region: { x: 58, y: 54, width: 32, height: 34, isRing: false, label: '17alpha-Propionate Ester (GR Pocket Fit)' },
+    },
+    {
+      id: 'flup_difluoro',
+      name: '6alpha,9alpha-Difluoro Substituents (Inductive Boost)',
+      purpose:
+        'Dual ring fluorines (excluding the C17-SCF fluorine) maximize 11beta-OH acidity and block metabolic oxidation at C6.',
+      category: 'binding',
+      smarts: '[F][C;R]',
+      region: { x: 24, y: 56, width: 26, height: 28, isRing: false, label: '6alpha,9alpha-Difluoro Substituents (Inductive Boost)' },
+    },
+    {
+      id: 'flup_16_methyl',
+      name: '16alpha-Methyl Group (MR-Blocking Shield)',
+      purpose:
+        'Eliminates mineralocorticoid sodium retention despite dual 6alpha,9alpha-fluorination.',
+      category: 'stability',
+      smarts: '[CH3][CH;R][C;R](C(=O)S)',
+      region: { x: 54, y: 68, width: 22, height: 22, isRing: false, label: '16alpha-Methyl Group (MR-Blocking Shield)' },
+    },
+  ],
+
+  // Fluticasone furoate (CID 9854489)
+  fluticasone_furoate: [
+    {
+      id: 'fluf_furoate',
+      name: '17alpha-2-Furoate Ester (High-Affinity Once-Daily Anchor)',
+      purpose:
+        'Planar aromatic 2-furoate ester completely fills the GR hydrophobic pocket, conferring ultra-high affinity and slow dissociation for 24-hour once-daily dosing.',
+      category: 'binding',
+      smarts: 'O=C(O[C;R])c1ccco1',
+      region: { x: 58, y: 50, width: 36, height: 38, isRing: true, label: '17alpha-2-Furoate Ester (High-Affinity Once-Daily Anchor)' },
+    },
+    {
+      id: 'fluf_carbothioate',
+      name: '17beta-Fluoromethyl Carbothioate (CYP3A4 Soft-Drug Motif)',
+      purpose:
+        'Rapidly hydrolyzed by hepatic CYP3A4 to an inert 17beta-carboxylic acid (<0.1% oral bioavailability), minimizing systemic HPA suppression.',
+      category: 'pk',
+      smarts: 'C(=O)SCF',
+      region: { x: 70, y: 14, width: 26, height: 32, isRing: false, label: '17beta-Fluoromethyl Carbothioate (CYP3A4 Soft-Drug Motif)' },
+    },
+    {
+      id: 'fluf_difluoro',
+      name: '6alpha,9alpha-Difluoro Substituents (Inductive Boost)',
+      purpose:
+        'Ring fluorines inductively amplify 11beta-OH H-bonding while resisting metabolic C6-hydroxylation.',
+      category: 'binding',
+      smarts: '[F][C;R]',
+      region: { x: 24, y: 56, width: 26, height: 28, isRing: false, label: '6alpha,9alpha-Difluoro Substituents (Inductive Boost)' },
+    },
+    {
+      id: 'fluf_11_oh',
+      name: '11beta-Hydroxyl Group (Asn564 H-Bond Donor)',
+      purpose:
+        'Inductively acidified 11beta-OH forming a reinforced H-bond with GR Asn564.',
+      category: 'binding',
+      smarts: '[OX2H][CH;R][CH2;R][C;R]([CH3])',
+      region: { x: 40, y: 16, width: 22, height: 26, isRing: false, label: '11beta-Hydroxyl Group (Asn564 H-Bond Donor)' },
+    },
+  ],
+
+  // Mometasone furoate (CID 441336)
+  mometasone_furoate: [
+    {
+      id: 'mome_furoate',
+      name: '17alpha-2-Furoate Ester (Lipophilic GR Anchor)',
+      purpose:
+        'Lipophilic 2-furoate ester fills the GR hydrophobic cleft for high receptor potency and minimal systemic oral bioavailability (<1%).',
+      category: 'binding',
+      smarts: 'O=C(O[C;R])c1ccco1',
+      region: { x: 58, y: 50, width: 36, height: 38, isRing: true, label: '17alpha-2-Furoate Ester (Lipophilic GR Anchor)' },
+    },
+    {
+      id: 'mome_21_chloro',
+      name: '21-Chloromethyl Ketone (C21-Cl Potency Enhancer)',
+      purpose:
+        'Replaces the C21-OH with chlorine, dramatically boosting lipophilicity and GR affinity while preventing C21 conjugation.',
+      category: 'binding',
+      smarts: 'C(=O)[CH2]Cl',
+      region: { x: 70, y: 14, width: 26, height: 30, isRing: false, label: '21-Chloromethyl Ketone (C21-Cl Potency Enhancer)' },
+    },
+    {
+      id: 'mome_9_chloro',
+      name: '9alpha-Chloro Substituent (Inductive 11beta-OH Activator)',
+      purpose:
+        'Inductively acidifies the 11beta-OH to strengthen Asn564 hydrogen bonding.',
+      category: 'binding',
+      smarts: 'Cl[C;R]([CH;R][OH])',
+      region: { x: 34, y: 50, width: 22, height: 26, isRing: false, label: '9alpha-Chloro Substituent (Inductive 11beta-OH Activator)' },
+    },
+    {
+      id: 'mome_16_methyl',
+      name: '16alpha-Methyl Group (Zero Salt Retention)',
+      purpose:
+        'Blocks mineralocorticoid receptor binding despite 9alpha-chlorination.',
+      category: 'stability',
+      smarts: '[CH3][CH;R][C;R](C(=O)CCl)',
+      region: { x: 54, y: 68, width: 22, height: 22, isRing: false, label: '16alpha-Methyl Group (Zero Salt Retention)' },
+    },
+  ],
+
+  // Budesonide (CID 5281004)
+  budesonide: [
+    {
+      id: 'bude_acetal',
+      name: '16alpha,17alpha-Butylidenedioxy Cyclic Acetal (Non-Halogenated)',
+      purpose:
+        'Non-halogenated cyclic butyraldehyde acetal (22R epimer > 22S) confers high GR affinity and rapid ~90% hepatic CYP3A4 clearance; preferred ICS in pregnancy.',
+      category: 'pk',
+      smarts: 'CCCC1O[C;R][C;R]O1',
+      region: { x: 60, y: 36, width: 34, height: 42, isRing: true, label: '16alpha,17alpha-Butylidenedioxy Cyclic Acetal (Non-Halogenated)' },
+    },
+    {
+      id: 'bude_c21_oh',
+      name: 'C21-Hydroxyl (Fatty Acid Conjugation Depot)',
+      purpose:
+        'Undergoes reversible intracellular esterification with oleic/palmitic fatty acids in airway tissue, creating a slow-release local depot.',
+      category: 'pk',
+      smarts: '[OX2H][CH2;!R]C(=O)',
+      region: { x: 70, y: 12, width: 26, height: 30, isRing: false, label: 'C21-Hydroxyl (Fatty Acid Conjugation Depot)' },
+    },
+    {
+      id: 'bude_11_oh',
+      name: '11beta-Hydroxyl Group (Asn564 H-Bond Donor)',
+      purpose:
+        'Mandatory glucocorticoid hydrogen-bond donor engaging GR Asn564.',
+      category: 'binding',
+      smarts: '[OX2H][CH;R][CH2;R][C;R]([CH3])',
+      region: { x: 40, y: 16, width: 22, height: 26, isRing: false, label: '11beta-Hydroxyl Group (Asn564 H-Bond Donor)' },
+    },
+    {
+      id: 'bude_dienone',
+      name: 'Delta-1,4-diene-3-one Ring A',
+      purpose:
+        'Planar A-ring dienone optimizing GR interaction and minimizing salt retention.',
+      category: 'binding',
+      smarts: 'O=C1C=C[C;R]([CH3])[C;R]=C1',
+      region: { x: 6, y: 34, width: 28, height: 48, isRing: true, label: 'Delta-1,4-diene-3-one Ring A' },
+    },
+  ],
+
+  // Ciclesonide (CID 6918155)
+  ciclesonide: [
+    {
+      id: 'cicle_acetal',
+      name: '16alpha,17alpha-Cyclohexylmethylene Acetal (Soft Steroid)',
+      purpose:
+        'Bulky lipophilic cyclohexyl acetal locks high local airway GR affinity and protein binding upon C21 ester activation.',
+      category: 'binding',
+      smarts: 'O1C(C2CCCCC2)O[C;R][C;R]1',
+      region: { x: 60, y: 36, width: 36, height: 44, isRing: true, label: '16alpha,17alpha-Cyclohexylmethylene Acetal (Soft Steroid)' },
+    },
+    {
+      id: 'cicle_isobutyrate',
+      name: 'C21-Isobutyrate Ester Prodrug (Pulmonary CES1 Activation)',
+      purpose:
+        'Inactive prodrug cleaved on-site in bronchial epithelial cells by carboxylesterase 1 to active des-ciclesonide (100x GR affinity), reducing oral thrush.',
+      category: 'prodrug',
+      smarts: 'CC(C)C(=O)OCC(=O)',
+      region: { x: 68, y: 10, width: 28, height: 32, isRing: false, label: 'C21-Isobutyrate Ester Prodrug (Pulmonary CES1 Activation)' },
+    },
+    {
+      id: 'cicle_dienone',
+      name: 'Delta-1,4-diene-3-one Ring A',
+      purpose:
+        'Cross-conjugated dienone providing planar Ring A alignment for GR activation.',
+      category: 'binding',
+      smarts: 'O=C1C=C[C;R]([CH3])[C;R]=C1',
+      region: { x: 6, y: 34, width: 28, height: 48, isRing: true, label: 'Delta-1,4-diene-3-one Ring A' },
+    },
+    {
+      id: 'cicle_11_oh',
+      name: '11beta-Hydroxyl Group (GR Binding Donor)',
+      purpose:
+        'Essential steroid hydroxyl donating a hydrogen bond to the GR ligand-binding domain.',
+      category: 'binding',
+      smarts: '[OX2H][C;R]([CH;R][CH3])[C;R]([CH3])',
+      region: { x: 38, y: 16, width: 24, height: 28, isRing: false, label: '11beta-Hydroxyl Group (GR Binding Donor)' },
+    },
+  ],
+
+  // Clobetasol propionate (CID 32798)
+  clobetasol_propionate: [
+    {
+      id: 'clob_21_chloro',
+      name: '21-Chloromethyl Ketone (-COCH2Cl, Superpotent Motif)',
+      purpose:
+        '21-Chlorination eliminates mineralocorticoid activity while driving super-high Class I topical GR potency.',
+      category: 'binding',
+      smarts: 'C(=O)[CH2]Cl',
+      region: { x: 70, y: 14, width: 26, height: 30, isRing: false, label: '21-Chloromethyl Ketone (-COCH2Cl, Superpotent Motif)' },
+    },
+    {
+      id: 'clob_17_propionate',
+      name: '17alpha-Propionate Ester (Class I Lipophilic Ester)',
+      purpose:
+        'Lipophilic propionate ester maximizes cutaneous permeation and GR hydrophobic pocket binding.',
+      category: 'pk',
+      smarts: 'CCC(=O)O[C;R](C(=O)CCl)',
+      region: { x: 58, y: 54, width: 34, height: 34, isRing: false, label: '17alpha-Propionate Ester (Class I Lipophilic Ester)' },
+    },
+    {
+      id: 'clob_9_fluoro',
+      name: '9alpha-Fluoro Substituent',
+      purpose:
+        'Strongly withdraws electron density to acidify 11beta-OH and maximize GR binding.',
+      category: 'binding',
+      smarts: '[F][C;R]([CH;R][OH])',
+      region: { x: 34, y: 50, width: 22, height: 26, isRing: false, label: '9alpha-Fluoro Substituent' },
+    },
+    {
+      id: 'clob_16_methyl',
+      name: '16beta-Methyl Group',
+      purpose:
+        'Blocks mineralocorticoid receptor activity and stabilizes the C17-propionate ester.',
+      category: 'stability',
+      smarts: '[CH3][CH;R][C;R](OC(=O)CC)',
+      region: { x: 52, y: 68, width: 22, height: 22, isRing: false, label: '16beta-Methyl Group' },
+    },
+  ],
+
+  // Hydrocortisone sodium phosphate (CID 441407)
+  hydrocortisone_sodium_phosphate: [
+    {
+      id: 'hsp_phosphate',
+      name: 'C21-Monophosphate Ester (Water-Soluble IV Prodrug)',
+      purpose:
+        'Dianionic phosphate ester confers >500 mg/mL aqueous solubility for emergency IV bolus injection; rapidly cleaved (<5 min) by alkaline phosphatase to active cortisol.',
+      category: 'solubility',
+      smarts: 'COP(=O)(O)O',
+      region: { x: 68, y: 12, width: 28, height: 36, isRing: false, label: 'C21-Monophosphate Ester (Water-Soluble IV Prodrug)' },
+    },
+    {
+      id: 'hsp_11_oh',
+      name: '11beta-Hydroxyl Group',
+      purpose:
+        'Mandatory hydrogen-bond donor to GR Asn564 once dephosphorylated.',
+      category: 'binding',
+      smarts: '[OX2H][CH;R][CH2;R][C;R]([CH3])',
+      region: { x: 40, y: 16, width: 22, height: 26, isRing: false, label: '11beta-Hydroxyl Group' },
+    },
+    {
+      id: 'hsp_17_oh',
+      name: '17alpha-Hydroxyl Group',
+      purpose:
+        'C17alpha-OH supporting glucocorticoid receptor binding.',
+      category: 'binding',
+      smarts: '[OX2H][C;R](C(=O)CO)',
+      region: { x: 56, y: 46, width: 22, height: 26, isRing: false, label: '17alpha-Hydroxyl Group' },
+    },
+    {
+      id: 'hsp_enone',
+      name: 'Delta-4-3-ketone Ring A',
+      purpose:
+        'A-ring enone anchoring GR Arg611 and Gln570.',
+      category: 'binding',
+      smarts: 'O=C1CC[C;R]([CH3])[C;R]=C1',
+      region: { x: 6, y: 34, width: 28, height: 48, isRing: true, label: 'Delta-4-3-ketone Ring A' },
+    },
+  ],
+
+  // Hydrocortisone sodium succinate (CID 16623)
+  hydrocortisone_sodium_succinate: [
+    {
+      id: 'hss_succinate',
+      name: 'C21-Hemisuccinate Ester (Water-Soluble IV Prodrug)',
+      purpose:
+        'Ionizable terminal carboxylate salt imparts high aqueous solubility (>500 mg/mL) for acute IV status asthmaticus; hydrolyzed by plasma esterases within 15-30 min.',
+      category: 'solubility',
+      smarts: 'OC(=O)CCC(=O)OCC(=O)',
+      region: { x: 66, y: 12, width: 30, height: 38, isRing: false, label: 'C21-Hemisuccinate Ester (Water-Soluble IV Prodrug)' },
+    },
+    {
+      id: 'hss_11_oh',
+      name: '11beta-Hydroxyl Group',
+      purpose:
+        'Required GR Asn564 hydrogen-bond donor in released hydrocortisone.',
+      category: 'binding',
+      smarts: '[OX2H][CH;R][CH2;R][C;R]([CH3])',
+      region: { x: 40, y: 16, width: 22, height: 26, isRing: false, label: '11beta-Hydroxyl Group' },
+    },
+    {
+      id: 'hss_17_oh',
+      name: '17alpha-Hydroxyl Group',
+      purpose:
+        'Glucocorticoid D-ring hydroxyl supporting receptor affinity.',
+      category: 'binding',
+      smarts: '[OX2H][C;R](C(=O)CO)',
+      region: { x: 56, y: 46, width: 22, height: 26, isRing: false, label: '17alpha-Hydroxyl Group' },
+    },
+    {
+      id: 'hss_enone',
+      name: 'Delta-4-3-ketone Ring A',
+      purpose:
+        'A-ring enone mediating polar contacts in the GR pocket.',
+      category: 'binding',
+      smarts: 'O=C1CC[C;R]([CH3])[C;R]=C1',
+      region: { x: 6, y: 34, width: 28, height: 48, isRing: true, label: 'Delta-4-3-ketone Ring A' },
+    },
+  ],
+
+  // Theophylline (CID 2153)
+  theophylline: [
+    {
+      id: 'theo_xanthine_core',
+      name: 'Xanthine (Purine-2,6-dione) Core',
+      purpose:
+        'Planar bicyclic purine-dione scaffold mimicking cAMP and adenosine to nonselectively inhibit PDE3/4/5 and antagonize adenosine A1/A2A receptors.',
+      category: 'binding',
+      smarts: 'O=c1[#7]c(=O)[#7]c2[#7]c[#7]c12',
+      region: { x: 22, y: 20, width: 54, height: 56, isRing: true, label: 'Xanthine (Purine-2,6-dione) Core' },
+    },
+    {
+      id: 'theo_n1_methyl',
+      name: 'N1-Methyl Group (Between C2 and C6 Carbonyls)',
+      purpose:
+        'Imide N1-methyl substituent enhancing lipophilicity and PDE/adenosine pocket occupancy.',
+      category: 'binding',
+      smarts: '[CH3]n(c(=O))c(=O)',
+      region: { x: 10, y: 18, width: 24, height: 28, isRing: false, label: 'N1-Methyl Group (Between C2 and C6 Carbonyls)' },
+    },
+    {
+      id: 'theo_n3_methyl',
+      name: 'N3-Methyl Group (Between C2 Carbonyl and C4)',
+      purpose:
+        'N3-methyl group completing the 1,3-dimethylxanthine bronchodilator pharmacophore.',
+      category: 'binding',
+      smarts: '[CH3]n(c(=O))c([nH0])c',
+      region: { x: 12, y: 58, width: 24, height: 28, isRing: false, label: 'N3-Methyl Group (Between C2 Carbonyl and C4)' },
+    },
+    {
+      id: 'theo_n7_h',
+      name: 'Unsubstituted N7 (Theophylline vs Caffeine Differentiator)',
+      purpose:
+        'Free acidic NH (pKa ~8.8) enables aminophylline ethylenediamine salt formation and distinguishes 1,3-dimethylxanthine from 1,3,7-trimethylxanthine (caffeine).',
+      category: 'solubility',
+      smarts: '[nH]',
+      region: { x: 72, y: 22, width: 20, height: 26, isRing: false, label: 'Unsubstituted N7 (Theophylline vs Caffeine Differentiator)' },
+    },
+  ],
+
+  // Roflumilast (CID 449193)
+  roflumilast: [
+    {
+      id: 'rofl_dichloropyridine',
+      name: '3,5-Dichloropyridine-4-carboxamide (PDE4 Selectivity Lock)',
+      purpose:
+        'Coordinated pyridine nitrogen and orthogonal 3,5-dichloro rings lock selective PDE4 binding (IC50 ~0.8 nM) without PDE3 cardiotoxicity or adenosine antagonism.',
+      category: 'binding',
+      smarts: 'O=C(Nc1c(Cl)cncc1Cl)',
+      region: { x: 8, y: 22, width: 38, height: 54, isRing: true, label: '3,5-Dichloropyridine-4-carboxamide (PDE4 Selectivity Lock)' },
+    },
+    {
+      id: 'rofl_difluoromethoxy',
+      name: 'Difluoromethoxy Group (cAMP Mimetic Pocket Fit)',
+      purpose:
+        'Metabolically stable difluoromethoxy isostere mimicking the cAMP phosphate-ribose oxygen anchor inside the PDE4 catalytic site.',
+      category: 'binding',
+      smarts: '[OX2]C(F)F',
+      region: { x: 64, y: 12, width: 28, height: 32, isRing: false, label: 'Difluoromethoxy Group (cAMP Mimetic Pocket Fit)' },
+    },
+    {
+      id: 'rofl_cyclopropylmethoxy',
+      name: 'Cyclopropylmethoxy Group (PDE4 Hydrophobic Clamp)',
+      purpose:
+        'Rigid cyclopropylmethyl ether occupying the hydrophobic Q2 pocket of PDE4.',
+      category: 'binding',
+      smarts: '[OX2]CC1CC1',
+      region: { x: 64, y: 52, width: 30, height: 34, isRing: true, label: 'Cyclopropylmethoxy Group (PDE4 Hydrophobic Clamp)' },
+    },
+    {
+      id: 'rofl_benzene',
+      name: 'Central Benzene Core (Planar Scaffold)',
+      purpose:
+        'Catechol-ether aromatic scaffold rigidly positioning the two alkoxy pockets relative to the dichloropyridine amide.',
+      category: 'stability',
+      smarts: 'c1ccccc1',
+      region: { x: 42, y: 30, width: 26, height: 40, isRing: true, label: 'Central Benzene Core (Planar Scaffold)' },
+    },
+  ],
+
+  // Ensifentrine (CID 9934746)
+  ensifentrine: [
+    {
+      id: 'ensi_core',
+      name: 'Pyrimido-isoquinoline Core (PDE3/4 Pharmacophore)',
+      purpose:
+        'Planar tricyclic cAMP-mimetic core mediating dual PDE3 bronchodilation and PDE4 anti-inflammatory suppression in inhaled COPD therapy.',
+      category: 'binding',
+      smarts: 'c1ccc2c(c1)-c1cc(=N)n(C)c(=O)n1CC2',
+      region: { x: 32, y: 22, width: 36, height: 52, isRing: true, label: 'Pyrimido-isoquinoline Core (PDE3/4 Pharmacophore)' },
+    },
+    {
+      id: 'ensi_mesityl',
+      name: '2,4,6-Trimethylphenyl (Mesityl) Ring (Lipophilic Anchor)',
+      purpose:
+        'Orthogonally twisted trimethylphenyl ring providing hydrophobic selectivity and slow dissociation in airway tissue.',
+      category: 'binding',
+      smarts: 'Cc1cc(C)c(N)c(C)c1',
+      region: { x: 6, y: 18, width: 28, height: 46, isRing: true, label: '2,4,6-Trimethylphenyl (Mesityl) Ring (Lipophilic Anchor)' },
+    },
+    {
+      id: 'ensi_urea',
+      name: 'Urea Ethylamino Tail (H-Bonding Solubilizer)',
+      purpose:
+        'Terminal ethylurea group forming extra H-bonds and balancing physicochemical properties for nebulized delivery.',
+      category: 'solubility',
+      smarts: 'CCNC(=O)N',
+      region: { x: 68, y: 52, width: 26, height: 32, isRing: false, label: 'Urea Ethylamino Tail (H-Bonding Solubilizer)' },
+    },
+    {
+      id: 'ensi_dimethoxy',
+      name: 'Dimethoxy Substituents (cAMP Mimetic Oxygen Pair)',
+      purpose:
+        'Ortho-dimethoxy catechol ether motif mimicking the cyclic phosphate oxygens in the PDE3/PDE4 catalytic cleft.',
+      category: 'binding',
+      smarts: 'COc1ccccc1OC',
+      region: { x: 64, y: 16, width: 30, height: 34, isRing: true, label: 'Dimethoxy Substituents (cAMP Mimetic Oxygen Pair)' },
+    },
+  ],
+
+  // Zileuton (CID 60490)
+  zileuton: [
+    {
+      id: 'zile_hydroxyurea',
+      name: 'N-Hydroxyurea Warhead (5-LOX Fe3+ Iron Chelator)',
+      purpose:
+        'Bidentate iron-chelating pharmacophore that coordinates and reduces the catalytic non-heme Fe3+ in 5-lipoxygenase, halting both LTB4 and CysLT synthesis.',
+      category: 'binding',
+      smarts: 'ON(C(=O)N)',
+      region: { x: 56, y: 22, width: 36, height: 48, isRing: false, label: 'N-Hydroxyurea Warhead (5-LOX Fe3+ Iron Chelator)' },
+    },
+    {
+      id: 'zile_benzothiophene',
+      name: 'Benzo[b]thiophene Ring (Lipophilic Active-Site Anchor)',
+      purpose:
+        'Aromatic bicyclic scaffold occupying the arachidonic acid hydrophobic channel of 5-LOX.',
+      category: 'binding',
+      smarts: 'c1ccc2sccc2c1',
+      region: { x: 8, y: 22, width: 42, height: 54, isRing: true, label: 'Benzo[b]thiophene Ring (Lipophilic Active-Site Anchor)' },
+    },
+    {
+      id: 'zile_alpha_methyl',
+      name: 'alpha-Methyl Linker (Conformational Spacer)',
+      purpose:
+        'Branched ethylidene bridge orienting the N-hydroxyurea chelator toward the 5-LOX iron center.',
+      category: 'stability',
+      smarts: '[CH3][CH](N)c',
+      region: { x: 44, y: 44, width: 20, height: 28, isRing: false, label: 'alpha-Methyl Linker (Conformational Spacer)' },
+    },
+  ],
+
+  // Montelukast sodium (CID 5281040)
+  montelukast: [
+    {
+      id: 'monte_quinoline',
+      name: '7-Chloroquinoline Ring (LTD4 Lipid-Tail Mimic)',
+      purpose:
+        'Planar lipophilic quinoline heterocycle mimicking the unsaturated fatty-acid tail of LTD4 in the CysLT1 receptor.',
+      category: 'binding',
+      smarts: 'Clc1ccc2cccnc2c1',
+      region: { x: 6, y: 22, width: 30, height: 50, isRing: true, label: '7-Chloroquinoline Ring (LTD4 Lipid-Tail Mimic)' },
+    },
+    {
+      id: 'monte_cyclopropane_acid',
+      name: '1-(Mercaptomethyl)cyclopropaneacetic Acid (Carboxylate Mimic)',
+      purpose:
+        'Acidic thioether-cyclopropane carboxylate mimicking the polar cysteinylglycine peptide head of LTD4 to anchor cationic CysLT1 residues.',
+      category: 'binding',
+      smarts: 'SCC1(CC1)CC(=O)O',
+      region: { x: 64, y: 48, width: 30, height: 38, isRing: true, label: '1-(Mercaptomethyl)cyclopropaneacetic Acid (Carboxylate Mimic)' },
+    },
+    {
+      id: 'monte_tertiary_oh',
+      name: 'Tertiary Alcohol (2-Hydroxypropan-2-yl Anchor)',
+      purpose:
+        'Polar tertiary carbinol engaging an auxiliary hydrogen bond in the CysLT1 pocket.',
+      category: 'binding',
+      smarts: '[OX2H]C(C)(C)c1ccccc1',
+      region: { x: 64, y: 12, width: 28, height: 34, isRing: true, label: 'Tertiary Alcohol (2-Hydroxypropan-2-yl Anchor)' },
+    },
+    {
+      id: 'monte_styryl',
+      name: '(E)-Styryl Aromatic Bridge (Rigid Pharmacophore Spacer)',
+      purpose:
+        'Trans-alkene aromatic spacer maintaining the exact spatial distance between the quinoline tail and acidic carboxylate head.',
+      category: 'stability',
+      smarts: 'c1cccc(C=C)c1',
+      region: { x: 34, y: 28, width: 30, height: 40, isRing: true, label: '(E)-Styryl Aromatic Bridge (Rigid Pharmacophore Spacer)' },
+    },
+  ],
+
+  // Zafirlukast (CID 5717)
+  zafirlukast: [
+    {
+      id: 'zafi_acylsulfonamide',
+      name: 'Acylsulfonamide Acidic Linker (Carboxylate Bioisostere)',
+      purpose:
+        'Acidic N-acylsulfonamide (pKa ~4.5) serving as a lipophilic bioisostere for the LTD4 carboxylate head while avoiding glucuronidation.',
+      category: 'binding',
+      smarts: 'S(=O)(=O)NC(=O)',
+      region: { x: 24, y: 24, width: 28, height: 36, isRing: false, label: 'Acylsulfonamide Acidic Linker (Carboxylate Bioisostere)' },
+    },
+    {
+      id: 'zafi_indole',
+      name: 'N-Methylindole Core (Planar Aromatic Spacer)',
+      purpose:
+        'Central indole scaffold positioning the acidic acylsulfonamide relative to the lipophilic cyclopentyl carbamate tail.',
+      category: 'stability',
+      smarts: 'Cn1cc(C)c2ccccc12',
+      region: { x: 46, y: 28, width: 28, height: 44, isRing: true, label: 'N-Methylindole Core (Planar Aromatic Spacer)' },
+    },
+    {
+      id: 'zafi_carbamate',
+      name: 'Cyclopentyl Carbamate (Lipophilic Lipid-Tail Mimic)',
+      purpose:
+        'Lipophilic cyclopentyloxycarbonylamino motif mimicking the nonpolar omega-chain of cysteinyl leukotrienes.',
+      category: 'binding',
+      smarts: 'NC(=O)OC1CCCC1',
+      region: { x: 70, y: 24, width: 26, height: 48, isRing: true, label: 'Cyclopentyl Carbamate (Lipophilic Lipid-Tail Mimic)' },
+    },
+    {
+      id: 'zafi_tolyl_sulfone',
+      name: 'o-Tolyl Sulfonamide Cap (Lipophilic Pocket Fit)',
+      purpose:
+        'Ortho-tolyl ring extending into a hydrophobic subpocket adjacent to the CysLT1 anionic anchor.',
+      category: 'binding',
+      smarts: 'Cc1ccccc1S(=O)(=O)',
+      region: { x: 6, y: 24, width: 24, height: 46, isRing: true, label: 'o-Tolyl Sulfonamide Cap (Lipophilic Pocket Fit)' },
+    },
+  ],
+
+  // Cromolyn (Bis-Chromone Mast-Cell Stabilizer)
+  cromolyn: [
+    {
+      id: 'crom_chromone',
+      name: 'Bis-Chromone Cores (Planar GPR35 / Mast-Cell Stabilizer)',
+      purpose:
+        'Symmetrical benzopyrone (chromone) rings stabilize mast-cell membranes via GPR35 and Cl- channel modulation, preventing IgE-triggered degranulation.',
+      category: 'binding',
+      smarts: 'O=c1ccoc2ccccc12',
+      region: { x: 8, y: 22, width: 34, height: 50, isRing: true, label: 'Bis-Chromone Cores (Planar GPR35 / Mast-Cell Stabilizer)' },
+    },
+    {
+      id: 'crom_cooh',
+      name: '2-Carboxylic Acid Groups (Anionic Electrostatic Anchors)',
+      purpose:
+        'Dual ionized carboxylates (pKa ~2) confer high polarity and poor oral absorption (<1%), requiring inhalation/intranasal delivery for prophylactic asthma/allergy use.',
+      category: 'pk',
+      smarts: 'C(=O)[OH]',
+      region: { x: 66, y: 18, width: 26, height: 34, isRing: false, label: '2-Carboxylic Acid Groups (Anionic Electrostatic Anchors)' },
+    },
+    {
+      id: 'crom_linker',
+      name: '2-Hydroxytrimethylene Dioxy Linker (Flexible Spacer)',
+      purpose:
+        'Polar 3-carbon glycerol-like diether tether orienting both chromone-2-carboxylate wings for bivalent receptor engagement.',
+      category: 'solubility',
+      smarts: 'cOCC(O)COc',
+      region: { x: 38, y: 34, width: 28, height: 34, isRing: false, label: '2-Hydroxytrimethylene Dioxy Linker (Flexible Spacer)' },
+    },
+  ],
+
+  // =========================================================================
+  // PHASE 2: ALL 16 BUILT-IN MODULES (Cardiovascular, Renal, & Exam 4)
+  // =========================================================================
+  heparin: [
+    {
+      id: 'hep_pentasaccharide',
+      name: 'D-E-F-G-H sulfated pentasaccharide sequence (essential for ATIII binding)',
+      purpose: 'High-affinity antithrombin III binding pentasaccharide scaffold inducing allosteric conformational activation.',
+      category: 'binding',
+      smarts: '[CH]1O[CH][CH][CH][CH]1',
+      region: { x: 10, y: 20, width: 80, height: 50, isRing: true, label: 'D-E-F-G-H sulfated pentasaccharide sequence' },
+    },
+    {
+      id: 'hep_3o_sulfate',
+      name: 'Critical Unit F 3-O-sulfate ester',
+      purpose: 'Unique 3-O-sulfate on glucosamine Unit F required for high-affinity ATIII binding.',
+      category: 'binding',
+      smarts: '[OX2][SX4](=[OX1])(=[OX1])[OX2]',
+      region: { x: 40, y: 15, width: 25, height: 25, isRing: false, label: 'Critical Unit F 3-O-sulfate ester' },
+    },
+    {
+      id: 'hep_nsulfamido',
+      name: 'N-sulfamido and O-sulfate polyanionic groups',
+      purpose: 'Polyanionic charge cluster driving electrostatic binding to ATIII arginine/lysine residues.',
+      category: 'pk',
+      smarts: '[NX3][SX4](=[OX1])(=[OX1])[OX2]',
+      region: { x: 25, y: 65, width: 50, height: 25, isRing: false, label: 'N-sulfamido and O-sulfate polyanionic groups' },
+    },
+    {
+      id: 'hep_chain_length',
+      name: 'Long polysaccharide chain (>=18 saccharides required to bridge ATIII to thrombin)',
+      purpose: 'Required for simultaneous Factor IIa (thrombin) bridging; pentasaccharide alone inhibits only Factor Xa.',
+      category: 'pk',
+      region: { x: 5, y: 5, width: 90, height: 15, isRing: false, label: 'Long polysaccharide chain' },
+    },
+  ],
+
+  metoprolol: [
+    {
+      id: 'meto_aryloxypropanolamine',
+      name: 'Aryloxypropanolamine core',
+      purpose: 'Beta-blocker pharmacophore orienting the ether oxygen, beta-OH, and amine for beta-1 adrenoceptor binding.',
+      category: 'binding',
+      smarts: 'c1ccccc1OCC(O)CN',
+      region: { x: 25, y: 20, width: 45, height: 50, isRing: true, label: 'Aryloxypropanolamine core' },
+    },
+    {
+      id: 'meto_para_methoxyethyl',
+      name: 'para-Methoxyethyl substituent',
+      purpose: 'Para-substituent conferring cardioselective beta-1 over beta-2 receptor affinity and CYP2D6 O-demethylation site.',
+      category: 'pk',
+      smarts: 'COCCc',
+      region: { x: 5, y: 25, width: 25, height: 40, isRing: false, label: 'para-Methoxyethyl substituent' },
+    },
+    {
+      id: 'meto_isopropylamine',
+      name: 'Secondary isopropylamine',
+      purpose: 'Bulky secondary amine forming an ionic salt bridge with conserved Asp113 while conferring beta selectivity.',
+      category: 'binding',
+      smarts: 'CNC(C)C',
+      region: { x: 65, y: 30, width: 30, height: 40, isRing: false, label: 'Secondary isopropylamine' },
+    },
+  ],
+
+  dopamine: [
+    {
+      id: 'dopa_catechol',
+      name: '3,4-Dihydroxyphenyl (catechol) ring',
+      purpose: 'Hydrogen-bonds with TM5 serines; rapidly methylated by COMT at the 3-OH position.',
+      category: 'binding',
+      smarts: 'c1cc(O)c(O)cc1',
+      region: { x: 10, y: 25, width: 42, height: 50, isRing: true, label: '3,4-Dihydroxyphenyl (catechol) ring' },
+    },
+    {
+      id: 'dopa_ethylamine',
+      name: 'Primary ethylamine (-CH2CH2NH2)',
+      purpose: 'Protonated at physiological pH to form an ionic bond with D1/D2/alpha/beta receptor aspartate.',
+      category: 'binding',
+      smarts: '[NH2][CH2][CH2]',
+      region: { x: 55, y: 30, width: 35, height: 40, isRing: false, label: 'Primary ethylamine (-CH2CH2NH2)' },
+    },
+    {
+      id: 'dopa_no_beta_oh',
+      name: 'Absence of benzylic beta-hydroxyl group (precursor to norepinephrine)',
+      purpose: 'Lacks the Easson-Stedman beta-OH anchor, reducing direct beta-adrenergic potency vs norepinephrine.',
+      category: 'pk',
+      region: { x: 45, y: 15, width: 30, height: 25, isRing: false, label: 'Absence of benzylic beta-hydroxyl group' },
+    },
+  ],
+
+  alpha_methylnorepinephrine: [
+    {
+      id: 'amne_catechol',
+      name: '3,4-Dihydroxybenzene (Catechol Ring)',
+      purpose: 'Binds TM5 Ser204/Ser207 in alpha-2 adrenoceptors; active metabolite of methyldopa.',
+      category: 'binding',
+      smarts: 'c1ccc(O)c(O)c1',
+      region: { x: 8, y: 22, width: 40, height: 54, isRing: true, label: '3,4-Dihydroxybenzene (Catechol Ring)' },
+    },
+    {
+      id: 'amne_beta_oh',
+      name: '(R)-beta-Hydroxyl (3-Point Binding Anchor)',
+      purpose: 'Provides stereospecific 3-point Easson-Stedman hydrogen bonding at central alpha-2 receptors.',
+      category: 'binding',
+      smarts: '[OX2H][CH](c)',
+      region: { x: 42, y: 18, width: 24, height: 34, isRing: false, label: '(R)-beta-Hydroxyl' },
+    },
+    {
+      id: 'amne_primary_amine',
+      name: 'Primary Amine (-NH2, Alpha/Beta-1 Selective)',
+      purpose: 'Protonated amine forming the mandatory TM3 Asp salt bridge; alpha-methyl blocks MAO oxidative deamination.',
+      category: 'binding',
+      smarts: '[NH2][CH]([CH3])',
+      region: { x: 66, y: 26, width: 26, height: 40, isRing: false, label: 'Primary Amine (-NH2)' },
+    },
+    {
+      id: 'amne_linker',
+      name: 'alpha-Methylated Ethanolamine Linker',
+      purpose: '2-carbon spacer with alpha-methyl steric shield resisting MAO metabolism for sustained central alpha-2 agonism.',
+      category: 'pk',
+      smarts: '[NH2][CH]([CH3])[CH]c',
+      region: { x: 44, y: 52, width: 36, height: 28, isRing: false, label: 'alpha-Methylated Ethanolamine Linker' },
+    },
+  ],
+
+  trichlormethiazide: [
+    {
+      id: 'tcm_dichloromethyl',
+      name: '3-Dichloromethyl substituent',
+      purpose: 'Lipophilic C3-CHCl2 substituent dramatically increasing potency and duration vs chlorothiazide.',
+      category: 'binding',
+      smarts: '[CH](Cl)Cl',
+      region: { x: 65, y: 20, width: 28, height: 35, isRing: false, label: '3-Dichloromethyl substituent' },
+    },
+    {
+      id: 'tcm_sat34',
+      name: 'Saturated 3,4 bond',
+      purpose: 'Hydrothiazide saturation increases potency ~10x over unsaturated thiazides.',
+      category: 'binding',
+      smarts: '[SX4](=[OX1])(=[OX1])[#7]-[CX4]-[#7]',
+      region: { x: 40, y: 25, width: 30, height: 45, isRing: true, label: 'Saturated 3,4 bond' },
+    },
+    {
+      id: 'tcm_6chloro',
+      name: '6-Chloro',
+      purpose: 'Electron-withdrawing C6-chloro substituent essential for NCC cotransporter inhibition.',
+      category: 'binding',
+      smarts: 'Clc1c(S(=O)(=O)N)cccc1',
+      region: { x: 8, y: 25, width: 25, height: 30, isRing: false, label: '6-Chloro' },
+    },
+    {
+      id: 'tcm_7sulfonamide',
+      name: '7-Sulfonamide',
+      purpose: 'Primary sulfonamide group required for diuretic activity and carbonic anhydrase interaction.',
+      category: 'binding',
+      smarts: 'S(=O)(=O)[NH2]',
+      region: { x: 8, y: 55, width: 28, height: 30, isRing: false, label: '7-Sulfonamide' },
+    },
+  ],
+
+  indapamide: [
+    {
+      id: 'ind_indoline',
+      name: 'Indoline bicyclic system',
+      purpose: 'Lipophilic bicyclic indoline ring enhancing tissue distribution and long 14–18 h half-life.',
+      category: 'binding',
+      smarts: 'C1Cc2ccccc2N1',
+      region: { x: 10, y: 25, width: 35, height: 45, isRing: true, label: 'Indoline bicyclic system' },
+    },
+    {
+      id: 'ind_chlorobenzamide',
+      name: 'p-Chlorobenzamide core',
+      purpose: 'Thiazide-like chlorosulfamoyl-benzamide scaffold inhibiting the renal NCC cotransporter.',
+      category: 'binding',
+      smarts: 'c1ccccc1[CX3](=[OX1])[NX3]',
+      region: { x: 45, y: 20, width: 35, height: 45, isRing: true, label: 'p-Chlorobenzamide core' },
+    },
+    {
+      id: 'ind_sulfamoyl',
+      name: 'Sulfamoyl group',
+      purpose: 'Essential primary sulfonamide pharmacophore for NCC binding.',
+      category: 'binding',
+      smarts: 'S(=O)(=O)[NH2]',
+      region: { x: 75, y: 30, width: 22, height: 35, isRing: false, label: 'Sulfamoyl group' },
+    },
+    {
+      id: 'ind_methylindoline',
+      name: 'Lipophilic methylindoline',
+      purpose: '2-Methyl substitution on indoline boosts lipophilicity and vascular smooth muscle vasodilatory properties.',
+      category: 'pk',
+      smarts: '[CH3][CH]1Cc2ccccc2N1',
+      region: { x: 10, y: 65, width: 35, height: 25, isRing: false, label: 'Lipophilic methylindoline' },
+    },
+  ],
+
+  ethacrynic_acid: [
+    {
+      id: 'etha_michael',
+      name: 'alpha,beta-Unsaturated ketone (Michael acceptor / electrophile)',
+      purpose: 'Reacts with NKCC2 sulfhydryl groups for loop diuresis, but also causes ototoxicity via cochlear hair cell adduct formation.',
+      category: 'binding',
+      smarts: 'C=C(CC)C(=O)c',
+      region: { x: 10, y: 20, width: 35, height: 45, isRing: false, label: 'alpha,beta-Unsaturated ketone' },
+    },
+    {
+      id: 'etha_dichlorophenoxy',
+      name: '2,3-Dichloro-substituted phenoxy ring',
+      purpose: 'Electron-withdrawing 2,3-dichloro substituents enhance electrophilicity of the enone.',
+      category: 'binding',
+      smarts: 'Clc1c(Cl)c(OCC(=O)O)ccc1',
+      region: { x: 40, y: 25, width: 30, height: 45, isRing: true, label: '2,3-Dichloro-substituted phenoxy ring' },
+    },
+    {
+      id: 'etha_phenoxyacetic',
+      name: 'O-Carboxymethyl ether (phenoxyacetic acid)',
+      purpose: 'Ionizable carboxylate required for OAT1/OAT3 tubular secretion into the loop of Henle.',
+      category: 'pk',
+      smarts: 'OCC(=O)O',
+      region: { x: 70, y: 30, width: 25, height: 40, isRing: false, label: 'O-Carboxymethyl ether' },
+    },
+  ],
+
+  mannitol: [
+    {
+      id: 'man_hydroxyls',
+      name: 'Six aliphatic hydroxyl groups',
+      purpose: 'Polyhydroxyl osmotic array that retains water in the renal tubule without cellular reabsorption.',
+      category: 'pk',
+      smarts: '[OX2H]',
+      region: { x: 15, y: 15, width: 70, height: 35, isRing: false, label: 'Six aliphatic hydroxyl groups' },
+    },
+    {
+      id: 'man_scaffold',
+      name: 'Non-metabolized hexitol scaffold',
+      purpose: 'Freely filtered at the glomerulus and excreted unchanged; linear 6-carbon polyol backbone.',
+      smarts: 'OCC(O)C(O)C(O)C(O)CO',
+      region: { x: 15, y: 50, width: 70, height: 35, isRing: false, label: 'Non-metabolized hexitol scaffold' },
+    },
+  ],
+
+  diazoxide: [
+    {
+      id: 'diaz_core',
+      name: 'Benzothiadiazine-1,1-dioxide ring',
+      purpose: 'Thiazide-related core that opens KATP channels on vascular smooth muscle and pancreatic beta-cells.',
+      smarts: 'c1ccc2c(c1)[SX4](=[OX1])(=[OX1])[#7]~[#6]~[#7]2',
+      region: { x: 20, y: 20, width: 45, height: 50, isRing: true, label: 'Benzothiadiazine-1,1-dioxide ring' },
+    },
+    {
+      id: 'diaz_3methyl',
+      name: '3-Methyl group',
+      purpose: 'C3-methyl substituent supporting KATP channel activation.',
+      category: 'binding',
+      smarts: '[CH3]C=NS(=O)(=O)',
+      region: { x: 65, y: 25, width: 25, height: 30, isRing: false, label: '3-Methyl group' },
+    },
+    {
+      id: 'diaz_7chloro',
+      name: '7-Chloro group',
+      purpose: 'Halogen substituent at C7 position stabilizing the benzothiadiazine ring.',
+      category: 'binding',
+      smarts: 'Clc1cc(S(=O)(=O))ccc1',
+      region: { x: 5, y: 25, width: 25, height: 30, isRing: false, label: '7-Chloro group' },
+    },
+    {
+      id: 'diaz_no_sulfonamide',
+      name: 'LACKS 7-sulfonamide (no diuretic activity)',
+      purpose: 'Absence of the C7 primary sulfonamide abolishes NCC diuretic activity and leaves pure vasodilatory/hyperglycemic KATP activity.',
+      category: 'binding',
+      region: { x: 10, y: 65, width: 35, height: 25, isRing: false, label: 'LACKS 7-sulfonamide' },
+    },
+  ],
+
+  clevidipine: [
+    {
+      id: 'clev_dichlorophenyl',
+      name: '4-(2,3-Dichlorophenyl) ring',
+      purpose: 'Orthogonal 2,3-dichlorophenyl ring locks the dihydropyridine into the active L-type Ca2+ channel conformation.',
+      category: 'binding',
+      smarts: 'Clc1c(Cl)cccc1',
+      region: { x: 35, y: 15, width: 30, height: 35, isRing: true, label: '4-(2,3-Dichlorophenyl) ring' },
+    },
+    {
+      id: 'clev_butyryloxymethyl',
+      name: '3-(Butyryloxymethyl) ester (remote double ester)',
+      purpose: 'Ultra-labile acyloxymethyl ester cleaved rapidly by plasma/tissue esterases (t1/2 ~1 min) to inactive carboxylic acid.',
+      category: 'prodrug',
+      smarts: '[CH3]CCC(=O)OCOC(=O)',
+      region: { x: 5, y: 40, width: 35, height: 40, isRing: false, label: '3-(Butyryloxymethyl) ester' },
+    },
+    {
+      id: 'clev_5methyl_ester',
+      name: '5-Methyl ester',
+      purpose: 'Asymmetric C5 methyl ester required for dihydropyridine Ca2+ channel antagonism.',
+      category: 'prodrug',
+      smarts: '[CH3]OC(=O)',
+      region: { x: 65, y: 40, width: 30, height: 40, isRing: false, label: '5-Methyl ester' },
+    },
+  ],
+
+  nimodipine: [
+    {
+      id: 'nimo_nitrophenyl',
+      name: '4-(3-Nitrophenyl) group',
+      purpose: 'Meta-nitrophenyl ring orthogonal to the DHP core for L-type Ca2+ channel blockade.',
+      category: 'binding',
+      smarts: 'c1cc([N+](=O)[O-])ccc1',
+      region: { x: 35, y: 15, width: 30, height: 35, isRing: true, label: '4-(3-Nitrophenyl) group' },
+    },
+    {
+      id: 'nimo_methoxyethyl',
+      name: '3-(2-Methoxyethyl) ester',
+      purpose: 'Lipophilic 2-methoxyethyl ester enhancing BBB penetration for cerebral vasospasm selectivity.',
+      category: 'prodrug',
+      smarts: 'COCCOC(=O)',
+      region: { x: 65, y: 40, width: 30, height: 40, isRing: false, label: '3-(2-Methoxyethyl) ester' },
+    },
+    {
+      id: 'nimo_isopropyl',
+      name: '5-Isopropyl ester',
+      purpose: 'Branched C5 isopropyl ester contributing to lipophilicity and asymmetric DHP potency.',
+      category: 'prodrug',
+      smarts: 'CC(C)OC(=O)',
+      region: { x: 5, y: 40, width: 30, height: 40, isRing: false, label: '5-Isopropyl ester' },
+    },
+  ],
+
+  riociguat: [
+    {
+      id: 'rio_pyrazolopyridine',
+      name: 'Pyrazolopyridine core',
+      purpose: 'Bicyclic sGC stimulator core binding the heme-containing regulatory domain of soluble guanylate cyclase.',
+      category: 'binding',
+      smarts: 'c1nnc2ncccc12',
+      region: { x: 30, y: 20, width: 35, height: 40, isRing: true, label: 'Pyrazolopyridine core' },
+    },
+    {
+      id: 'rio_fluorobenzyl',
+      name: '2-Fluorobenzyl substituent',
+      purpose: 'Ortho-fluorobenzyl ring occupying a hydrophobic subpocket in sGC.',
+      category: 'binding',
+      smarts: 'Fc1ccccc1C',
+      region: { x: 5, y: 45, width: 30, height: 40, isRing: true, label: '2-Fluorobenzyl substituent' },
+    },
+    {
+      id: 'rio_diaminopyrimidine',
+      name: 'Diaminopyrimidine ring',
+      purpose: '4,6-Diaminopyrimidine hydrogen-bonding network stabilizing sGC activation.',
+      category: 'binding',
+      smarts: 'c1(N)ncnc(N)c1',
+      region: { x: 60, y: 25, width: 30, height: 40, isRing: true, label: 'Diaminopyrimidine ring' },
+    },
+    {
+      id: 'rio_carbamate',
+      name: 'Methyl carbamate ester',
+      purpose: 'Metabolically modulated N-methyl carbamate substituent.',
+      category: 'prodrug',
+      smarts: 'CN(C(=O)OC)c',
+      region: { x: 65, y: 65, width: 28, height: 25, isRing: false, label: 'Methyl carbamate ester' },
+    },
+  ],
+
+  enalaprilat: [
+    {
+      id: 'ena_central_cooh',
+      name: 'Free central carboxylate (Zn-binding)',
+      purpose: 'Directly coordinates the catalytic Zn2+ ion in ACE (exposed after hepatic esterase cleavage of enalapril).',
+      category: 'binding',
+      smarts: 'NC(CCc1ccccc1)C(=O)O',
+      region: { x: 15, y: 25, width: 35, height: 45, isRing: false, label: 'Free central carboxylate (Zn-binding)' },
+    },
+    {
+      id: 'ena_proline_cooh',
+      name: 'Terminal proline carboxylate',
+      purpose: 'Forms an essential ionic bond with ACE Arg/Lys S2\' subsite.',
+      category: 'binding',
+      smarts: 'N1CCCC1C(=O)O',
+      region: { x: 60, y: 25, width: 32, height: 45, isRing: true, label: 'Terminal proline carboxylate' },
+    },
+    {
+      id: 'ena_secondary_amine',
+      name: 'Secondary amine',
+      purpose: 'Protonated secondary amine mimicking the scissile amide NH of angiotensin I.',
+      category: 'binding',
+      smarts: '[NX3H1]',
+      region: { x: 42, y: 40, width: 18, height: 25, isRing: false, label: 'Secondary amine' },
+    },
+  ],
+
+  colesevelam: [
+    {
+      id: 'col_backbone',
+      name: 'Polyallylamine polymer backbone',
+      purpose: 'Non-absorbed cationic polymer backbone binding negatively charged bile acids in the GI lumen.',
+      category: 'binding',
+      smarts: 'CC[NH2+]CC',
+      region: { x: 15, y: 25, width: 40, height: 35, isRing: false, label: 'Polyallylamine polymer backbone' },
+    },
+    {
+      id: 'col_crosslink',
+      name: 'Crosslinked epichlorohydrin units',
+      purpose: 'Epichlorohydrin crosslinks form an insoluble hydrogel matrix preventing systemic absorption.',
+      category: 'binding',
+      region: { x: 15, y: 60, width: 40, height: 25, isRing: false, label: 'Crosslinked epichlorohydrin units' },
+    },
+    {
+      id: 'col_quat',
+      name: 'Quaternary ammonium alkyl side chains',
+      purpose: 'Permanent positive charge for high-affinity ionic bile acid sequestration.',
+      category: 'pk',
+      smarts: 'C[N+](C)(C)C',
+      region: { x: 60, y: 20, width: 30, height: 35, isRing: false, label: 'Quaternary ammonium side chains' },
+    },
+    {
+      id: 'col_decyl',
+      name: 'Decyl hydrophobic chains',
+      purpose: 'Lipophilic alkyl chains engaging hydrophobic steroid faces of bile acids.',
+      category: 'pk',
+      smarts: 'CCCCCC',
+      region: { x: 60, y: 55, width: 30, height: 30, isRing: false, label: 'Decyl hydrophobic chains' },
+    },
+  ],
+
+  lomitapide: [
+    {
+      id: 'lom_fluorene',
+      name: 'Trifluoromethyl-substituted fluorene-9-carboxamide',
+      purpose: 'Planar tricyclic fluorene core with trifluoroethylamide anchor inhibiting microsomal triglyceride transfer protein (MTP).',
+      category: 'binding',
+      smarts: 'O=C(NCC(F)(F)F)C1(c2ccccc2c3ccccc13)',
+      region: { x: 55, y: 20, width: 40, height: 55, isRing: true, label: 'Fluorene-9-carboxamide' },
+    },
+    {
+      id: 'lom_biphenyl',
+      name: 'Phenoxy/biphenyl carboxamide bridge',
+      purpose: 'Biphenyl carboxamide arm occupying the hydrophobic lipid-binding tunnel of MTP.',
+      category: 'binding',
+      smarts: 'O=C(NC1CCNCC1)c2ccccc2c3ccc(C(F)(F)F)cc3',
+      region: { x: 5, y: 20, width: 40, height: 55, isRing: true, label: 'Biphenyl carboxamide bridge' },
+    },
+    {
+      id: 'lom_piperidine',
+      name: 'Piperidine central linker',
+      purpose: 'Central piperidine spacer orienting the two lipophilic domains.',
+      category: 'binding',
+      smarts: 'C1CCNCC1',
+      region: { x: 40, y: 35, width: 20, height: 30, isRing: true, label: 'Piperidine central linker' },
+    },
+    {
+      id: 'lom_cf3',
+      name: 'Hexafluorinated domains (CF3 groups)',
+      purpose: 'Dual CF3 groups blocking CYP oxidative metabolism and boosting MTP affinity.',
+      category: 'binding',
+      smarts: 'C(F)(F)F',
+      region: { x: 10, y: 75, width: 80, height: 18, isRing: false, label: 'Hexafluorinated domains (CF3 groups)' },
+    },
+  ],
+
+  isosorbide: [
+    {
+      id: 'iso_thf',
+      name: 'Two fused tetrahydrofuran rings',
+      purpose: 'Rigid V-shaped cis-fused bicyclic core conferring osmotic diuretic stability.',
+      category: 'binding',
+      smarts: 'C1CO[CH]2[CH]1OC[CH]2',
+      region: { x: 20, y: 25, width: 60, height: 50, isRing: true, label: 'Two fused tetrahydrofuran rings' },
+    },
+    {
+      id: 'iso_oh',
+      name: 'Two secondary hydroxyl groups (endo and exo)',
+      purpose: 'Endo- and exo-OH groups conferring water solubility and osmotic activity.',
+      category: 'pk',
+      smarts: '[OX2H]',
+      region: { x: 10, y: 15, width: 80, height: 25, isRing: false, label: 'Two secondary hydroxyl groups' },
+    },
+    {
+      id: 'iso_backbone',
+      name: 'Bicyclic diether backbone',
+      purpose: '1,4:3,6-Dianhydrohexitol core resistant to metabolic degradation.',
+      smarts: 'O[CH]1CO[CH]2[CH]1OC[CH]2O',
+      region: { x: 20, y: 65, width: 60, height: 25, isRing: true, label: 'Bicyclic diether backbone' },
+    },
+  ],
+
+  degarelix: [
+    {
+      id: 'deg_2nal1',
+      name: 'D-2Nal1',
+      purpose: 'N-terminal D-2-naphthylalanine hydrophobic GnRH receptor antagonist anchor.',
+      category: 'binding',
+      region: { x: 5, y: 20, width: 20, height: 25, isRing: true, label: 'D-2Nal1' },
+    },
+    {
+      id: 'deg_4cpa2',
+      name: 'D-4Cpa2',
+      purpose: 'D-4-chlorophenylalanine residue required for GnRH receptor antagonism.',
+      category: 'binding',
+      region: { x: 25, y: 20, width: 20, height: 25, isRing: true, label: 'D-4Cpa2' },
+    },
+    {
+      id: 'deg_3pal3',
+      name: 'D-3Pal3',
+      purpose: 'D-3-pyridylalanine residue balancing receptor affinity and solubility.',
+      category: 'binding',
+      region: { x: 45, y: 20, width: 20, height: 25, isRing: true, label: 'D-3Pal3' },
+    },
+    {
+      id: 'deg_4aminophe',
+      name: '4-amino-Phe modifications',
+      purpose: 'Ureido-phenylalanine modification preventing histamine release vs older GnRH antagonists.',
+      category: 'binding',
+      smarts: 'c1ccc(NC(=O)N)cc1',
+      region: { x: 15, y: 55, width: 35, height: 35, isRing: true, label: '4-amino-Phe modifications' },
+    },
+    {
+      id: 'deg_thp',
+      name: 'Tetrahydropyran-4-carboxamide',
+      purpose: 'Polar tetrahydropyran carboxamide cap reducing mast-cell degranulation.',
+      category: 'pk',
+      smarts: 'C1(C(=O)N)CCOCC1',
+      region: { x: 55, y: 55, width: 35, height: 35, isRing: true, label: 'Tetrahydropyran-4-carboxamide' },
+    },
+  ],
+
+  elagolix: [
+    {
+      id: 'ela_uracil',
+      name: 'Fluorinated uracil ring',
+      purpose: 'Central N,N\'-disubstituted uracil scaffold mimicking GnRH peptide turn.',
+      category: 'binding',
+      smarts: 'O=c1ccnc(=O)n1',
+      region: { x: 35, y: 25, width: 30, height: 40, isRing: true, label: 'Fluorinated uracil ring' },
+    },
+    {
+      id: 'ela_cf3benzyl',
+      name: 'Trifluoromethyl benzyl core',
+      purpose: 'Fluoro-trifluoromethyl-benzyl substituent filling the GnRH receptor hydrophobic pocket.',
+      category: 'binding',
+      smarts: 'FC(F)(F)c1cc(F)ccc1',
+      region: { x: 5, y: 30, width: 30, height: 40, isRing: true, label: 'Trifluoromethyl benzyl core' },
+    },
+    {
+      id: 'ela_butyric',
+      name: 'Butyric acid pharmacophore tail',
+      purpose: 'Zwitterionic-compatible carboxylate tail conferring oral nonpeptide GnRH antagonism.',
+      category: 'binding',
+      smarts: 'NC(=O)CCC(=O)O',
+      region: { x: 65, y: 30, width: 30, height: 40, isRing: false, label: 'Butyric acid pharmacophore tail' },
+    },
+  ],
+
+  relugolix: [
+    {
+      id: 'rel_uracil',
+      name: 'Uracil/pyrimidine-dione scaffold',
+      purpose: 'Fused pyrimidine-2,4-dione core locking the GnRH antagonist pharmacophore.',
+      category: 'binding',
+      smarts: '[#6](=[OX1])[#7]',
+      region: { x: 35, y: 25, width: 30, height: 40, isRing: true, label: 'Uracil/pyrimidine-dione scaffold' },
+    },
+    {
+      id: 'rel_methoxyphenethyl',
+      name: 'Methoxyphenylethyl substituent',
+      purpose: 'Dimethoxyphenylethyl arm engaging the GnRH receptor pocket.',
+      category: 'binding',
+      smarts: 'COc1ccc(CC[#7])cc1OC',
+      region: { x: 5, y: 30, width: 30, height: 40, isRing: true, label: 'Methoxyphenylethyl substituent' },
+    },
+    {
+      id: 'rel_carbamate',
+      name: 'Pyridyl urea moiety',
+      purpose: 'Aryl carbamate/urea hydrogen-bonding motif optimizing oral PK and 25 h half-life.',
+      category: 'binding',
+      smarts: 'c1ccc(NC(=O)OC)cc1',
+      region: { x: 65, y: 30, width: 30, height: 40, isRing: true, label: 'Pyridyl urea moiety' },
+    },
+  ],
+
+  tolvaptan: [
+    {
+      id: 'tolv_core',
+      name: 'Benzazepinone heterocyclic core',
+      purpose: '5-Hydroxy-benzazepine/tetrahydroquinoline amide core conferring V2 vasopressin receptor antagonism.',
+      category: 'binding',
+      smarts: 'O=C([#7;R]-[#6;R]-[#6;R]-[#6;R])',
+      region: { x: 60, y: 25, width: 32, height: 45, isRing: true, label: 'Benzazepinone heterocyclic core' },
+    },
+    {
+      id: 'tolv_7chloro',
+      name: '7-chloro substituent',
+      purpose: 'Chloro substituent on the benzamide ring tuning V2 receptor selectivity over V1a.',
+      category: 'binding',
+      smarts: 'Clc1ccccc1',
+      region: { x: 5, y: 25, width: 28, height: 35, isRing: false, label: '7-chloro substituent' },
+    },
+    {
+      id: 'tolv_methylbenzamide',
+      name: '2-methylbenzamide motif',
+      purpose: 'Ortho-methylbenzamide linker orienting the terminal pyridyl/biphenyl arm.',
+      category: 'binding',
+      smarts: 'Cc1cc(NC(=O))ccc1',
+      region: { x: 30, y: 30, width: 30, height: 40, isRing: true, label: '2-methylbenzamide motif' },
+    },
+  ],
+
+  conivaptan: [
+    {
+      id: 'con_core',
+      name: 'Benzazepine bicyclic core',
+      purpose: 'Fused bicyclic amine core anchoring dual V1a/V2 vasopressin receptor antagonism.',
+      category: 'binding',
+      smarts: 'N1CCc2ccccc12',
+      region: { x: 62, y: 25, width: 30, height: 45, isRing: true, label: 'Benzazepine bicyclic core' },
+    },
+    {
+      id: 'con_biphenyl',
+      name: 'Biphenyl carboxamide',
+      purpose: 'Rigid biphenyl-2-carboxamide spacer spanning the vasopressin binding pocket.',
+      category: 'binding',
+      smarts: 'c1ccccc1-c2ccccc2C(=O)N',
+      region: { x: 30, y: 25, width: 32, height: 45, isRing: true, label: 'Biphenyl carboxamide' },
+    },
+    {
+      id: 'con_imidazole',
+      name: 'Imidazopyridine / imidazole moiety',
+      purpose: 'Heteroaromatic benzimidazole/imidazopyridine cap providing H-bonding and potency.',
+      category: 'binding',
+      smarts: 'c1nc2ccccc2[nH]1',
+      region: { x: 5, y: 25, width: 25, height: 40, isRing: true, label: 'Imidazopyridine / imidazole moiety' },
+    },
+  ],
+
+  mestranol: [
+    {
+      id: 'mes_3methoxy',
+      name: '3-methoxy ether (-OCH3)',
+      purpose: 'Prodrug 3-methyl ether requiring hepatic CYP2C9 O-demethylation to active ethinyl estradiol.',
+      category: 'prodrug',
+      smarts: 'COc1ccccc1',
+      region: { x: 5, y: 30, width: 28, height: 40, isRing: false, label: '3-methoxy ether (-OCH3)' },
+    },
+    {
+      id: 'mes_ethinyl',
+      name: '17α-ethinyl group (-C≡CH)',
+      purpose: 'Blocks 17β-HSD oxidation at C17, conferring oral estrogen bioavailability.',
+      category: 'pk',
+      smarts: 'C#C',
+      region: { x: 70, y: 20, width: 22, height: 25, isRing: false, label: '17α-ethinyl group' },
+    },
+    {
+      id: 'mes_17oh',
+      name: '17β-hydroxyl',
+      purpose: 'Essential H-bond donor to ER His524.',
+      category: 'binding',
+      smarts: '[OX2H]',
+      region: { x: 70, y: 50, width: 22, height: 25, isRing: false, label: '17β-hydroxyl' },
+    },
+  ],
+
+  quinestrol: [
+    {
+      id: 'qui_cyclopentyl',
+      name: '3-cyclopentyl ether',
+      purpose: 'Lipophilic 3-cyclopentyl ether prodrug stored in adipose tissue for ultra-long depot release.',
+      category: 'prodrug',
+      smarts: 'C1CCCC1Oc',
+      region: { x: 5, y: 30, width: 28, height: 40, isRing: true, label: '3-cyclopentyl ether' },
+    },
+    {
+      id: 'qui_ethinyl',
+      name: '17α-ethinyl group',
+      purpose: 'Prevents first-pass 17β-OH oxidation for oral activity.',
+      category: 'pk',
+      smarts: 'C#C',
+      region: { x: 70, y: 20, width: 22, height: 25, isRing: false, label: '17α-ethinyl group' },
+    },
+    {
+      id: 'qui_17oh',
+      name: '17β-hydroxyl',
+      purpose: 'Binds ER His524.',
+      category: 'binding',
+      smarts: '[OX2H]',
+      region: { x: 70, y: 50, width: 22, height: 25, isRing: false, label: '17β-hydroxyl' },
+    },
+  ],
+
+  medroxyprogesterone_acetate: [
+    {
+      id: 'mpa_6methyl',
+      name: '6α-methyl group',
+      purpose: 'Blocks 6-hydroxylation and A-ring reduction, dramatically increasing oral/depot progestin potency.',
+      category: 'pk',
+      smarts: '[CH3][CH]C1=CC(=O)CC[C]1',
+      region: { x: 25, y: 60, width: 25, height: 25, isRing: false, label: '6α-methyl group' },
+    },
+    {
+      id: 'mpa_acetoxy',
+      name: '17α-acetoxy group',
+      purpose: 'Sterically shields the C20 ketone from rapid metabolic reduction.',
+      category: 'pk',
+      smarts: 'CC(=O)O[C]',
+      region: { x: 65, y: 55, width: 28, height: 30, isRing: false, label: '17α-acetoxy group' },
+    },
+    {
+      id: 'mpa_c20',
+      name: 'C20-ketone',
+      purpose: 'Pregnane D-ring ketone engaging the progesterone receptor.',
+      category: 'binding',
+      smarts: 'CC(=O)[C](OC(=O)C)',
+      region: { x: 65, y: 15, width: 28, height: 30, isRing: false, label: 'C20-ketone' },
+    },
+  ],
+
+  megestrol_acetate: [
+    {
+      id: 'mega_6methyl_diene',
+      name: '6-methyl-Δ6 double bond (conjugated 4,6-dien-3-one)',
+      purpose: 'Conjugated 4,6-dien-3-one + 6-methyl prevents metabolic A/B-ring reduction.',
+      category: 'pk',
+      smarts: 'CC(=CC1=CC(=O)CC[C]1)',
+      region: { x: 10, y: 30, width: 38, height: 45, isRing: true, label: '6-methyl-Δ6 double bond' },
+    },
+    {
+      id: 'mega_acetoxy',
+      name: '17α-acetoxy ester',
+      purpose: 'Protects C20 ketone from 20-ketosteroid reductase.',
+      category: 'prodrug',
+      smarts: 'CC(=O)O[C]',
+      region: { x: 65, y: 55, width: 28, height: 30, isRing: false, label: '17α-acetoxy ester' },
+    },
+    {
+      id: 'mega_c20',
+      name: 'C20-ketone',
+      purpose: 'Progesterone receptor D-ring carbonyl anchor.',
+      category: 'binding',
+      smarts: 'CC(=O)[C](OC(=O)C)',
+      region: { x: 65, y: 15, width: 28, height: 30, isRing: false, label: 'C20-ketone' },
+    },
+  ],
+
+  drospirenone: [
+    {
+      id: 'dro_enone',
+      name: 'Δ4-3-ketone',
+      purpose: 'Essential steroid A-ring enone for PR/MR binding.',
+      category: 'binding',
+      smarts: 'O=C1CC[CH]C=C1',
+      region: { x: 8, y: 35, width: 28, height: 40, isRing: true, label: 'Δ4-3-ketone' },
+    },
+    {
+      id: 'dro_67methylene',
+      name: '6,7-methylene (cyclopropyl ring)',
+      purpose: 'B-ring cyclopropyl lock stabilizing the PR/MR antagonist conformation.',
+      category: 'binding',
+      smarts: '[CH]1[CH2][CH]1C=CC(=O)',
+      region: { x: 30, y: 60, width: 25, height: 28, isRing: true, label: '6,7-methylene' },
+    },
+    {
+      id: 'dro_1516methylene',
+      name: '15,16-methylene (cyclopropyl ring)',
+      purpose: 'D-ring cyclopropyl modification tuning progestational and anti-androgenic potency.',
+      category: 'binding',
+      smarts: '[CX4]1CC1',
+      region: { x: 55, y: 60, width: 25, height: 28, isRing: true, label: '15,16-methylene' },
+    },
+  ],
+
+  androstenedione: [
+    {
+      id: 'and_c3ketone',
+      name: 'C3-ketone',
+      purpose: 'A-ring Δ4-3-ketone engaging steroid receptor Arg/Gln.',
+      category: 'binding',
+      smarts: 'O=C1CC[C]C=C1',
+      region: { x: 8, y: 35, width: 28, height: 40, isRing: true, label: 'C3-ketone' },
+    },
+    {
+      id: 'and_c17ketone',
+      name: 'C17-ketone (carbonyl)',
+      purpose: 'Oxidized C17 ketone (weak androgen precursor requiring 17β-HSD reduction to testosterone).',
+      category: 'binding',
+      smarts: 'O=C1CC[CH][C]1(C)',
+      region: { x: 65, y: 25, width: 28, height: 40, isRing: true, label: 'C17-ketone (carbonyl)' },
+    },
+    {
+      id: 'and_delta4',
+      name: 'Δ4 double bond',
+      purpose: 'Conjugated enone unsaturation required for aromatase/5α-reductase recognition.',
+      category: 'binding',
+      smarts: 'C=CC(=O)',
+      region: { x: 15, y: 65, width: 22, height: 22, isRing: false, label: 'Δ4 double bond' },
+    },
+  ],
+
+  dimethisterone: [
+    {
+      id: 'dim_propynyl',
+      name: '17α-(1-propynyl) group (-C≡C-CH3)',
+      purpose: 'Bulky 17α-propynyl group causes steric clash with the androgen receptor, minimizing androgenicity.',
+      category: 'binding',
+      smarts: '[CH3]C#C',
+      region: { x: 70, y: 15, width: 25, height: 25, isRing: false, label: '17α-(1-propynyl) group' },
+    },
+    {
+      id: 'dim_6methyl',
+      name: '6α-methyl group',
+      purpose: 'Blocks metabolic 6-hydroxylation.',
+      category: 'pk',
+      smarts: '[CH3][CH]C1=CC(=O)CC[C]1',
+      region: { x: 25, y: 60, width: 25, height: 25, isRing: false, label: '6α-methyl group' },
+    },
+    {
+      id: 'dim_17oh',
+      name: '17β-hydroxyl',
+      purpose: 'PR/AR H-bond donor.',
+      category: 'pk',
+      smarts: '[OX2H]',
+      region: { x: 70, y: 50, width: 22, height: 25, isRing: false, label: '17β-hydroxyl' },
+    },
+    {
+      id: 'dim_enone',
+      name: 'Δ4-3-ketone',
+      purpose: 'Essential A-ring steroid pharmacophore.',
+      category: 'binding',
+      smarts: 'O=C1CC[C]C=C1',
+      region: { x: 8, y: 35, width: 28, height: 40, isRing: true, label: 'Δ4-3-ketone' },
+    },
+  ],
+
+  '11_deoxycorticosterone': [
+    {
+      id: 'doc_no_11oh',
+      name: 'Lack of 11-oxygenation (no 11β-OH)',
+      purpose: 'Absence of 11β-OH abolishes glucocorticoid receptor activity while preserving mineralocorticoid potency.',
+      category: 'binding',
+      region: { x: 38, y: 15, width: 24, height: 26, isRing: false, label: 'Lack of 11-oxygenation' },
+    },
+    {
+      id: 'doc_21oh',
+      name: '21-hydroxyl',
+      purpose: 'C21-OH side chain essential for mineralocorticoid receptor binding.',
+      category: 'pk',
+      smarts: '[OX2H][CH2]C(=O)',
+      region: { x: 68, y: 20, width: 26, height: 32, isRing: false, label: '21-hydroxyl' },
+    },
+    {
+      id: 'doc_enone',
+      name: 'Δ4-3-ketone',
+      purpose: 'Endogenous A-ring enone anchoring the mineralocorticoid receptor.',
+      category: 'binding',
+      smarts: 'O=C1CC[C]C=C1',
+      region: { x: 8, y: 35, width: 28, height: 40, isRing: true, label: 'Δ4-3-ketone' },
+    },
+  ],
+
+  '6alpha_methylnorethindrone': [
+    {
+      id: 'mnet_19nor',
+      name: '19-Nor-delta-4-3-ketone A-ring (lacks C19 angular methyl)',
+      purpose: 'Removal of C19 methyl converts testosterone-like androgen into potent progestin.',
+      category: 'binding',
+      smarts: 'O=C1CC[CH]C=C1',
+      region: { x: 8, y: 35, width: 28, height: 40, isRing: true, label: '19-Nor-delta-4-3-ketone A-ring' },
+    },
+    {
+      id: 'mnet_6methyl',
+      name: '6alpha-Methyl substituent (blocks metabolic hydroxylation)',
+      purpose: 'Sterically blocks CYP-mediated 6-hydroxylation for prolonged half-life.',
+      category: 'pk',
+      smarts: '[CH3][CH]C1=CC(=O)CC[CH]1',
+      region: { x: 25, y: 60, width: 25, height: 25, isRing: false, label: '6alpha-Methyl substituent' },
+    },
+    {
+      id: 'mnet_ethynyl',
+      name: '17alpha-Ethynyl substituent (confers oral bioavailability)',
+      purpose: 'Prevents first-pass C17 oxidation.',
+      category: 'binding',
+      smarts: 'C#C',
+      region: { x: 70, y: 20, width: 22, height: 25, isRing: false, label: '17alpha-Ethynyl substituent' },
+    },
+    {
+      id: 'mnet_17oh',
+      name: '17beta-Hydroxyl group',
+      purpose: 'Essential H-bond donor at the progesterone receptor.',
+      category: 'pk',
+      smarts: '[OX2H]',
+      region: { x: 70, y: 50, width: 22, height: 25, isRing: false, label: '17beta-Hydroxyl group' },
+    },
+  ],
+
+  flugestone: [
+    {
+      id: 'flug_enone',
+      name: 'Delta-4-3-ketone A-ring',
+      purpose: 'Essential steroid A-ring enone for glucocorticoid/progestin receptor binding.',
+      category: 'binding',
+      smarts: 'O=C1CC[C]C=C1',
+      region: { x: 8, y: 35, width: 28, height: 40, isRing: true, label: 'Delta-4-3-ketone A-ring' },
+    },
+    {
+      id: 'flug_9fluoro',
+      name: '9alpha-Fluoro substituent (electron-withdrawing enhancer of 11beta-OH acidity)',
+      purpose: 'Inductively increases 11β-OH H-bond acidity and blocks 11β-HSD2 inactivation.',
+      category: 'binding',
+      smarts: 'F[C;R]',
+      region: { x: 35, y: 55, width: 22, height: 25, isRing: false, label: '9alpha-Fluoro substituent' },
+    },
+    {
+      id: 'flug_11oh',
+      name: '11beta-Hydroxyl group',
+      purpose: 'Direct glucocorticoid receptor H-bond donor.',
+      category: 'pk',
+      smarts: '[OX2H][CH;R]',
+      region: { x: 35, y: 20, width: 22, height: 25, isRing: false, label: '11beta-Hydroxyl group' },
+    },
+    {
+      id: 'flug_17oh',
+      name: '17alpha-Hydroxyl pregnane side chain (lacks 21-OH)',
+      purpose: 'Pregnane D-ring 17α-OH without 21-OH.',
+      category: 'pk',
+      smarts: '[OX2H][C;R](C(=O)C)',
+      region: { x: 68, y: 25, width: 25, height: 35, isRing: false, label: '17alpha-Hydroxyl pregnane side chain' },
+    },
+  ],
+
+  levothyroxine: [
+    {
+      id: 't4_inner_diiodo',
+      name: 'Inner ring 3,5-diiodo substituents',
+      purpose: 'Steric 3,5-diiodo substituents lock the two phenyl rings into an orthogonal (~120°) active conformation.',
+      category: 'binding',
+      smarts: 'Ic1cc(CC(N))cc(I)c1',
+      region: { x: 40, y: 20, width: 28, height: 50, isRing: true, label: 'Inner ring 3,5-diiodo substituents' },
+    },
+    {
+      id: 't4_outer_diiodo',
+      name: "Outer ring 3',5'-diiodo substituents",
+      purpose: 'Prodrug T4 carries two outer-ring iodines; 5\'-deiodinase removes one to yield active T3.',
+      category: 'binding',
+      smarts: 'Ic1c([OX2H])c(I)ccc1',
+      region: { x: 5, y: 20, width: 28, height: 50, isRing: true, label: "Outer ring 3',5'-diiodo substituents" },
+    },
+    {
+      id: 't4_ether',
+      name: 'Bridging ether oxygen',
+      purpose: 'Diphenyl ether bridge maintaining the ~120° biaryl angle.',
+      category: 'binding',
+      smarts: 'c[OX2]c',
+      region: { x: 30, y: 35, width: 15, height: 25, isRing: false, label: 'Bridging ether oxygen' },
+    },
+    {
+      id: 't4_4oh',
+      name: "4'-phenolic OH",
+      purpose: 'Essential H-bond donor to thyroid hormone receptor His435.',
+      category: 'binding',
+      smarts: 'c1ccccc1[OX2H]',
+      region: { x: 5, y: 65, width: 22, height: 25, isRing: false, label: "4'-phenolic OH" },
+    },
+    {
+      id: 't4_alanine',
+      name: 'Alanine side chain',
+      purpose: 'Zwitterionic amino acid tail engaging TR Arg282/Arg320.',
+      category: 'pk',
+      smarts: 'N[CH](C(=O)O)Cc',
+      region: { x: 68, y: 25, width: 28, height: 45, isRing: false, label: 'Alanine side chain' },
+    },
+  ],
+
+  liothyronine: [
+    {
+      id: 't3_inner_diiodo',
+      name: 'Inner ring 3,5-diiodo substituents',
+      purpose: 'Locks the orthogonal biaryl conformation required for TR binding.',
+      category: 'binding',
+      smarts: 'Ic1cc(CC(N))cc(I)c1',
+      region: { x: 40, y: 20, width: 28, height: 50, isRing: true, label: 'Inner ring 3,5-diiodo substituents' },
+    },
+    {
+      id: 't3_outer_3iodo',
+      name: "Outer ring single 3'-iodo substituent",
+      purpose: 'Single distal 3\'-iodo fits the TR hydrophobic pocket ~10x better than T4.',
+      category: 'binding',
+      smarts: 'Ic1c([OX2H])cccc1',
+      region: { x: 5, y: 20, width: 28, height: 50, isRing: true, label: "Outer ring single 3'-iodo substituent" },
+    },
+    {
+      id: 't3_unsub_5',
+      name: "Unsubstituted 5'-position",
+      purpose: 'Absence of 5\'-iodine removes steric clash in the thyroid receptor pocket.',
+      category: 'binding',
+      region: { x: 5, y: 5, width: 25, height: 15, isRing: false, label: "Unsubstituted 5'-position" },
+    },
+    {
+      id: 't3_4oh',
+      name: "4'-phenolic OH",
+      purpose: 'H-bond donor to TR His435.',
+      category: 'binding',
+      smarts: 'c1ccccc1[OX2H]',
+      region: { x: 5, y: 65, width: 22, height: 25, isRing: false, label: "4'-phenolic OH" },
+    },
+    {
+      id: 't3_alanine',
+      name: 'Alanine side chain',
+      purpose: 'Zwitterionic amino acid tail.',
+      category: 'pk',
+      smarts: 'N[CH](C(=O)O)Cc',
+      region: { x: 68, y: 25, width: 28, height: 45, isRing: false, label: 'Alanine side chain' },
+    },
+  ],
+
+  reverse_t3: [
+    {
+      id: 'rt3_inner_3iodo',
+      name: 'Inner ring single 3-iodo substituent',
+      purpose: 'Loss of 5-iodine eliminates the orthogonal steric lock, rendering rT3 hormonally inactive.',
+      category: 'binding',
+      smarts: 'Ic1cc(CC(N))ccc1',
+      region: { x: 40, y: 20, width: 28, height: 50, isRing: true, label: 'Inner ring single 3-iodo substituent' },
+    },
+    {
+      id: 'rt3_outer_diiodo',
+      name: "Outer ring 3',5'-diiodo substituents",
+      purpose: 'Retained outer-ring 3\',5\'-diiodo substituents.',
+      category: 'binding',
+      smarts: 'Ic1c([OX2H])c(I)ccc1',
+      region: { x: 5, y: 20, width: 28, height: 50, isRing: true, label: "Outer ring 3',5'-diiodo substituents" },
+    },
+    {
+      id: 'rt3_unsub_5',
+      name: 'Unsubstituted 5-position on inner ring',
+      purpose: 'Missing C5-iodine allows free rotation and abolishes TR activation.',
+      category: 'binding',
+      region: { x: 40, y: 5, width: 25, height: 15, isRing: false, label: 'Unsubstituted 5-position' },
+    },
+  ],
+
+  potassium_iodide: [
+    {
+      id: 'ki_iodide',
+      name: 'Iodide anion (I-)',
+      purpose: 'High-dose iodide inhibits thyroid hormone release and organification (Wolff-Chaikoff effect).',
+      category: 'binding',
+      smarts: '[I-]',
+      region: { x: 50, y: 25, width: 35, height: 45, isRing: false, label: 'Iodide anion (I-)' },
+    },
+    {
+      id: 'ki_potassium',
+      name: 'Potassium cation (K+)',
+      purpose: 'Counterion for oral/solution iodide delivery.',
+      category: 'pk',
+      smarts: '[K+]',
+      region: { x: 15, y: 25, width: 30, height: 45, isRing: false, label: 'Potassium cation (K+)' },
+    },
+  ],
+
+  potassium_perchlorate: [
+    {
+      id: 'kclo4_anion',
+      name: 'Perchlorate tetrahedral oxyanion (ClO4-)',
+      purpose: 'Competitively inhibits the sodium-iodide symporter (NIS) by mimicking iodide.',
+      category: 'binding',
+      smarts: '[O-][ClX4]',
+      region: { x: 45, y: 20, width: 45, height: 55, isRing: false, label: 'Perchlorate tetrahedral oxyanion (ClO4-)' },
+    },
+    {
+      id: 'kclo4_potassium',
+      name: 'Potassium cation (K+)',
+      purpose: 'Counterion for perchlorate salt.',
+      category: 'pk',
+      smarts: '[K+]',
+      region: { x: 10, y: 25, width: 30, height: 45, isRing: false, label: 'Potassium cation (K+)' },
+    },
+  ],
+
+  sodium_iodide: [
+    {
+      id: 'nai_iodide',
+      name: 'Iodide anion (I-)',
+      purpose: 'Radioactive 131-I or 123-I concentrated via NIS for thyroid ablation or imaging.',
+      category: 'binding',
+      smarts: '[I-]',
+      region: { x: 50, y: 25, width: 35, height: 45, isRing: false, label: 'Iodide anion (I-)' },
+    },
+    {
+      id: 'nai_sodium',
+      name: 'Sodium cation (Na+)',
+      purpose: 'Counterion for sodium iodide.',
+      category: 'pk',
+      smarts: '[Na+]',
+      region: { x: 15, y: 25, width: 30, height: 45, isRing: false, label: 'Sodium cation (Na+)' },
+    },
+  ],
+
+  apixaban: [
+    {
+      id: 'apix_core',
+      name: 'Pyrazolopyridine core',
+      purpose: 'Tetrahydropyrazolopyridinone core orienting the P1 and P4 Factor Xa binding arms.',
+      category: 'binding',
+      smarts: 'O=C1NCCc2c1nn(c2)',
+      region: { x: 30, y: 25, width: 35, height: 45, isRing: true, label: 'Pyrazolopyridine core' },
+    },
+    {
+      id: 'apix_lactam',
+      name: 'Valerolactam (piperidinone) P4 motif',
+      purpose: 'Neutral delta-lactam ring occupying the Factor Xa S4 aromatic box without basicity.',
+      category: 'binding',
+      smarts: 'O=C1CCCCN1c2ccccc2',
+      region: { x: 65, y: 25, width: 30, height: 45, isRing: true, label: 'Valerolactam P4 motif' },
+    },
+    {
+      id: 'apix_methoxyphenyl',
+      name: 'p-Methoxyphenyl P1 group',
+      purpose: 'Neutral p-methoxyphenyl ring filling the S1 pocket (avoiding strongly basic amidine oral absorption penalties).',
+      category: 'binding',
+      smarts: 'COc1ccccc1',
+      region: { x: 5, y: 25, width: 28, height: 45, isRing: true, label: 'p-Methoxyphenyl P1 group' },
+    },
+    {
+      id: 'apix_carboxamide',
+      name: 'Primary carboxamide',
+      purpose: 'Hydrogen-bonding amide stabilizing Factor Xa active-site binding.',
+      category: 'binding',
+      smarts: 'NC(=O)c',
+      region: { x: 35, y: 65, width: 25, height: 25, isRing: false, label: 'Primary carboxamide' },
+    },
+  ],
 };
 
 /**
  * Checks whether a given chemical structure has hand-curated pharmacophore coordinates.
  */
-export const isCuratedStructure = (structure: ChemicalStructure): boolean => {
+export function hasCuratedPharmacophores(structure: ChemicalStructure): boolean {
   const key = normalizeDrugKey(structure);
   return Boolean(CURATED_PHARMACOPHORES[key]);
+}
+
+/**
+ * Backwards-compatible alias for `hasCuratedPharmacophores`.
+ */
+export const isCuratedStructure = (structure: ChemicalStructure): boolean => {
+  return hasCuratedPharmacophores(structure);
 };
 
 /**
@@ -1116,6 +3997,93 @@ export const normalizeDrugKey = (structure: ChemicalStructure): string => {
   if (name.includes('hydrochlorothiazide') || name.includes('hctz') || structure.cid === 7239) return 'hydrochlorothiazide';
   if (name.includes('clonidine') || structure.cid === 2803) return 'clonidine';
   if (name.includes('amiloride') || id.includes('amiloride') || structure.cid === 16231) return 'amiloride';
+
+  // Respiratory & Autonomic Agents (longest / most-specific matches first)
+  if (id.includes('hydrocortisone_sodium_phosphate') || name.includes('hydrocortisone sodium phosphate') || structure.cid === 441407) return 'hydrocortisone_sodium_phosphate';
+  if (id.includes('hydrocortisone_sodium_succinate') || name.includes('hydrocortisone sodium succinate') || structure.cid === 16623) return 'hydrocortisone_sodium_succinate';
+  if (id === 'hydrocortisone' || id === 'cortisol' || name.includes('hydrocortisone') || name.includes('cortisol') || structure.cid === 5754) return 'hydrocortisone';
+  if (id.includes('methylprednisolone') || name.includes('methylprednisolone') || structure.cid === 6741) return 'methylprednisolone';
+  if (id.includes('prednisolone') || name.includes('prednisolone') || structure.cid === 5755) return 'prednisolone';
+  if (id.includes('prednisone') || name.includes('prednisone') || structure.cid === 5865) return 'prednisone';
+  if (id.includes('cortisone') || name.includes('cortisone') || structure.cid === 222786) return 'cortisone';
+  if (id.includes('dexamethasone') || name.includes('dexamethasone') || structure.cid === 5743) return 'dexamethasone';
+  if (id.includes('aldosterone') || name.includes('aldosterone') || structure.cid === 5839) return 'aldosterone';
+  if (id.includes('triamcinolone_acetonide') || name.includes('triamcinolone acetonide') || structure.cid === 6436) return 'triamcinolone_acetonide';
+  if (id.includes('beclomethasone') || name.includes('beclomethasone') || structure.cid === 21700) return 'beclomethasone_dipropionate';
+  if (id.includes('fluticasone_furoate') || name.includes('fluticasone furoate') || structure.cid === 9854489) return 'fluticasone_furoate';
+  if (id.includes('fluticasone_propionate') || name.includes('fluticasone propionate') || structure.cid === 444036) return 'fluticasone_propionate';
+  if (id.includes('mometasone') || name.includes('mometasone') || structure.cid === 441336) return 'mometasone_furoate';
+  if (id.includes('budesonide') || name.includes('budesonide') || structure.cid === 5281004) return 'budesonide';
+  if (id.includes('ciclesonide') || name.includes('ciclesonide') || structure.cid === 6918155) return 'ciclesonide';
+  if (id.includes('clobetasol') || name.includes('clobetasol') || structure.cid === 32798) return 'clobetasol_propionate';
+  if (id.includes('alpha_methylnorepinephrine') || id.includes('alpha-methylnorepinephrine') || name.includes('methylnorepinephrine')) return 'alpha_methylnorepinephrine';
+  if (id.includes('norepinephrine') || name.includes('norepinephrine') || structure.cid === 439260) return 'norepinephrine';
+  if (id.includes('epinephrine') || name.includes('epinephrine') || name.includes('adrenaline') || structure.cid === 5816) return 'epinephrine';
+  if (id.includes('isoproterenol') || name.includes('isoproterenol') || structure.cid === 3779) return 'isoproterenol';
+  if (id.includes('dobutamine') || name.includes('dobutamine') || structure.cid === 36811) return 'dobutamine';
+  if (id.includes('levalbuterol') || name.includes('levalbuterol') || structure.cid === 123600) return 'levalbuterol';
+  if (id.includes('albuterol') || name.includes('albuterol') || name.includes('salbutamol') || structure.cid === 2083) return 'albuterol';
+  if (id.includes('pirbuterol') || name.includes('pirbuterol') || structure.cid === 4845) return 'pirbuterol';
+  if (id.includes('salmeterol') || name.includes('salmeterol') || structure.cid === 5152) return 'salmeterol';
+  if ((id.includes('formoterol') && !id.includes('arformoterol')) || (name.includes('formoterol') && !name.includes('arformoterol')) || structure.cid === 3410) return 'formoterol';
+  if (id.includes('indacaterol') || name.includes('indacaterol') || structure.cid === 6918554) return 'indacaterol';
+  if (id.includes('olodaterol') || name.includes('olodaterol') || structure.cid === 11504295) return 'olodaterol';
+  if (id.includes('vilanterol') || name.includes('vilanterol') || structure.cid === 10184665) return 'vilanterol';
+  if (id.includes('ipratropium') || name.includes('ipratropium') || structure.cid === 25897919) return 'ipratropium';
+  if (id.includes('tiotropium') || name.includes('tiotropium') || structure.cid === 5487427) return 'tiotropium';
+  if (id.includes('aclidinium') || name.includes('aclidinium') || structure.cid === 11434515) return 'aclidinium';
+  if (id.includes('umeclidinium') || name.includes('umeclidinium') || structure.cid === 11519070) return 'umeclidinium';
+  if (id.includes('glycopyrrolate') || name.includes('glycopyrrolate') || name.includes('glycopyrronium') || structure.cid === 3494) return 'glycopyrrolate';
+  if (id.includes('darifenacin') || name.includes('darifenacin') || structure.cid === 444031) return 'darifenacin';
+  if (id.includes('trihexyphenidyl') || name.includes('trihexyphenidyl') || structure.cid === 5572) return 'trihexyphenidyl';
+  if (id.includes('atropine') || name.includes('atropine')) return 'atropine';
+  if (id.includes('theophylline') || name.includes('theophylline') || structure.cid === 2153) return 'theophylline';
+  if (id.includes('roflumilast') || name.includes('roflumilast') || structure.cid === 449193) return 'roflumilast';
+  if (id.includes('ensifentrine') || name.includes('ensifentrine') || structure.cid === 9934746) return 'ensifentrine';
+  if (id.includes('zileuton') || name.includes('zileuton') || structure.cid === 60490) return 'zileuton';
+  if (id.includes('montelukast') || name.includes('montelukast') || structure.cid === 5281040) return 'montelukast';
+  if (id.includes('zafirlukast') || name.includes('zafirlukast') || structure.cid === 5717) return 'zafirlukast';
+  if (id.includes('cromolyn') || name.includes('cromolyn') || name.includes('cromoglyc')) return 'cromolyn';
+
+  // Phase 2 Modules (Cardiovascular, Renal, & Exam 4)
+  if (id.includes('heparin') || name.includes('heparin')) return 'heparin';
+  if (id.includes('metoprolol') || name.includes('metoprolol')) return 'metoprolol';
+  if (id.includes('dopamine') || name.includes('dopamine')) return 'dopamine';
+  if (id.includes('trichlormethiazide') || name.includes('trichlormethiazide')) return 'trichlormethiazide';
+  if (id.includes('indapamide') || name.includes('indapamide')) return 'indapamide';
+  if (id.includes('ethacrynic') || name.includes('ethacrynic')) return 'ethacrynic_acid';
+  if (id.includes('mannitol') || name.includes('mannitol')) return 'mannitol';
+  if (id.includes('diazoxide') || name.includes('diazoxide')) return 'diazoxide';
+  if (id.includes('clevidipine') || name.includes('clevidipine')) return 'clevidipine';
+  if (id.includes('nimodipine') || name.includes('nimodipine')) return 'nimodipine';
+  if (id.includes('riociguat') || name.includes('riociguat')) return 'riociguat';
+  if (id.includes('enalaprilat') || name.includes('enalaprilat')) return 'enalaprilat';
+  if (id.includes('colesevelam') || name.includes('colesevelam')) return 'colesevelam';
+  if (id.includes('lomitapide') || name.includes('lomitapide')) return 'lomitapide';
+  if (id === 'isosorbide' || name === 'isosorbide' || name.startsWith('isosorbide (')) return 'isosorbide';
+  if (id.includes('degarelix') || name.includes('degarelix')) return 'degarelix';
+  if (id.includes('elagolix') || name.includes('elagolix')) return 'elagolix';
+  if (id.includes('relugolix') || name.includes('relugolix')) return 'relugolix';
+  if (id.includes('tolvaptan') || name.includes('tolvaptan')) return 'tolvaptan';
+  if (id.includes('conivaptan') || name.includes('conivaptan')) return 'conivaptan';
+  if (id.includes('mestranol') || name.includes('mestranol')) return 'mestranol';
+  if (id.includes('quinestrol') || name.includes('quinestrol')) return 'quinestrol';
+  if (id.includes('medroxyprogesterone') || name.includes('medroxyprogesterone')) return 'medroxyprogesterone_acetate';
+  if (id.includes('megestrol') || name.includes('megestrol')) return 'megestrol_acetate';
+  if (id.includes('drospirenone') || name.includes('drospirenone')) return 'drospirenone';
+  if (id.includes('androstenedione') || name.includes('androstenedione')) return 'androstenedione';
+  if (id.includes('dimethisterone') || name.includes('dimethisterone')) return 'dimethisterone';
+  if (id.includes('deoxycorticosterone') || name.includes('deoxycorticosterone')) return '11_deoxycorticosterone';
+  if (id.includes('methylnorethindrone') || name.includes('methylnorethindrone')) return '6alpha_methylnorethindrone';
+  if (id.includes('flugestone') || name.includes('flugestone')) return 'flugestone';
+  if (id.includes('reverse_t3') || name.includes('reverse t3') || name.includes('rt3')) return 'reverse_t3';
+  if (id.includes('levothyroxine') || name.includes('levothyroxine')) return 'levothyroxine';
+  if (id.includes('liothyronine') || name.includes('liothyronine')) return 'liothyronine';
+  if (id.includes('potassium_iodide') || name.includes('potassium iodide')) return 'potassium_iodide';
+  if (id.includes('potassium_perchlorate') || name.includes('potassium perchlorate')) return 'potassium_perchlorate';
+  if (id.includes('sodium_iodide') || name.includes('sodium iodide')) return 'sodium_iodide';
+  if (id.includes('apixaban') || name.includes('apixaban')) return 'apixaban';
+
   return name.replace(/[^a-z0-9]/g, '');
 };
 

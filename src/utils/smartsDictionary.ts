@@ -24,7 +24,7 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'diketopiperazine': 'O=C1NCCN1',
   'pyrimidine': 'c1cncnc1',
   'pyrimidinone': 'O=c1cc[nH]cn1',
-  'uracil': 'O=c1cc[nH]c(=O)[nH]1',
+  'uracil': 'O=[#6]1[#6]=[#6][#7][#6](=[OX1])[#7]1',
   'thymine': 'Cc1c[nH]c(=O)[nH]c1=O',
   'cytosine': 'Nc1cc[nH]c(=O)n1',
   'hexahydropyrimidine': 'C1NCNCCC1',
@@ -38,7 +38,7 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   '4-pyridyl': 'c1ccncc1',
   'pyridyl': 'c1ccncc1',
   '2,4-diaminopyrimidine': '[#6]1~[#6](~[#7])~[#7]~[#6](~[#7])~[#7]~[#6]1',
-  'diaminopyrimidine': '[#6]1~[#6](~[#7])~[#7]~[#6](~[#7])~[#7]~[#6]1',
+  'diaminopyrimidine': 'c1(N)ncnc(N)c1',
   'azacyclooctane': 'N1CCCCCCC1',
 
   // 5-Membered Monocycles
@@ -56,8 +56,9 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'imidazoline': 'N1CCN=C1',
   'imidazolidine': 'C1NCNC1',
   'hydantoin': 'O=C1NC(=O)NC1',
+  'thiohydantoin': 'O=C1NC(=S)NC1',
   'triazole': 'c1nnn[nH]1',
-  '1,2,4-triazole': 'c1ncnc[nH]1',
+  '1,2,4-triazole': '[#7]1:[#6]:[#7]:[#6]:[#7]:1',
   '1,2,3-triazole': 'c1ccnn[nH]1',
   'tetrazole': 'c1nnnn1',
 
@@ -71,6 +72,8 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'oxindole': 'O=C1Cc2ccccc2N1',
   'quinoline': 'c1ccc2ncccc2c1',
   'quinolinone': 'O=C1CCc2ccccc2N1',
+  'carbostyril': 'O=c1ccc2ccccc2[nH]1',
+  '8-hydroxyquinolin-2(1h)-one': 'O=c1ccc2c(O)cccc2[nH]1',
   'isoquinoline': 'c1ccc2cnccc2c1',
   'isoquinolinone': 'O=C1NCc2ccccc12',
   'tetrahydroquinoline': 'c1ccc2c(c1)CCCN2',
@@ -109,8 +112,8 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'benzodiazepine': 'c1ccc2c(c1)NCC(=O)Nc3ccccc23',
   'thienopyridine': '[#6;R]1-[#7;R]-[#6;R]-[#6;R]-[#6;R]2~[#6;R]1~[#6,#16;R]~[#6;R]~[#16,#6;R]2',
   'yohimbane': 'c1ccc2[nH]c3c(c2c1)CCN4CC5CCCCC5CC34',
-  'pyrazolopyridine': 'c1c2CC[#7]C(=O)c2nn1',
-  'pyrazolopyridinone': 'c1c2CC[#7]C(=O)c2nn1',
+  'pyrazolopyridine': 'c1nnc2cccnc12',
+  'pyrazolopyridinone': 'c1nnc2cccnc12',
   'triazolopyrimidine': 'c1ncnc2nnnc12',
   'pyrimidopyrimidine': 'c1nc2ncncc2nc1',
   'quinuclidine': 'C1CN2CCC1CC2',
@@ -128,6 +131,7 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'coumarin': 'O=c1oc2ccccc2cc1',
   '4-hydroxycoumarin': 'O=c1oc2ccccc2c(O)c1',
   'chromone': 'O=C1Cc2ccccc2O1',
+  'cromone': 'O=c1ccoc2ccccc12',
   'chroman': 'C1Cc2ccccc2OC1',
   'flavone': 'O=C1Cc2ccccc2OC1c3ccccc3',
   'isoflavone': 'O=C1C(c2ccccc2)c3ccccc3OC1',
@@ -267,7 +271,7 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'hexylcarbamate': 'CCCCCC[OX2][CX3](=[OX1])[NX3]',
   'urethane': '[NX3][CX3](=[OX1])[OX2][#6]',
   'urea': '[NX3][CX3](=[OX1])[NX3]',
-  'thiourea': '[NX3][CX3](=[SX1])[NX3]',
+  'thiourea': '[#7][#6](~[SX1,SX2])[#7]',
   'isourea': '[OX2][CX3](=[NX2])[NX3]',
   'semicarbazide': '[NX3][NX3][CX3](=[OX1])[NX3]',
   'semicarbazone': '[NX3][NX3]=[CX3][CX3](=[OX1])[NX3]',
@@ -296,6 +300,8 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'basicamine': 'C1CCNCC1',
   'amine': 'N',
   'amino': 'N',
+  '1,2-diaminoethane': 'NCCN',
+  'ethylenediamine': 'NCCN',
   'diamino': 'c[NX3H2]',
   'diethylamino': 'N(CC)CC',
   'diethylamine': 'N(CC)CC',
@@ -405,8 +411,10 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   // 7. ALKYL, ALKENYL, ALKYNYL, CARBOCYCLES & AROMATICS
   // =========================================================================
   // Alkyl & Branched Alkyl
-  'methyl': 'C',
-  'ethyl': 'CC',
+  'methyl': '[CH3]',
+  'methyl group': '[CH3]',
+  'ethyl': '[CH2][CH3]',
+  'ethyl group': '[CH2][CH3]',
   'propyl': 'CCC',
   'butyl': 'CCCC',
   'isopropyl': 'CC(C)',
@@ -458,6 +466,7 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'cresol': 'Cc1ccccc1O',
   'salicylate': 'c1ccccc1C(=O)[OH]',
   'saligenin': 'c1ccc(O)c(CO)c1',
+  '3-hydroxymethyl-4-hydroxyphenol': 'c1ccc(O)c(CO)c1',
   'anisole': 'c1ccccc1OC',
   'methoxy': 'OC',
   'ethoxy': 'OCC',
@@ -517,7 +526,7 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'steroid aglycone': 'C1CCC2(C(C1)CCC3C2CCC4(C3(CCC4C5=CC(=O)OC5)O)C)C',
   'homoargin': 'CCCN=C(N)N',
   'l-arginine': 'NC(CCCN=C(N)N)C(=O)',
-  '8-d-arginine': 'NC(CCCN=C(N)N)C(=O)',
+  '8-d-arginine': 'NC(CCCNC(=N)N)C(=O)',
   'd-arginine': 'NC(CCCN=C(N)N)C(=O)',
   'arginine': 'CCCN=C(N)N',
   'phenylalanine': 'NC(Cc1ccccc1)C(=O)',
@@ -553,9 +562,12 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'dienone': 'O=C1[#6]=[#6][#6]~[#6](=[#6]1)',
   'diene-3-one': 'O=C1[#6]=[#6][#6]~[#6](=[#6]1)',
   'c1-c2 double bond': 'C=C',
-  '11beta-oh': '[OX2H]',
-  '11beta': '[OX2H]',
-  '11beta-hydroxy': '[OX2H]',
+  '11beta-oh': '[OX2H][CH;R][CH2;R]',
+  '11beta': '[OX2H][CH;R][CH2;R]',
+  '11beta-hydroxy': '[OX2H][CH;R][CH2;R]',
+  '11beta-hydroxyl': '[OX2H][CH;R][CH2;R]',
+  '21-hydroxyl ketone': '[OX2H][CH2;!R]C(=O)',
+  '21-hydroxy ketone': '[OX2H][CH2;!R]C(=O)',
   'epoxide bridge': 'C1OC1',
   '9,11-alpha-epoxide': 'C1OC1',
   'spiro': '[C;R2](1)(CC1)CC',
@@ -579,6 +591,25 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'pyrimidoisoquinoline': 'c1c(OC)c(OC)ccc1',
   'diketopiperazine / urea ring system': '[#7]C(=O)[#7]',
   'diketopiperazine / urea': '[#7]C(=O)[#7]',
+
+  // Phase 2 Additions: Aliphatic Linkers, Spirolactones, Peptide Residues, & Heterocyclic Variants
+  '2-methoxyethyl': '[CH2][CH2]OC',
+  'methoxyethyl': '[CH2][CH2]OC',
+  'primary ethylamine': '[NH2][CH2][CH2]',
+  '17-spirolactone': '[CX4]1(CCC(=O)O1)',
+  'spirolactone': '[CX4]1(CCC(=O)O1)',
+  'uracil/pyrimidine-dione': '[#6](=[OX1])[#7][#6](=[OX1])',
+  'pyridyl urea': '[#7][CX3](=[OX1])[OX2][#6]',
+  '3-ethoxycarbonyl carbamate': '[#7][CX3](=[OX1])[OX2][#6]',
+  'ethoxycarbonyl carbamate': '[#7][CX3](=[OX1])[OX2][#6]',
+  'sulfonyl ether': '[CX4][SX4](=[OX1])(=[OX1])c',
+  'd-ser(tbu)': 'CC(C)(C)OC[CH](N)C(=O)',
+  'n-terminal pyroglutamate': 'O=C1CCC(N1)C(=O)',
+  'd-leu6': 'CC(C)CC(N)C(=O)',
+  'd-leu6 substitution': 'CC(C)CC(N)C(=O)',
+  'pro9-n-ethylamide': 'CCNC(=O)C1CCCN1',
+  'ile3': 'CC[CH](C)[CH](N)C(=O)',
+  'leu8': 'CC(C)C[CH](N)C(=O)',
 };
 
 /**
@@ -707,6 +738,58 @@ export function normalizeDescriptor(name: string = ''): string[] {
   return candidates;
 }
 
+const CONNECTOR_WORDS = new Set([
+  'of',
+  'and',
+  'or',
+  'the',
+  'a',
+  'an',
+  'in',
+  'with',
+  'for',
+  'to',
+  'by',
+  'on',
+]);
+
+/**
+ * Strips negative structural clauses (e.g., "non-biphenyl", "lack of ...", "without ...")
+ * and non-structural stereochemical/charge qualifiers (e.g., "pure eutomer", "racemate").
+ * Returns '' if no meaningful structural content remains.
+ */
+export function stripNegativeClauses(raw: string): string {
+  if (!raw || typeof raw !== 'string') return '';
+
+  let cleaned = raw
+    .replace(/\bnon-[a-z0-9-]+/gi, ' ')
+    .replace(/\b(?:lack(?:ing)?\s+of|absence\s+of|without|free\s+of)\b(?:[^,;()\n]|,(?=\d))*/gi, ' ')
+    .replace(/\bno\s+(?:[a-z0-9-]+\s+){1,2}(?:group|ring|hydroxyl|moiety|substituent)s?\b/gi, ' ')
+    .replace(
+      /\b(?:pure\s+eutomers?|single\s+enantiomers?|eutomers?|enantiomers?|racemates?|zwitterionic|amphoteric)\b/gi,
+      ' '
+    );
+
+  cleaned = cleaned
+    .replace(/\(\s*[,;\s]*\)/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
+  const remainingWords = cleaned
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+
+  if (
+    remainingWords.length === 0 ||
+    remainingWords.every((w) => NOISE_WORDS.has(w) || CONNECTOR_WORDS.has(w))
+  ) {
+    return '';
+  }
+
+  return cleaned;
+}
+
 /**
  * Returns the mathematically verified SMARTS string for known pharmacophores.
  * Falls back to the AI-generated SMARTS string if the group is unrecognized.
@@ -722,9 +805,14 @@ export function getCorrectedSmarts(name: string = '', aiSmarts: string = ''): st
     return '';
   }
 
-  const rawClean = (name || '').toLowerCase().replace(/[\s\-_,()]/g, '');
+  const stripped = stripNegativeClauses(name);
+  if (!stripped) {
+    return '';
+  }
+
+  const rawClean = stripped.toLowerCase().replace(/[\s\-_,()]/g, '');
   const inputWords = new Set(
-    (name || '')
+    stripped
       .toLowerCase()
       .split(/[^a-z0-9]+/)
       .filter(Boolean)
@@ -753,7 +841,7 @@ export function getCorrectedSmarts(name: string = '', aiSmarts: string = ''): st
   }
 
   // 2. Candidate resolution via locant & suffix normalizer
-  const candidates = normalizeDescriptor(name);
+  const candidates = normalizeDescriptor(stripped);
   for (const cand of candidates) {
     const candWords = new Set(cand.split(/[^a-z0-9]+/).filter(Boolean));
     for (const [key, smarts] of Object.entries(SMARTS_OVERRIDE_DICT)) {

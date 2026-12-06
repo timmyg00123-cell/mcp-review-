@@ -50,6 +50,18 @@ export const KNOWN_DRUG_SMILES: Record<string, string> = {
   clopidogrel_active_metabolite: 'COC(=O)[C@H](C1=CC=CC=C1Cl)N2CCC(C(=CC(=O)O)C2)S',
   prasugrel_active_metabolite: 'C1CC1C(=O)C(C2=CC=CC=C2F)N3CCC(C(=CC(=O)O)C3)S',
   ticagrelor_active_metabolite: 'CCCSC1=NC(=C2C(=N1)N(N=N2)[C@@H]3C[C@@H]([C@H]([C@H]3O)O)O)N[C@@H]4C[C@H]4C5=CC(=C(C=C5)F)F',
+
+  // Respiratory Prototypes (Phase 1)
+  epinephrine: 'CNC[C@H](O)c1ccc(O)c(O)c1',
+  albuterol: 'CC(C)(C)NCC(C1=CC(=C(C=C1)O)CO)O',
+  atropine: 'CN1C2CCC1CC(C2)OC(=O)C(CO)C3=CC=CC=C3',
+  hydrocortisone: 'CC12CCC(=O)C=C1CCC3C2C(CC4(C3CCC4(C(=O)CO)O)C)O',
+
+  // Cardiovascular & Renal Prototypes (Phase 2)
+  captopril: 'C[C@H](CS)C(=O)N1CCC[C@H]1C(=O)O',
+  losartan: 'CCCCC1=NC(=C(N1CC2=CC=C(C=C2)C3=CC=CC=C3C4=NNN=N4)CO)Cl',
+  propranolol: 'CC(C)NCC(O)COc1cccc2ccccc12',
+  furosemide: 'NS(=O)(=O)c1cc(C(=O)O)c(NCc2ccco2)cc1Cl',
 };
 
 /**
@@ -68,11 +80,13 @@ export function getKnownDrugSmiles(rawNameOrId?: string): string | undefined {
     return KNOWN_DRUG_SMILES[clean];
   }
 
-  // Partial match check for salt names (e.g. rosuvastatin_calcium -> rosuvastatin,
-  // dabigatran_etexilate_mesylate -> dabigatran_etexilate before dabigatran)
+  // Partial match check on token boundaries for salt names (e.g. rosuvastatin_calcium -> rosuvastatin,
+  // dabigatran_etexilate_mesylate -> dabigatran_etexilate before dabigatran) without matching prefixes
+  // like norepinephrine -> epinephrine or levalbuterol -> albuterol.
   const sortedEntries = Object.entries(KNOWN_DRUG_SMILES).sort((a, b) => b[0].length - a[0].length);
   for (const [key, smiles] of sortedEntries) {
-    if (clean.startsWith(key) || clean.endsWith(key) || clean.includes(key)) {
+    const boundaryPattern = new RegExp(`(?:^|_)${key}(?:$|_)`);
+    if (boundaryPattern.test(clean)) {
       return smiles;
     }
   }

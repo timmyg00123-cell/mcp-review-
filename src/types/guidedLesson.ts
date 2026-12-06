@@ -98,6 +98,13 @@ export interface MoietyRoleBlock {
     summary: string;
     clinicalImpact: string;
     exampleDrugs?: string[];
+    whyItMatters?: string;
+    vsPrototype?: {
+      prototypeName: string;
+      difference: string;
+    };
+    preserveSmarts?: boolean;
+    isConceptual?: boolean;
   }>;
 }
 
