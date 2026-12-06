@@ -76,6 +76,17 @@ export const EXAM_DEFINITIONS: ExamDefinition[] = [
     defaultModuleId: 'exam4_master_review',
     isAvailable: true,
   },
+  {
+    id: 'final_exam',
+    code: 'Final',
+    title: 'Final Exam: Cumulative Prototypes & Structures',
+    shortTitle: 'Final Exam Structures',
+    description: 'All 39 cumulative structure & prototype slides spanning Exams 1–4.',
+    chapters: 'Slides 1–39 (All Exams)',
+    builtInModuleIds: ['final_exam_mcp2'],
+    defaultModuleId: 'final_exam_mcp2',
+    isAvailable: true,
+  },
 ];
 
 export const ACTIVE_EXAM_ID_KEY = 'medchem_active_exam_id_v2';
@@ -115,6 +126,16 @@ export function saveActiveExamId(examId: string): void {
 export function getModuleExamId(module: ReviewModule | null | undefined): string {
   if (!module) return 'exam_3';
   if (module.examId) return module.examId;
+
+  // Final Exam built-in
+  if (
+    module.id === 'final_exam_mcp2' ||
+    module.id?.startsWith('final_exam') ||
+    module.code === 'Final' ||
+    module.code === 'final_exam'
+  ) {
+    return 'final_exam';
+  }
 
   // Exam 3 built-ins
   if (
@@ -179,6 +200,7 @@ export function getModuleExamId(module: ReviewModule | null | undefined): string
   if (module.code === 'Exam 2' || module.code === 'exam_2') return 'exam_2';
   if (module.code === 'Exam 3' || module.code === 'exam_3') return 'exam_3';
   if (module.code === 'Exam 4' || module.code === 'exam_4') return 'exam_4';
+  if (module.code === 'Final' || module.code === 'final_exam') return 'final_exam';
 
   // Default to Exam 3 (current semester modules)
   return 'exam_3';

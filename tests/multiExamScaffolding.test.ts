@@ -13,14 +13,18 @@ import { getCumulativeQuestionBank } from '../src/data/cumulativeQuizData';
 console.log('Testing Multi-Exam Scaffolding & Scope Isolation...');
 
 // 1. Verify Exam Definitions
-assert.equal(EXAM_DEFINITIONS.length, 3, 'Must define 3 semester exams (Exam 1, Exam 2, Exam 3)');
+assert.equal(EXAM_DEFINITIONS.length, 5, 'Must define 5 exams (Exam 1, Exam 2, Exam 3, Exam 4, Final Exam)');
 const exam1 = EXAM_DEFINITIONS.find((e) => e.id === 'exam_1');
 const exam2 = EXAM_DEFINITIONS.find((e) => e.id === 'exam_2');
 const exam3 = EXAM_DEFINITIONS.find((e) => e.id === 'exam_3');
+const exam4 = EXAM_DEFINITIONS.find((e) => e.id === 'exam_4');
+const finalExam = EXAM_DEFINITIONS.find((e) => e.id === 'final_exam');
 
 assert.ok(exam1, 'Exam 1 must exist');
 assert.ok(exam2, 'Exam 2 must exist');
 assert.ok(exam3, 'Exam 3 must exist');
+assert.ok(exam4, 'Exam 4 must exist');
+assert.ok(finalExam, 'Final Exam must exist');
 
 assert.equal(exam1.code, 'Exam 1');
 assert.equal(exam2.code, 'Exam 2');
@@ -40,7 +44,7 @@ assert.equal(activeDef.code, 'Exam 3');
 
 // 3. Verify Module Exam ID mapping
 const builtIns = loadAllReviewModules();
-assert.equal(builtIns.length, 11, 'Must load all 11 built-in modules (2 for Exam 1, 5 for Exam 2, 4 for Exam 3)');
+assert.equal(builtIns.length, 16, 'Must load all 16 built-in modules (2 Exam 1, 5 Exam 2, 4 Exam 3, 4 Exam 4, 1 Final Exam)');
 
 const exam1Modules = getModulesForExam('exam_1', builtIns);
 assert.equal(exam1Modules.length, 2, 'Exam 1 must filter to the 2 built-in Exam 1 review modules');

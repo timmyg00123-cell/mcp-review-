@@ -25,6 +25,7 @@ import {
   exam4SubmoduleCorticoids,
   exam4SubmoduleThyroid,
 } from '../data/exam4ReviewModuleData';
+import { getDefaultFinalExamModule } from '../data/finalExamReviewModule';
 import { medChemGraphDb } from '../db/medChemGraphDb';
 import { getCorrectedSmarts } from './smartsDictionary';
 import { getModuleExamId } from '../types/examTypes';
@@ -45,6 +46,7 @@ export const ALL_BUILTIN_MODULE_IDS = [
   'exam4_submodule_hpg_gonadal',
   'exam4_submodule_corticoids',
   'exam4_submodule_thyroid',
+  'final_exam_mcp2',
 ] as const;
 
 export const BUILTIN_IDS_SET = new Set<string>([
@@ -71,6 +73,7 @@ export const BUILT_IN_MODULES: Record<string, () => ReviewModule> = {
   exam4_submodule_hpg_gonadal: () => exam4SubmoduleHPG,
   exam4_submodule_corticoids: () => exam4SubmoduleCorticoids,
   exam4_submodule_thyroid: () => exam4SubmoduleThyroid,
+  final_exam_mcp2: getDefaultFinalExamModule,
 };
 
 export function getBuiltInModule(id: string): ReviewModule | undefined {
@@ -161,6 +164,7 @@ export function loadAllReviewModules(): ReviewModule[] {
   const defaultExam4HPG = exam4SubmoduleHPG;
   const defaultExam4Corticoids = exam4SubmoduleCorticoids;
   const defaultExam4Thyroid = exam4SubmoduleThyroid;
+  const defaultFinalExam = getDefaultFinalExamModule();
   const hiddenBuiltins = getHiddenBuiltins();
 
   const defaultModulesById: Record<string, ReviewModule> = {
@@ -179,6 +183,7 @@ export function loadAllReviewModules(): ReviewModule[] {
     exam4_submodule_hpg_gonadal: defaultExam4HPG,
     exam4_submodule_corticoids: defaultExam4Corticoids,
     exam4_submodule_thyroid: defaultExam4Thyroid,
+    final_exam_mcp2: defaultFinalExam,
   };
 
   let overrides: Record<string, ReviewModule> = {};
@@ -236,6 +241,7 @@ export function loadAllReviewModules(): ReviewModule[] {
   const finalExam4HPG = overrides['exam4_submodule_hpg_gonadal'] || defaultExam4HPG;
   const finalExam4Corticoids = overrides['exam4_submodule_corticoids'] || defaultExam4Corticoids;
   const finalExam4Thyroid = overrides['exam4_submodule_thyroid'] || defaultExam4Thyroid;
+  const finalFinalExam = overrides['final_exam_mcp2'] || defaultFinalExam;
 
   const builtIns: ReviewModule[] = [];
   if (!hiddenBuiltins.includes('antiplatelets_mcp2')) builtIns.push(finalAntiplatelet);
@@ -253,6 +259,7 @@ export function loadAllReviewModules(): ReviewModule[] {
   if (!hiddenBuiltins.includes('exam4_submodule_hpg_gonadal')) builtIns.push(finalExam4HPG);
   if (!hiddenBuiltins.includes('exam4_submodule_corticoids')) builtIns.push(finalExam4Corticoids);
   if (!hiddenBuiltins.includes('exam4_submodule_thyroid')) builtIns.push(finalExam4Thyroid);
+  if (!hiddenBuiltins.includes('final_exam_mcp2')) builtIns.push(finalFinalExam);
 
   // Synchronously load custom modules from localStorage so 0ms first-paint never drops them on reload
   let customList: ReviewModule[] = [];
@@ -303,6 +310,7 @@ export function loadAllReviewModules(): ReviewModule[] {
           finalExam4HPG,
           finalExam4Corticoids,
           finalExam4Thyroid,
+          finalFinalExam,
         ].map(sanitizeModule);
   return inMemoryModules;
 }
@@ -328,6 +336,7 @@ export async function initModuleStorageFromDexie(): Promise<ReviewModule[]> {
     const defaultExam4HPG = exam4SubmoduleHPG;
     const defaultExam4Corticoids = exam4SubmoduleCorticoids;
     const defaultExam4Thyroid = exam4SubmoduleThyroid;
+    const defaultFinalExam = getDefaultFinalExamModule();
     const hiddenBuiltins = getHiddenBuiltins();
 
     // 1. Load custom modules and overrides from Dexie
@@ -357,6 +366,7 @@ export async function initModuleStorageFromDexie(): Promise<ReviewModule[]> {
       exam4_submodule_hpg_gonadal: defaultExam4HPG,
       exam4_submodule_corticoids: defaultExam4Corticoids,
       exam4_submodule_thyroid: defaultExam4Thyroid,
+      final_exam_mcp2: defaultFinalExam,
     };
 
     let overrides: Record<string, ReviewModule> = {};
@@ -446,6 +456,7 @@ export async function initModuleStorageFromDexie(): Promise<ReviewModule[]> {
     const finalExam4HPG = overrides['exam4_submodule_hpg_gonadal'] || defaultExam4HPG;
     const finalExam4Corticoids = overrides['exam4_submodule_corticoids'] || defaultExam4Corticoids;
     const finalExam4Thyroid = overrides['exam4_submodule_thyroid'] || defaultExam4Thyroid;
+    const finalFinalExam = overrides['final_exam_mcp2'] || defaultFinalExam;
 
     // 3. Bidirectional merge of custom modules between Dexie and localStorage
     const rawLocal = localStorage.getItem(MODULES_STORAGE_KEY);
@@ -532,6 +543,7 @@ export async function initModuleStorageFromDexie(): Promise<ReviewModule[]> {
     if (!hiddenBuiltins.includes('exam4_submodule_hpg_gonadal')) builtIns.push(finalExam4HPG);
     if (!hiddenBuiltins.includes('exam4_submodule_corticoids')) builtIns.push(finalExam4Corticoids);
     if (!hiddenBuiltins.includes('exam4_submodule_thyroid')) builtIns.push(finalExam4Thyroid);
+    if (!hiddenBuiltins.includes('final_exam_mcp2')) builtIns.push(finalFinalExam);
 
     const defaultAll = [
       finalAntiplatelet,
@@ -549,6 +561,7 @@ export async function initModuleStorageFromDexie(): Promise<ReviewModule[]> {
       finalExam4HPG,
       finalExam4Corticoids,
       finalExam4Thyroid,
+      finalFinalExam,
     ];
 
     const combined = [...builtIns, ...mergedCustom];

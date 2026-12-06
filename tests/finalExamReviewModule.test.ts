@@ -103,3 +103,108 @@ assert.throws(
 );
 
 console.log(`✓ Verified ${requiredIds.length} Final Exam structures (${rdkitValidatedCount} SMILES parsed via RDKit).`);
+
+// ============================================================================
+// Task 2 Assertions: 39-Slide Final Exam Module & Exam Registration
+// ============================================================================
+import { EXAM_DEFINITIONS, getModuleExamId, getExamDefinition } from '../src/types/examTypes';
+import {
+  ALL_BUILTIN_MODULE_IDS,
+  getBuiltInModule,
+  loadAllReviewModules,
+  getModulesForExam,
+} from '../src/utils/moduleStorage';
+import { harvestCumulativeFlashcards } from '../src/utils/cumulativeStructureHarvester';
+import { getDefaultFinalExamModule, FINAL_EXAM_SLIDE_METADATA } from '../src/data/finalExamReviewModule';
+
+const finalExamDef = EXAM_DEFINITIONS.find((e) => e.id === 'final_exam');
+assert.ok(finalExamDef, 'EXAM_DEFINITIONS must include final_exam');
+assert.equal(finalExamDef.code, 'Final');
+assert.equal(getExamDefinition('final_exam').id, 'final_exam');
+assert.ok((ALL_BUILTIN_MODULE_IDS as readonly string[]).includes('final_exam_mcp2'));
+
+const mod = getDefaultFinalExamModule();
+assert.equal(mod.id, 'final_exam_mcp2');
+assert.equal(getModuleExamId(mod), 'final_exam');
+assert.equal(mod.pages.length, 39, 'Final exam module must contain exactly 39 pages matching PDF slides 1-39');
+
+const seenQuestionIds = new Set<number>();
+const harvestedSlideStructureIds = new Set<string>();
+
+for (let i = 0; i < 39; i++) {
+  const page = mod.pages[i];
+  assert.equal(page.pageNumber, i + 1, `Page index ${i} must have pageNumber ${i + 1}`);
+  assert.ok(page.sections.length >= 1, `Slide ${i + 1} must have at least one section`);
+  const qs = page.sections.flatMap((s) => s.questions);
+  assert.ok(qs.length >= 1, `Slide ${i + 1} must have at least one question`);
+  for (const q of qs) {
+    assert.ok(!seenQuestionIds.has(q.id), `Duplicate question id ${q.id} on Slide ${i + 1}`);
+    seenQuestionIds.add(q.id);
+    if (q.type === 'matching') {
+      const dispIds = new Set((q.structuresDisplayed || []).map((x) => x.id));
+      assert.ok(dispIds.size > 0, `Matching Q${q.id} on Slide ${i + 1} must include structuresDisplayed`);
+      for (const t of q.matchingTargets || []) {
+        for (const aid of t.acceptedStructureIds) {
+          assert.ok(dispIds.has(aid), `Matching Q${q.id} target ${t.id} acceptedId ${aid} missing from structuresDisplayed`);
+        }
+      }
+    } else if (q.type === 'ranking') {
+      const items = q.rankingItems || [];
+      assert.ok(items.length >= 2, `Ranking Q${q.id} must have >=2 rankingItems`);
+      const ranks = new Set(items.map((x) => x.correctRank));
+      for (let r = 1; r <= items.length; r++) {
+        assert.ok(ranks.has(r), `Ranking Q${q.id} missing correctRank ${r}`);
+      }
+      assert.ok(!items.every((it, idx) => it.correctRank === idx + 1), `Ranking Q${q.id} should not start pre-solved`);
+    } else if (q.type === 'multiple-choice') {
+      assert.ok(
+        q.options && q.correctIndex !== undefined && q.correctIndex >= 0 && q.correctIndex < q.options.length,
+        `MCQ Q${q.id} invalid correctIndex`
+      );
+    } else if (q.type === 'sub-statements') {
+      assert.ok(q.subStatements && q.subStatements.length > 0, `T/F Q${q.id} missing subStatements`);
+      for (const sub of q.subStatements) {
+        assert.equal(typeof sub.isCorrect, 'boolean', `T/F Q${q.id} sub ${sub.id} missing boolean isCorrect`);
+      }
+    }
+  }
+  if (i >= 1) {
+    let slideStructCount = 0;
+    for (const sec of page.sections) {
+      const structs = sec.local_structures || sec.structures || [];
+      slideStructCount += structs.length;
+      for (const st of structs) {
+        harvestedSlideStructureIds.add(st.id);
+      }
+    }
+    assert.ok(slideStructCount > 0, `Slide ${i + 1} must carry at least one local structure`);
+  }
+}
+
+assert.equal(mod.pages[34].sections[0].questions[0].diagramUrl, '/diagrams/exam4/q21_thyroid_biosynthesis.svg');
+
+for (const reqId of requiredIds) {
+  assert.ok(
+    harvestedSlideStructureIds.has(reqId),
+    `Structure ${reqId} from FINAL_EXAM_STRUCTURES must appear in Slides 2-39 local_structures`
+  );
+}
+
+assert.equal(FINAL_EXAM_SLIDE_METADATA.length, 39);
+const builtIn = getBuiltInModule('final_exam_mcp2');
+assert.ok(builtIn && builtIn.pages.length === 39);
+
+const finalCards = harvestCumulativeFlashcards('final_exam');
+assert.ok(finalCards.length >= 75, `Expected 75+ unique Final Exam flashcards, got ${finalCards.length}`);
+
+const exam4Cards = harvestCumulativeFlashcards('exam_4');
+assert.ok(exam4Cards.length >= 25, `Expected 25+ Exam 4 flashcards, got ${exam4Cards.length}`);
+
+const exam1Cards = harvestCumulativeFlashcards('exam_1');
+assert.equal(exam1Cards.length, 52, `Expected 52 preserved Exam 1 flashcards, got ${exam1Cards.length}`);
+
+const finalMods = getModulesForExam('final_exam', loadAllReviewModules());
+assert.equal(finalMods.length, 1);
+assert.equal(finalMods[0].id, 'final_exam_mcp2');
+
+console.log(`✓ Verified 39-slide Final Exam module (${seenQuestionIds.size} questions, ${finalCards.length} flashcards) & registration.`);

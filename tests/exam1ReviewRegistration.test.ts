@@ -69,12 +69,12 @@ assert.strictEqual(respMod.id, 'respiratory_review_mcp2');
 assert.strictEqual(respMod.pages.length, 9, 'respiratory_review_mcp2 must have 9 pages');
 assert.strictEqual(respMod.chemicalStructures?.length, 41, 'respiratory_review_mcp2 must have 41 structures');
 
-// 4. Check loadAllReviewModules() returns 11 built-in modules
+// 4. Check loadAllReviewModules() returns 16 built-in modules
 const allBuiltIns = loadAllReviewModules();
 assert.strictEqual(
   allBuiltIns.length,
-  11,
-  `loadAllReviewModules() must return 11 built-in modules (2 Exam 1, 5 Exam 2, 4 Exam 3). Found ${allBuiltIns.length}`
+  16,
+  `loadAllReviewModules() must return 16 built-in modules (2 Exam 1, 5 Exam 2, 4 Exam 3, 4 Exam 4, 1 Final Exam). Found ${allBuiltIns.length}`
 );
 
 // 5. Check getModulesForExam('exam_1') returns exactly 2 modules

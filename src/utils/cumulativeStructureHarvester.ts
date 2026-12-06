@@ -4,6 +4,8 @@ import { loadAllReviewModules } from './moduleStorage';
 import { getModuleExamId } from '../types/examTypes';
 import { getExam1Modules } from '../data/exam1';
 import { getExam2Modules } from '../data/exam2';
+import { EXAM4_ALL_MODULES } from '../data/exam4ReviewModuleData';
+import { getDefaultFinalExamModule } from '../data/finalExamReviewModule';
 import { enrichStructureWithTaxonomy } from './topDrugsTaxonomy.js';
 import { isFibrinolyticBiologic } from './smartsDictionary';
 
@@ -336,6 +338,10 @@ export function harvestCumulativeFlashcards(
       filtered = getExam1Modules();
     } else if (targetExamId === 'exam_2') {
       filtered = getExam2Modules();
+    } else if (targetExamId === 'exam_4') {
+      filtered = EXAM4_ALL_MODULES;
+    } else if (targetExamId === 'final_exam') {
+      filtered = [getDefaultFinalExamModule()];
     }
   }
 
