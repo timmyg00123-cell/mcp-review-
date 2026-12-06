@@ -36,13 +36,15 @@ const host = '0.0.0.0';
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
-// Unified SDK initialized for Gemini Enterprise / Vertex AI
-const ai = new GoogleGenAI({
-  vertexai: {
-    project: process.env.GOOGLE_CLOUD_PROJECT,
-    location: process.env.GOOGLE_CLOUD_LOCATION || 'us-central1',
-  }
-});
+// Unified SDK initialized for Vertex AI or Gemini API key
+const ai = process.env.GOOGLE_CLOUD_PROJECT
+  ? new GoogleGenAI({
+      vertexai: {
+        project: process.env.GOOGLE_CLOUD_PROJECT,
+        location: process.env.GOOGLE_CLOUD_LOCATION || 'us-central1',
+      },
+    })
+  : new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 /**
  * Strict Senior Cheminformatics Engine System Instruction

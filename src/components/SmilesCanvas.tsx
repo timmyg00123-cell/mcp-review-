@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo, useRef, useCallback } from 'react';
 import initRDKitModule, { MainModule, Mol } from '@rdkit/rdkit';
 import { PharmacophoreGroup } from '../types/reviewModule';
+import type { MoietyTargetInteraction, TargetInteractionType } from '../types/guidedLesson';
 import { getCorrectedSmarts } from '../utils/smartsDictionary';
 
 declare global {
@@ -23,6 +24,53 @@ export interface InteractiveRegion {
   hint?: string;
   preserveSmarts?: boolean;
   roleType?: 'PD' | 'PK' | 'PRODRUG' | 'TOXICITY' | 'CORE' | string;
+  targetInteraction?: Pick<MoietyTargetInteraction, 'type' | 'partnerLabel' | 'ionizationState'>;
+}
+
+export interface GhostBondAnchor {
+  regionId: string;
+  x1Pct: number;
+  y1Pct: number;
+  x2Pct: number;
+  y2Pct: number;
+  type: TargetInteractionType;
+  partnerLabel: string;
+  ionizationState?: string;
+}
+
+const TARGET_INTERACTION_COLORS: Record<TargetInteractionType, string> = {
+  'hydrogen-bond': '#0891b2',
+  coordination: '#2563eb',
+  'steric-mimic': '#d97706',
+  hydrophobic: '#d97706',
+  ionic: '#c026d3',
+  covalent: '#e11d48',
+  'pi-stacking': '#059669',
+};
+
+/**
+ * Computes an outward ghost-bond endpoint in percentage coordinates from the molecule center (50, 50),
+ * defaulting upward (0, -1) if the anchor is at the exact center and clamping to [8, 92].
+ */
+export function computeGhostBondAnchor(
+  leftPct: number,
+  topPct: number,
+  lengthPct = 14
+): { x2Pct: number; y2Pct: number } {
+  const dx = leftPct - 50;
+  const dy = topPct - 50;
+  const mag = Math.hypot(dx, dy);
+  const ux = mag === 0 ? 0 : dx / mag;
+  const uy = mag === 0 ? -1 : dy / mag;
+  const x2Pct = Math.min(92, Math.max(8, leftPct + ux * lengthPct));
+  const y2Pct = Math.min(92, Math.max(8, topPct + uy * lengthPct));
+  return { x2Pct, y2Pct };
+}
+
+export function getGhostPillTransform(x2Pct: number, y2Pct: number): string {
+  const tx = x2Pct >= 62 ? '-100%' : x2Pct <= 38 ? '0%' : '-50%';
+  const ty = y2Pct <= 24 ? '0%' : y2Pct >= 76 ? '-100%' : '-50%';
+  return `translate(${tx}, ${ty})`;
 }
 
 export interface ResolvedHighlight {
@@ -68,6 +116,7 @@ export interface SmilesCanvasProps {
   onRegionHover?: (regionId: string | null) => void;
   onRegionClick?: (regionId: string) => void;
   showRegionHotspots?: boolean;
+  showTargetBindings?: boolean;
 }
 
 /**
@@ -476,6 +525,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
   onRegionHover,
   onRegionClick,
   showRegionHotspots = false,
+  showTargetBindings = false,
 }) => {
   const [rdkit, setRdkit] = useState<MainModule | null>(() => {
     return typeof window !== 'undefined' && window.RDKit ? window.RDKit : null;
@@ -497,6 +547,51 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
   const lastHoveredRegionRef = useRef<string | null>(null);
 
   const hasInteractiveRegions = Boolean(interactiveRegions && interactiveRegions.length > 0);
+
+  const ghostBondAnchors = useMemo<GhostBondAnchor[]>(() => {
+    if (
+      hotspots.length === 0 ||
+      !(showTargetBindings || hoveredRegionId || (activeRegionIds && activeRegionIds.length > 0))
+    ) {
+      return [];
+    }
+    const activeSet = new Set(activeRegionIds ?? []);
+    const hasFocusedRegion = Boolean(hoveredRegionId) || activeSet.size > 0;
+    const rawAnchors = hotspots
+      .filter(({ region }) => {
+        if (!region.targetInteraction) return false;
+        if (hasFocusedRegion) {
+          return region.id === hoveredRegionId || activeSet.has(region.id);
+        }
+        return Boolean(showTargetBindings);
+      })
+      .map(({ region, leftPct, topPct }) => {
+        const { x2Pct, y2Pct } = computeGhostBondAnchor(leftPct, topPct, 20);
+        return {
+          regionId: region.id,
+          x1Pct: leftPct,
+          y1Pct: topPct,
+          x2Pct,
+          y2Pct,
+          type: region.targetInteraction!.type,
+          partnerLabel: region.targetInteraction!.partnerLabel,
+          ionizationState: region.targetInteraction!.ionizationState,
+        };
+      });
+
+    // Stagger pills that land in the same horizontal side & vertical band
+    for (let i = 0; i < rawAnchors.length; i++) {
+      for (let j = 0; j < i; j++) {
+        const a = rawAnchors[i];
+        const b = rawAnchors[j];
+        const sameSide = (a.x2Pct >= 50 && b.x2Pct >= 50) || (a.x2Pct < 50 && b.x2Pct < 50);
+        if (sameSide && Math.abs(a.y2Pct - b.y2Pct) < 12) {
+          a.y2Pct = a.y2Pct >= 50 ? Math.max(8, a.y2Pct - 14) : Math.min(92, a.y2Pct + 14);
+        }
+      }
+    }
+    return rawAnchors;
+  }, [hotspots, showTargetBindings, hoveredRegionId, activeRegionIds]);
   const interactiveRegionsKey = useMemo(
     () => JSON.stringify(interactiveRegions ?? []),
     [interactiveRegions]
@@ -710,7 +805,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
         height,
         bondLineWidth: 1.30,
         multipleBondOffset: 0.24,
-        padding: 0.05,
+        padding: hasInteractiveRegions ? 0.1 : 0.05,
         clearBackground: true,
         scaleBondWidth: false,
         addAtomIndices: false,
@@ -1016,6 +1111,59 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
               className="contents"
               dangerouslySetInnerHTML={{ __html: svg }}
             />
+            {ghostBondAnchors.length > 0 && (
+              <>
+                <svg
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full z-10 overflow-visible"
+                >
+                  {ghostBondAnchors.map((anchor) => {
+                    const strokeColor = TARGET_INTERACTION_COLORS[anchor.type];
+                    return (
+                      <g key={anchor.regionId}>
+                        <line
+                          x1={anchor.x1Pct}
+                          y1={anchor.y1Pct}
+                          x2={anchor.x2Pct}
+                          y2={anchor.y2Pct}
+                          stroke={strokeColor}
+                          strokeWidth={0.9}
+                          strokeDasharray="2.2 1.6"
+                          strokeOpacity={0.78}
+                          strokeLinecap="round"
+                        />
+                        <circle
+                          cx={anchor.x2Pct}
+                          cy={anchor.y2Pct}
+                          r={1.1}
+                          fill={strokeColor}
+                          fillOpacity={0.78}
+                        />
+                      </g>
+                    );
+                  })}
+                </svg>
+                {ghostBondAnchors.map((anchor) => {
+                  const accentColor = TARGET_INTERACTION_COLORS[anchor.type];
+                  return (
+                    <div
+                      key={`ghost-pill-${anchor.regionId}`}
+                      style={{
+                        left: `${anchor.x2Pct}%`,
+                        top: `${anchor.y2Pct}%`,
+                        transform: getGhostPillTransform(anchor.x2Pct, anchor.y2Pct),
+                        borderColor: accentColor,
+                      }}
+                      className="pointer-events-none absolute z-20 max-w-[135px] truncate whitespace-nowrap rounded-full border bg-white/90 px-1.5 py-0.5 text-[9.5px] font-semibold leading-tight text-slate-800 shadow-xs backdrop-blur-[2px] dark:bg-slate-900/90 dark:text-slate-100"
+                    >
+                      {anchor.partnerLabel}
+                    </div>
+                  );
+                })}
+              </>
+            )}
             {showRegionHotspots &&
               hotspots.map(({ region, leftPct, topPct }) => {
                 const isActive =

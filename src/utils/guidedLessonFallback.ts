@@ -22,6 +22,7 @@ import {
   findPrototypeContrast,
   type PrototypeContrastEntry,
 } from './prototypeContrastRegistry';
+import { findTargetInteraction } from './targetInteractionRegistry';
 
 const MOIETY_PALETTE = [
   '#0284c7', // sky-600
@@ -387,6 +388,29 @@ const CHEMICAL_STOPWORDS = new Set([
   'non',
   'mono',
   'bis',
+  // Generic clinical/efficacy/role-nickname terms that cause false attribution
+  'efficacy',
+  'potent',
+  'potency',
+  'resistance',
+  'hypertension',
+  'antihypertensive',
+  'diuretic',
+  'natriuretic',
+  'therapy',
+  'therapeutic',
+  'clinical',
+  'long-term',
+  'mediated',
+  'reduction',
+  'peripheral',
+  'vascular',
+  'booster',
+  'anchor',
+  'blocker',
+  'inhibitor',
+  'agonist',
+  'antagonist',
 ]);
 
 function splitSentencesAbbreviationSafe(text?: string): string[] {
@@ -876,6 +900,7 @@ export function buildFallbackGuidedLesson(module: ReviewModule): GuidedModuleLes
         const attributedSentences = sentencesByMoietyId.get(r.id) || [];
         const pkNote = pkNoteByMoietyId.get(r.id);
         const contrast = findMoietyContrast(prototypeContrast, r.id, r.label);
+        const targetInteraction = findTargetInteraction(struct, r.label);
 
         const whyItMatters =
           contrast?.whyItMatters ||
@@ -907,6 +932,7 @@ export function buildFallbackGuidedLesson(module: ReviewModule): GuidedModuleLes
                 },
               }
             : {}),
+          ...(targetInteraction ? { targetInteraction } : {}),
           preserveSmarts: r.preserveSmarts,
           ...(r.isConceptual ? { isConceptual: true } : {}),
         };

@@ -8,6 +8,7 @@ import {
   Box,
   Copy,
   Check,
+  Link2,
 } from 'lucide-react';
 import type { MoietyRoleBlock } from '../../types/guidedLesson';
 import type { ChemicalStructure, PharmacophoreGroup } from '../../types/reviewModule';
@@ -118,6 +119,7 @@ export const MoietyRoleCard: React.FC<MoietyRoleCardProps> = ({
   const [roleFilter, setRoleFilter] = useState<RoleFilter>('All');
   const [selectedIds, setSelectedIds] = useState<string[]>(initialSelectedIds);
   const [showAllHighlights, setShowAllHighlights] = useState<boolean>(initialShowAllHighlights);
+  const [showTargetBindings, setShowTargetBindings] = useState<boolean>(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
   const [isDossierOpen, setIsDossierOpen] = useState<boolean>(false);
@@ -137,6 +139,11 @@ export const MoietyRoleCard: React.FC<MoietyRoleCardProps> = ({
     return block.moieties.filter((m) => m.roleType === roleFilter);
   }, [block.moieties, roleFilter]);
 
+  const hasTargetBindings = useMemo(
+    () => block.moieties.some((m) => Boolean(m.targetInteraction)),
+    [block.moieties]
+  );
+
   const interactiveRegions = useMemo<InteractiveRegion[]>(() => {
     return filteredMoieties
       .filter(isInteractiveMoiety)
@@ -148,6 +155,7 @@ export const MoietyRoleCard: React.FC<MoietyRoleCardProps> = ({
         hint: m.summary,
         preserveSmarts: m.preserveSmarts,
         roleType: m.roleType,
+        targetInteraction: m.targetInteraction,
       }));
   }, [filteredMoieties]);
 
@@ -232,6 +240,22 @@ export const MoietyRoleCard: React.FC<MoietyRoleCardProps> = ({
             <span>Show All Highlights</span>
           </button>
 
+          {hasTargetBindings && (
+            <button
+              type="button"
+              onClick={() => setShowTargetBindings((prev) => !prev)}
+              aria-pressed={showTargetBindings}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                showTargetBindings
+                  ? 'border-cyan-500 bg-cyan-50 text-cyan-700 dark:border-cyan-400 dark:bg-cyan-950/60 dark:text-cyan-300'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+              }`}
+            >
+              <Link2 className="h-3.5 w-3.5" />
+              <span>Target Binding</span>
+            </button>
+          )}
+
           <div className="flex items-center gap-1.5 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
             {(['All', 'PD', 'PK'] as const).map((pill) => {
               const active = roleFilter === pill;
@@ -268,6 +292,7 @@ export const MoietyRoleCard: React.FC<MoietyRoleCardProps> = ({
               onRegionHover={setHoveredId}
               onRegionClick={toggleMoiety}
               showRegionHotspots={true}
+              showTargetBindings={showTargetBindings}
               width={520}
               height={360}
               altText={`${block.drugName} 2D structure`}
@@ -363,6 +388,14 @@ export const MoietyRoleCard: React.FC<MoietyRoleCardProps> = ({
                         {`vs. ${moiety.vsPrototype.prototypeName}`}
                       </span>
                     )}
+                    {moiety.targetInteraction && (
+                      <span className="rounded-full border border-cyan-200 bg-cyan-50 px-2 py-0.5 text-[11px] font-medium text-cyan-800 dark:border-cyan-800/70 dark:bg-cyan-950/50 dark:text-cyan-300">
+                        {moiety.targetInteraction.partnerLabel}
+                        {moiety.targetInteraction.ionizationState
+                          ? ` · ${moiety.targetInteraction.ionizationState}`
+                          : ''}
+                      </span>
+                    )}
                     <span
                       className={`rounded-full px-2 py-0.5 text-[11px] font-bold uppercase ${
                         ROLE_BADGE_STYLES[moiety.roleType]
@@ -373,15 +406,39 @@ export const MoietyRoleCard: React.FC<MoietyRoleCardProps> = ({
                   </div>
                 </div>
 
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                  {moiety.summary}
-                </p>
-                <p className="mt-1.5 text-xs font-medium text-slate-600 dark:text-slate-400">
-                  <span className="font-semibold text-slate-800 dark:text-slate-200">
-                    Clinical impact:{' '}
-                  </span>
-                  {moiety.clinicalImpact}
-                </p>
+                {!(isExpanded && moiety.targetInteraction) && (
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                    {moiety.summary}
+                  </p>
+                )}
+                {!(isExpanded && moiety.targetInteraction) &&
+                  moiety.clinicalImpact.trim().length > 0 &&
+                  moiety.clinicalImpact.trim().toLowerCase() !== moiety.summary.trim().toLowerCase() && (
+                    <p className="mt-1.5 text-xs font-medium text-slate-600 dark:text-slate-400">
+                      <span className="font-semibold text-slate-800 dark:text-slate-200">
+                        Clinical impact:{' '}
+                      </span>
+                      {moiety.clinicalImpact}
+                    </p>
+                  )}
+
+                {isExpanded && moiety.targetInteraction && (
+                  <div className="mt-2 rounded-lg border border-cyan-200/80 bg-cyan-50/60 p-2.5 text-xs leading-relaxed text-slate-700 dark:border-cyan-800/70 dark:bg-cyan-950/40 dark:text-slate-300">
+                    <span className="font-semibold text-cyan-900 dark:text-cyan-200">
+                      Mechanism:{' '}
+                    </span>
+                    {moiety.targetInteraction.mechanismSummary}
+                  </div>
+                )}
+
+                {isExpanded && moiety.targetInteraction?.examTrap && (
+                  <div className="mt-2 rounded-lg border border-amber-300/90 bg-amber-50/80 p-2.5 text-xs leading-relaxed text-amber-950 dark:border-amber-700/70 dark:bg-amber-950/40 dark:text-amber-200">
+                    <span className="font-semibold text-amber-900 dark:text-amber-300">
+                      Exam Trap:{' '}
+                    </span>
+                    {moiety.targetInteraction.examTrap}
+                  </div>
+                )}
 
                 {isExpanded && moiety.whyItMatters && (
                   <div className="mt-2 rounded-lg border border-indigo-200/80 bg-indigo-50/60 p-2.5 text-xs leading-relaxed text-slate-700 dark:border-indigo-800/70 dark:bg-indigo-950/40 dark:text-slate-300">

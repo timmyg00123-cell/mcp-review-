@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { shuffleMatchingChips } from '../src/utils/matchingShuffle.js';
 
 // Helper matching completion evaluation logic
 export function isMatchingComplete(
@@ -69,4 +70,41 @@ test('resolveMatchingStructures falls back to allSectionStructures or allModuleS
   const resolvedExplicit = resolveMatchingStructures(qWithExplicit, dummySectionStructures, dummyModuleStructures);
   assert.equal(resolvedExplicit.length, 1);
   assert.equal(resolvedExplicit[0].id, 'explicit1');
+});
+
+test('shuffleMatchingChips is deterministic and avoids 1-to-1 alignment with target order', () => {
+  const chips = [
+    { id: 'I', name: 'Drug I' },
+    { id: 'II', name: 'Drug II' },
+    { id: 'III', name: 'Drug III' },
+    { id: 'IV', name: 'Drug IV' },
+  ] as any[];
+  const targets = [
+    { id: 't1', label: 'Target 1', acceptedStructureIds: ['I'] },
+    { id: 't2', label: 'Target 2', acceptedStructureIds: ['II'] },
+    { id: 't3', label: 'Target 3', acceptedStructureIds: ['III'] },
+    { id: 't4', label: 'Target 4', acceptedStructureIds: ['IV'] },
+  ];
+
+  // Test across many seeds to ensure none ever land in exact 1-to-1 target order
+  for (let s = 0; s < 50; s++) {
+    const shuffled = shuffleMatchingChips(chips, targets, `q_${s}`);
+    assert.equal(shuffled.length, chips.length);
+    assert.deepEqual(
+      shuffled.map((c) => c.id).sort(),
+      chips.map((c) => c.id).sort()
+    );
+    const isExact1to1 = shuffled.every((c, idx) =>
+      targets[idx].acceptedStructureIds.includes(c.id)
+    );
+    assert.equal(isExact1to1, false, `Seed q_${s} landed in 1-to-1 target order`);
+  }
+
+  // Determinism: same seed produces identical order
+  const runA = shuffleMatchingChips(chips, targets, 'stable_seed_42');
+  const runB = shuffleMatchingChips(chips, targets, 'stable_seed_42');
+  assert.deepEqual(
+    runA.map((c) => c.id),
+    runB.map((c) => c.id)
+  );
 });

@@ -80,6 +80,23 @@ export interface ComparisonTableBlock {
   takeaway?: string;
 }
 
+export type TargetInteractionType =
+  | 'hydrogen-bond'
+  | 'ionic'
+  | 'hydrophobic'
+  | 'pi-stacking'
+  | 'covalent'
+  | 'coordination'
+  | 'steric-mimic';
+
+export interface MoietyTargetInteraction {
+  type: TargetInteractionType;
+  partnerLabel: string;
+  ionizationState?: string;
+  mechanismSummary: string;
+  examTrap?: string;
+}
+
 export interface MoietyRoleBlock {
   type: 'moiety-role';
   id: string;
@@ -103,6 +120,7 @@ export interface MoietyRoleBlock {
       prototypeName: string;
       difference: string;
     };
+    targetInteraction?: MoietyTargetInteraction;
     preserveSmarts?: boolean;
     isConceptual?: boolean;
   }>;

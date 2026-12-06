@@ -14,7 +14,11 @@ import {
   isInteractiveMoiety,
   shouldExpandMoietyDetails,
 } from '../src/components/guided/MoietyRoleCard';
-import { mergeActiveAndHoveredHighlights } from '../src/components/SmilesCanvas';
+import {
+  mergeActiveAndHoveredHighlights,
+  computeGhostBondAnchor,
+  getGhostPillTransform,
+} from '../src/components/SmilesCanvas';
 import {
   PerturbationLabCard,
   buildStateComparisonTable,
@@ -553,6 +557,148 @@ assert.ok(
 assert.ok(
   radialTableHtml.includes('Bioavailability') && radialTableHtml.includes('>60%') && radialTableHtml.includes('11.5 h'),
   'RadialMapCard must render comparisonTable column headers and cell values'
+);
+
+// 6. computeGhostBondAnchor geometry helper
+const centerAnchor = computeGhostBondAnchor(50, 50);
+assert.deepStrictEqual(
+  centerAnchor,
+  { x2Pct: 50, y2Pct: 36 },
+  'computeGhostBondAnchor at center (50, 50) must project upward by default length 14'
+);
+
+const rightOutward = computeGhostBondAnchor(70, 50, 14);
+assert.deepStrictEqual(
+  rightOutward,
+  { x2Pct: 84, y2Pct: 50 },
+  'computeGhostBondAnchor must project outward from center along +x'
+);
+
+const clampedCorner = computeGhostBondAnchor(90, 90, 20);
+assert.deepStrictEqual(
+  clampedCorner,
+  { x2Pct: 92, y2Pct: 92 },
+  'computeGhostBondAnchor must clamp x2Pct and y2Pct to [8, 92]'
+);
+
+const clampedMinCorner = computeGhostBondAnchor(10, 10, 20);
+assert.deepStrictEqual(
+  clampedMinCorner,
+  { x2Pct: 8, y2Pct: 8 },
+  'computeGhostBondAnchor must clamp minimum coordinates to 8'
+);
+
+assert.strictEqual(
+  getGhostPillTransform(90, 50),
+  'translate(-100%, -50%)',
+  'Right-edge ghost pill must anchor its right edge inside the canvas'
+);
+assert.strictEqual(
+  getGhostPillTransform(10, 20),
+  'translate(0%, 0%)',
+  'Top-left ghost pill must anchor its top-left corner inside the canvas'
+);
+assert.strictEqual(
+  getGhostPillTransform(50, 80),
+  'translate(-50%, -100%)',
+  'Bottom-center ghost pill must anchor its bottom edge inside the canvas'
+);
+
+// 7. MoietyRoleCard deduplication of summary vs clinicalImpact
+const dedupMoietyBlock: MoietyRoleBlock = {
+  type: 'moiety-role',
+  id: 'moiety-dedup-test',
+  title: 'Deduplication Test',
+  drugName: 'TestDrug',
+  smiles: 'CC(=O)O',
+  moieties: [
+    {
+      id: 'm-dedup',
+      label: 'Carboxylate',
+      roleType: 'PD',
+      smarts: 'C(=O)O',
+      colorHex: '#0891b2',
+      summary: 'Forms an ionic salt bridge with Arg120.',
+      clinicalImpact: 'forms an ionic salt bridge with arg120.',
+    },
+  ],
+};
+const dedupHtml = decodeHtml(
+  renderToStaticMarkup(React.createElement(MoietyRoleCard, { block: dedupMoietyBlock }))
+);
+assert.ok(
+  dedupHtml.includes('Forms an ionic salt bridge with Arg120.'),
+  'MoietyRoleCard must still render summary when clinicalImpact matches summary'
+);
+assert.ok(
+  !dedupHtml.includes('Clinical impact:'),
+  'MoietyRoleCard must omit Clinical impact: when clinicalImpact duplicates summary'
+);
+assert.ok(
+  !dedupHtml.includes('Target Binding'),
+  'MoietyRoleCard must omit Target Binding button when no moiety has targetInteraction'
+);
+
+// 8. MoietyRoleCard targetInteraction rendering (collapsed vs selected/expanded)
+const targetBindingBlock: MoietyRoleBlock = {
+  type: 'moiety-role',
+  id: 'moiety-target-binding-test',
+  title: 'Target Binding Test',
+  drugName: 'Furosemide',
+  smiles: 'NS(=O)(=O)c1cc(C(=O)O)c(NCc2ccco2)cc1Cl',
+  moieties: [
+    {
+      id: 'm-sulfonamide',
+      label: 'Primary Sulfonamide',
+      roleType: 'PD',
+      smarts: 'NS(=O)=O',
+      colorHex: '#0891b2',
+      summary: 'Anchors in the NKCC2 chloride-binding pocket.',
+      clinicalImpact: 'Essential for loop diuretic potency.',
+      targetInteraction: {
+        type: 'hydrogen-bond',
+        partnerLabel: 'NKCC2 Cl- site',
+        ionizationState: 'Unionized',
+        mechanismSummary: 'Sulfonamide NH2 donates H-bonds to backbone carbonyls in NKCC2.',
+        examTrap: 'Do not confuse with carbonic anhydrase Zn2+ binding at high doses.',
+      },
+    },
+  ],
+};
+
+const collapsedTargetHtml = decodeHtml(
+  renderToStaticMarkup(React.createElement(MoietyRoleCard, { block: targetBindingBlock }))
+);
+assert.ok(
+  collapsedTargetHtml.includes('Target Binding'),
+  'MoietyRoleCard must render Target Binding toggle button when targetInteraction is present'
+);
+assert.ok(
+  collapsedTargetHtml.includes('NKCC2 Cl- site') && collapsedTargetHtml.includes('Unionized'),
+  'MoietyRoleCard must render partnerLabel and ionizationState badge when collapsed'
+);
+assert.ok(
+  !collapsedTargetHtml.includes('Mechanism:') && !collapsedTargetHtml.includes('Exam Trap:'),
+  'MoietyRoleCard must not render Mechanism: or Exam Trap: when collapsed'
+);
+
+const expandedTargetHtml = decodeHtml(
+  renderToStaticMarkup(
+    React.createElement(MoietyRoleCard, {
+      block: targetBindingBlock,
+      initialSelectedIds: ['m-sulfonamide'],
+    })
+  )
+);
+assert.ok(
+  expandedTargetHtml.includes('Mechanism:') &&
+    expandedTargetHtml.includes('Sulfonamide NH2 donates H-bonds to backbone carbonyls in NKCC2.'),
+  'MoietyRoleCard must render Mechanism: callout when moiety is selected'
+);
+assert.ok(
+  expandedTargetHtml.includes('Exam Trap:') &&
+    expandedTargetHtml.includes('Do not confuse with carbonic anhydrase Zn2+ binding at high doses.'),
+  'MoietyRoleCard must render Exam Trap: callout when moiety is selected'
 );
 
 console.log('All guidedLearningBlocks tests passed!');

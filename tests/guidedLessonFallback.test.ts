@@ -224,6 +224,55 @@ assert.ok(
 );
 
 // ============================================================================
+// 4b. Unit tests: HCTZ stopword attribution & targetInteraction wiring
+// ============================================================================
+const renalModule = BUILT_IN_MODULES.renal_review_mcp2();
+const renalLesson = buildFallbackGuidedLesson(renalModule);
+const hctzBlock = renalLesson.chapters
+  .flatMap((ch) => ch.blocks)
+  .find(
+    (b): b is Extract<typeof b, { type: 'moiety-role' }> =>
+      b.type === 'moiety-role' && b.drugName.toLowerCase().includes('hydrochlorothiazide')
+  );
+assert.ok(hctzBlock, 'Expected Hydrochlorothiazide moiety-role block in renal_review_mcp2');
+
+const chloroMoiety = hctzBlock.moieties.find((m) => m.label.includes('6-Chloro'));
+assert.ok(chloroMoiety, 'Expected 6-Chloro moiety on HCTZ');
+assert.ok(
+  !chloroMoiety.whyItMatters?.includes(
+    'Long-term antihypertensive efficacy is mediated by reduction of peripheral vascular resistance'
+  ),
+  '6-Chloro moiety must NOT receive the peripheral vascular resistance efficacy sentence as whyItMatters'
+);
+assert.ok(chloroMoiety.targetInteraction, '6-Chloro moiety must have targetInteraction');
+assert.strictEqual(chloroMoiety.targetInteraction.type, 'steric-mimic');
+assert.ok(
+  chloroMoiety.targetInteraction.partnerLabel.includes('Cl⁻'),
+  `Expected 6-Chloro partnerLabel to include "Cl⁻", got "${chloroMoiety.targetInteraction.partnerLabel}"`
+);
+assert.ok(
+  chloroMoiety.targetInteraction.examTrap && chloroMoiety.targetInteraction.examTrap.trim().length > 0,
+  '6-Chloro targetInteraction must have a non-empty examTrap'
+);
+
+const sulfonamideMoiety = hctzBlock.moieties.find((m) => m.label.includes('7-Sulfonamide'));
+assert.ok(sulfonamideMoiety, 'Expected 7-Sulfonamide moiety on HCTZ');
+assert.ok(sulfonamideMoiety.targetInteraction, '7-Sulfonamide moiety must have targetInteraction');
+assert.strictEqual(sulfonamideMoiety.targetInteraction.type, 'hydrogen-bond');
+assert.ok(
+  sulfonamideMoiety.targetInteraction.partnerLabel.includes('Asn148'),
+  `Expected 7-Sulfonamide partnerLabel to include "Asn148", got "${sulfonamideMoiety.targetInteraction.partnerLabel}"`
+);
+assert.ok(
+  sulfonamideMoiety.targetInteraction.ionizationState?.includes('9.2'),
+  `Expected 7-Sulfonamide ionizationState to include "9.2", got "${sulfonamideMoiety.targetInteraction.ionizationState}"`
+);
+assert.ok(
+  sulfonamideMoiety.targetInteraction.examTrap?.includes('Zn'),
+  `Expected 7-Sulfonamide examTrap to mention "Zn", got "${sulfonamideMoiety.targetInteraction.examTrap}"`
+);
+
+// ============================================================================
 // 5. RDKit WASM 7-Rule Audit
 // ============================================================================
 const auditScope = process.env.AUDIT_SCOPE === 'respiratory' ? 'respiratory' : 'all';

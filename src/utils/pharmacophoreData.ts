@@ -763,18 +763,18 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       id: 'hctz_sulfonamide',
       name: '7-Sulfonamide (Diuretic Anchor)',
       purpose:
-        'Crucial free sulfonamide required for diuretic activity; interacts with NCC and weakly inhibits carbonic anhydrase.',
+        'Neutral primary sulfonamide (-SO2NH2, pKa ~9.2) that anchors HCTZ inside the NCC pore via hydrogen bonds with conserved Asn148/Asn226/Asn358 (unlike CAIs, it does not deprotonate to bind Zn2+).',
       category: 'binding',
-      smarts: 'S(=O)(=O)N',
+      smarts: 'S(=O)(=O)[NH2]',
       region: { x: 64, y: 20, width: 32, height: 34, isRing: false, label: '7-Sulfonamide (Diuretic Anchor)' },
     },
     {
       id: 'hctz_chloro',
       name: '6-Chloro Group (Efficacy Booster)',
       purpose:
-        'Strong electron-withdrawing group essential for potent natriuretic and diuretic efficacy.',
+        'Electron-withdrawing C6-chloro substituent that physically wedges into the Cl⁻-binding pocket inside NCC, sterically blocking Cl⁻ entry to drive natriuretic efficacy.',
       category: 'binding',
-      smarts: 'c(Cl)',
+      smarts: '[Cl]',
       region: { x: 8, y: 34, width: 24, height: 28, isRing: false, label: '6-Chloro Group (Efficacy Booster)' },
     },
   ],
@@ -3994,7 +3994,7 @@ export const normalizeDrugKey = (structure: ChemicalStructure): string => {
   if (name.includes('amlodipine') || structure.cid === 2162) return 'amlodipine';
   if (name.includes('lisinopril') || structure.cid === 5362119) return 'lisinopril';
   if (name.includes('losartan') || structure.cid === 3961) return 'losartan';
-  if (name.includes('hydrochlorothiazide') || name.includes('hctz') || structure.cid === 7239) return 'hydrochlorothiazide';
+  if (name.includes('hydrochlorothiazide') || name.includes('hctz') || id.includes('hydrochlorothiazide') || id.includes('hctz') || structure.cid === 3639 || structure.cid === 7239) return 'hydrochlorothiazide';
   if (name.includes('clonidine') || structure.cid === 2803) return 'clonidine';
   if (name.includes('amiloride') || id.includes('amiloride') || structure.cid === 16231) return 'amiloride';
 
@@ -4164,6 +4164,98 @@ export function resolvePharmacophoreRegion(
   };
 }
 
+function inferFunctionalGroupRole(
+  groupName: string,
+  structure: ChemicalStructure
+): { category: PharmacophoreGroup['category']; purpose: string } {
+  const lower = groupName.toLowerCase();
+  if (lower.includes('ester') || lower.includes('prodrug') || lower.includes('lactone') || lower.includes('carbamate')) {
+    return {
+      category: 'prodrug',
+      purpose: `Metabolic / bioactivation handle in ${structure.name}; modulates lipophilicity or undergoes enzymatic cleavage to expose the active pharmacophore.`,
+    };
+  }
+  if (lower.includes('sulfonamide') || lower.includes('sulfamoyl')) {
+    return {
+      category: 'binding',
+      purpose: `Polar sulfonamide (-SO₂NH₂) hydrogen-bond / coordination anchor that stabilizes target pocket binding in ${structure.name}.`,
+    };
+  }
+  if (
+    lower.includes('chloro') ||
+    lower.includes('fluoro') ||
+    lower.includes('bromo') ||
+    lower.includes('iodo') ||
+    lower.includes('trifluoromethyl') ||
+    lower.includes('halogen')
+  ) {
+    return {
+      category: 'binding',
+      purpose: `Electron-withdrawing halogen/halomethyl substituent that fills a lipophilic or halide pocket and blocks oxidative ring metabolism.`,
+    };
+  }
+  if (lower.includes('carboxyl') || lower.includes('acid') || lower.includes('tetrazole') || lower.includes('phosphate')) {
+    return {
+      category: 'binding',
+      purpose: `Ionizable acidic pharmacophore that forms electrostatic salt bridges with basic target residues and aids organic anion transporter (OAT) handling.`,
+    };
+  }
+  if (
+    lower.includes('furfuryl') ||
+    lower.includes('amino') ||
+    lower.includes('amine') ||
+    lower.includes('guanid') ||
+    lower.includes('piperidin') ||
+    lower.includes('piperazin') ||
+    lower.includes('base')
+  ) {
+    return {
+      category: 'binding',
+      purpose: `Basic/polar nitrogen anchor that forms ionic salt bridges or directional hydrogen bonds inside the ${structure.target || 'target'} binding pocket.`,
+    };
+  }
+  if (lower.includes('hydroxy') || lower.includes('catechol') || lower.includes('saligenin') || lower.includes('phenol')) {
+    return {
+      category: 'solubility',
+      purpose: `Hydrogen-bond donor/acceptor hydroxyl motif tuning target affinity, aqueous solubility, and Phase II conjugation.`,
+    };
+  }
+  if (
+    lower.includes('ring') ||
+    lower.includes('core') ||
+    lower.includes('scaffold') ||
+    lower.includes('indole') ||
+    lower.includes('pyridine') ||
+    lower.includes('pyrimidine') ||
+    lower.includes('benzothiadiazine') ||
+    lower.includes('quinol')
+  ) {
+    return {
+      category: 'binding',
+      purpose: `Rigid heteroaromatic/cyclic scaffold that orients substituents in 3D space and engages hydrophobic or π-stacking pocket contacts.`,
+    };
+  }
+  if (
+    lower.includes('methyl') ||
+    lower.includes('ethyl') ||
+    lower.includes('propyl') ||
+    lower.includes('butyl') ||
+    lower.includes('isopropyl') ||
+    lower.includes('alkyl') ||
+    lower.includes('poly') ||
+    lower.includes('chain')
+  ) {
+    return {
+      category: 'pk',
+      purpose: `Steric/lipophilic modulator shaping receptor subtype selectivity, membrane permeability, and metabolic half-life.`,
+    };
+  }
+  return {
+    category: 'binding',
+    purpose: `Structural motif in ${structure.name} contributing to ${structure.target || 'target'} complementarity and physicochemical balance.`,
+  };
+}
+
 /**
  * Retrieves the pharmacophore groups for any chemical structure.
  * Always guarantees that all pharmacophore groups have valid, defined region coordinates
@@ -4210,20 +4302,7 @@ export const getPharmacophoresForStructure = (
       const x = col === 0 ? 15 : 55;
       const y = row === 0 ? 20 : 55;
 
-      let category: PharmacophoreGroup['category'] = 'binding';
-      let purpose = `Key functional group in ${structure.name} contributing to target selectivity, pharmacological potency, and physicochemical properties.`;
-
-      const lower = g.toLowerCase();
-      if (lower.includes('ester') || lower.includes('prodrug') || lower.includes('thiol')) {
-        category = 'prodrug';
-        purpose = `Crucial metabolic / bioactivation site for ${structure.name}; converted in vivo into the active pharmacophore.`;
-      } else if (lower.includes('acid') || lower.includes('amine') || lower.includes('ring') || lower.includes('base')) {
-        category = 'binding';
-        purpose = `Core pharmacophoric anchor that interacts via ionic, hydrogen bonding, or van der Waals interactions with the receptor pocket.`;
-      } else if (lower.includes('hydroxy') || lower.includes('poly') || lower.includes('chain')) {
-        category = 'solubility';
-        purpose = `Hydrophilic / pharmacokinetic modulator optimizing absorption, distribution, and overall bioavailability.`;
-      }
+      const { category, purpose } = inferFunctionalGroupRole(g, structure);
 
       return {
         id: `pg_${idx}_${g.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase()}`,

@@ -17,6 +17,7 @@ import {
   formatTargetBullet,
 } from '../utils/documentLabel';
 import { SmilesCanvas } from './SmilesCanvas';
+import { shuffleMatchingChips } from '../utils/matchingShuffle';
 
 interface StructureDragDropMatchProps {
   question: AntiplateletQuestion;
@@ -51,14 +52,16 @@ export const StructureDragDropMatch: React.FC<StructureDragDropMatchProps> = ({
     return masterStructures;
   }, [question.referenced_structures, masterStructures]);
 
-  // Pass options array through deduplication filter based on name/ID to prevent Cartesian explosions
+  const targets: MatchingTarget[] = (question.matchingTargets || (question as any).drop_zones || []) as MatchingTarget[];
+
+  // Pass options array through deduplication filter based on name/ID to prevent Cartesian explosions,
+  // then deterministically shuffle chips so they never align 1-to-1 with drop target order.
   const structures = React.useMemo(() => {
     const options = rawStructures;
     const uniqueOptions = options.filter((v, i, a) => a.findIndex(t => (t.name === v.name || t.id === v.id)) === i);
-    return uniqueOptions;
-  }, [rawStructures]);
-
-  const targets: MatchingTarget[] = (question.matchingTargets || (question as any).drop_zones || []) as MatchingTarget[];
+    const seedKey = String(question.id ?? question.questionNumberLabel ?? question.title ?? 'matching');
+    return shuffleMatchingChips(uniqueOptions, targets, seedKey);
+  }, [rawStructures, targets, question.id, question.questionNumberLabel, question.title]);
 
   // Fallback internal state if uncontrolled
   const [internalPlacements, setInternalPlacements] = useState<Record<string, string[]>>({});
