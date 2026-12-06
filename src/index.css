@@ -185,6 +185,7 @@ html {
     position: static !important;
     inset: auto !important;
     display: block !important;
+    height: auto !important;
     background: #ffffff !important;
     backdrop-filter: none !important;
     padding: 0 !important;
@@ -193,6 +194,7 @@ html {
 
   body.printing-final-cheatsheet .print-modal-shell {
     position: static !important;
+    display: block !important;
     max-width: none !important;
     max-height: none !important;
     width: 100% !important;
@@ -203,6 +205,15 @@ html {
     box-shadow: none !important;
     background: #ffffff !important;
     color: #0f172a !important;
+  }
+
+  body.printing-final-cheatsheet .print-scroll-body {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
   }
 
   body.printing-final-cheatsheet .print-sheet-root {

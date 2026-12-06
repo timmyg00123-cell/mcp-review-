@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   buildFinalExamDrillCards,
   extractStructureLeakTokens,
@@ -241,5 +243,27 @@ for (const card of cards) {
     }
   }
 }
+
+// Print CSS & scroll-wrapper contract assertions
+const modalSource = fs.readFileSync(
+  path.resolve(process.cwd(), 'src/components/FinalExamCheatSheetModal.tsx'),
+  'utf8'
+);
+const cssSource = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf8');
+assert.ok(
+  modalSource.includes('print-scroll-body'),
+  'FinalExamCheatSheetModal must attach print-scroll-body class to the scroll wrapper'
+);
+const printMediaIdx = cssSource.indexOf('@media print');
+assert.ok(printMediaIdx !== -1, 'src/index.css must define @media print rules');
+const printSection = cssSource.slice(printMediaIdx);
+assert.ok(
+  /\.print-modal-shell\s*\{[^}]*display:\s*block\b/s.test(printSection),
+  '@media print must reset .print-modal-shell to display: block'
+);
+assert.ok(
+  /\.print-scroll-body\s*\{[^}]*overflow:\s*visible\b/s.test(printSection),
+  '@media print must reset .print-scroll-body to overflow: visible'
+);
 
 console.log('✓ Final Exam Blind Drill Builder & Cumulative Bank passed.');

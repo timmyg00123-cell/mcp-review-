@@ -723,7 +723,7 @@ export const FinalExamCheatSheetModal: React.FC<FinalExamCheatSheetModalProps> =
         </div>
 
         {/* Printable Sheet Content */}
-        <div className="flex-1 overflow-y-auto p-5 bg-slate-50 dark:bg-slate-950">
+        <div className="print-scroll-body flex-1 overflow-y-auto p-5 bg-slate-50 dark:bg-slate-950">
           <div className="print-sheet-root space-y-6">
             {/* Sheet Title Header */}
             <div className="border-b border-slate-300 dark:border-slate-700 pb-3 space-y-1">
