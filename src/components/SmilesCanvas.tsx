@@ -544,6 +544,34 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
 
   const hasInteractiveRegions = Boolean(interactiveRegions && interactiveRegions.length > 0);
 
+  const interactiveRegionsKey = useMemo(
+    () => JSON.stringify(interactiveRegions ?? []),
+    [interactiveRegions]
+  );
+
+  // Consolidate all active and hovered highlights (hovered always placed last so it renders on top)
+  const activePharmacophores: ResolvedHighlight[] = useMemo(
+    () =>
+      mergeActiveAndHoveredHighlights({
+        activePharmacophoresProp,
+        highlightSmarts,
+        hoveredPharmacophore,
+        highlightColor,
+        interactiveRegions,
+        activeRegionIds,
+        hoveredRegionId,
+      }),
+    [
+      activePharmacophoresProp,
+      highlightSmarts,
+      hoveredPharmacophore,
+      highlightColor,
+      interactiveRegions,
+      activeRegionIds,
+      hoveredRegionId,
+    ]
+  );
+
   const ghostBondAnchors = useMemo<GhostBondAnchor[]>(() => {
     if (
       hotspots.length === 0 ||
@@ -589,34 +617,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
       }
     }
     return rawAnchors;
-  }, [hotspots, showTargetBindings, hoveredRegionId, activeRegionIds]);
-  const interactiveRegionsKey = useMemo(
-    () => JSON.stringify(interactiveRegions ?? []),
-    [interactiveRegions]
-  );
-
-  // Consolidate all active and hovered highlights (hovered always placed last so it renders on top)
-  const activePharmacophores: ResolvedHighlight[] = useMemo(
-    () =>
-      mergeActiveAndHoveredHighlights({
-        activePharmacophoresProp,
-        highlightSmarts,
-        hoveredPharmacophore,
-        highlightColor,
-        interactiveRegions,
-        activeRegionIds,
-        hoveredRegionId,
-      }),
-    [
-      activePharmacophoresProp,
-      highlightSmarts,
-      hoveredPharmacophore,
-      highlightColor,
-      interactiveRegions,
-      activeRegionIds,
-      hoveredRegionId,
-    ]
-  );
+  }, [hotspots, showTargetBindings, hoveredRegionId, activeRegionIds, activePharmacophores.length]);
 
   // Serialized key to avoid redundant useEffect executions when array reference changes but content does not
   const activePharmacophoresKey = useMemo(
