@@ -22,6 +22,8 @@ import {
 import { heartFailureStructures } from './heartFailureModuleData';
 import { DIGOXIN_STEM_STRUCTURE } from './heartFailureWorkbenchData';
 import { antiplateletStructures } from './antiplateletQuizData';
+import { EXAM_2_STRUCTURES } from './exam2/exam2Structures';
+import { FINAL_EXAM_STRUCTURES } from './finalExamStructures';
 
 // --- Supplementary Cardiovascular Structures ---
 
@@ -515,6 +517,169 @@ export const CUMULATIVE_QUESTIONS_EXAM_3: CumulativeQuestion[] = CUMULATIVE_QUES
 export let CUMULATIVE_QUESTIONS_EXAM_2: CumulativeQuestion[] = EXAM_2_QUESTIONS;
 export let CUMULATIVE_QUESTIONS_EXAM_1: CumulativeQuestion[] = EXAM_1_QUESTIONS;
 
+export const FINAL_EXAM_SYNTHESIS_QUESTIONS: CumulativeQuestion[] = [
+  {
+    id: 'final_synth_q1_sulfa_hypersensitivity',
+    type: 'contraindication-risk',
+    moduleIds: ['renal_drugs_mcp2', 'antihypertensives_1_mcp2', 'final_exam_mcp2'],
+    stem:
+      'A 64-year-old patient with acute decompensated heart failure, open-angle glaucoma, and chronic hypertension has a documented history of severe anaphylaxis and Stevens-Johnson syndrome following sulfamethoxazole exposure. Select all candidate diuretic structures below that contain an aryl/heteroaryl sulfonamide or sulfamoyl functional group carrying cross-reactivity risk across carbonic anhydrase, thiazide, and loop classes (unlike the non-sulfonamide phenoxyacetic acid alternative):',
+    candidateStructures: [
+      FINAL_EXAM_STRUCTURES.acetazolamide,
+      FINAL_EXAM_STRUCTURES.chlorothiazide,
+      FINAL_EXAM_STRUCTURES.furosemide,
+      FINAL_EXAM_STRUCTURES.ethacrynic_acid,
+    ],
+    correctStructureIds: ['acetazolamide', 'chlorothiazide', 'furosemide'],
+    rationales: {
+      acetazolamide:
+        'Acetazolamide is a 1,3,4-thiadiazole-2-sulfonamide carbonic anhydrase inhibitor containing a primary unsubstituted sulfonamide (-SO2NH2) essential for zinc coordination in the proximal convoluted tubule.',
+      chlorothiazide:
+        'Chlorothiazide is the prototype benzothiadiazine-1,1-dioxide thiazide diuretic bearing both a cyclic sulfonamide dioxide ring and a free C7 sulfamoyl (-SO2NH2) group that can trigger severe sulfonamide hypersensitivity.',
+      furosemide:
+        'Furosemide is a 5-sulfamoyl-2-aminobenzoic acid loop diuretic whose free sulfonamide group is required for NKCC2 binding and contraindicates its use in severe sulfonamide allergies.',
+      ethacrynic_acid:
+        'Ethacrynic acid is a phenoxyacetic acid Michael acceptor (alpha,beta-unsaturated ketone) completely devoid of any sulfur or sulfonamide moiety, making it the sole loop diuretic safe in severe sulfa allergy.',
+    },
+    highYieldPearl:
+      'Across Exams 1–2, carbonic anhydrase inhibitors (acetazolamide), thiazides (chlorothiazide/HCTZ), and classic loop diuretics (furosemide) all carry primary sulfonamide motifs; ethacrynic acid lacks any sulfonamide and is the safe loop option in severe sulfa hypersensitivity.',
+  },
+  {
+    id: 'final_synth_q2_prodrug_bioactivation',
+    type: 'comparative-sar',
+    moduleIds: [
+      'respiratory_antiinflammatories_mcp2',
+      'antihypertensives_4_mcp2',
+      'antiplatelets_mcp2',
+      'final_exam_mcp2',
+    ],
+    stem:
+      'Across pulmonary, RAAS, and antiplatelet pharmacotherapy, prodrug masking improves oral lipophilicity, targeted organ delivery, or metabolic stability before enzymatic conversion unleashes the active pharmacophore. Select all candidate structures below that are administered as inactive or masked prodrugs requiring esterase or CYP-mediated bioactivation (unlike the directly active hydrophilic di-zwitterion comparator):',
+    candidateStructures: [
+      FINAL_EXAM_STRUCTURES.fosinopril,
+      FINAL_EXAM_STRUCTURES.candesartan_cilexetil,
+      FINAL_EXAM_STRUCTURES.clopidogrel,
+      FINAL_EXAM_STRUCTURES.beclomethasone_dipropionate,
+      FINAL_EXAM_STRUCTURES.lisinopril,
+    ],
+    correctStructureIds: [
+      'fosinopril',
+      'candesartan_cilexetil',
+      'clopidogrel',
+      'beclomethasone_dipropionate',
+    ],
+    rationales: {
+      fosinopril:
+        'Fosinopril masks its zinc-binding phosphinic acid with a lipophilic acyloxyalkyl ester; esterase hydrolysis in the GI mucosa and liver unleashes active fosinoprilat (dual renal/biliary clearance).',
+      candesartan_cilexetil:
+        'Candesartan cilexetil masks the acidic carboxylate as a cyclohexyl-1-oxycarbonyloxyethyl (cilexetil) carbonate ester, which is rapidly hydrolyzed by gastrointestinal esterases during absorption to active candesartan.',
+      clopidogrel:
+        'Clopidogrel is an inactive (S)-thienopyridine methyl ester prodrug requiring two sequential hepatic CYP2C19-dependent oxidations (via 2-oxo intermediate) to expose its irreversible P2Y12-reactive thiol.',
+      beclomethasone_dipropionate:
+        'Beclomethasone dipropionate is a lipophilic 17alpha,21-diester inhaled corticosteroid prodrug cleaved at C21 by pulmonary esterases to its active 17-monopropionate (17-BMP) with ~25-fold higher GR affinity.',
+      lisinopril:
+        'Lisinopril is an active, non-prodrug lysine-containing dicarboxylate di-zwitterion ACE inhibitor that binds the active-site Zn2+ directly without enzymatic bioactivation.',
+    },
+    highYieldPearl:
+      'Prodrug bioactivation spans Exams 1–3: pulmonary C21 esterases activate beclomethasone dipropionate -> 17-BMP; GI/hepatic esterases unmask fosinopril and candesartan cilexetil; hepatic CYP2C19 generates clopidogrel active thiol; whereas lisinopril is an active di-zwitterion.',
+  },
+  {
+    id: 'final_synth_q3_soft_drugs_esterases',
+    type: 'comparative-sar',
+    moduleIds: [
+      'respiratory_antiinflammatories_mcp2',
+      'antihypertensives_2_mcp2',
+      'antihypertensives_3_mcp2',
+      'final_exam_mcp2',
+    ],
+    stem:
+      'Soft drugs are engineered to exert potent local or acute target activity and then undergo rapid, predictable metabolic inactivation by blood/tissue esterases or first-pass CYP3A4 to minimize systemic toxicity or allow minute-to-minute IV titration. Select all candidate structures below that incorporate a soft-drug ester or carbothioate inactivation motif (unlike the conventional hepatically cleared calcium channel blocker):',
+    candidateStructures: [
+      FINAL_EXAM_STRUCTURES.fluticasone_propionate,
+      FINAL_EXAM_STRUCTURES.esmolol,
+      FINAL_EXAM_STRUCTURES.clevidipine,
+      FINAL_EXAM_STRUCTURES.nifedipine,
+    ],
+    correctStructureIds: ['fluticasone_propionate', 'esmolol', 'clevidipine'],
+    rationales: {
+      fluticasone_propionate:
+        'Fluticasone propionate features a 17beta-fluoromethyl carbothioate ester (-COSCH2F) that binds glucocorticoid receptors directly in the airways but is rapidly hydrolyzed by hepatic CYP3A4 to an inactive 17beta-carboxylic acid (<1% oral bioavailability).',
+      esmolol:
+        'Esmolol places a para-methyl propionate ester on its aryloxypropanolamine scaffold; ubiquitous red blood cell cytosolic esterases cleave this ester to an inactive free acid with an ultra-short ~9-minute half-life.',
+      clevidipine:
+        'Clevidipine attaches a remote butyryloxymethyl double ester at C3 of the 1,4-dihydropyridine ring; blood and tissue esterases hydrolyze it within ~1 minute to an inactive carboxylic acid with zero renal/hepatic dependence.',
+      nifedipine:
+        'Nifedipine contains simple C3/C5 dimethyl esters that are sterically sheltered by the dihydropyridine ring and resist plasma esterases, relying instead on hepatic CYP3A4 oxidation to an inactive pyridine metabolite.',
+    },
+    highYieldPearl:
+      'Soft drugs restrict systemic accumulation via rapid cleavage: fluticasone (17beta-carbothioate -> CYP3A4 inactive acid), esmolol (methyl ester -> RBC esterases, t1/2 ~9 min), and clevidipine (remote double ester -> blood/tissue esterases, t1/2 ~1 min).',
+  },
+  {
+    id: 'final_synth_q4_renal_contraindications',
+    type: 'contraindication-risk',
+    moduleIds: [
+      'anticoagulants_mcp2',
+      'antiarrhythmics_mcp2',
+      'antihypertensives_4_mcp2',
+      'final_exam_mcp2',
+    ],
+    stem:
+      'A 77-year-old patient presents with severe chronic kidney disease (CrCl 22 mL/min) and suspected bilateral renal artery stenosis. Select all candidate structures below that depend heavily on unchanged renal elimination (80–100%) and carry strict contraindications in severe renal impairment (CrCl < 30 mL/min) or bilateral renal artery stenosis (unlike the predominantly hepatically/fecally cleared Factor Xa inhibitor):',
+    candidateStructures: [
+      FINAL_EXAM_STRUCTURES.fondaparinux,
+      FINAL_EXAM_STRUCTURES.dabigatran,
+      SOTALOL_STRUCTURE,
+      FINAL_EXAM_STRUCTURES.lisinopril,
+      APIXABAN_STRUCTURE,
+    ],
+    correctStructureIds: ['fondaparinux', 'dabigatran', 'sotalol', 'lisinopril'],
+    rationales: {
+      fondaparinux:
+        'Fondaparinux is a synthetic pentasaccharide excreted 100% unchanged in urine and is strictly contraindicated at CrCl < 30 mL/min due to fatal hemorrhage risk.',
+      dabigatran:
+        'Dabigatran active metabolite is cleared ~80% unchanged by glomerular filtration; severe renal impairment (CrCl < 30 mL/min) causes marked accumulation and major bleeding.',
+      sotalol:
+        'Sotalol is a hydrophilic methanesulfonanilide Class III / beta-blocker cleared >80% unchanged renally; accumulation in CrCl < 30–40 mL/min precipitates excessive QT prolongation and Torsades de Pointes.',
+      lisinopril:
+        'Lisinopril is excreted 100% unchanged by the kidneys as an active di-zwitterion and is contraindicated in bilateral renal artery stenosis, where efferent arteriolar dilation collapses GFR and causes acute renal failure.',
+      apixaban:
+        'Apixaban has the lowest renal clearance (~27%) among DOACs, relying predominantly on hepatic CYP3A4 and biliary/fecal elimination, so it avoids an absolute CrCl < 30 mL/min contraindication.',
+    },
+    highYieldPearl:
+      'Renal red flags across Exams 2–3: fondaparinux (100% renal), dabigatran (~80% renal), and sotalol (>80% renal) accumulate dangerously at CrCl < 30 mL/min, while lisinopril (100% unchanged renal) precipitates AKI in bilateral renal artery stenosis; apixaban (~27% renal) has the lowest renal dependence.',
+  },
+  {
+    id: 'final_synth_q5_ester_acei_vs_active_agents',
+    type: 'case-to-structures',
+    moduleIds: [
+      'antihypertensives_4_mcp2',
+      'respiratory_antiinflammatories_mcp2',
+      'final_exam_mcp2',
+    ],
+    stem:
+      'A 61-year-old patient with heart failure with reduced ejection fraction requires an oral dicarboxylate ACE inhibitor formulated as a mono-ethyl ester prodrug so that hepatic carboxylesterases (CES1) cleave the ethyl ester to unmask a zinc-binding carboxylate without carrying a sulfhydryl group or phosphinate moiety. Select the candidate structure below that fits this exact profile:',
+    candidateStructures: [
+      EXAM_2_STRUCTURES.enalapril,
+      FINAL_EXAM_STRUCTURES.candesartan_cilexetil,
+      FINAL_EXAM_STRUCTURES.beclomethasone_dipropionate,
+      FINAL_EXAM_STRUCTURES.captopril,
+    ],
+    correctStructureIds: ['enalapril'],
+    rationales: {
+      enalapril:
+        'Enalapril is the classic mono-ethyl ester dicarboxylate ACE inhibitor prodrug; hepatic CES1 hydrolysis converts it into active enalaprilat, unmasking the zinc-chelating carboxylate while avoiding sulfhydryl-associated rash/dysgeusia.',
+      candesartan_cilexetil:
+        'Candesartan cilexetil is an AT1 angiotensin receptor blocker carbonate ester prodrug activated in the GI tract rather than an ACE inhibitor.',
+      beclomethasone_dipropionate:
+        'Beclomethasone dipropionate is an inhaled glucocorticoid diester prodrug activated by lung esterases at C21.',
+      captopril:
+        'Captopril is an active, non-prodrug sulfhydryl ACE inhibitor rather than a mono-ethyl ester dicarboxylate prodrug.',
+    },
+    highYieldPearl:
+      'Dicarboxylate ACE inhibitors such as enalapril (and benazepril/ramipril) mask one carboxylate as an ethyl ester for oral absorption and rely on hepatic CES1 activation, avoiding the sulfhydryl toxicities of captopril.',
+  },
+];
+
 export function setExam2QuestionBank(questions: CumulativeQuestion[]): void {
   CUMULATIVE_QUESTIONS_EXAM_2 = questions;
 }
@@ -525,9 +690,25 @@ export function setExam1QuestionBank(questions: CumulativeQuestion[]): void {
 
 /**
  * Accessor function returning the complete curated cross-curriculum cumulative question bank,
- * scoped by examId ('exam_1', 'exam_2', 'exam_3'). Defaults to 'exam_3'.
+ * scoped by examId ('exam_1', 'exam_2', 'exam_3', 'final_exam'). Defaults to 'exam_3'.
  */
 export function getCumulativeQuestionBank(examId: string = 'exam_3'): CumulativeQuestion[] {
+  if (examId === 'final_exam') {
+    const combined = [
+      ...CUMULATIVE_QUESTIONS_EXAM_1,
+      ...CUMULATIVE_QUESTIONS_EXAM_2,
+      ...CUMULATIVE_QUESTIONS_EXAM_3,
+      ...FINAL_EXAM_SYNTHESIS_QUESTIONS,
+    ];
+    const seen = new Set<string>();
+    return combined.filter((question) => {
+      if (seen.has(question.id)) {
+        return false;
+      }
+      seen.add(question.id);
+      return true;
+    });
+  }
   if (examId === 'exam_2') {
     return CUMULATIVE_QUESTIONS_EXAM_2;
   }
