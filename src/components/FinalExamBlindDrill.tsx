@@ -763,6 +763,7 @@ export const FinalExamBlindDrill: React.FC<FinalExamBlindDrillProps> = ({
                     }));
                   }}
                   hideDrugNames={!isRevealed}
+                  blindPreReveal={!isRevealed}
                   allSectionStructures={quickCheckPayload.sectionStructures}
                   mcSelection={mcSelectionByCard[activeCard.id] ?? null}
                   onMcSelect={(optIdx) => {

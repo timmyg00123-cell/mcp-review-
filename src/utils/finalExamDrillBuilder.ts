@@ -40,7 +40,40 @@ export interface FinalExamDrillCard {
 const DEFAULT_BLIND_IDENTIFY_PROMPT =
   'Identify the displayed structure(s) by label, chemical class, pharmacological class, prototype/prodrug status, and key SAR.';
 
+const BLIND_DRUG_PLACEHOLDER = '[masked]';
+
+export const METABOLITE_AND_COMPARATOR_MASK_TOKENS: readonly string[] = [
+  '17-BMP',
+  'BDP',
+  'prednisolone',
+  'Amiodarone',
+  'Lidocaine',
+  'Dronedarone',
+  'EXP3174',
+  'Candesartan cilexetil',
+  'Candesartan',
+  'Canrenone',
+  'Progesterone',
+  'Norelgestromin',
+  'Levonorgestrel',
+  'Spironolactone',
+  'Fludrocortisone',
+  'Fosinoprilat',
+  'Enalaprilat',
+  'Des-ciclesonide',
+  'M1 metabolite',
+  'Prednisolone',
+  'Cortisol',
+  'Cortisone',
+  'Diacetolol',
+  'Prasugrel',
+  'Benazeprilat',
+  'Desethylamiodarone',
+];
+
 const GENERIC_CHEMICAL_TOKENS = new Set([
+  'acetonide',
+  'acetate',
   'acid',
   'active',
   'alpha',
@@ -51,35 +84,68 @@ const GENERIC_CHEMICAL_TOKENS = new Set([
   'binding',
   'bromide',
   'carboxylic',
+  'chloride',
+  'chloro',
+  'cilexetil',
+  'compound',
+  'constituent',
   'core',
   'derivative',
   'diiodo',
+  'dinitrate',
+  'dipropionate',
   'domain',
   'drug',
   'ester',
+  'etexilate',
+  'ethinyl',
+  'ethynyl',
   'ethyl',
+  'fluoro',
   'form',
+  'furoate',
   'gamma',
   'group',
   'hydrochloride',
+  'hydroxy',
+  'iodo',
+  'medoxomil',
+  'mesylate',
   'methyl',
+  'mononitrate',
   'nitro',
   'oral',
   'pentasaccharide',
   'phosphate',
+  'potassium',
+  'prodrug',
   'propionate',
-  'dipropionate',
-  'acetate',
-  'succinate',
+  'propyl',
+  'prototype',
   'salt',
   'sequence',
   'sodium',
   'structure',
+  'succinate',
+  'sulfate',
+  'tablet',
   'tetraiodo',
   'thyronine',
   'triiodo',
   'unfractionated',
 ]);
+
+function isGenericChemicalToken(rawToken: string): boolean {
+  const lower = rawToken.toLowerCase();
+  if (GENERIC_CHEMICAL_TOKENS.has(lower)) {
+    return true;
+  }
+  const withoutLocant = lower.replace(
+    /^(?:\d+(?:,\d+)*['′]?[-–]?(?:alpha|beta|α|β)?[-–]?|(?:alpha|beta|α|β)[-–]?)+/i,
+    ''
+  );
+  return withoutLocant.length > 0 && GENERIC_CHEMICAL_TOKENS.has(withoutLocant);
+}
 
 function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -131,11 +197,11 @@ export function extractStructureLeakTokens(structure: ChemicalStructure): string
     add(base);
 
     // Individual non-generic words (e.g., "Beclomethasone", "Atenolol", "Fluticasone")
-    for (const word of base.split(/[\s,/]+/)) {
+    for (const word of base.split(/(?:[\s/]+|,\s+)/)) {
       const cleaned = word.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '');
       if (
         cleaned.length >= 5 &&
-        !GENERIC_CHEMICAL_TOKENS.has(cleaned.toLowerCase())
+        !isGenericChemicalToken(cleaned)
       ) {
         tokens.add(cleaned);
       }
@@ -144,12 +210,12 @@ export function extractStructureLeakTokens(structure: ChemicalStructure): string
     // Extract common abbreviations/aliases inside parentheses (e.g., "(Cortisol)", "(DHT / 5α-DHT)")
     const parenMatches = source.matchAll(/\(([^)]+)\)/g);
     for (const match of parenMatches) {
-      for (const part of match[1].split(/[/,;]+/)) {
+      for (const part of match[1].split(/(?:[/;]+|,\s+)/)) {
         const cleaned = part.trim();
         if (
           cleaned.length >= 3 &&
           !/^(active form|prototype)$/i.test(cleaned) &&
-          !GENERIC_CHEMICAL_TOKENS.has(cleaned.toLowerCase())
+          !isGenericChemicalToken(cleaned)
         ) {
           tokens.add(cleaned);
         }
@@ -198,10 +264,16 @@ export function sanitizeBlindPromptText(
 
   const containsDrugToken = (fragment: string): boolean => {
     const lower = fragment.toLowerCase();
-    return allTokens.some(({ token }) => {
-      const rx = new RegExp(`\\b${escapeRegex(token.toLowerCase())}\\b`, 'i');
-      return rx.test(lower);
-    });
+    return (
+      allTokens.some(({ token }) => {
+        const rx = new RegExp(`\\b${escapeRegex(token.toLowerCase())}\\b`, 'i');
+        return rx.test(lower);
+      }) ||
+      METABOLITE_AND_COMPARATOR_MASK_TOKENS.some((token) => {
+        const rx = new RegExp(`\\b${escapeRegex(token.toLowerCase())}\\b`, 'i');
+        return rx.test(lower);
+      })
+    );
   };
 
   // Replace "Drug A (Theophylline)" -> "Drug A", "Structure I (Minoxidil)" -> "Structure I",
@@ -227,15 +299,22 @@ export function sanitizeBlindPromptText(
     sanitized = sanitized.replace(withLabelRx, replacement);
   }
 
-  // Replace any remaining standalone occurrences of drug names / generic / brand tokens
-  for (const { token, structure } of allTokens) {
-    const replacement = labelReplacement(structure);
+  // Replace any remaining standalone occurrences of drug names / generic / brand / metabolite tokens
+  // using an opaque placeholder so Structure <X> matching answers are never leaked or chemistry terms corrupted.
+  const standaloneTokens = Array.from(
+    new Set([
+      ...allTokens.map(({ token }) => token),
+      ...METABOLITE_AND_COMPARATOR_MASK_TOKENS,
+    ])
+  ).sort((a, b) => b.length - a.length);
+
+  for (const token of standaloneTokens) {
     const escaped = escapeRegex(token);
     try {
       const rx = new RegExp(`\\b${escaped}\\b`, 'gi');
-      sanitized = sanitized.replace(rx, replacement);
+      sanitized = sanitized.replace(rx, BLIND_DRUG_PLACEHOLDER);
     } catch {
-      sanitized = sanitized.replaceAll(token, replacement);
+      sanitized = sanitized.replaceAll(token, BLIND_DRUG_PLACEHOLDER);
     }
   }
 
@@ -243,6 +322,7 @@ export function sanitizeBlindPromptText(
   sanitized = sanitized
     .replace(/\b(Prototype)\s*\(\s*Prototype\s*\)/gi, '$1')
     .replace(/\b(Structure\s+\S+)\s*\(\s*\1\s*\)/gi, '$1')
+    .replace(/\[masked\]\s*\(\s*\[masked\]\s*\)/gi, BLIND_DRUG_PLACEHOLDER)
     .replace(/\s{2,}/g, ' ')
     .replace(/\s+([,.;:?!])/g, '$1')
     .trim();
@@ -649,12 +729,20 @@ export function buildBlindMatchingStructures(
     labelCounts.set(baseLabel, seenCount);
     const uniqueBlindName = seenCount > 1 ? `${baseLabel} #${seenCount}` : baseLabel;
 
-    return {
+    const clone: ChemicalStructure = {
       ...st,
       name: uniqueBlindName,
       genericName: undefined,
       tradeName: undefined,
       brandNames: undefined,
+      cid: undefined,
+      pubchemUrl: undefined,
+      pngUrl: undefined,
+      pubchemAudit: undefined,
+      pkPdHighlights: undefined as unknown as ChemicalStructure['pkPdHighlights'],
+      keyFunctionalGroups: [],
+      properties: undefined,
+      clinicalData: undefined,
       chemicalClass: 'Masked until revealed',
       pharmacologicalClass: 'Masked until revealed',
       target: 'Masked until revealed',
@@ -670,6 +758,15 @@ export function buildBlindMatchingStructures(
       pharmacophores: undefined,
       document_label: baseLabel,
     };
+    delete clone.cid;
+    delete clone.pubchemUrl;
+    delete clone.pngUrl;
+    delete clone.pubchemAudit;
+    delete clone.properties;
+    delete clone.clinicalData;
+    delete (clone as unknown as Record<string, unknown>).pubChemUrl;
+    delete (clone as unknown as Record<string, unknown>).pkPdHighlights;
+    return clone;
   });
 }
 

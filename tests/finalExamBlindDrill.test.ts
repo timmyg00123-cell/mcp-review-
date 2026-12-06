@@ -364,4 +364,157 @@ const nextStandard = getNextIndexAfterGotIt({
 });
 assert.equal(nextStandard, 1, 'Got It when Missed Only is off must advance to index 1');
 
+// Final Review Fix Wave Regressions:
+// 1. Zero Structure <Roman/Letter> leaks, zero corrupted substituents, zero metabolite leaks,
+//    and zero PubChem/PNG metadata on blinded structures across all 38 cards.
+const forbiddenMetaboliteTokens = [
+  'fosinoprilat',
+  'norelgestromin',
+  '17-BMP',
+  'EXP3174',
+  'Dronedarone',
+  'Canrenone',
+  'enalaprilat',
+  'des-ciclesonide',
+  'M1 metabolite',
+  'diacetolol',
+  'benazeprilat',
+  'prednisolone',
+];
+
+for (const card of cards) {
+  const { question: blindQ, sectionStructures } = sanitizeQuickCheckForBlindMode(card, false);
+  const stemRefersToStructureLabel = /\bStructure\s+(?:[IVX]+|[A-F])\b/i.test(blindQ.questionStem || '');
+
+  for (const target of blindQ.matchingTargets ?? []) {
+    if (!stemRefersToStructureLabel) {
+      assert.ok(
+        !/\bStructure\s+(?:I{1,3}|IV|V|VI|[A-F])\b/i.test(target.label),
+        `Slide ${card.slideNumber} matchingTarget label leaked Structure <X>: "${target.label}"`
+      );
+    }
+    assert.ok(
+      !/17(?:alpha|beta)-Structure/i.test(target.label),
+      `Slide ${card.slideNumber} matchingTarget label corrupted substituent phrase: "${target.label}"`
+    );
+  }
+
+  const allBlindTexts: string[] = [
+    blindQ.questionStem,
+    blindQ.prompt,
+    ...(blindQ.options ?? []),
+    ...(blindQ.matchingTargets ?? []).map((t) => t.label),
+    ...(blindQ.subStatements ?? []).map((s) => s.statement || s.text || ''),
+    ...(blindQ.rankingItems ?? []).map((r) => r.label),
+  ].filter((val): val is string => typeof val === 'string' && val.length > 0);
+
+  for (const text of allBlindTexts) {
+    assert.ok(
+      !/\b2-oxo-Structure\b|\bStructure\s+[IVX]+-O-sulfate\b/i.test(text),
+      `Slide ${card.slideNumber} corrupted hyphenated chemical phrase: "${text}"`
+    );
+    for (const met of forbiddenMetaboliteTokens) {
+      const escaped = met.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const rx = new RegExp(`\\b${escaped}\\b`, 'i');
+      assert.ok(
+        !rx.test(text),
+        `Slide ${card.slideNumber} pre-reveal Quick Check leaked metabolite/comparator "${met}" in "${text}"`
+      );
+    }
+  }
+
+  for (const s of [...sectionStructures, ...(blindQ.structuresDisplayed ?? [])]) {
+    assert.equal(s.cid, undefined, `Slide ${card.slideNumber} blinded structure ${s.id} must scrub cid`);
+    assert.equal(s.pubchemUrl, undefined, `Slide ${card.slideNumber} blinded structure ${s.id} must scrub pubchemUrl`);
+    assert.equal(
+      (s as unknown as Record<string, unknown>).pubChemUrl,
+      undefined,
+      `Slide ${card.slideNumber} blinded structure ${s.id} must scrub pubChemUrl`
+    );
+    assert.equal(s.pngUrl, undefined, `Slide ${card.slideNumber} blinded structure ${s.id} must scrub pngUrl`);
+    assert.equal(s.pubchemAudit, undefined, `Slide ${card.slideNumber} blinded structure ${s.id} must scrub pubchemAudit`);
+  }
+}
+
+// Verify substituent integrity on Slides 2, 15, 32, 37, 38
+const slide2Blind = sanitizeQuickCheckForBlindMode(cards.find((c) => c.slideNumber === 2)!, false).question;
+assert.ok(
+  slide2Blind.matchingTargets?.some((t) => t.label.includes('21-chloro 17-propionate')),
+  'Slide 2 must preserve 17-propionate substituent phrase'
+);
+const slide15Blind = sanitizeQuickCheckForBlindMode(cards.find((c) => c.slideNumber === 15)!, false).question;
+assert.ok(
+  slide15Blind.matchingTargets?.some((t) => t.label.includes('(cilexetil)')),
+  'Slide 15 must preserve (cilexetil) prodrug ester moiety'
+);
+const slide32Blind = sanitizeQuickCheckForBlindMode(cards.find((c) => c.slideNumber === 32)!, false).question;
+assert.ok(
+  slide32Blind.matchingTargets?.some((t) => t.label.includes('Medoxomil')),
+  'Slide 32 must preserve Medoxomil prodrug ester moiety'
+);
+const slide37Blind = sanitizeQuickCheckForBlindMode(cards.find((c) => c.slideNumber === 37)!, false).question;
+assert.ok(
+  slide37Blind.matchingTargets?.some((t) => t.label.includes('17alpha-ethynyl')),
+  'Slide 37 must preserve 17alpha-ethynyl substituent phrase'
+);
+const slide38Blind = sanitizeQuickCheckForBlindMode(cards.find((c) => c.slideNumber === 38)!, false).question;
+assert.ok(
+  slide38Blind.matchingTargets?.some((t) => t.label.includes('17alpha-ethinyl')),
+  'Slide 38 must preserve 17alpha-ethinyl substituent phrase'
+);
+
+// 2. Blind Cheat-Sheet metabolite/comparator regression assertions
+for (const token of [
+  'fosinoprilat',
+  'norelgestromin',
+  'M1 metabolite',
+  'enalaprilat',
+  'canrenone',
+  'des-ciclesonide',
+]) {
+  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const rx = new RegExp(`\\b${escaped}\\b`, 'i');
+  assert.ok(!rx.test(mdBlind), `Blind Cheat-Sheet must contain zero occurrences of "${token}"`);
+}
+
+// 3. SmilesCanvas offline & blindPreReveal source contracts
+const matchSource = fs.readFileSync(
+  path.resolve(process.cwd(), 'src/components/StructureDragDropMatch.tsx'),
+  'utf8'
+);
+assert.ok(
+  matchSource.includes('SmilesCanvas'),
+  'StructureDragDropMatch.tsx must import and render SmilesCanvas'
+);
+assert.ok(
+  !/<SmilesCanvas[\s\S]*?\bcid=/.test(matchSource),
+  'StructureDragDropMatch.tsx must omit cid on <SmilesCanvas>'
+);
+assert.ok(
+  matchSource.includes('blindPreReveal'),
+  'StructureDragDropMatch.tsx must support blindPreReveal to hide Solve pre-reveal'
+);
+assert.ok(
+  !/<SmilesCanvas[\s\S]*?\b(?:cid|fallbackImageUrl)=/.test(modalSource),
+  'FinalExamCheatSheetModal.tsx must omit cid= and fallbackImageUrl= on <SmilesCanvas>'
+);
+
+const docQuestionSource = fs.readFileSync(
+  path.resolve(process.cwd(), 'src/components/DocumentQuestionItem.tsx'),
+  'utf8'
+);
+assert.ok(
+  docQuestionSource.includes('blindPreReveal'),
+  'DocumentQuestionItem.tsx must support blindPreReveal'
+);
+
+const blindDrillSource = fs.readFileSync(
+  path.resolve(process.cwd(), 'src/components/FinalExamBlindDrill.tsx'),
+  'utf8'
+);
+assert.ok(
+  blindDrillSource.includes('blindPreReveal={!isRevealed}'),
+  'FinalExamBlindDrill.tsx must pass blindPreReveal={!isRevealed} to DocumentQuestionItem'
+);
+
 console.log('✓ Final Exam Blind Drill Builder & Cumulative Bank passed.');

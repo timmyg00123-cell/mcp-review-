@@ -16,7 +16,10 @@ import {
   type FinalExamSlideMeta,
 } from '../data/finalExamReviewModule';
 import type { ChemicalStructure, ReviewModule, ReviewPage } from '../types/reviewModule';
-import { extractStructureLeakTokens } from '../utils/finalExamDrillBuilder';
+import {
+  extractStructureLeakTokens,
+  METABOLITE_AND_COMPARATOR_MASK_TOKENS,
+} from '../utils/finalExamDrillBuilder';
 import { SmilesCanvas } from './SmilesCanvas';
 
 export type CheatSheetGrouping = 'slide' | 'class';
@@ -87,6 +90,7 @@ const CATEGORY_TO_DRUG_CLASS: Record<string, string> = {
 };
 
 const EXTRA_MASK_SYNONYMS = [
+  ...METABOLITE_AND_COMPARATOR_MASK_TOKENS,
   'Prednisolone',
   'Cortisol',
   'Cortisone',
@@ -281,7 +285,10 @@ function buildCardItem(params: {
     key: `s${slideNumber}-${structure.id}`,
     structure,
     slideNumbers: [slideNumber],
-    documentLabel: cleanSlideLabel(structure.document_label || structure.id, hideDrugNames),
+    documentLabel: cleanSlideLabel(
+      hideDrugNames ? structure.document_label || 'Structure' : structure.document_label || structure.id,
+      hideDrugNames
+    ),
     drugClass,
     isPrototype,
     isProdrug,
@@ -786,8 +793,6 @@ export const FinalExamCheatSheetModal: React.FC<FinalExamCheatSheetModalProps> =
                             <SmilesCanvas
                               smiles={smiles}
                               molBlock={s.pubchemMolBlock}
-                              fallbackImageUrl={s.pngUrl}
-                              cid={s.cid}
                               width={140}
                               height={100}
                               theme="light"

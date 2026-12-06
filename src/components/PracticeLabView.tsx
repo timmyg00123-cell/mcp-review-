@@ -162,6 +162,8 @@ export const PracticeLabView: React.FC<PracticeLabViewProps> = ({
   useEffect(() => {
     if (!initialTab && !targetCardId && activeExamId === 'final_exam') {
       setActiveTab('blind-drill');
+    } else if (activeExamId !== 'final_exam' && initialTab !== 'blind-drill') {
+      setActiveTab((prev) => (prev === 'blind-drill' ? 'flashcards' : prev));
     }
   }, [activeExamId, initialTab, targetCardId]);
 

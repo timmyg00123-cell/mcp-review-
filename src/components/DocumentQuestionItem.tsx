@@ -53,6 +53,7 @@ interface DocumentQuestionItemProps {
   isOpen: boolean;
   onToggle: () => void;
   hideDrugNames?: boolean;
+  blindPreReveal?: boolean;
   examModeStatus?: ExamModeStatus;
   onInspectStructure?: (structure: ChemicalStructure) => void;
   allSectionStructures?: ChemicalStructure[];
@@ -82,6 +83,7 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
   isOpen,
   onToggle,
   hideDrugNames = false,
+  blindPreReveal = false,
   examModeStatus = 'off',
   onInspectStructure,
   allSectionStructures,
@@ -198,7 +200,11 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
         setFeedbackMessage('Correct answer!');
       } else {
         setIsSolved(false);
-        setFeedbackMessage('Incorrect choice. Review rationale below.');
+        setFeedbackMessage(
+          blindPreReveal
+            ? 'Incorrect choice. Try another option or Reveal Answer above.'
+            : 'Incorrect choice. Review rationale below.'
+        );
       }
     }
   };
@@ -218,7 +224,11 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
         if (allCorrect) {
           setFeedbackMessage('All statements evaluated correctly!');
         } else {
-          setFeedbackMessage('Some statements are incorrect. Review rationales below.');
+          setFeedbackMessage(
+            blindPreReveal
+              ? 'Some statements are incorrect. Reveal Answer above to review rationales.'
+              : 'Some statements are incorrect. Review rationales below.'
+          );
         }
       }
     }
@@ -604,7 +614,7 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
                 </div>
 
                 {/* Item Rationale once checked in Study Mode or Submitted Exam */}
-                {showFeedback && isRankingChecked && item.rationale && (
+                {showFeedback && !blindPreReveal && isRankingChecked && item.rationale && (
                   <p className="text-[11px] text-slate-600 dark:text-slate-300 pl-16 leading-relaxed">
                     {item.rationale}
                   </p>
@@ -692,7 +702,7 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
 
         {/* Right Controls: Edit Question (Optional) & View / Hide Answer Key Button */}
         <div className="flex items-center gap-1.5 shrink-0">
-          {onEditQuestion && !examModeActive && (
+          {onEditQuestion && !examModeActive && !blindPreReveal && (
             <button
               type="button"
               onClick={() => onEditQuestion(question)}
@@ -703,10 +713,10 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
             </button>
           )}
 
-          {examModeActive ? (
+          {examModeActive || blindPreReveal ? (
             <span className="px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-semibold flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 select-none">
               <Lock className="w-3 h-3" />
-              <span>Key Locked</span>
+              <span>{blindPreReveal ? 'Reveal Answer to Unlock Key' : 'Key Locked'}</span>
             </span>
           ) : (
             <button
@@ -752,7 +762,8 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
           {/* ============================================================== */}
           {/* INTERSTITIAL STRUCTURE VIGNETTES (For Non-Matching Questions)  */}
           {/* ============================================================== */}
-          {uniqueStructureOptions.length > 0 &&
+          {!blindPreReveal &&
+            uniqueStructureOptions.length > 0 &&
             question.type !== 'matching' &&
             question.type !== 'structural-workbench' && (
             <div className="space-y-2.5 pb-2 border-b border-slate-100 dark:border-slate-800">
@@ -836,7 +847,7 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
           {/* ============================================================== */}
           {/* COLLAPSIBLE STRUCTURE VIGNETTES TOGGLE FOR MATCHING QUESTIONS */}
           {/* ============================================================== */}
-          {question.type === 'matching' && uniqueStructureOptions.length > 0 && (
+          {!blindPreReveal && question.type === 'matching' && uniqueStructureOptions.length > 0 && (
             <div className="border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 bg-slate-50/50 dark:bg-slate-900/40">
               <button
                 type="button"
@@ -942,6 +953,7 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
               placements={matchingPlacements}
               onPlacementsChange={onMatchingChange}
               examModeActive={examModeActive}
+              blindPreReveal={blindPreReveal}
               isSolved={examModeStatus === 'submitted' || isSolved}
             />
           )}
@@ -1036,12 +1048,16 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
                     <div className="font-bold">
                       {mcSelection === question.correctIndex
                         ? `✓ Correct Choice (${String.fromCharCode(65 + mcSelection)})`
+                        : blindPreReveal
+                        ? `✕ Incorrect Choice (${String.fromCharCode(65 + mcSelection)}) — Try another option or click Reveal Answer above.`
                         : `✕ Incorrect Choice (${String.fromCharCode(65 + mcSelection)}) — Try another option or inspect the rationale:`}
                     </div>
-                    <p className="text-slate-700 dark:text-slate-300 text-pretty">
-                      {question.optionExplanations?.[mcSelection] ||
-                        question.overallExplanation}
-                    </p>
+                    {!blindPreReveal && (
+                      <p className="text-slate-700 dark:text-slate-300 text-pretty">
+                        {question.optionExplanations?.[mcSelection] ||
+                          question.overallExplanation}
+                      </p>
+                    )}
                   </div>
                 </div>
               )}
@@ -1226,15 +1242,17 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
                                   ? `Correct! Statement is ${stmt.isCorrect ? 'True' : 'False'}.`
                                   : `Incorrect. Statement is actually ${stmt.isCorrect ? 'True' : 'False'}.`}
                               </span>
-                              {stmt.keyPharmacophore && (
+                              {!blindPreReveal && stmt.keyPharmacophore && (
                                 <span className="font-mono text-[10px] font-normal px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                                   {stmt.keyPharmacophore}
                                 </span>
                               )}
                             </div>
-                            <p className="mt-1 text-slate-600 dark:text-slate-300 text-xs">
-                              {maskDrugNamesForExam(stmt.rationale || stmt.explanation || '', maskCandidateStructures, isExamMode)}
-                            </p>
+                            {!blindPreReveal && (stmt.rationale || stmt.explanation) && (
+                              <p className="mt-1 text-slate-600 dark:text-slate-300 text-xs">
+                                {maskDrugNamesForExam(stmt.rationale || stmt.explanation || '', maskCandidateStructures, isExamMode)}
+                              </p>
+                            )}
                           </div>
                         </div>
                       )}
@@ -1307,7 +1325,7 @@ const DocumentQuestionItemComponent: React.FC<DocumentQuestionItemProps> = ({
       {/* ------------------------------------------------------------------ */}
       {/* 3. ACCORDION EXPANDED CONTENT (ANSWER KEY & EXPLANATIONS)          */}
       {/* ------------------------------------------------------------------ */}
-      {isOpen && !examModeActive && (
+      {isOpen && !examModeActive && !blindPreReveal && (
         <div className="p-4 sm:p-5 bg-slate-50/80 dark:bg-slate-900/90 border-t border-slate-200 dark:border-slate-800 space-y-4 animate-slideDown">
           {/* For Matching Questions: Full Solution Key Table */}
           {question.type === 'matching' && question.matchingTargets && (
@@ -1465,6 +1483,7 @@ export const DocumentQuestionItem = React.memo<DocumentQuestionItemProps>(
       prev.question === next.question &&
       prev.isOpen === next.isOpen &&
       prev.hideDrugNames === next.hideDrugNames &&
+      prev.blindPreReveal === next.blindPreReveal &&
       prev.examModeStatus === next.examModeStatus &&
       prev.focusMatchingOnly === next.focusMatchingOnly &&
       prev.mcSelection === next.mcSelection &&

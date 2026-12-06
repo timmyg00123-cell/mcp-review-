@@ -16,12 +16,14 @@ import {
   extractRomanOrShortLabel,
   formatTargetBullet,
 } from '../utils/documentLabel';
+import { SmilesCanvas } from './SmilesCanvas';
 
 interface StructureDragDropMatchProps {
   question: AntiplateletQuestion;
   placements?: Record<string, string[]>;
   onPlacementsChange?: (next: Record<string, string[]>) => void;
   examModeActive?: boolean;
+  blindPreReveal?: boolean;
   onAllMatched?: () => void;
   isSolved?: boolean;
 }
@@ -31,6 +33,7 @@ export const StructureDragDropMatch: React.FC<StructureDragDropMatchProps> = ({
   placements: controlledPlacements,
   onPlacementsChange,
   examModeActive = false,
+  blindPreReveal = false,
   isSolved: controlledIsSolved = false,
 }) => {
   const masterStructures = question.structuresDisplayed || [];
@@ -222,7 +225,7 @@ export const StructureDragDropMatch: React.FC<StructureDragDropMatchProps> = ({
 
   // Solve / auto-fill correct matches
   const handleAutoSolve = () => {
-    if (examModeActive || isLocked) return;
+    if (examModeActive || blindPreReveal || isLocked) return;
     const solved: Record<string, string[]> = {};
     targets.forEach((t) => {
       solved[t.id] = [...t.acceptedStructureIds];
@@ -355,7 +358,7 @@ export const StructureDragDropMatch: React.FC<StructureDragDropMatchProps> = ({
                             id={`q${question.id || 'q'}-target-${target.id}-chip-${sId}`}
                             onClick={(e) => handleRemovePlaced(sId, e)}
                             title={isLocked ? `${fullLabel} (Matched)` : `${fullLabel} (Click to remove)`}
-                            className={`relative group ${isLocked ? 'cursor-default' : 'cursor-pointer'} w-[56px] h-[56px] sm:w-[60px] sm:h-[60px] bg-white dark:bg-slate-900 rounded-lg p-1 border shadow-xs transition-all duration-150 flex items-center justify-center ${
+                            className={`relative group ${isLocked ? 'cursor-default' : 'cursor-pointer'} w-[68px] h-[68px] bg-white dark:bg-slate-900 rounded-lg p-1 border shadow-xs transition-all duration-150 flex items-center justify-center ${
                               examModeActive
                                 ? 'border-blue-500 ring-2 ring-blue-400/30'
                                 : isCorrect
@@ -383,16 +386,38 @@ export const StructureDragDropMatch: React.FC<StructureDragDropMatchProps> = ({
                               </div>
                             )}
 
-                            {str?.pngUrl && (
-                              <img
-                                src={str.pngUrl}
-                                alt={`Structure ${sId}`}
-                                width="320"
-                                height="320"
-                                loading="lazy"
-                                className="w-full h-full aspect-square object-contain pointer-events-none"
-                              />
-                            )}
+                            {(() => {
+                              const smiles =
+                                str?.smiles ||
+                                str?.canonicalSmiles ||
+                                str?.canonical_smiles;
+                              const molBlock = str?.pubchemMolBlock;
+                              if (smiles || molBlock) {
+                                return (
+                                  <SmilesCanvas
+                                    smiles={smiles}
+                                    molBlock={molBlock}
+                                    width={68}
+                                    height={68}
+                                    altText={`Structure ${romanLabel}`}
+                                    className="w-full h-full pointer-events-none border-0 shadow-none bg-transparent"
+                                  />
+                                );
+                              }
+                              if (str?.pngUrl) {
+                                return (
+                                  <img
+                                    src={str.pngUrl}
+                                    alt={`Structure ${sId}`}
+                                    width="320"
+                                    height="320"
+                                    loading="lazy"
+                                    className="w-full h-full aspect-square object-contain pointer-events-none"
+                                  />
+                                );
+                              }
+                              return null;
+                            })()}
                           </div>
                         );
                       })
@@ -429,7 +454,7 @@ export const StructureDragDropMatch: React.FC<StructureDragDropMatchProps> = ({
                 <RotateCcw className="w-2.5 h-2.5" />
                 <span>Reset</span>
               </button>
-              {!examModeActive && (
+              {!examModeActive && !blindPreReveal && (
                 <button
                   type="button"
                   onClick={handleAutoSolve}
@@ -514,14 +539,42 @@ export const StructureDragDropMatch: React.FC<StructureDragDropMatchProps> = ({
                     </span>
 
                     {/* Pure 2D Chemical Structure Line Drawing (No text clutter) */}
-                    <img
-                      src={structure.pngUrl}
-                      alt={`Structure ${romanLabel}`}
-                      width="320"
-                      height="320"
-                      className="w-full h-full aspect-square object-contain pointer-events-none filter drop-shadow-xs"
-                      loading="lazy"
-                    />
+                    {(() => {
+                      const smiles =
+                        structure.smiles ||
+                        structure.canonicalSmiles ||
+                        structure.canonical_smiles;
+                      const molBlock = structure.pubchemMolBlock;
+                      if (smiles || molBlock) {
+                        return (
+                          <SmilesCanvas
+                            smiles={smiles}
+                            molBlock={molBlock}
+                            width={68}
+                            height={68}
+                            altText={`Structure ${romanLabel}`}
+                            className="w-full h-full pointer-events-none border-0 shadow-none bg-transparent"
+                          />
+                        );
+                      }
+                      if (structure.pngUrl) {
+                        return (
+                          <img
+                            src={structure.pngUrl}
+                            alt={`Structure ${romanLabel}`}
+                            width="320"
+                            height="320"
+                            className="w-full h-full aspect-square object-contain pointer-events-none filter drop-shadow-xs"
+                            loading="lazy"
+                          />
+                        );
+                      }
+                      return (
+                        <span className="text-[10px] font-mono text-slate-400">
+                          {romanLabel}
+                        </span>
+                      );
+                    })()}
                   </div>
                 );
               });
