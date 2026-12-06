@@ -17,15 +17,13 @@ import {
 } from 'lucide-react';
 import {
   buildFinalExamDrillCards,
-  extractStructureLeakTokens,
   filterFinalExamDrillCards,
-  sanitizeBlindPromptText,
+  getBlindStructureLabel,
+  getNextIndexAfterGotIt,
+  sanitizeQuickCheckForBlindMode,
   type DrillExamScope,
   type DrillInteractionMode,
-  type FinalExamDrillCard,
 } from '../utils/finalExamDrillBuilder';
-import type { AntiplateletQuestion, ChemicalStructure } from '../types/reviewModule';
-import { extractRomanOrShortLabel } from '../utils/documentLabel';
 import { SmilesCanvas } from './SmilesCanvas';
 import { DocumentQuestionItem } from './DocumentQuestionItem';
 import { FinalExamCheatSheetModal } from './FinalExamCheatSheetModal';
@@ -106,41 +104,6 @@ function formatTimer(totalSeconds: number): string {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
-function containsLeakToken(text: string, structure: ChemicalStructure): boolean {
-  const tokens = extractStructureLeakTokens(structure);
-  return tokens.some((token) => {
-    const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    try {
-      return new RegExp(`\\b${escaped}\\b`, 'i').test(text);
-    } catch {
-      return text.toLowerCase().includes(token.toLowerCase());
-    }
-  });
-}
-
-function getBlindStructureLabel(structure: ChemicalStructure, index: number): string {
-  const raw = (structure.document_label || '').trim();
-  if (/^prototype$/i.test(raw)) {
-    return 'Prototype';
-  }
-  if (/^(?:Drug|Compound)\s+[A-Z0-9]{1,3}$/i.test(raw)) {
-    return raw;
-  }
-
-  const withoutParens = raw.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
-  if (withoutParens && !containsLeakToken(withoutParens, structure)) {
-    if (/^(?:Structure|Drug|Compound)\s+/i.test(withoutParens)) {
-      return withoutParens;
-    }
-    if (/^(?:I{1,3}|IV|V|VI{0,3}|IX|X|[A-Z]|[0-9]{1,2})$/i.test(withoutParens)) {
-      return `Structure ${withoutParens.toUpperCase()}`;
-    }
-  }
-
-  const short = extractRomanOrShortLabel(structure, index);
-  return `Structure ${short || index + 1}`;
-}
-
 function shuffleCards<T>(items: T[]): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i -= 1) {
@@ -150,78 +113,6 @@ function shuffleCards<T>(items: T[]): T[] {
     copy[j] = tmp;
   }
   return copy;
-}
-
-function buildBlindStructuresForMatching(
-  structures: ChemicalStructure[]
-): ChemicalStructure[] {
-  const labelCounts = new Map<string, number>();
-  return structures.map((st, idx) => {
-    const baseLabel = getBlindStructureLabel(st, idx);
-    const seenCount = (labelCounts.get(baseLabel) ?? 0) + 1;
-    labelCounts.set(baseLabel, seenCount);
-    const uniqueBlindName = seenCount > 1 ? `${baseLabel} #${seenCount}` : baseLabel;
-
-    return {
-      ...st,
-      name: uniqueBlindName,
-      genericName: undefined,
-      tradeName: undefined,
-      brandNames: undefined,
-      document_label: baseLabel,
-    };
-  });
-}
-
-function buildQuickCheckQuestionForCard(
-  card: FinalExamDrillCard,
-  isRevealed: boolean
-): { question: AntiplateletQuestion; matchingStructures: ChemicalStructure[] } {
-  const baseQuestion = card.quickCheck.question;
-  const rawMatchingPool =
-    baseQuestion.structuresDisplayed && baseQuestion.structuresDisplayed.length > 0
-      ? baseQuestion.structuresDisplayed
-      : card.structures;
-
-  if (isRevealed) {
-    return {
-      question: {
-        ...baseQuestion,
-        diagramUrl: undefined,
-        structuresDisplayed: card.quickCheck.kind === 'matching' ? rawMatchingPool : [],
-      },
-      matchingStructures: rawMatchingPool,
-    };
-  }
-
-  const blindMatchingPool = buildBlindStructuresForMatching(rawMatchingPool);
-  const sanitizedOptions = baseQuestion.options?.map((opt) =>
-    sanitizeBlindPromptText(opt, card.structures)
-  );
-  const sanitizedSubStatements = baseQuestion.subStatements?.map((stmt) => ({
-    ...stmt,
-    statement: sanitizeBlindPromptText(stmt.statement || stmt.text || '', card.structures),
-    text: stmt.text ? sanitizeBlindPromptText(stmt.text, card.structures) : stmt.text,
-  }));
-  const sanitizedRankingItems = baseQuestion.rankingItems?.map((item) => ({
-    ...item,
-    label: sanitizeBlindPromptText(item.label, card.structures),
-  }));
-
-  return {
-    question: {
-      ...baseQuestion,
-      title: `Slide ${card.slideNumber} Quick Check`,
-      questionStem: card.quickCheck.prompt,
-      prompt: card.quickCheck.prompt,
-      diagramUrl: undefined,
-      options: sanitizedOptions,
-      subStatements: sanitizedSubStatements,
-      rankingItems: sanitizedRankingItems,
-      structuresDisplayed: card.quickCheck.kind === 'matching' ? blindMatchingPool : [],
-    },
-    matchingStructures: blindMatchingPool,
-  };
 }
 
 export interface FinalExamBlindDrillProps {
@@ -385,10 +276,16 @@ export const FinalExamBlindDrill: React.FC<FinalExamBlindDrillProps> = ({
   };
 
   const handleGotIt = (cardId: string) => {
+    const wasCardMissed = missedIds.has(cardId);
     clearMissed(cardId);
-    if (currentIndex < filteredCards.length - 1) {
-      setCurrentIndex((prev) => prev + 1);
-    }
+    setCurrentIndex((prev) =>
+      getNextIndexAfterGotIt({
+        currentIndex: prev,
+        currentLength: filteredCards.length,
+        missedOnly,
+        wasCardMissed,
+      })
+    );
   };
 
   const handleNeedsReview = (cardId: string) => {
@@ -402,7 +299,7 @@ export const FinalExamBlindDrill: React.FC<FinalExamBlindDrillProps> = ({
 
   const quickCheckPayload = useMemo(() => {
     if (!activeCard) return null;
-    return buildQuickCheckQuestionForCard(activeCard, isRevealed);
+    return sanitizeQuickCheckForBlindMode(activeCard, isRevealed);
   }, [activeCard, isRevealed]);
 
   return (
@@ -848,22 +745,25 @@ export const FinalExamBlindDrill: React.FC<FinalExamBlindDrillProps> = ({
             {/* MODE B: QUICK MATCH / MCQ */}
             {mode === 'quick-check' && quickCheckPayload && (
               <div className="space-y-3">
+                {!isRevealed && (
+                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                    Blind Quick Check active — full Answer Key &amp; drug identities stay masked until you click{' '}
+                    <span className="font-semibold text-indigo-600 dark:text-indigo-400">Reveal Answer</span> above.
+                  </p>
+                )}
                 <DocumentQuestionItem
                   key={`${activeCard.id}-${isRevealed ? 'revealed' : 'blind'}`}
                   question={quickCheckPayload.question}
-                  isOpen={Boolean(openKeyByCard[activeCard.id])}
-                  onToggle={() =>
+                  isOpen={isRevealed && Boolean(openKeyByCard[activeCard.id])}
+                  onToggle={() => {
+                    if (!isRevealed) return;
                     setOpenKeyByCard((prev) => ({
                       ...prev,
                       [activeCard.id]: !prev[activeCard.id],
-                    }))
-                  }
+                    }));
+                  }}
                   hideDrugNames={!isRevealed}
-                  allSectionStructures={
-                    activeCard.quickCheck.kind === 'matching'
-                      ? quickCheckPayload.matchingStructures
-                      : undefined
-                  }
+                  allSectionStructures={quickCheckPayload.sectionStructures}
                   mcSelection={mcSelectionByCard[activeCard.id] ?? null}
                   onMcSelect={(optIdx) => {
                     setMcSelectionByCard((prev) => ({ ...prev, [activeCard.id]: optIdx }));

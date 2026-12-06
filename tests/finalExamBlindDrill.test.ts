@@ -5,6 +5,8 @@ import {
   buildFinalExamDrillCards,
   extractStructureLeakTokens,
   filterFinalExamDrillCards,
+  getNextIndexAfterGotIt,
+  sanitizeQuickCheckForBlindMode,
 } from '../src/utils/finalExamDrillBuilder';
 import {
   getCumulativeQuestionBank,
@@ -265,5 +267,74 @@ assert.ok(
   /\.print-scroll-body\s*\{[^}]*overflow:\s*visible\b/s.test(printSection),
   '@media print must reset .print-scroll-body to overflow: visible'
 );
+
+// Task 5 Fix Round 1 Regression 1: sanitizeQuickCheckForBlindMode leaves zero leak tokens pre-reveal
+for (const card of cards) {
+  const { question: blindQ, sectionStructures } = sanitizeQuickCheckForBlindMode(card, false);
+  const leakTokens = card.structures.flatMap((s) => extractStructureLeakTokens(s));
+
+  const textsToCheck: string[] = [
+    blindQ.title,
+    blindQ.questionStem,
+    blindQ.prompt,
+    blindQ.rankingPrompt,
+    blindQ.correctAnswer,
+    blindQ.overallExplanation,
+    blindQ.explanation,
+    blindQ.highYieldPearl,
+    ...(blindQ.options ?? []),
+    ...(blindQ.optionExplanations ?? []),
+    ...(blindQ.subStatements ?? []).flatMap((s) => [s.statement, s.text, s.rationale, s.explanation]),
+    ...(blindQ.matchingTargets ?? []).flatMap((t) => [t.label, t.description, t.hint, t.rationale]),
+    ...(blindQ.rankingItems ?? []).flatMap((r) => [r.label, r.rationale]),
+    ...sectionStructures.flatMap((s) => [s.name, s.genericName, s.tradeName]),
+  ].filter((val): val is string => typeof val === 'string' && val.length > 0);
+
+  for (const text of textsToCheck) {
+    for (const token of leakTokens) {
+      const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const rx = new RegExp(`\\b${escaped}\\b`, 'i');
+      assert.ok(
+        !rx.test(text),
+        `Slide ${card.slideNumber} unrevealed Quick Check leaked "${token}" in "${text}"`
+      );
+    }
+  }
+}
+
+// Task 5 Fix Round 1 Regression 2: Got It index handling under Missed Only vs standard mode
+const missedQueue = ['A', 'B', 'C'];
+const nextAfterA = getNextIndexAfterGotIt({
+  currentIndex: 0,
+  currentLength: missedQueue.length,
+  missedOnly: true,
+  wasCardMissed: true,
+});
+assert.equal(nextAfterA, 0, 'Got It under Missed Only must stay at index 0 so B is not skipped');
+assert.equal(missedQueue.slice(1)[nextAfterA], 'B');
+
+const nextAfterLast = getNextIndexAfterGotIt({
+  currentIndex: 2,
+  currentLength: missedQueue.length,
+  missedOnly: true,
+  wasCardMissed: true,
+});
+assert.equal(nextAfterLast, 1, 'Got It on last Missed Only card must clamp to remaining last index');
+
+const nextAfterSole = getNextIndexAfterGotIt({
+  currentIndex: 0,
+  currentLength: 1,
+  missedOnly: true,
+  wasCardMissed: true,
+});
+assert.equal(nextAfterSole, 0, 'Got It on sole Missed Only card must return 0');
+
+const nextStandard = getNextIndexAfterGotIt({
+  currentIndex: 0,
+  currentLength: 3,
+  missedOnly: false,
+  wasCardMissed: true,
+});
+assert.equal(nextStandard, 1, 'Got It when Missed Only is off must advance to index 1');
 
 console.log('✓ Final Exam Blind Drill Builder & Cumulative Bank passed.');

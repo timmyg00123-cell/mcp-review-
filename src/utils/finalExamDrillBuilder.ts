@@ -10,6 +10,7 @@ import type {
   ReviewModule,
   ReviewPage,
 } from '../types/reviewModule';
+import { extractRomanOrShortLabel } from './documentLabel';
 
 export type DrillExamScope = 'all' | 'exam_1' | 'exam_2' | 'exam_3' | 'exam_4';
 export type DrillInteractionMode = 'recall' | 'quick-check';
@@ -591,4 +592,185 @@ export function filterFinalExamDrillCards(
     }
     return true;
   });
+}
+
+function containsStructureLeakToken(text: string, structure: ChemicalStructure): boolean {
+  return extractStructureLeakTokens(structure).some((token) => {
+    const escaped = escapeRegex(token);
+    try {
+      return new RegExp(`\\b${escaped}\\b`, 'i').test(text);
+    } catch {
+      return text.toLowerCase().includes(token.toLowerCase());
+    }
+  });
+}
+
+/**
+ * Returns a strictly blind label (e.g. "Structure I", "Drug A", "Prototype")
+ * without parenthetical drug identities or leaked tokens.
+ */
+export function getBlindStructureLabel(
+  structure: ChemicalStructure,
+  index: number
+): string {
+  const raw = (structure.document_label || '').trim();
+  if (/^prototype$/i.test(raw)) {
+    return 'Prototype';
+  }
+  if (/^(?:Drug|Compound)\s+[A-Z0-9]{1,3}$/i.test(raw)) {
+    return raw;
+  }
+
+  const withoutParens = raw.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  if (withoutParens && !containsStructureLeakToken(withoutParens, structure)) {
+    if (/^(?:Structure|Drug|Compound)\s+/i.test(withoutParens)) {
+      return withoutParens;
+    }
+    if (/^(?:I{1,3}|IV|V|VI{0,3}|IX|X|[A-Z]|[0-9]{1,2})$/i.test(withoutParens)) {
+      return `Structure ${withoutParens.toUpperCase()}`;
+    }
+  }
+
+  const short = extractRomanOrShortLabel(structure, index);
+  return `Structure ${short || index + 1}`;
+}
+
+/**
+ * Produces blinded clones of structures for Quick Match / DocumentQuestionItem
+ * so tooltips, vignettes, and lightbox previews never leak identities pre-reveal.
+ */
+export function buildBlindMatchingStructures(
+  structures: ChemicalStructure[]
+): ChemicalStructure[] {
+  const labelCounts = new Map<string, number>();
+  return structures.map((st, idx) => {
+    const baseLabel = getBlindStructureLabel(st, idx);
+    const seenCount = (labelCounts.get(baseLabel) ?? 0) + 1;
+    labelCounts.set(baseLabel, seenCount);
+    const uniqueBlindName = seenCount > 1 ? `${baseLabel} #${seenCount}` : baseLabel;
+
+    return {
+      ...st,
+      name: uniqueBlindName,
+      genericName: undefined,
+      tradeName: undefined,
+      brandNames: undefined,
+      chemicalClass: 'Masked until revealed',
+      pharmacologicalClass: 'Masked until revealed',
+      target: 'Masked until revealed',
+      target_receptor: undefined,
+      drug_state: undefined,
+      moa: undefined,
+      moa_summary: undefined,
+      sarNotes: '',
+      sar_rationale: undefined,
+      unique_differentiator: undefined,
+      clinicalIndications: undefined,
+      majorToxicityOrLimitation: undefined,
+      pharmacophores: undefined,
+      document_label: baseLabel,
+    };
+  });
+}
+
+/**
+ * Sanitizes a card's Quick Check question for blind drill mode. When `isRevealed`
+ * is false, all prompts, options, explanations, pearls, rationales, and structure
+ * metadata are scrubbed of displayed drug names/brand tokens.
+ */
+export function sanitizeQuickCheckForBlindMode(
+  card: FinalExamDrillCard,
+  isRevealed: boolean
+): {
+  question: AntiplateletQuestion;
+  sectionStructures: ChemicalStructure[];
+} {
+  const baseQuestion = card.quickCheck.question;
+  const rawMatchingPool =
+    baseQuestion.structuresDisplayed && baseQuestion.structuresDisplayed.length > 0
+      ? baseQuestion.structuresDisplayed
+      : card.structures;
+
+  if (isRevealed) {
+    return {
+      question: {
+        ...baseQuestion,
+        diagramUrl: undefined,
+        structuresDisplayed: card.quickCheck.kind === 'matching' ? rawMatchingPool : [],
+      },
+      sectionStructures: card.structures,
+    };
+  }
+
+  const blindMatchingPool = buildBlindMatchingStructures(rawMatchingPool);
+  const blindSectionStructures = buildBlindMatchingStructures(card.structures);
+
+  const sanitizeOptional = (value?: string): string | undefined =>
+    value ? sanitizeBlindPromptText(value, card.structures) : value;
+
+  return {
+    question: {
+      ...baseQuestion,
+      title: `Slide ${card.slideNumber} Quick Check`,
+      questionStem: card.quickCheck.prompt,
+      prompt: card.quickCheck.prompt,
+      rankingPrompt: sanitizeOptional(baseQuestion.rankingPrompt),
+      diagramUrl: undefined,
+      options: baseQuestion.options?.map((opt) => sanitizeBlindPromptText(opt, card.structures)),
+      correctAnswer:
+        typeof baseQuestion.correctAnswer === 'string'
+          ? sanitizeBlindPromptText(baseQuestion.correctAnswer, card.structures)
+          : baseQuestion.correctAnswer,
+      optionExplanations: baseQuestion.optionExplanations?.map((exp) =>
+        sanitizeBlindPromptText(exp, card.structures)
+      ),
+      overallExplanation: sanitizeOptional(baseQuestion.overallExplanation),
+      explanation: sanitizeOptional(baseQuestion.explanation),
+      highYieldPearl: sanitizeOptional(baseQuestion.highYieldPearl),
+      subStatements: baseQuestion.subStatements?.map((stmt) => ({
+        ...stmt,
+        statement: sanitizeBlindPromptText(stmt.statement || stmt.text || '', card.structures),
+        text: sanitizeOptional(stmt.text),
+        rationale: sanitizeOptional(stmt.rationale),
+        explanation: sanitizeOptional(stmt.explanation),
+      })),
+      matchingTargets: baseQuestion.matchingTargets?.map((target) => ({
+        ...target,
+        label: sanitizeBlindPromptText(target.label, card.structures),
+        description: sanitizeOptional(target.description),
+        hint: sanitizeOptional(target.hint),
+        rationale: sanitizeOptional(target.rationale),
+      })),
+      rankingItems: baseQuestion.rankingItems?.map((item) => ({
+        ...item,
+        label: sanitizeBlindPromptText(item.label, card.structures),
+        rationale: sanitizeOptional(item.rationale),
+      })),
+      structuresDisplayed: card.quickCheck.kind === 'matching' ? blindMatchingPool : [],
+    },
+    sectionStructures: blindSectionStructures,
+  };
+}
+
+/**
+ * Computes the next slide index after clicking "Got It".
+ * When `missedOnly` is true, removing a missed card shifts subsequent cards
+ * down, so we stay at the current index and only clamp when clearing the last item.
+ */
+export function getNextIndexAfterGotIt(opts: {
+  currentIndex: number;
+  currentLength: number;
+  missedOnly: boolean;
+  wasCardMissed: boolean;
+}): number {
+  const { currentIndex, currentLength, missedOnly, wasCardMissed } = opts;
+  if (missedOnly && wasCardMissed) {
+    const remainingLength = Math.max(0, currentLength - 1);
+    if (remainingLength === 0) return 0;
+    return Math.min(currentIndex, remainingLength - 1);
+  }
+  if (currentIndex < currentLength - 1) {
+    return currentIndex + 1;
+  }
+  return Math.max(0, currentLength - 1);
 }
