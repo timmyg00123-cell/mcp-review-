@@ -559,29 +559,29 @@ assert.ok(
   'RadialMapCard must render comparisonTable column headers and cell values'
 );
 
-// 6. computeGhostBondAnchor geometry helper
+// 6. computeGhostBondAnchor & getGhostPillTransform geometry helpers
 const centerAnchor = computeGhostBondAnchor(50, 50);
 assert.deepStrictEqual(
   centerAnchor,
-  { x2Pct: 50, y2Pct: 36 },
-  'computeGhostBondAnchor at center (50, 50) must project upward by default length 14'
+  { x2Pct: 50, y2Pct: 8 },
+  'computeGhostBondAnchor at center (50, 50) must route to the top atom-free margin (y=8)'
 );
 
-const rightOutward = computeGhostBondAnchor(70, 50, 14);
+const lowerAnchor = computeGhostBondAnchor(70, 70);
 assert.deepStrictEqual(
-  rightOutward,
-  { x2Pct: 84, y2Pct: 50 },
-  'computeGhostBondAnchor must project outward from center along +x'
+  lowerAnchor,
+  { x2Pct: 75, y2Pct: 92 },
+  'computeGhostBondAnchor in lower half must route to the bottom atom-free margin (y=92) with outward x nudge'
 );
 
-const clampedCorner = computeGhostBondAnchor(90, 90, 20);
+const clampedCorner = computeGhostBondAnchor(90, 90);
 assert.deepStrictEqual(
   clampedCorner,
   { x2Pct: 92, y2Pct: 92 },
   'computeGhostBondAnchor must clamp x2Pct and y2Pct to [8, 92]'
 );
 
-const clampedMinCorner = computeGhostBondAnchor(10, 10, 20);
+const clampedMinCorner = computeGhostBondAnchor(10, 10);
 assert.deepStrictEqual(
   clampedMinCorner,
   { x2Pct: 8, y2Pct: 8 },
@@ -589,19 +589,19 @@ assert.deepStrictEqual(
 );
 
 assert.strictEqual(
-  getGhostPillTransform(90, 50),
+  getGhostPillTransform(90, 8),
   'translate(-100%, -50%)',
   'Right-edge ghost pill must anchor its right edge inside the canvas'
 );
 assert.strictEqual(
-  getGhostPillTransform(10, 20),
-  'translate(0%, 0%)',
-  'Top-left ghost pill must anchor its top-left corner inside the canvas'
+  getGhostPillTransform(10, 8),
+  'translate(0%, -50%)',
+  'Left-edge ghost pill must anchor its left edge inside the canvas'
 );
 assert.strictEqual(
-  getGhostPillTransform(50, 80),
-  'translate(-50%, -100%)',
-  'Bottom-center ghost pill must anchor its bottom edge inside the canvas'
+  getGhostPillTransform(50, 92),
+  'translate(-50%, -50%)',
+  'Center-bottom ghost pill must center horizontally in the bottom margin'
 );
 
 // 7. MoietyRoleCard deduplication of summary vs clinicalImpact

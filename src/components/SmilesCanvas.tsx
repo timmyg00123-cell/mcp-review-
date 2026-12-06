@@ -49,27 +49,23 @@ const TARGET_INTERACTION_COLORS: Record<TargetInteractionType, string> = {
 };
 
 /**
- * Computes an outward ghost-bond endpoint in percentage coordinates from the molecule center (50, 50),
- * defaulting upward (0, -1) if the anchor is at the exact center and clamping to [8, 92].
+ * Computes an outward ghost-bond endpoint in the atom-free top (8%) or bottom (92%) margin band,
+ * with a slight horizontal outward nudge clamped to [8, 92].
  */
 export function computeGhostBondAnchor(
   leftPct: number,
   topPct: number,
-  lengthPct = 14
+  _lengthPct = 14
 ): { x2Pct: number; y2Pct: number } {
-  const dx = leftPct - 50;
-  const dy = topPct - 50;
-  const mag = Math.hypot(dx, dy);
-  const ux = mag === 0 ? 0 : dx / mag;
-  const uy = mag === 0 ? -1 : dy / mag;
-  const x2Pct = Math.min(92, Math.max(8, leftPct + ux * lengthPct));
-  const y2Pct = Math.min(92, Math.max(8, topPct + uy * lengthPct));
+  const y2Pct = topPct <= 52 ? 8 : 92;
+  const xNudge = leftPct < 50 ? -5 : leftPct > 50 ? 5 : 0;
+  const x2Pct = Math.min(92, Math.max(8, leftPct + xNudge));
   return { x2Pct, y2Pct };
 }
 
 export function getGhostPillTransform(x2Pct: number, y2Pct: number): string {
-  const tx = x2Pct >= 62 ? '-100%' : x2Pct <= 38 ? '0%' : '-50%';
-  const ty = y2Pct <= 24 ? '0%' : y2Pct >= 76 ? '-100%' : '-50%';
+  const tx = x2Pct >= 72 ? '-100%' : x2Pct <= 28 ? '0%' : '-50%';
+  const ty = y2Pct <= 24 ? '-50%' : y2Pct >= 76 ? '-50%' : '-50%';
   return `translate(${tx}, ${ty})`;
 }
 
@@ -566,7 +562,10 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
         return Boolean(showTargetBindings);
       })
       .map(({ region, leftPct, topPct }) => {
-        const { x2Pct, y2Pct } = computeGhostBondAnchor(leftPct, topPct, 20);
+        const { x2Pct, y2Pct: rawY2 } = computeGhostBondAnchor(leftPct, topPct);
+        // Avoid the top-right active pharmacophore badge when a single region is active
+        const y2Pct =
+          activePharmacophores.length === 1 && rawY2 <= 15 && x2Pct >= 58 ? 92 : rawY2;
         return {
           regionId: region.id,
           x1Pct: leftPct,
@@ -579,14 +578,13 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
         };
       });
 
-    // Stagger pills that land in the same horizontal side & vertical band
+    // Stagger pills horizontally/vertically if two land in the same margin band close together
     for (let i = 0; i < rawAnchors.length; i++) {
       for (let j = 0; j < i; j++) {
         const a = rawAnchors[i];
         const b = rawAnchors[j];
-        const sameSide = (a.x2Pct >= 50 && b.x2Pct >= 50) || (a.x2Pct < 50 && b.x2Pct < 50);
-        if (sameSide && Math.abs(a.y2Pct - b.y2Pct) < 12) {
-          a.y2Pct = a.y2Pct >= 50 ? Math.max(8, a.y2Pct - 14) : Math.min(92, a.y2Pct + 14);
+        if (Math.abs(a.y2Pct - b.y2Pct) < 10 && Math.abs(a.x2Pct - b.x2Pct) < 26) {
+          a.y2Pct = a.y2Pct <= 50 ? 92 : 8;
         }
       }
     }
@@ -805,7 +803,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
         height,
         bondLineWidth: 1.30,
         multipleBondOffset: 0.24,
-        padding: hasInteractiveRegions ? 0.1 : 0.05,
+        padding: hasInteractiveRegions ? 0.14 : 0.05,
         clearBackground: true,
         scaleBondWidth: false,
         addAtomIndices: false,
