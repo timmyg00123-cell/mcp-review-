@@ -30,7 +30,7 @@ export interface DashboardProps {
   onSelectModule?: (moduleId: string) => void;
   onEditModule?: (moduleId: string) => void;
   onStartBackgroundIngest?: (file: File) => void;
-  onNavigateToTab?: (tab: 'document-review' | 'matrix' | 'knowledge-graph' | 'dashboard') => void;
+  onNavigateToTab?: (tab: 'document-review' | 'matrix' | 'knowledge-graph' | 'dashboard' | 'guided-learning') => void;
   onDeleteModuleSuccess?: (deletedId: string) => void;
   isIngesting?: boolean;
   ingestionProgressPercent?: number;
@@ -357,7 +357,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     </div>
                   ) : (
                     <>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         {!isActive ? (
                           <button
                             type="button"
@@ -375,6 +375,20 @@ export const Dashboard: React.FC<DashboardProps> = ({
                           >
                             <BookOpen className="w-3.5 h-3.5" />
                             <span>Study Now</span>
+                          </button>
+                        )}
+
+                        {onNavigateToTab && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onSelectModule?.(module.id);
+                              onNavigateToTab('guided-learning');
+                            }}
+                            className="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 font-semibold text-xs transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+                          >
+                            <Compass className="w-3.5 h-3.5" />
+                            <span>Guided Lesson</span>
                           </button>
                         )}
 

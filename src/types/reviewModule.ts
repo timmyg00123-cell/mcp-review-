@@ -216,6 +216,9 @@ export interface AntiplateletQuestion {
   subStatements?: SubStatement[];
   rankingPrompt?: string;
   rankingItems?: RankingItem[];
+  rankingLabels?: { top: string; bottom: string };
+  diagramUrl?: string;
+  diagramAlt?: string;
   structuralWorkbench?: StructuralWorkbenchData;
   overallExplanation?: string;
   highYieldPearl?: string;
@@ -264,9 +267,16 @@ export interface ReviewModule {
   examId?: string; // 'exam_1', 'exam_2', 'exam_3'
   examTitle?: string; // 'Exam 3', 'Exam 2: Antihypertensives & Lipids'
   isBuiltIn?: boolean;
-  createdAt: string;
+  createdAt?: string;
   version?: string;
+  sarSummaryCard?: {
+    title: string;
+    subtitle?: string;
+    pearls: string[];
+    matrixFilterCategory?: string;
+  };
   chemicalStructures?: ChemicalStructure[];
+  structures?: ChemicalStructure[];
   pages: ReviewPage[];
 }
 

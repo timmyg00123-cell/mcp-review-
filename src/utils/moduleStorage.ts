@@ -19,6 +19,12 @@ import {
 } from '../data/exam2';
 import { getDefaultRenalReviewModule } from '../data/renalReviewModuleData';
 import { getDefaultRespiratoryReviewModule } from '../data/respiratoryReviewModuleData';
+import {
+  exam4MasterReviewModule,
+  exam4SubmoduleHPG,
+  exam4SubmoduleCorticoids,
+  exam4SubmoduleThyroid,
+} from '../data/exam4ReviewModuleData';
 import { medChemGraphDb } from '../db/medChemGraphDb';
 import { getCorrectedSmarts } from './smartsDictionary';
 import { getModuleExamId } from '../types/examTypes';
@@ -35,6 +41,10 @@ export const ALL_BUILTIN_MODULE_IDS = [
   'antihyperlipidemics_mcp2',
   'renal_review_mcp2',
   'respiratory_review_mcp2',
+  'exam4_master_review',
+  'exam4_submodule_hpg_gonadal',
+  'exam4_submodule_corticoids',
+  'exam4_submodule_thyroid',
 ] as const;
 
 export const BUILTIN_IDS_SET = new Set<string>([
@@ -57,6 +67,10 @@ export const BUILT_IN_MODULES: Record<string, () => ReviewModule> = {
   antihyperlipidemics_mcp2: getDefaultAntihyperlipidemicsModule,
   renal_review_mcp2: getDefaultRenalReviewModule,
   respiratory_review_mcp2: getDefaultRespiratoryReviewModule,
+  exam4_master_review: () => exam4MasterReviewModule,
+  exam4_submodule_hpg_gonadal: () => exam4SubmoduleHPG,
+  exam4_submodule_corticoids: () => exam4SubmoduleCorticoids,
+  exam4_submodule_thyroid: () => exam4SubmoduleThyroid,
 };
 
 export function getBuiltInModule(id: string): ReviewModule | undefined {
@@ -143,6 +157,10 @@ export function loadAllReviewModules(): ReviewModule[] {
   const defaultAntihyperlipidemics = getDefaultAntihyperlipidemicsModule();
   const defaultRenalReview = getDefaultRenalReviewModule();
   const defaultRespReview = getDefaultRespiratoryReviewModule();
+  const defaultExam4Master = exam4MasterReviewModule;
+  const defaultExam4HPG = exam4SubmoduleHPG;
+  const defaultExam4Corticoids = exam4SubmoduleCorticoids;
+  const defaultExam4Thyroid = exam4SubmoduleThyroid;
   const hiddenBuiltins = getHiddenBuiltins();
 
   const defaultModulesById: Record<string, ReviewModule> = {
@@ -157,6 +175,10 @@ export function loadAllReviewModules(): ReviewModule[] {
     antihyperlipidemics_mcp2: defaultAntihyperlipidemics,
     renal_review_mcp2: defaultRenalReview,
     respiratory_review_mcp2: defaultRespReview,
+    exam4_master_review: defaultExam4Master,
+    exam4_submodule_hpg_gonadal: defaultExam4HPG,
+    exam4_submodule_corticoids: defaultExam4Corticoids,
+    exam4_submodule_thyroid: defaultExam4Thyroid,
   };
 
   let overrides: Record<string, ReviewModule> = {};
@@ -210,6 +232,10 @@ export function loadAllReviewModules(): ReviewModule[] {
   const finalAntihyperlipidemics = overrides['antihyperlipidemics_mcp2'] || defaultAntihyperlipidemics;
   const finalRenalReview = overrides['renal_review_mcp2'] || defaultRenalReview;
   const finalRespReview = overrides['respiratory_review_mcp2'] || defaultRespReview;
+  const finalExam4Master = overrides['exam4_master_review'] || defaultExam4Master;
+  const finalExam4HPG = overrides['exam4_submodule_hpg_gonadal'] || defaultExam4HPG;
+  const finalExam4Corticoids = overrides['exam4_submodule_corticoids'] || defaultExam4Corticoids;
+  const finalExam4Thyroid = overrides['exam4_submodule_thyroid'] || defaultExam4Thyroid;
 
   const builtIns: ReviewModule[] = [];
   if (!hiddenBuiltins.includes('antiplatelets_mcp2')) builtIns.push(finalAntiplatelet);
@@ -223,6 +249,10 @@ export function loadAllReviewModules(): ReviewModule[] {
   if (!hiddenBuiltins.includes('antihyperlipidemics_mcp2')) builtIns.push(finalAntihyperlipidemics);
   if (!hiddenBuiltins.includes('renal_review_mcp2')) builtIns.push(finalRenalReview);
   if (!hiddenBuiltins.includes('respiratory_review_mcp2')) builtIns.push(finalRespReview);
+  if (!hiddenBuiltins.includes('exam4_master_review')) builtIns.push(finalExam4Master);
+  if (!hiddenBuiltins.includes('exam4_submodule_hpg_gonadal')) builtIns.push(finalExam4HPG);
+  if (!hiddenBuiltins.includes('exam4_submodule_corticoids')) builtIns.push(finalExam4Corticoids);
+  if (!hiddenBuiltins.includes('exam4_submodule_thyroid')) builtIns.push(finalExam4Thyroid);
 
   // Synchronously load custom modules from localStorage so 0ms first-paint never drops them on reload
   let customList: ReviewModule[] = [];
@@ -269,6 +299,10 @@ export function loadAllReviewModules(): ReviewModule[] {
           finalAntihyperlipidemics,
           finalRenalReview,
           finalRespReview,
+          finalExam4Master,
+          finalExam4HPG,
+          finalExam4Corticoids,
+          finalExam4Thyroid,
         ].map(sanitizeModule);
   return inMemoryModules;
 }
@@ -290,6 +324,10 @@ export async function initModuleStorageFromDexie(): Promise<ReviewModule[]> {
     const defaultAntihyperlipidemics = getDefaultAntihyperlipidemicsModule();
     const defaultRenalReview = getDefaultRenalReviewModule();
     const defaultRespReview = getDefaultRespiratoryReviewModule();
+    const defaultExam4Master = exam4MasterReviewModule;
+    const defaultExam4HPG = exam4SubmoduleHPG;
+    const defaultExam4Corticoids = exam4SubmoduleCorticoids;
+    const defaultExam4Thyroid = exam4SubmoduleThyroid;
     const hiddenBuiltins = getHiddenBuiltins();
 
     // 1. Load custom modules and overrides from Dexie
@@ -315,6 +353,10 @@ export async function initModuleStorageFromDexie(): Promise<ReviewModule[]> {
       antihyperlipidemics_mcp2: defaultAntihyperlipidemics,
       renal_review_mcp2: defaultRenalReview,
       respiratory_review_mcp2: defaultRespReview,
+      exam4_master_review: defaultExam4Master,
+      exam4_submodule_hpg_gonadal: defaultExam4HPG,
+      exam4_submodule_corticoids: defaultExam4Corticoids,
+      exam4_submodule_thyroid: defaultExam4Thyroid,
     };
 
     let overrides: Record<string, ReviewModule> = {};
@@ -400,6 +442,10 @@ export async function initModuleStorageFromDexie(): Promise<ReviewModule[]> {
     const finalAntihyperlipidemics = overrides['antihyperlipidemics_mcp2'] || defaultAntihyperlipidemics;
     const finalRenalReview = overrides['renal_review_mcp2'] || defaultRenalReview;
     const finalRespReview = overrides['respiratory_review_mcp2'] || defaultRespReview;
+    const finalExam4Master = overrides['exam4_master_review'] || defaultExam4Master;
+    const finalExam4HPG = overrides['exam4_submodule_hpg_gonadal'] || defaultExam4HPG;
+    const finalExam4Corticoids = overrides['exam4_submodule_corticoids'] || defaultExam4Corticoids;
+    const finalExam4Thyroid = overrides['exam4_submodule_thyroid'] || defaultExam4Thyroid;
 
     // 3. Bidirectional merge of custom modules between Dexie and localStorage
     const rawLocal = localStorage.getItem(MODULES_STORAGE_KEY);
@@ -482,6 +528,10 @@ export async function initModuleStorageFromDexie(): Promise<ReviewModule[]> {
     if (!hiddenBuiltins.includes('antihyperlipidemics_mcp2')) builtIns.push(finalAntihyperlipidemics);
     if (!hiddenBuiltins.includes('renal_review_mcp2')) builtIns.push(finalRenalReview);
     if (!hiddenBuiltins.includes('respiratory_review_mcp2')) builtIns.push(finalRespReview);
+    if (!hiddenBuiltins.includes('exam4_master_review')) builtIns.push(finalExam4Master);
+    if (!hiddenBuiltins.includes('exam4_submodule_hpg_gonadal')) builtIns.push(finalExam4HPG);
+    if (!hiddenBuiltins.includes('exam4_submodule_corticoids')) builtIns.push(finalExam4Corticoids);
+    if (!hiddenBuiltins.includes('exam4_submodule_thyroid')) builtIns.push(finalExam4Thyroid);
 
     const defaultAll = [
       finalAntiplatelet,
@@ -495,6 +545,10 @@ export async function initModuleStorageFromDexie(): Promise<ReviewModule[]> {
       finalAntihyperlipidemics,
       finalRenalReview,
       finalRespReview,
+      finalExam4Master,
+      finalExam4HPG,
+      finalExam4Corticoids,
+      finalExam4Thyroid,
     ];
 
     const combined = [...builtIns, ...mergedCustom];

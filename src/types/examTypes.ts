@@ -60,6 +60,22 @@ export const EXAM_DEFINITIONS: ExamDefinition[] = [
     defaultModuleId: 'antiplatelets_mcp2',
     isAvailable: true,
   },
+  {
+    id: 'exam_4',
+    code: 'Exam 4',
+    title: 'Exam 4: Endocrine & Autonomic Medicinal Chemistry',
+    shortTitle: 'Endocrine & Autonomic',
+    description: 'Hypothalamic/Pituitary, Gonadal Hormones, Adrenocorticosteroids & Thyroid/Antithyroid Drugs.',
+    chapters: 'Lectures 12–14',
+    builtInModuleIds: [
+      'exam4_master_review',
+      'exam4_submodule_hpg_gonadal',
+      'exam4_submodule_corticoids',
+      'exam4_submodule_thyroid',
+    ],
+    defaultModuleId: 'exam4_master_review',
+    isAvailable: true,
+  },
 ];
 
 export const ACTIVE_EXAM_ID_KEY = 'medchem_active_exam_id_v2';
@@ -140,10 +156,29 @@ export function getModuleExamId(module: ReviewModule | null | undefined): string
     return 'exam_1';
   }
 
+  // Exam 4 built-ins or matching patterns
+  if (
+    [
+      'exam4_master_review',
+      'exam4_submodule_hpg_gonadal',
+      'exam4_submodule_corticoids',
+      'exam4_submodule_mineralocorticoids',
+      'exam4_submodule_thyroid',
+    ].includes(module.id) ||
+    module.id.startsWith('exam4_') ||
+    module.title.toLowerCase().includes('exam 4') ||
+    module.title.toLowerCase().includes('endocrine') ||
+    module.title.toLowerCase().includes('thyroid') ||
+    module.title.toLowerCase().includes('gonadal')
+  ) {
+    return 'exam_4';
+  }
+
   // If code was explicitly set to an exam
   if (module.code === 'Exam 1' || module.code === 'exam_1') return 'exam_1';
   if (module.code === 'Exam 2' || module.code === 'exam_2') return 'exam_2';
   if (module.code === 'Exam 3' || module.code === 'exam_3') return 'exam_3';
+  if (module.code === 'Exam 4' || module.code === 'exam_4') return 'exam_4';
 
   // Default to Exam 3 (current semester modules)
   return 'exam_3';

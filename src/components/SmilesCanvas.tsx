@@ -1,5 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
-import wasmUrl from '@rdkit/rdkit/Code/MinimalLib/dist/RDKit_minimal.wasm?url';
+import React, { useEffect, useState, useMemo, useRef, useCallback } from 'react';
 import initRDKitModule, { MainModule, Mol } from '@rdkit/rdkit';
 import { PharmacophoreGroup } from '../types/reviewModule';
 import { getCorrectedSmarts } from '../utils/smartsDictionary';
@@ -14,6 +13,32 @@ declare global {
 // Ensure initRDKitModule is accessible on window
 if (typeof window !== 'undefined' && !window.initRDKitModule) {
   window.initRDKitModule = initRDKitModule;
+}
+
+export interface InteractiveRegion {
+  id: string;
+  label: string;
+  smarts: string;
+  color: string;
+  hint?: string;
+}
+
+export interface ResolvedHighlight {
+  smarts?: string;
+  color: string;
+  name?: string;
+  id?: string;
+  isHovered?: boolean;
+}
+
+export interface MergeHighlightsInput {
+  activePharmacophoresProp?: Array<{ smarts?: string; color?: string; [key: string]: any }>;
+  highlightSmarts?: string | null;
+  hoveredPharmacophore?: PharmacophoreGroup | null;
+  highlightColor?: string;
+  interactiveRegions?: InteractiveRegion[];
+  activeRegionIds?: string[];
+  hoveredRegionId?: string | null;
 }
 
 export interface SmilesCanvasProps {
@@ -32,6 +57,13 @@ export interface SmilesCanvasProps {
   hoveredPharmacophore?: PharmacophoreGroup | null;
   highlightColor?: string;
   showToggleOption?: boolean;
+  preserveCounterion?: boolean;
+  interactiveRegions?: InteractiveRegion[];
+  activeRegionIds?: string[];
+  hoveredRegionId?: string | null;
+  onRegionHover?: (regionId: string | null) => void;
+  onRegionClick?: (regionId: string) => void;
+  showRegionHotspots?: boolean;
 }
 
 /**
@@ -45,10 +77,20 @@ const getRDKitInstance = async (): Promise<MainModule> => {
   }
 
   if (!rdkitModulePromise) {
-    const initPromise =
-      typeof window !== 'undefined' && window.initRDKitModule
-        ? window.initRDKitModule({ locateFile: () => wasmUrl })
-        : initRDKitModule({ locateFile: () => wasmUrl });
+    const initPromise = (async () => {
+      let wasmUrl: string | undefined;
+      try {
+        const mod = await import('@rdkit/rdkit/Code/MinimalLib/dist/RDKit_minimal.wasm?url');
+        wasmUrl = mod.default;
+      } catch {
+        // Fallback for non-Vite/test environments
+      }
+      const locate = wasmUrl ? { locateFile: () => wasmUrl } : undefined;
+      if (typeof window !== 'undefined' && window.initRDKitModule) {
+        return window.initRDKitModule(locate);
+      }
+      return initRDKitModule(locate);
+    })();
 
     rdkitModulePromise = initPromise.then((instance: MainModule) => {
       if (typeof window !== 'undefined') {
@@ -88,6 +130,141 @@ export function stripSimpleCounterions(smiles: string): string {
   }
 
   return remaining.reduce((a, b) => (a.length >= b.length ? a : b));
+}
+
+/**
+ * Returns the renderable SMILES string, either preserving counterions or stripping spectator ions.
+ */
+export function resolveRenderableSmiles(smiles: string, preserveCounterion = false): string {
+  if (preserveCounterion) {
+    return (smiles || '').trim();
+  }
+  return stripSimpleCounterions(smiles);
+}
+
+const DEFAULT_HIGHLIGHT_PALETTE = ['#2563eb', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4'];
+
+/**
+ * Merges active pharmacophores, highlightSmarts, active interactive regions,
+ * and hovered pharmacophore/region into an ordered highlight list.
+ * Hovered items are always placed last (and flagged isHovered) so they render on top.
+ */
+export function mergeActiveAndHoveredHighlights({
+  activePharmacophoresProp,
+  highlightSmarts = null,
+  hoveredPharmacophore = null,
+  highlightColor = '#2563eb',
+  interactiveRegions,
+  activeRegionIds,
+  hoveredRegionId = null,
+}: MergeHighlightsInput): ResolvedHighlight[] {
+  const list: ResolvedHighlight[] = [];
+
+  if (activePharmacophoresProp && activePharmacophoresProp.length > 0) {
+    activePharmacophoresProp
+      .filter((item) => item && ((typeof item.smarts === 'string' && item.smarts.trim()) || item.name || item.label))
+      .forEach((item, idx) => {
+        list.push({
+          smarts: item.smarts?.trim(),
+          color: item.color || DEFAULT_HIGHLIGHT_PALETTE[idx % DEFAULT_HIGHLIGHT_PALETTE.length],
+          name: item.name || item.label,
+          id: item.id,
+        });
+      });
+  }
+
+  if (highlightSmarts && highlightSmarts.trim()) {
+    const trimmed = highlightSmarts.trim();
+    const alreadyPresent = list.some((item) => item.smarts === trimmed);
+    if (!alreadyPresent) {
+      list.push({ smarts: trimmed, color: highlightColor || '#2563eb' });
+    }
+  }
+
+  if (interactiveRegions && interactiveRegions.length > 0) {
+    const activeSet = new Set(activeRegionIds ?? []);
+    interactiveRegions.forEach((region) => {
+      if (!activeSet.has(region.id) || region.id === hoveredRegionId) return;
+      const smarts = region.smarts.trim();
+      if (!smarts) return;
+      const alreadyPresent = list.some((item) => item.id && item.id === region.id);
+      if (!alreadyPresent) {
+        list.push({
+          smarts,
+          color: region.color,
+          name: region.label,
+          id: region.id,
+        });
+      }
+    });
+
+    if (hoveredRegionId) {
+      const hoveredRegion = interactiveRegions.find((r) => r.id === hoveredRegionId);
+      if (hoveredRegion && hoveredRegion.smarts.trim()) {
+        const existingIdx = list.findIndex((item) => item.id === hoveredRegion.id);
+        if (existingIdx !== -1) {
+          list.splice(existingIdx, 1);
+        }
+        list.push({
+          smarts: hoveredRegion.smarts.trim(),
+          color: hoveredRegion.color,
+          name: hoveredRegion.label,
+          id: hoveredRegion.id,
+          isHovered: true,
+        });
+      }
+    }
+  }
+
+  if (hoveredPharmacophore) {
+    const hSmarts = hoveredPharmacophore.smarts?.trim();
+    const existingIdx = list.findIndex(
+      (item) =>
+        (hoveredPharmacophore.id && item.id === hoveredPharmacophore.id) ||
+        (hSmarts && item.smarts === hSmarts)
+    );
+    const existing = existingIdx !== -1 ? list.splice(existingIdx, 1)[0] : undefined;
+    list.push({
+      smarts: hSmarts || existing?.smarts,
+      color: existing?.color || highlightColor || '#60a5fa',
+      name: hoveredPharmacophore.name || existing?.name,
+      id: hoveredPharmacophore.id || existing?.id,
+      isHovered: true,
+    });
+  }
+
+  return list;
+}
+
+/**
+ * Resolves an RDKit SVG element class string (e.g. 'bond-3 atom-4 atom-5')
+ * to its mapped interactive region ID using bondToRegion and atomToRegion maps.
+ */
+export function mapElementClassToRegionId(
+  className: string,
+  atomToRegion: Record<number, string>,
+  bondToRegion: Record<number, string>
+): string | null {
+  if (!className || typeof className !== 'string') return null;
+
+  const bondRegex = /\bbond-(\d+)\b/g;
+  let match: RegExpExecArray | null;
+  while ((match = bondRegex.exec(className)) !== null) {
+    const bondIdx = Number(match[1]);
+    if (Object.prototype.hasOwnProperty.call(bondToRegion, bondIdx)) {
+      return bondToRegion[bondIdx];
+    }
+  }
+
+  const atomRegex = /\batom-(\d+)\b/g;
+  while ((match = atomRegex.exec(className)) !== null) {
+    const atomIdx = Number(match[1]);
+    if (Object.prototype.hasOwnProperty.call(atomToRegion, atomIdx)) {
+      return atomToRegion[atomIdx];
+    }
+  }
+
+  return null;
 }
 
 function findSubstructMatchesForSmarts(
@@ -242,6 +419,13 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
   hoveredPharmacophore = null,
   highlightColor = '#2563eb',
   showToggleOption = false,
+  preserveCounterion = false,
+  interactiveRegions,
+  activeRegionIds,
+  hoveredRegionId = null,
+  onRegionHover,
+  onRegionClick,
+  showRegionHotspots = false,
 }) => {
   const [rdkit, setRdkit] = useState<MainModule | null>(() => {
     return typeof window !== 'undefined' && window.RDKit ? window.RDKit : null;
@@ -249,44 +433,47 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
   const [isWasmLoading, setIsWasmLoading] = useState<boolean>(!rdkit);
   const [svg, setSvg] = useState<string>('');
   const [hasError, setHasError] = useState<boolean>(false);
+  const [regionMapping, setRegionMapping] = useState<{
+    atomToRegion: Record<number, string>;
+    bondToRegion: Record<number, string>;
+    regionMatches: Record<string, { atoms: number[]; bonds: number[] }>;
+  }>({ atomToRegion: {}, bondToRegion: {}, regionMatches: {} });
+  const [isHoveringRegion, setIsHoveringRegion] = useState<boolean>(false);
+  const [hotspots, setHotspots] = useState<
+    Array<{ region: InteractiveRegion; leftPct: number; topPct: number }>
+  >([]);
 
-  // Consolidate all active highlights into an array of { smarts?: string; color: string; name?: string; id?: string }
-  const activePharmacophores: { smarts?: string; color: string; name?: string; id?: string }[] = useMemo(() => {
-    if (activePharmacophoresProp && activePharmacophoresProp.length > 0) {
-      return activePharmacophoresProp
-        .filter((item) => item && ((typeof item.smarts === 'string' && item.smarts.trim()) || item.name))
-        .map((item, idx) => ({
-          smarts: item.smarts?.trim(),
-          color: item.color || ['#2563eb', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4'][idx % 6],
-          name: item.name || item.label,
-          id: item.id,
-        }));
-    }
+  const svgWrapperRef = useRef<HTMLDivElement | null>(null);
+  const lastHoveredRegionRef = useRef<string | null>(null);
 
-    const list: { smarts?: string; color: string; name?: string; id?: string }[] = [];
+  const hasInteractiveRegions = Boolean(interactiveRegions && interactiveRegions.length > 0);
+  const interactiveRegionsKey = useMemo(
+    () => JSON.stringify(interactiveRegions ?? []),
+    [interactiveRegions]
+  );
 
-    if (highlightSmarts && highlightSmarts.trim()) {
-      list.push({ smarts: highlightSmarts.trim(), color: highlightColor });
-    }
-
-    // Append hovered pharmacophore if provided and not already present
-    if (hoveredPharmacophore) {
-      const hSmarts = hoveredPharmacophore.smarts?.trim();
-      const alreadyPresent = list.some(
-        (item) => (hSmarts && item.smarts === hSmarts) || (item.id && item.id === hoveredPharmacophore.id)
-      );
-      if (!alreadyPresent) {
-        list.push({
-          smarts: hSmarts,
-          color: highlightColor || '#60a5fa',
-          name: hoveredPharmacophore.name,
-          id: hoveredPharmacophore.id,
-        });
-      }
-    }
-
-    return list;
-  }, [activePharmacophoresProp, highlightSmarts, hoveredPharmacophore, highlightColor]);
+  // Consolidate all active and hovered highlights (hovered always placed last so it renders on top)
+  const activePharmacophores: ResolvedHighlight[] = useMemo(
+    () =>
+      mergeActiveAndHoveredHighlights({
+        activePharmacophoresProp,
+        highlightSmarts,
+        hoveredPharmacophore,
+        highlightColor,
+        interactiveRegions,
+        activeRegionIds,
+        hoveredRegionId,
+      }),
+    [
+      activePharmacophoresProp,
+      highlightSmarts,
+      hoveredPharmacophore,
+      highlightColor,
+      interactiveRegions,
+      activeRegionIds,
+      hoveredRegionId,
+    ]
+  );
 
   // Serialized key to avoid redundant useEffect executions when array reference changes but content does not
   const activePharmacophoresKey = useMemo(
@@ -359,7 +546,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
           throw new Error('No valid molBlock or SMILES provided');
         }
 
-        const cleanSmiles = stripSimpleCounterions(smiles);
+        const cleanSmiles = resolveRenderableSmiles(smiles, preserveCounterion);
 
         if (!cleanSmiles) {
           throw new Error('Empty SMILES string');
@@ -395,7 +582,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
         }
 
         if (matches.length > 0) {
-          const rgba = hexToRgba(pharma.color || '#2563eb', 0.35);
+          const rgba = hexToRgba(pharma.color || '#2563eb', pharma.isHovered ? 0.55 : 0.35);
 
           matches.forEach((matchObj) => {
             if (matchObj.atoms) {
@@ -412,6 +599,59 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
             }
           });
         }
+      });
+
+      // Map interactive regions to atom and bond indices for direct SVG hover/click hit-testing
+      const nextAtomToRegion: Record<number, string> = {};
+      const nextBondToRegion: Record<number, string> = {};
+      const nextRegionMatches: Record<string, { atoms: number[]; bonds: number[] }> = {};
+
+      if (interactiveRegions && interactiveRegions.length > 0) {
+        interactiveRegions.forEach((region) => {
+          if (!mol) return;
+          const rawSmarts = (region.smarts || '').trim();
+          const correctedSmarts = getCorrectedSmarts(region.label || region.id, rawSmarts).trim();
+          const primarySmarts = correctedSmarts || rawSmarts;
+          if (!primarySmarts) return;
+
+          let matches = findSubstructMatchesForSmarts(rdkit, mol, primarySmarts);
+          if (matches.length === 0 && rawSmarts && rawSmarts !== primarySmarts) {
+            matches = findSubstructMatchesForSmarts(rdkit, mol, rawSmarts);
+          }
+
+          if (matches.length > 0) {
+            const regionAtomSet = new Set<number>();
+            const regionBondSet = new Set<number>();
+
+            matches.forEach((matchObj) => {
+              if (matchObj.atoms) {
+                matchObj.atoms.forEach((idx: number) => {
+                  regionAtomSet.add(idx);
+                  nextAtomToRegion[idx] = region.id;
+                });
+              }
+              if (matchObj.bonds) {
+                matchObj.bonds.forEach((idx: number) => {
+                  regionBondSet.add(idx);
+                  nextBondToRegion[idx] = region.id;
+                });
+              }
+            });
+
+            if (regionAtomSet.size > 0 || regionBondSet.size > 0) {
+              nextRegionMatches[region.id] = {
+                atoms: Array.from(regionAtomSet),
+                bonds: Array.from(regionBondSet),
+              };
+            }
+          }
+        });
+      }
+
+      setRegionMapping({
+        atomToRegion: nextAtomToRegion,
+        bondToRegion: nextBondToRegion,
+        regionMatches: nextRegionMatches,
       });
 
       // Refined Soft Modern MedChem drawing configuration
@@ -458,7 +698,175 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
       // Memory Management: Manual deletion of base molecule WASM object
       mol?.delete();
     }
-  }, [rdkit, smiles, molBlock, activePharmacophoresKey, width, height, theme, bondStrokeColor]);
+  }, [
+    rdkit,
+    smiles,
+    molBlock,
+    activePharmacophoresKey,
+    interactiveRegionsKey,
+    width,
+    height,
+    theme,
+    bondStrokeColor,
+    preserveCounterion,
+  ]);
+
+  // 3. Compute interactive hotspot centroids from rendered SVG elements (browser-only)
+  useEffect(() => {
+    if (
+      typeof document === 'undefined' ||
+      !showRegionHotspots ||
+      !svg ||
+      !interactiveRegions ||
+      interactiveRegions.length === 0
+    ) {
+      setHotspots([]);
+      return;
+    }
+
+    const wrapper = svgWrapperRef.current;
+    const svgEl = wrapper?.querySelector('svg');
+    if (!svgEl) {
+      setHotspots([]);
+      return;
+    }
+
+    let vbX = 0;
+    let vbY = 0;
+    let vbW = width;
+    let vbH = height;
+
+    const viewBoxAttr = svgEl.getAttribute('viewBox');
+    if (viewBoxAttr) {
+      const parts = viewBoxAttr
+        .trim()
+        .split(/[\s,]+/)
+        .map(Number);
+      if (parts.length === 4 && parts.every((n) => Number.isFinite(n)) && parts[2] > 0 && parts[3] > 0) {
+        [vbX, vbY, vbW, vbH] = parts;
+      }
+    } else {
+      const attrW = parseFloat(svgEl.getAttribute('width') || '');
+      const attrH = parseFloat(svgEl.getAttribute('height') || '');
+      if (Number.isFinite(attrW) && attrW > 0) vbW = attrW;
+      if (Number.isFinite(attrH) && attrH > 0) vbH = attrH;
+    }
+
+    if (vbW <= 0 || vbH <= 0) {
+      setHotspots([]);
+      return;
+    }
+
+    const computed: Array<{ region: InteractiveRegion; leftPct: number; topPct: number }> = [];
+
+    interactiveRegions.forEach((region) => {
+      const matched = regionMapping.regionMatches[region.id];
+      if (!matched) return;
+
+      const selectors: string[] = [];
+      matched.atoms.forEach((idx) => selectors.push(`.atom-${idx}`));
+      matched.bonds.forEach((idx) => selectors.push(`.bond-${idx}`));
+      if (selectors.length === 0) return;
+
+      const elements = svgEl.querySelectorAll(selectors.join(','));
+      let minX = Infinity;
+      let minY = Infinity;
+      let maxX = -Infinity;
+      let maxY = -Infinity;
+
+      elements.forEach((el) => {
+        if (typeof (el as SVGGraphicsElement).getBBox !== 'function') return;
+        try {
+          const bbox = (el as SVGGraphicsElement).getBBox();
+          if (
+            !Number.isFinite(bbox.x) ||
+            !Number.isFinite(bbox.y) ||
+            !Number.isFinite(bbox.width) ||
+            !Number.isFinite(bbox.height)
+          ) {
+            return;
+          }
+          if (bbox.width === 0 && bbox.height === 0) return;
+          minX = Math.min(minX, bbox.x);
+          minY = Math.min(minY, bbox.y);
+          maxX = Math.max(maxX, bbox.x + bbox.width);
+          maxY = Math.max(maxY, bbox.y + bbox.height);
+        } catch {
+          // Ignore elements whose bounding box cannot be measured
+        }
+      });
+
+      if (Number.isFinite(minX) && Number.isFinite(minY) && Number.isFinite(maxX) && Number.isFinite(maxY)) {
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        const leftPct = Math.max(6, Math.min(94, ((cx - vbX) / vbW) * 100));
+        const topPct = Math.max(6, Math.min(94, ((cy - vbY) / vbH) * 100));
+        computed.push({ region, leftPct, topPct });
+      }
+    });
+
+    setHotspots(computed);
+  }, [showRegionHotspots, svg, interactiveRegions, regionMapping, width, height]);
+
+  const resolveRegionFromEventTarget = useCallback(
+    (target: EventTarget | null): string | null => {
+      if (!hasInteractiveRegions || typeof Element === 'undefined') return null;
+      const container = svgWrapperRef.current;
+      let el: Element | null = target instanceof Element ? target : null;
+
+      while (el && el !== container) {
+        const dataRegionId = el.getAttribute?.('data-region-id');
+        if (dataRegionId) return dataRegionId;
+
+        const cls = el.getAttribute('class') || '';
+        if (cls) {
+          const regionId = mapElementClassToRegionId(
+            cls,
+            regionMapping.atomToRegion,
+            regionMapping.bondToRegion
+          );
+          if (regionId) return regionId;
+        }
+        el = el.parentNode instanceof Element ? el.parentNode : null;
+      }
+
+      return null;
+    },
+    [hasInteractiveRegions, regionMapping]
+  );
+
+  const handleSvgMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!hasInteractiveRegions) return;
+      const regionId = resolveRegionFromEventTarget(e.target);
+      if (regionId !== lastHoveredRegionRef.current) {
+        lastHoveredRegionRef.current = regionId;
+        setIsHoveringRegion(Boolean(regionId));
+        onRegionHover?.(regionId);
+      }
+    },
+    [hasInteractiveRegions, resolveRegionFromEventTarget, onRegionHover]
+  );
+
+  const handleSvgMouseLeave = useCallback(() => {
+    if (!hasInteractiveRegions) return;
+    if (lastHoveredRegionRef.current !== null) {
+      lastHoveredRegionRef.current = null;
+      setIsHoveringRegion(false);
+      onRegionHover?.(null);
+    }
+  }, [hasInteractiveRegions, onRegionHover]);
+
+  const handleSvgClick = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!hasInteractiveRegions) return;
+      const regionId = resolveRegionFromEventTarget(e.target);
+      if (regionId) {
+        onRegionClick?.(regionId);
+      }
+    },
+    [hasInteractiveRegions, resolveRegionFromEventTarget, onRegionClick]
+  );
 
   const effectiveFallbackUrl = useMemo(() => {
     if (
@@ -541,11 +949,72 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
       {/* Render Trusted RDKit WASM SVG with Accessibility attributes & dynamic CSS styling preserved */}
       {!isGenerating && showSvg && (
         <div
-          role="img"
-          aria-label={smiles ? `${altText}: ${smiles}` : altText}
-          className="w-full h-full flex items-center justify-center [&>svg]:max-w-full [&>svg]:max-h-full [&>svg]:w-auto [&>svg]:h-auto select-none"
-          dangerouslySetInnerHTML={{ __html: svg }}
-        />
+          className="w-full h-full flex items-center justify-center select-none"
+        >
+          <div
+            ref={svgWrapperRef}
+            role="img"
+            aria-label={smiles ? `${altText}: ${smiles}` : altText}
+            onMouseMove={hasInteractiveRegions ? handleSvgMouseMove : undefined}
+            onMouseLeave={hasInteractiveRegions ? handleSvgMouseLeave : undefined}
+            onClick={hasInteractiveRegions ? handleSvgClick : undefined}
+            className={`relative inline-flex items-center justify-center max-w-full max-h-full [&_svg]:block [&_svg]:max-w-full [&_svg]:max-h-full [&_svg]:w-auto [&_svg]:h-auto ${
+              isHoveringRegion ? 'cursor-pointer' : ''
+            }`}
+          >
+            <div
+              className="contents"
+              dangerouslySetInnerHTML={{ __html: svg }}
+            />
+            {showRegionHotspots &&
+              hotspots.map(({ region, leftPct, topPct }) => {
+                const isActive =
+                  hoveredRegionId === region.id ||
+                  (Array.isArray(activeRegionIds) && activeRegionIds.includes(region.id));
+                return (
+                  <button
+                    key={region.id}
+                    type="button"
+                    data-region-id={region.id}
+                    title={region.hint || region.label}
+                    aria-label={region.label}
+                    onMouseEnter={() => {
+                      if (lastHoveredRegionRef.current !== region.id) {
+                        lastHoveredRegionRef.current = region.id;
+                        setIsHoveringRegion(true);
+                        onRegionHover?.(region.id);
+                      }
+                    }}
+                    onMouseLeave={() => {
+                      if (lastHoveredRegionRef.current === region.id) {
+                        lastHoveredRegionRef.current = null;
+                        setIsHoveringRegion(false);
+                        onRegionHover?.(null);
+                      }
+                    }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onRegionClick?.(region.id);
+                    }}
+                    style={{
+                      left: `${leftPct}%`,
+                      top: `${topPct}%`,
+                      backgroundColor: region.color,
+                    }}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 z-10 w-3.5 h-3.5 rounded-full border-2 border-white shadow-md transition-transform focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-500 ${
+                      isActive ? 'scale-125 ring-2 ring-white/80' : 'hover:scale-125'
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{ backgroundColor: region.color }}
+                      className="absolute inset-0 rounded-full animate-ping opacity-45 pointer-events-none"
+                    />
+                  </button>
+                );
+              })}
+          </div>
+        </div>
       )}
 
       {/* Fallback Image strictly validated and guarded against load errors */}

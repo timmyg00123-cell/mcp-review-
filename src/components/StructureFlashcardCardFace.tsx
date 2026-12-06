@@ -38,8 +38,13 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { ClinicalReferenceToolbar } from './ClinicalReferenceToolbar';
+import { ClassProfileAnchorDrawer } from './ClassProfileAnchorDrawer';
 import { resolveClinicalIndications } from '../utils/clinicalIndications';
 import { resolveTopDrugClinicalMonograph } from '../data/topDrugsClinicalData';
+import {
+  resolveClassProfileForDrug,
+  type TopDrugClassProfile,
+} from '../data/clinical/classProfiles';
 
 export interface FlashcardDisplaySettings {
   density: 'split' | 'structure-focus' | 'minimalist';
@@ -195,6 +200,15 @@ export const StructureFlashcardCardFace: React.FC<StructureFlashcardCardFaceProp
     hasDedicatedBiologicModel(structure.name || drugName);
 
   const cleanName = (structure.name || drugName || '').replace(/\[.*?\]\s*/g, '').trim();
+
+  // Local state for Class Profile Anchor Drawer
+  const [isClassDrawerOpen, setIsClassDrawerOpen] = useState(false);
+
+  // Resolved Top 200 Class Profile
+  const classProfile: TopDrugClassProfile | null = useMemo(
+    () => resolveClassProfileForDrug(cleanName),
+    [cleanName]
+  );
 
   // Resolved brand names for display badge
   const brandList = useMemo(() => {
@@ -641,11 +655,13 @@ export const StructureFlashcardCardFace: React.FC<StructureFlashcardCardFaceProp
                         </span>
                       )}
                       <span
-                        className={
+                        onClick={classProfile ? () => setIsClassDrawerOpen(true) : undefined}
+                        className={`${
                           idx === breadcrumbParts.length - 1
                             ? 'text-indigo-600 dark:text-indigo-400 font-semibold'
                             : ''
-                        }
+                        } ${classProfile ? 'cursor-pointer hover:underline' : ''}`}
+                        title={classProfile ? `Open Class Profile for ${classProfile.className}` : undefined}
                       >
                         {part}
                       </span>
@@ -656,6 +672,16 @@ export const StructureFlashcardCardFace: React.FC<StructureFlashcardCardFaceProp
 
               {/* Pharmacologic & Chemical Class Badges + Brand Badges */}
               <div className="flex flex-wrap items-center gap-2">
+                {classProfile && (
+                  <button
+                    type="button"
+                    onClick={() => setIsClassDrawerOpen(true)}
+                    className="px-2.5 py-0.5 rounded-md bg-indigo-950/60 hover:bg-indigo-900/60 border border-indigo-500/40 text-indigo-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+                    title={`Open ${classProfile.className} Class Profile`}
+                  >
+                    <span>📖 Class Profile: {classProfile.className}</span>
+                  </button>
+                )}
                 <span className="px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold uppercase tracking-wider">
                   {structure.pharmacologicalClass || 'Cardiovascular Therapeutic Agent'}
                 </span>
@@ -988,6 +1014,15 @@ export const StructureFlashcardCardFace: React.FC<StructureFlashcardCardFaceProp
             </div>
           </div>
         </div>
+      )}
+      {/* Class Profile Anchor Drawer (blinded on front face: strictly rendered when isFlipped) */}
+      {isFlipped && (
+        <ClassProfileAnchorDrawer
+          isOpen={isClassDrawerOpen}
+          onClose={() => setIsClassDrawerOpen(false)}
+          profile={classProfile}
+          currentDrugName={cleanName}
+        />
       )}
     </div>
   );

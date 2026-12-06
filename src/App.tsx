@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { flushSync } from 'react-dom';
 import {
   QueryClient,
@@ -51,6 +51,13 @@ import { yieldToMainThread, runWhenIdle } from './utils/scheduler';
 import { processFileAndGenerateQuestions } from './services/lectureIngestion';
 import { evaluateWorkbenchAnswer } from './utils/workbenchEvaluator';
 import { isStudentMode } from './utils/envMode';
+import { harvestCumulativeFlashcards } from './utils/cumulativeStructureHarvester';
+import { getTop200Flashcards } from './utils/topDrugsTaxonomy';
+import {
+  buildDrugSearchCatalog,
+  type DrugSearchEntry,
+  type DrugDeckMode,
+} from './utils/drugDeckSearch';
 
 // Code-split heavy modals and secondary views to shrink critical-path JS and accelerate LCP render
 const Dashboard = React.lazy(() =>
@@ -83,6 +90,7 @@ const PharmacophoreExplorerSidebar = React.lazy(() =>
 const PracticeLabView = React.lazy(() =>
   import('./components/PracticeLabView').then((m) => ({ default: m.PracticeLabView }))
 );
+const GuidedLearningView = lazy(() => import('./components/GuidedLearningView').then((m) => ({ default: m.GuidedLearningView })));
 import { GlobalPharmacophore } from './utils/globalPharmacophores';
 import {
   ColorPaletteItem,
@@ -141,9 +149,10 @@ import {
   Sliders,
   Network,
   Activity,
+  Table,
 } from 'lucide-react';
 
-type AppTab = 'document-review' | 'matrix' | 'pubchem-inspector' | 'knowledge-graph' | 'dashboard' | '3d-lab' | 'practice-lab';
+type AppTab = 'document-review' | 'matrix' | 'pubchem-inspector' | 'knowledge-graph' | 'dashboard' | '3d-lab' | 'practice-lab' | 'guided-learning';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -453,6 +462,28 @@ function AppContent() {
       setActiveTab(tab);
     }
   };
+
+  useEffect(() => {
+    const handleOpen3DEvent = (e: Event) => {
+      const { detail } = e as CustomEvent<{
+        structure?: ChemicalStructure;
+        drugName?: string;
+        launchFullscreen?: boolean;
+      }>;
+      if (detail?.structure) {
+        handleOpenIn3DLab(detail.structure, detail.launchFullscreen);
+      } else if (detail?.drugName) {
+        const catalogEntry = resolveDrug3DEntry(detail.drugName);
+        const canonical = catalogEntry ? undefined : findCanonicalTargetForDrug(detail.drugName);
+        setSelected3DDrug(catalogEntry?.genericName || detail.drugName);
+        setSelected3DPdbId(catalogEntry?.pdbId || canonical?.pdbId);
+        setIs3DFullscreenRequested(detail.launchFullscreen ?? false);
+        switchTab('3d-lab');
+      }
+    };
+    window.addEventListener('app-open-3d-lab', handleOpen3DEvent);
+    return () => window.removeEventListener('app-open-3d-lab', handleOpen3DEvent);
+  }, []);
 
   // Hydrated drug graph dataset from Dexie
   const { data: hydratedDrugs = [] } = useQuery<HydratedDrug[]>({
@@ -928,7 +959,7 @@ function AppContent() {
   // Start Timed Exam Simulation Mode
   const handleStartExam = (minutes: number) => {
     React.startTransition(() => {
-      if (activeTab === 'practice-lab') {
+      if (activeTab === 'practice-lab' || activeTab === 'guided-learning') {
         switchTab('document-review');
       }
       setOpenQuestionIds({});
@@ -1219,6 +1250,42 @@ function AppContent() {
     return list.length > 0 ? list : allModuleStructures;
   }, [currentPage, allModuleStructures]);
 
+  const [practiceLabLaunch, setPracticeLabLaunch] = useState<{
+    tab?: 'practice-test' | 'flashcards' | 'diagnostics';
+    deckMode?: DrugDeckMode;
+    targetCardId?: string | null;
+  }>({});
+
+  const globalDrugCatalog = useMemo(() => {
+    const curr = harvestCumulativeFlashcards(examModules, activeExamId);
+    const top = getTop200Flashcards();
+    return buildDrugSearchCatalog(curr, top);
+  }, [examModules, activeExamId]);
+
+  const handleGlobalQuickJumpDrug = (
+    entry: DrugSearchEntry,
+    targetDeck: 'native' | 'all'
+  ) => {
+    const nextDeckMode: DrugDeckMode =
+      targetDeck === 'all'
+        ? 'all'
+        : entry.decks.includes('top200')
+        ? 'top200'
+        : 'curriculum';
+    const resolvedTargetId =
+      nextDeckMode === 'top200'
+        ? entry.deckIds.top200 ?? entry.id
+        : nextDeckMode === 'curriculum'
+        ? entry.deckIds.curriculum ?? entry.id
+        : entry.id;
+    setPracticeLabLaunch({
+      tab: 'flashcards',
+      deckMode: nextDeckMode,
+      targetCardId: resolvedTargetId,
+    });
+    switchTab('practice-lab');
+  };
+
   return (
     <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-150">
       {/* ---------------------------------------------------- */}
@@ -1270,6 +1337,8 @@ function AppContent() {
         onOpenSettings={() => setIsSettingsOpen(true)}
         onOpenPubChem={() => handleOpenPubChem()}
         onOpenImportJson={() => jsonFileInputRef.current?.click()}
+        drugSearchCatalog={globalDrugCatalog}
+        onQuickJumpDrug={handleGlobalQuickJumpDrug}
       />
 
       {/* Hidden Global JSON Import File Input (triggered from Navbar or shortcuts) */}
@@ -1293,7 +1362,13 @@ function AppContent() {
       {/* ---------------------------------------------------- */}
       {/* 2. MAIN DOCUMENT WORKSPACE                           */}
       {/* ---------------------------------------------------- */}
-      <main className="max-w-5xl mx-auto px-3 sm:px-6 py-6 flex-1 w-full space-y-6">
+      <main
+        className={
+          activeTab === 'guided-learning'
+            ? 'max-w-[1600px] mx-auto px-3 sm:px-6 py-5 flex-1 w-full space-y-5'
+            : 'max-w-5xl mx-auto px-3 sm:px-6 py-6 flex-1 w-full space-y-6'
+        }
+      >
         {/* ==================================================== */}
         {/* ACTIVE EXAM SIMULATION STICKY STATUS BAR             */}
         {/* ==================================================== */}
@@ -1544,6 +1619,47 @@ function AppContent() {
               <div className="text-xs text-slate-500 dark:text-slate-400 font-mono text-center">
                 {currentPage.pageTitle} · {currentPage.subtitle}
               </div>
+
+              {/* Optional High-Yield SAR Summary Card & Matrix Launcher (Approach A) */}
+              {activeModule.sarSummaryCard && (
+                <div className="rounded-2xl border border-indigo-200 dark:border-indigo-900/60 bg-gradient-to-br from-indigo-50/80 via-white to-purple-50/50 dark:from-indigo-950/40 dark:via-slate-900 dark:to-purple-950/20 p-4 sm:p-5 shadow-xs space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-indigo-100 dark:border-indigo-900/40 pb-3">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="p-1 rounded-md bg-indigo-600 text-white">
+                          <FlaskConical className="w-4 h-4" />
+                        </span>
+                        <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
+                          {activeModule.sarSummaryCard.title}
+                        </h3>
+                      </div>
+                      {activeModule.sarSummaryCard.subtitle && (
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                          {activeModule.sarSummaryCard.subtitle}
+                        </p>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveTab('matrix');
+                      }}
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition-colors shrink-0 cursor-pointer"
+                    >
+                      <Table className="w-3.5 h-3.5" />
+                      <span>Open Endocrine MedChem Matrix</span>
+                    </button>
+                  </div>
+                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-700 dark:text-slate-300">
+                    {activeModule.sarSummaryCard.pearls.map((pearl, pIdx) => (
+                      <li key={pIdx} className="flex items-start gap-2 bg-white/70 dark:bg-slate-800/60 p-2.5 rounded-lg border border-indigo-100/70 dark:border-indigo-900/30">
+                        <span className="text-indigo-600 dark:text-indigo-400 font-bold shrink-0">•</span>
+                        <span className="leading-relaxed">{pearl}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {/* Page Sections (Structures & Questions) */}
               <div className="space-y-8">
@@ -1885,9 +2001,28 @@ function AppContent() {
               activeExamId={activeExamId}
               activeExam={activeExam}
               examModules={examModules}
+              initialTab={practiceLabLaunch.tab}
+              initialDeckMode={practiceLabLaunch.deckMode}
+              targetCardId={practiceLabLaunch.targetCardId ?? null}
+              onTargetCardHandled={() =>
+                setPracticeLabLaunch((prev) => ({ ...prev, targetCardId: null }))
+              }
             />
           </React.Suspense>
         </div>
+
+        {/* ==================================================== */}
+        {/* TAB 7: GUIDED LEARNING WORKSPACE                     */}
+        {/* ==================================================== */}
+        {activeTab === 'guided-learning' && examStatus !== 'active' && (
+          <Suspense fallback={<div className="p-8 text-center text-sm text-slate-500">Loading Guided Learning...</div>}>
+            <GuidedLearningView
+              activeModule={activeModule}
+              onNavigateToReview={() => switchTab('document-review')}
+              onNavigateToPracticeLab={() => switchTab('practice-lab')}
+            />
+          </Suspense>
+        )}
 
         {/* ==================================================== */}
         {/* DOCKED / SLIDE-OVER AI MEDCHEM TUTOR PANEL          */}

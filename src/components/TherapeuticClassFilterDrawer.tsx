@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   ALL_THERAPEUTIC_CLASS_NUMBERS,
   ORGAN_SYSTEM_CLUSTERS,
@@ -8,6 +8,11 @@ import {
   THERAPEUTIC_CATEGORIES,
   type TherapeuticClassCategory,
 } from '../data/topDrugsTaxonomyData';
+import { ClassProfileAnchorDrawer } from './ClassProfileAnchorDrawer';
+import {
+  CLASS_PROFILES,
+  type TopDrugClassProfile,
+} from '../data/clinical/classProfiles';
 import type { FlashcardItem } from '../types/cumulativeStudy';
 import { X, GripVertical, CheckSquare, RotateCcw } from 'lucide-react';
 
@@ -39,6 +44,7 @@ export const TherapeuticClassFilterDrawer: React.FC<TherapeuticClassFilterDrawer
   const lastHoveredNumRef = useRef<number | null>(null);
   const baseSelectionRef = useRef<Set<number>>(new Set());
   const targetStateRef = useRef<boolean>(true);
+  const [inspectedProfile, setInspectedProfile] = useState<TopDrugClassProfile | null>(null);
 
   // Close on Escape key press
   useEffect(() => {
@@ -293,6 +299,12 @@ export const TherapeuticClassFilterDrawer: React.FC<TherapeuticClassFilterDrawer
                 ? drugCountsByClass.get(cat.classNumber) ?? 0
                 : cat.totalDrugs;
 
+            const matchedProfile =
+              CLASS_PROFILES.find((p) =>
+                p.therapeuticCategory.startsWith(`${cat.classNumber}.`) ||
+                p.therapeuticCategory.toLowerCase().includes(cat.categoryName.toLowerCase())
+              ) || null;
+
             return (
               <div
                 key={cat.classNumber}
@@ -318,7 +330,7 @@ export const TherapeuticClassFilterDrawer: React.FC<TherapeuticClassFilterDrawer
                   <GripVertical className="w-4 h-4 pointer-events-none opacity-60 hover:opacity-100" />
                 </div>
 
-                {/* Row Content: Checkbox, Name, Drug Count Badge */}
+                {/* Row Content: Checkbox, Name, Profile Button, Drug Count Badge */}
                 <div
                   className="flex-1 flex items-center gap-3 px-3 py-2.5 cursor-pointer min-w-0"
                   onClick={() => handleToggleClass(cat.classNumber)}
@@ -340,6 +352,19 @@ export const TherapeuticClassFilterDrawer: React.FC<TherapeuticClassFilterDrawer
                   >
                     {cat.categoryName}
                   </span>
+                  {matchedProfile && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setInspectedProfile(matchedProfile);
+                      }}
+                      className="px-2 py-0.5 rounded text-[11px] font-semibold text-indigo-400 hover:text-indigo-200 bg-indigo-950/60 hover:bg-indigo-900/60 border border-indigo-800/50 transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
+                      title={`Open Class Profile for ${matchedProfile.className}`}
+                    >
+                      <span>📖 Profile</span>
+                    </button>
+                  )}
                   <span
                     className={`text-xs px-2 py-0.5 rounded-full font-mono shrink-0 ${
                       isSelected
@@ -360,6 +385,13 @@ export const TherapeuticClassFilterDrawer: React.FC<TherapeuticClassFilterDrawer
           Tip: Drag the left grip rail (⋮⋮) vertically to sweep-select or deselect a range.
         </div>
       </div>
+
+      {/* Slide-out Class Profile Anchor Drawer */}
+      <ClassProfileAnchorDrawer
+        isOpen={Boolean(inspectedProfile)}
+        onClose={() => setInspectedProfile(null)}
+        profile={inspectedProfile}
+      />
     </div>
   );
 };
