@@ -383,7 +383,7 @@ export const FINAL_EXAM_SLIDE_METADATA: FinalExamSlideMeta[] = [
     hasPrototype: false,
     prototypeNames: [],
     pdfPrompts: [
-      'Thyroid hormone biosynthesis follicular cell pathway diagram: identify steps a–g and drug inhibition targets (NIS/Perchlorate, TPO/MMI & PTU, release/high-dose iodide).',
+      'Thyroid hormone biosynthesis follicular cell pathway diagram: identify callout steps a (NIS symporter), b (Pendrin), c (TPO), d (Thyroglobulin coupling & colloid storage), e (Endosome / Lysosomal proteolysis), f (MCT8 export), g (TBG / TTR / Albumin plasma binding) and drug targets.',
     ],
   },
   {
@@ -644,22 +644,21 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which compound serves as the endogenous glucocorticoid prototype against which synthetic anti-inflammatory potency and salt-retaining activity are benchmarked (1x reference)?',
             options: [
-              'Hydrocortisone (Cortisol)',
               'Fluticasone propionate',
+              'Hydrocortisone (Cortisol)',
               'Ciclesonide',
               'Clobetasol propionate',
             ],
-            correctIndex: 0,
+            correctIndex: 1,
             optionExplanations: [
-              'Correct: Hydrocortisone (endogenous cortisol) is the 1x reference glucocorticoid prototype on Slide 3.',
               'Incorrect: Fluticasone propionate is a synthetic 17beta-carbothioate soft steroid.',
+              'Correct: Hydrocortisone (endogenous cortisol) is the 1x reference glucocorticoid prototype on Slide 3.',
               'Incorrect: Ciclesonide is a synthetic lung-activated cyclic acetal prodrug.',
               'Incorrect: Clobetasol propionate is a superpotent 21-chloro topical steroid.',
             ],
             explanation:
               'Hydrocortisone (cortisol) is the natural glucocorticoid prototype (1x anti-inflammatory, 1x mineralocorticoid) and is inactivated by renal 11beta-HSD2 to cortisone.',
             highYieldPearl: 'Hydrocortisone = Endogenous Glucocorticoid Prototype (Slide 3).',
-            structuresDisplayed: [st('hydrocortisone', 'Prototype', 1)],
           }),
           mcq({
             id: 9002,
@@ -669,18 +668,22 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             category: 'Prototype Recognition',
             questionStem:
               'Which benzothiadiazine-1,1-dioxide is the 1957 prototype thiazide diuretic featuring an unsaturated 3,4-double bond and an essential 7-sulfonamide?',
-            options: ['Chlorothiazide', 'Metolazone', 'Indapamide', 'Polythiazide'],
-            correctIndex: 0,
+            options: [
+              'Indapamide',
+              'Polythiazide',
+              'Chlorothiazide',
+              'Metolazone',
+            ],
+            correctIndex: 2,
             optionExplanations: [
-              'Correct: Chlorothiazide is the first-in-class benzothiadiazine-1,1-dioxide prototype (1x potency).',
-              'Incorrect: Metolazone is a thiazide-like quinazolinone congener.',
               'Incorrect: Indapamide is a thiazide-like indoline chlorobenzamide.',
               'Incorrect: Polythiazide is a saturated 3,4-dihydro congener (~1000x potency).',
+              'Correct: Chlorothiazide is the first-in-class benzothiadiazine-1,1-dioxide prototype (1x potency).',
+              'Incorrect: Metolazone is a thiazide-like quinazolinone congener.',
             ],
             explanation:
               'Chlorothiazide is the prototype thiazide diuretic acting at the DCT Na+/Cl- cotransporter (NCC); saturating the 3,4-double bond boosts potency ~10-fold.',
             highYieldPearl: 'Chlorothiazide = Thiazide Diuretic Prototype (Slide 5).',
-            structuresDisplayed: [st('chlorothiazide', 'Prototype', 1)],
           }),
           mcq({
             id: 9003,
@@ -690,18 +693,22 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             category: 'Prototype Recognition',
             questionStem:
               'Which amphoteric 5-sulfamoylanthranilic acid derivative is the prototype high-ceiling loop diuretic acting on TAL NKCC2?',
-            options: ['Furosemide', 'Ethacrynic acid', 'Triamterene', 'Polythiazide'],
-            correctIndex: 0,
+            options: [
+              'Polythiazide',
+              'Ethacrynic acid',
+              'Triamterene',
+              'Furosemide',
+            ],
+            correctIndex: 3,
             optionExplanations: [
-              'Correct: Furosemide is the prototype sulfamoyl anthranilic acid loop diuretic (Lasix = lasts 6 hours).',
+              'Incorrect: Polythiazide is a thiazide diuretic.',
               'Incorrect: Ethacrynic acid is a non-sulfa phenoxyacetic acid Michael acceptor.',
               'Incorrect: Triamterene is a basic pteridine ENaC blocker.',
-              'Incorrect: Polythiazide is a thiazide diuretic.',
+              'Correct: Furosemide is the prototype sulfamoyl anthranilic acid loop diuretic (Lasix = lasts 6 hours).',
             ],
             explanation:
               'Furosemide combines a C1 carboxylic acid (pKa 3.9), C2 furfurylamino group, C4 chloro, and C5 sulfonamide to produce rapid active OAT secretion and ~20–25% fractional Na+ excretion.',
             highYieldPearl: 'Furosemide = Loop Diuretic Prototype (Slide 6).',
-            structuresDisplayed: [st('furosemide', 'Prototype', 1)],
           }),
           mcq({
             id: 9004,
@@ -713,24 +720,20 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
               'Which pair represents the respective prototypes of carbonic anhydrase inhibitor diuretics and colligative osmotic diuretics?',
             options: [
               'Acetazolamide and Mannitol',
-              'Chlorothiazide and Triamterene',
               'Furosemide and Spironolactone',
               'Metolazone and Indapamide',
+              'Chlorothiazide and Triamterene',
             ],
             correctIndex: 0,
             optionExplanations: [
               'Correct: Acetazolamide is the thiadiazole sulfonamide CA inhibitor prototype, and Mannitol is the neutral hexitol osmotic diuretic prototype.',
-              'Incorrect: Chlorothiazide is a thiazide; Triamterene is an ENaC blocker.',
               'Incorrect: Furosemide is a loop diuretic; Spironolactone is an MRA.',
               'Incorrect: Both are thiazide-like NCC inhibitors.',
+              'Incorrect: Chlorothiazide is a thiazide; Triamterene is an ENaC blocker.',
             ],
             explanation:
               'Slide 7 directly contrasts Acetazolamide (thiadiazole sulfonamide, weak acid, PCT carbonic anhydrase inhibitor) with Mannitol (neutral aliphatic hexitol, IV osmotic diuretic).',
             highYieldPearl: 'Slide 7 Dual Prototypes: Acetazolamide (CA) & Mannitol (Osmotic).',
-            structuresDisplayed: [
-              st('acetazolamide', 'Prototype', 1),
-              st('mannitol', 'Prototype', 1),
-            ],
           }),
           mcq({
             id: 9005,
@@ -740,18 +743,22 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             category: 'Prototype Recognition',
             questionStem:
               'Which highly lipophilic naphthyloxy aryloxypropanolamine is the nonselective beta-blocker prototype exhibiting membrane-stabilizing activity and CNS penetration?',
-            options: ['Propranolol', 'Esmolol', 'Celiprolol', 'Pindolol'],
-            correctIndex: 0,
+            options: [
+              'Celiprolol',
+              'Propranolol',
+              'Pindolol',
+              'Esmolol',
+            ],
+            correctIndex: 1,
             optionExplanations: [
-              'Correct: Propranolol is the prototype nonselective beta-1/beta-2 antagonist.',
-              'Incorrect: Esmolol is an ultrashort para-methyl ester beta-1 blocker.',
               'Incorrect: Celiprolol is a vasodilatory beta-1 blocker with beta-2 partial agonism.',
+              'Correct: Propranolol is the prototype nonselective beta-1/beta-2 antagonist.',
               'Incorrect: Pindolol is an indole nonselective blocker with strong ISA.',
+              'Incorrect: Esmolol is an ultrashort para-methyl ester beta-1 blocker.',
             ],
             explanation:
               'Propranolol is the classic aryloxypropanolamine prototype; its bicyclic naphthalene ring confers high lipophilicity (BBB entry) and quinidine-like Na+ channel membrane-stabilizing activity.',
             highYieldPearl: 'Propranolol = Beta-Blocker Prototype (Slide 10).',
-            structuresDisplayed: [st('propranolol', 'Prototype', 1)],
           }),
           mcq({
             id: 9006,
@@ -761,18 +768,22 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             category: 'Prototype Recognition',
             questionStem:
               'Which 2-aminoimidazoline derivative with two ortho-chlorines is the centrally acting alpha-2 agonist prototype?',
-            options: ['Clonidine', 'Methyldopa', 'Minoxidil', 'Hydralazine'],
-            correctIndex: 0,
+            options: [
+              'Methyldopa',
+              'Hydralazine',
+              'Clonidine',
+              'Minoxidil',
+            ],
+            correctIndex: 2,
             optionExplanations: [
-              'Correct: Clonidine is the prototype direct central alpha-2 agonist (2,6-dichlorophenyl-2-aminoimidazoline).',
               'Incorrect: Methyldopa is an amino acid prodrug transported via LAT1.',
-              'Incorrect: Minoxidil is a peripheral K_ATP channel opener prodrug.',
               'Incorrect: Hydralazine is a direct arterial vasodilator inactivated by NAT2.',
+              'Correct: Clonidine is the prototype direct central alpha-2 agonist (2,6-dichlorophenyl-2-aminoimidazoline).',
+              'Incorrect: Minoxidil is a peripheral K_ATP channel opener prodrug.',
             ],
             explanation:
               'Clonidine uses its two ortho-chlorines to lower guanidine pKa (~13.5 -> 8.0) and enforce a perpendicular ring geometry for central alpha-2A receptor activation.',
             highYieldPearl: 'Clonidine = Central Alpha-2 Agonist Prototype (Slide 30).',
-            structuresDisplayed: [st('clonidine', 'Prototype', 1)],
           }),
           mcq({
             id: 9007,
@@ -782,18 +793,22 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             category: 'Prototype Recognition',
             questionStem:
               'Which symmetrical dimethyl ester bearing a 2-nitrophenyl group is the prototype 1,4-dihydropyridine L-type calcium channel blocker?',
-            options: ['Nifedipine', 'Clevidipine', 'Riociguat', 'Isosorbide dinitrate'],
-            correctIndex: 0,
+            options: [
+              'Isosorbide dinitrate',
+              'Riociguat',
+              'Nifedipine',
+              'Clevidipine',
+            ],
+            correctIndex: 2,
             optionExplanations: [
+              'Incorrect: Isosorbide dinitrate is an ALDH2-activated organic nitrate.',
+              'Incorrect: Riociguat is a pyrazolopyridine sGC stimulator.',
               'Correct: Nifedipine is the prototype 1,4-DHP calcium channel blocker.',
               'Incorrect: Clevidipine is an ultrashort IV butyryloxymethyl double-ester soft DHP.',
-              'Incorrect: Riociguat is a pyrazolopyridine sGC stimulator.',
-              'Incorrect: Isosorbide dinitrate is an ALDH2-activated organic nitrate.',
             ],
             explanation:
               'Nifedipine establishes the 1,4-DHP SAR: mandatory unsubstituted N1-H, puckered boat ring, orthogonal 4-aryl substituent (-NO2), and mandatory C3/C5 diesters.',
             highYieldPearl: 'Nifedipine = 1,4-DHP Calcium Channel Blocker Prototype (Slide 12).',
-            structuresDisplayed: [st('nifedipine', 'Prototype', 1)],
           }),
           mcq({
             id: 9008,
@@ -805,24 +820,20 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
               'Which pair correctly identifies the sulfhydryl ACE inhibitor prototype and the biphenylmethyl imidazole ARB prototype?',
             options: [
               'Captopril and Losartan',
+              'Benazepril and Eprosartan',
               'Lisinopril and Valsartan',
               'Fosinopril and Candesartan cilexetil',
-              'Benazepril and Eprosartan',
             ],
             correctIndex: 0,
             optionExplanations: [
               'Correct: Captopril (Slide 14) is the sulfhydryl ACEI prototype; Losartan (Slide 15) is the imidazole biphenyltetrazole ARB prototype.',
+              'Incorrect: Benazepril is a benzazepine ACEI; Eprosartan is a non-biphenyl ARB.',
               'Incorrect: Lisinopril is the lysine di-zwitterion ACEI; Valsartan is an acyclic L-valine ARB.',
               'Incorrect: Both are prodrug congeners rather than prototypes.',
-              'Incorrect: Benazepril is a benzazepine ACEI; Eprosartan is a non-biphenyl ARB.',
             ],
             explanation:
               'Captopril (active sulfhydryl L-proline peptidomimetic) and Losartan (oxidized by CYP2C9 to insurmountable EXP3174) are the foundational RAAS prototypes.',
             highYieldPearl: 'Captopril = ACEI Prototype (Slide 14); Losartan = ARB Prototype (Slide 15).',
-            structuresDisplayed: [
-              st('captopril', 'Prototype', 1),
-              st('losartan', 'Prototype', 1),
-            ],
           }),
           mcq({
             id: 9009,
@@ -832,18 +843,22 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             category: 'Prototype Recognition',
             questionStem:
               'Which Cinchona quinoline alkaloid diastereomer with 4 chiral centers is the Class IA antiarrhythmic prototype associated with cinchonism?',
-            options: ['Quinidine', 'Propafenone', 'Lidocaine', 'Amiodarone'],
-            correctIndex: 0,
+            options: [
+              'Propafenone',
+              'Quinidine',
+              'Lidocaine',
+              'Amiodarone',
+            ],
+            correctIndex: 1,
             optionExplanations: [
-              'Correct: Quinidine is the Class IA antiarrhythmic prototype (Nav1.5 + IKr blocker).',
               'Incorrect: Propafenone is a Class IC phenoxypropanolamine.',
+              'Correct: Quinidine is the Class IA antiarrhythmic prototype (Nav1.5 + IKr blocker).',
               'Incorrect: Lidocaine is a Class IB xylene amide.',
               'Incorrect: Amiodarone is a Class III diiodinated benzofuran.',
             ],
             explanation:
               'Quinidine blocks both Nav1.5 (slowing Phase 0) and IKr (prolonging APD/QT -> TdP), inhibits CYP2D6, and causes cinchonism.',
             highYieldPearl: 'Quinidine = Class IA Antiarrhythmic Prototype (Slide 23).',
-            structuresDisplayed: [st('quinidine', 'Prototype', 1)],
           }),
           mcq({
             id: 9010,
@@ -853,18 +868,22 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             category: 'Prototype Recognition',
             questionStem:
               'Which U-shaped cis/trans/cis cardiotonic steroid bearing a C17-beta unsaturated lactone and trisaccharide glycone is the positive inotropic heart failure prototype?',
-            options: ['Digoxin', 'Milrinone', 'Ivabradine', 'Dopamine'],
-            correctIndex: 0,
+            options: [
+              'Ivabradine',
+              'Dopamine',
+              'Digoxin',
+              'Milrinone',
+            ],
+            correctIndex: 2,
             optionExplanations: [
-              'Correct: Digoxin is the cardiac glycoside prototype inhibiting myocardial Na+/K+-ATPase.',
-              'Incorrect: Milrinone is a bipyridine PDE3 inhibitor.',
               'Incorrect: Ivabradine is a benzazepinone If channel blocker.',
               'Incorrect: Dopamine is an endogenous catecholethylamine.',
+              'Correct: Digoxin is the cardiac glycoside prototype inhibiting myocardial Na+/K+-ATPase.',
+              'Incorrect: Milrinone is a bipyridine PDE3 inhibitor.',
             ],
             explanation:
               'Digoxin pairs an aglycone (PD Na+/K+-ATPase binding) with a tridigitoxose glycone (PK half-life 36–48h) and is cleared ~60–80% renally unchanged.',
             highYieldPearl: 'Digoxin = Cardiac Glycoside Heart Failure Prototype (Slide 26).',
-            structuresDisplayed: [st('digoxin', 'Prototype', 1)],
           }),
         ],
       },
@@ -912,45 +931,45 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Active 17alpha-propionate monoester with free 21-OH, 9alpha-F, and 16beta-methyl',
-                acceptedId: 'betamethasone_17_propionate',
-                rationale:
-                  'Structure I (Betamethasone 17-propionate) is the active 17-monoester retaining a free C21-OH after 21-deacylation.',
-              },
-              {
-                id: 'b',
-                label: '9alpha-Chloro 17alpha,21-dipropionate lipophilic inhaled diester prodrug',
-                acceptedId: 'beclomethasone_dipropionate',
-                rationale:
-                  'Structure II (Beclomethasone dipropionate) is hydrolyzed by lung esterases at C21 to active 17-BMP (25x GR affinity).',
-              },
-              {
-                id: 'c',
-                label: '17beta-Carbothioate fluoromethyl soft steroid inactivated rapidly by CYP3A4',
-                acceptedId: 'fluticasone_propionate',
-                rationale:
-                  'Structure III (Fluticasone propionate) uses a 17beta-S-CH2F carbothioate ester for rapid first-pass hepatic inactivation (<1% oral bioavailability).',
-              },
-              {
-                id: 'd',
-                label: 'Water-soluble C21 sodium phosphate ester salt for emergency IV bolus injection',
-                acceptedId: 'hydrocortisone_sodium_phosphate',
-                rationale:
-                  'Structure IV (Hydrocortisone sodium phosphate) carries a dianionic C21 phosphate salt conferring high water solubility for IV use.',
-              },
-              {
-                id: 'e',
                 label: 'C21-isobutyrate & 16,17-cyclic acetal inhaled prodrug activated locally in lung',
                 acceptedId: 'ciclesonide',
                 rationale:
                   'Structure V (Ciclesonide) is cleaved by pulmonary carboxylesterases in the airways to active des-ciclesonide.',
               },
               {
-                id: 'f',
+                id: 'b',
+                label: '17beta-Carbothioate fluoromethyl soft steroid inactivated rapidly by CYP3A4',
+                acceptedId: 'fluticasone_propionate',
+                rationale:
+                  'Structure III (Fluticasone propionate) uses a 17beta-S-CH2F carbothioate ester for rapid first-pass hepatic inactivation (<1% oral bioavailability).',
+              },
+              {
+                id: 'c',
                 label: 'Super-potent 21-chloro 17-propionate topical corticosteroid (lacks 21-OH)',
                 acceptedId: 'clobetasol_propionate',
                 rationale:
                   'Structure VI (Clobetasol propionate) replaces the C21-OH with chlorine on a 9alpha-F/16beta-Me scaffold, producing super-high potency.',
+              },
+              {
+                id: 'd',
+                label: 'Active 17alpha-propionate monoester with free 21-OH, 9alpha-F, and 16beta-methyl',
+                acceptedId: 'betamethasone_17_propionate',
+                rationale:
+                  'Structure I (Betamethasone 17-propionate) is the active 17-monoester retaining a free C21-OH after 21-deacylation.',
+              },
+              {
+                id: 'e',
+                label: '9alpha-Chloro 17alpha,21-dipropionate lipophilic inhaled diester prodrug',
+                acceptedId: 'beclomethasone_dipropionate',
+                rationale:
+                  'Structure II (Beclomethasone dipropionate) is hydrolyzed by lung esterases at C21 to active 17-BMP (25x GR affinity).',
+              },
+              {
+                id: 'f',
+                label: 'Water-soluble C21 sodium phosphate ester salt for emergency IV bolus injection',
+                acceptedId: 'hydrocortisone_sodium_phosphate',
+                rationale:
+                  'Structure IV (Hydrocortisone sodium phosphate) carries a dianionic C21 phosphate salt conferring high water solubility for IV use.',
               },
             ],
             explanation:
@@ -967,17 +986,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which structure among I–VI is specifically water-soluble for IV emergency use, and which structural feature distinguishes VI from I?',
             options: [
-              'Structure IV (C21 sodium phosphate ester) is water-soluble for IV use; Structure VI replaces the 21-OH of Structure I with a 21-chloro substituent',
+              'Structure V is water-soluble for IV use; Structure VI contains a C21-succinate salt',
               'Structure II is water-soluble for IV use; Structure VI has a 17beta-carbothioate ester',
               'Structure III is water-soluble for IV use; Structure VI lacks 9alpha-fluorination',
-              'Structure V is water-soluble for IV use; Structure VI contains a C21-succinate salt',
+              'Structure IV (C21 sodium phosphate ester) is water-soluble for IV use; Structure VI replaces the 21-OH of Structure I with a 21-chloro substituent',
             ],
-            correctIndex: 0,
+            correctIndex: 3,
             optionExplanations: [
-              'Correct: Structure IV (Hydrocortisone sodium phosphate) is an ionic IV prodrug salt, whereas Structure VI (Clobetasol propionate) swaps the 21-OH of Structure I (Betamethasone 17-propionate) for 21-Cl.',
+              'Incorrect: Structure V (Ciclesonide) is a lipophilic inhaled cyclic acetal prodrug.',
               'Incorrect: Structure II (BDP) is a lipophilic inhaled diester.',
               'Incorrect: Structure III (Fluticasone) is a lipophilic soft steroid; Structure VI retains 9alpha-F.',
-              'Incorrect: Structure V (Ciclesonide) is a lipophilic inhaled cyclic acetal prodrug.',
+              'Correct: Structure IV (Hydrocortisone sodium phosphate) is an ionic IV prodrug salt, whereas Structure VI (Clobetasol propionate) swaps the 21-OH of Structure I (Betamethasone 17-propionate) for 21-Cl.',
             ],
             explanation:
               'Comparing I and VI highlights the C21 position: Structure I retains a free C21-OH (Betamethasone 17-propionate), whereas Structure VI replaces C21-OH with C21-Cl (Clobetasol propionate) for maximal topical potency. Structure IV ionizes at C21 phosphate for IV delivery.',
@@ -1019,16 +1038,16 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
               'Which statement accurately describes the metabolic activation or inactivation of Structures I, II, and III relative to the Prototype (Hydrocortisone)?',
             options: [
               'I (Beclomethasone dipropionate) is activated in the lung by esterases to 17-BMP (25x GR affinity); II (Prednisone) is reduced in the liver by 11beta-HSD1 to prednisolone; III (Fluticasone propionate) is inactivated by CYP3A4 cleavage of its 17beta-carbothioate ester',
-              'I is inactivated in the lung; II is activated by renal 11beta-HSD2 oxidation; III is bioactivated in blood to an active acid',
               'All three compounds are active parent drugs requiring zero enzymatic conversion',
               'Hydrocortisone (Prototype) lacks mineralocorticoid activity due to a 16beta-methyl substituent',
+              'I is inactivated in the lung; II is activated by renal 11beta-HSD2 oxidation; III is bioactivated in blood to an active acid',
             ],
             correctIndex: 0,
             optionExplanations: [
               'Correct: BDP undergoes lung C21 de-esterification to active 17-BMP; Prednisone (11-keto) undergoes hepatic 11beta-HSD1 reduction to 11beta-OH prednisolone; Fluticasone propionate undergoes rapid CYP3A4 carbothioate hydrolysis to an inactive 17beta-carboxylic acid.',
-              'Incorrect: All three metabolic directions are reversed.',
               'Incorrect: BDP and Prednisone are prodrugs requiring bioactivation.',
               'Incorrect: Hydrocortisone lacks C16 substitution and retains equal (1x) mineralocorticoid and glucocorticoid potency.',
+              'Incorrect: All three metabolic directions are reversed.',
             ],
             explanation:
               'Slide 3 illustrates the three signature corticosteroid biotransformations: (1) airway esterase bioactivation of BDP -> 17-BMP; (2) hepatic 11beta-HSD1 reduction of Prednisone (11-keto) -> Prednisolone (11beta-OH); and (3) rapid CYP3A4 soft-drug inactivation of Fluticasone propionate -> inactive 17beta-carboxylic acid.',
@@ -1347,21 +1366,21 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
+                label: 'Lipophilic methylindoline chlorobenzamide (lacks thiadiazine ring) with direct vasodilatory Ca2+ blockade',
+                acceptedId: 'indapamide',
+                rationale: 'Structure III (Indapamide) lacks the benzothiadiazine heterocycle entirely, proving the bicyclic core is non-essential.',
+              },
+              {
+                id: 'b',
                 label: 'Prototype benzothiadiazine-1,1-dioxide with unsaturated 3,4-double bond (1x potency)',
                 acceptedId: 'chlorothiazide',
                 rationale: 'Structure I (Chlorothiazide) is the 1957 prototype thiazide with a 6-Cl, 7-sulfonamide, and 3,4-ene.',
               },
               {
-                id: 'b',
+                id: 'c',
                 label: 'Quinazolinone thiazide-like diuretic (1-C=O replaces 1-SO2) effective even at low GFR',
                 acceptedId: 'metolazone',
                 rationale: 'Structure II (Metolazone) is a tetrahydroquinazolin-4-one that maintains efficacy when GFR < 30 mL/min.',
-              },
-              {
-                id: 'c',
-                label: 'Lipophilic methylindoline chlorobenzamide (lacks thiadiazine ring) with direct vasodilatory Ca2+ blockade',
-                acceptedId: 'indapamide',
-                rationale: 'Structure III (Indapamide) lacks the benzothiadiazine heterocycle entirely, proving the bicyclic core is non-essential.',
               },
             ],
             explanation:
@@ -1377,17 +1396,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'All three drugs (I–III) inhibit which transporter, at which nephron segment, and with what effect on urinary Ca2+ excretion?',
             options: [
-              'Inhibit NCC (Na+/Cl- cotransporter) in the early distal convoluted tubule (DCT), decreasing urinary Ca2+ excretion (useful in calcium nephrolithiasis)',
-              'Inhibit NKCC2 in the thick ascending limb, increasing urinary Ca2+ excretion',
               'Block ENaC in the collecting duct, causing hyperkalemia',
+              'Inhibit NCC (Na+/Cl- cotransporter) in the early distal convoluted tubule (DCT), decreasing urinary Ca2+ excretion (useful in calcium nephrolithiasis)',
               'Inhibit carbonic anhydrase in the proximal tubule as primary mechanism',
+              'Inhibit NKCC2 in the thick ascending limb, increasing urinary Ca2+ excretion',
             ],
-            correctIndex: 0,
+            correctIndex: 1,
             optionExplanations: [
-              'Correct: Thiazides and thiazide-like drugs block DCT NCC (~5–8% filtered Na+), enhancing basolateral Na+/Ca2+ exchange and lowering urinary calcium.',
-              'Incorrect: Loop diuretics inhibit NKCC2 and promote hypercalciuria.',
               'Incorrect: ENaC blockade is the mechanism of triamterene/amiloride.',
+              'Correct: Thiazides and thiazide-like drugs block DCT NCC (~5–8% filtered Na+), enhancing basolateral Na+/Ca2+ exchange and lowering urinary calcium.',
               'Incorrect: Weak CA inhibition is secondary; primary mechanism is NCC blockade.',
+              'Incorrect: Loop diuretics inhibit NKCC2 and promote hypercalciuria.',
             ],
             explanation:
               'Structures I–III share DCT NCC inhibition (~5–8% Na+ excretion) and conserve calcium while wasting K+ and Mg2+.',
@@ -1432,21 +1451,21 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Basic 6-phenylpteridine-triamine (pKa 6.2) blocking collecting duct ENaC (K+-sparing)',
-                acceptedId: 'triamterene',
-                rationale: 'Structure I (Triamterene) is a basic pteridine direct ENaC pore blocker (~2–3% Na+ excretion).',
-              },
-              {
-                id: 'b',
                 label: 'Amphoteric 5-sulfamoyl anthranilic acid loop prototype blocking TAL NKCC2 (~20–25% Na+)',
                 acceptedId: 'furosemide',
                 rationale: 'Structure II (Furosemide) has a C1-COOH (pKa 3.9) and C2-furfurylamino amine, secreted by OATs.',
               },
               {
-                id: 'c',
+                id: 'b',
                 label: 'Weakly acidic 3,4-dihydrobenzothiadiazine (~1000x Chlorothiazide; N2-Me & C3-CH2SCH2CF3)',
                 acceptedId: 'polythiazide',
                 rationale: 'Structure III (Polythiazide) maximizes thiazide lipophilicity and potency (~24–36h duration) via 3,4-saturation + C3 haloalkylthio + N2-methyl.',
+              },
+              {
+                id: 'c',
+                label: 'Basic 6-phenylpteridine-triamine (pKa 6.2) blocking collecting duct ENaC (K+-sparing)',
+                acceptedId: 'triamterene',
+                rationale: 'Structure I (Triamterene) is a basic pteridine direct ENaC pore blocker (~2–3% Na+ excretion).',
               },
             ],
             explanation:
@@ -1462,17 +1481,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which structure above can be combined with Structure III to prevent hypokalemia, and which structure carries a severe sulfa cross-reactivity risk?',
             options: [
-              'Structure I prevents hypokalemia when combined with III; both II and III contain aromatic sulfonamide groups',
               'Structure II prevents hypokalemia when combined with III; only I contains a sulfonamide',
-              'Structure III prevents hypokalemia when combined with II; none contain a sulfonamide',
               'None of I–III alter serum potassium levels',
+              'Structure I prevents hypokalemia when combined with III; both II and III contain aromatic sulfonamide groups',
+              'Structure III prevents hypokalemia when combined with II; none contain a sulfonamide',
             ],
-            correctIndex: 0,
+            correctIndex: 2,
             optionExplanations: [
-              'Correct: Triamterene (I) spares K+ by blocking ENaC, offsetting thiazide (III) kaliuresis; Furosemide (II) and Polythiazide (III) are both sulfonamides.',
               'Incorrect: Furosemide causes severe K+ wasting, and Triamterene lacks a sulfonamide.',
-              'Incorrect: Both II and III waste K+ and carry sulfonamide moieties.',
               'Incorrect: I raises K+, while II and III lower K+.',
+              'Correct: Triamterene (I) spares K+ by blocking ENaC, offsetting thiazide (III) kaliuresis; Furosemide (II) and Polythiazide (III) are both sulfonamides.',
+              'Incorrect: Both II and III waste K+ and carry sulfonamide moieties.',
             ],
             explanation:
               'Potassium-sparing Triamterene (I, non-sulfa basic pteridine) is paired with thiazides (e.g. HCTZ/polythiazide) to prevent hypokalemia, whereas II and III are sulfonamides.',
@@ -1569,17 +1588,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Why is the 1,3,4-thiadiazole ring critical for the carbonic anhydrase inhibitory potency of Acetazolamide (Prototype)?',
             options: [
+              'It undergoes NAT2 acetylation to form an active metabolite',
+              'It acts as a non-absorbable osmotic solute in the descending limb',
               'Its electron-withdrawing heterocycle lowers the sulfonamide pKa to ~7.2, allowing ionized -SO2NH- coordination to the catalytic Zn2+ ion in CA',
               'It provides a cationic guanidinium charge to plug ENaC pores',
-              'It acts as a non-absorbable osmotic solute in the descending limb',
-              'It undergoes NAT2 acetylation to form an active metabolite',
             ],
-            correctIndex: 0,
+            correctIndex: 2,
             optionExplanations: [
+              'Incorrect: Acetazolamide is excreted unchanged renally.',
+              'Incorrect: That describes Mannitol.',
               'Correct: The electron-withdrawing thiadiazole stabilizes the sulfonamidate anion (-SO2NH-), which chelates Zn2+ inside carbonic anhydrase.',
               'Incorrect: Amiloride has an acylguanidine.',
-              'Incorrect: That describes Mannitol.',
-              'Incorrect: Acetazolamide is excreted unchanged renally.',
             ],
             explanation:
               'Deprotonation of the sulfonamide (pKa ~7.2) enables high-affinity coordination to catalytic Zn2+ in carbonic anhydrase.',
@@ -1626,27 +1645,27 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Endogenous mineralocorticoid agonist (C11–C18 hemiacetal) promoting Na+ retention & K+ loss (NOT a diuretic)',
-                acceptedId: 'aldosterone',
-                rationale: 'Structure I (Aldosterone) is the natural salt-conserving hormone, not a diuretic.',
-              },
-              {
-                id: 'b',
                 label: 'Steroidal 17-spirolactone MRA prodrug converted to active canrenone (gynecomastia risk)',
                 acceptedId: 'spironolactone',
                 rationale: 'Structure II (Spironolactone) competitively blocks MR and cross-reacts with AR/PR.',
               },
               {
-                id: 'c',
-                label: 'Basic pteridine direct ENaC pore blocker (acts in late DCT/collecting duct)',
-                acceptedId: 'triamterene',
-                rationale: 'Structure III (Triamterene) blocks luminal ENaC independently of aldosterone.',
-              },
-              {
-                id: 'd',
+                id: 'b',
                 label: 'Non-sulfa phenoxyacetic acid Michael acceptor loop diuretic (safe in sulfa allergy; highest permanent ototoxicity)',
                 acceptedId: 'ethacrynic_acid',
                 rationale: 'Structure IV (Ethacrynic acid) lacks a sulfonamide and contains an electrophilic alpha,beta-unsaturated ketone.',
+              },
+              {
+                id: 'c',
+                label: 'Endogenous mineralocorticoid agonist (C11–C18 hemiacetal) promoting Na+ retention & K+ loss (NOT a diuretic)',
+                acceptedId: 'aldosterone',
+                rationale: 'Structure I (Aldosterone) is the natural salt-conserving hormone, not a diuretic.',
+              },
+              {
+                id: 'd',
+                label: 'Basic pteridine direct ENaC pore blocker (acts in late DCT/collecting duct)',
+                acceptedId: 'triamterene',
+                rationale: 'Structure III (Triamterene) blocks luminal ENaC independently of aldosterone.',
               },
             ],
             explanation:
@@ -1663,16 +1682,16 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
               'Why is Structure IV (Ethacrynic acid) both safe in severe sulfonamide allergy and uniquely associated with irreversible sensorineural hearing loss?',
             options: [
               'It lacks a sulfonamide moiety and contains an alpha,beta-unsaturated ketone Michael acceptor that covalently alkylates inner-ear and NKCC2 sulfhydryl (-SH) groups',
+              'It forms insoluble pteridine crystals in the inner ear',
               'It contains a C17-spirolactone that stimulates cochlear androgen receptors',
               'It chelates Zn2+ in cochlear carbonic anhydrase',
-              'It forms insoluble pteridine crystals in the inner ear',
             ],
             correctIndex: 0,
             optionExplanations: [
               'Correct: The phenoxyacetic acid core avoids sulfa cross-reactivity, while the 2-methylenebutyryl Michael acceptor covalently modifies cysteines in inner-ear hair cells.',
+              'Incorrect: Rare triamterene nephrolithiasis occurs in kidneys, not cochlea.',
               'Incorrect: That relates to Spironolactone endocrine side effects.',
               'Incorrect: That describes sulfonamide CA inhibitors.',
-              'Incorrect: Rare triamterene nephrolithiasis occurs in kidneys, not cochlea.',
             ],
             explanation:
               'Ethacrynic acid is the sole loop diuretic without a sulfonamide group, but its electrophilic enone makes it the most ototoxic loop diuretic.',
@@ -1719,27 +1738,27 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Lookalike trap: aryloxypropanolamine fragment with cyclic 3° piperazine amine — late INa antianginal (NOT a beta-blocker)',
-                acceptedId: 'ranolazine',
-                rationale: 'Structure I (Ranolazine) lacks the 2° amine N-H required for beta-receptor binding and instead inhibits cardiac late INa.',
-              },
-              {
-                id: 'b',
-                label: 'Endogenous primary catecholethylamine (lacks N-alkyl bulk -> alpha1/alpha2/beta1 agonist, negligible beta2)',
-                acceptedId: 'norepinephrine',
-                rationale: 'Structure II (Norepinephrine) is a primary arylethanolamine vasopressor, NOT a beta-blocker.',
-              },
-              {
-                id: 'c',
                 label: 'Hydrophilic para-phenylacetic acid analog/metabolite of atenolol (zwitterion with abolished beta1 affinity)',
                 acceptedId: 'atenolol_acid',
                 rationale: 'Structure III (Atenolol acid) replaces the neutral para-acetamide (-CH2CONH2) with an anionic -CH2COOH, losing receptor potency.',
               },
               {
-                id: 'd',
+                id: 'b',
                 label: 'Cardioselective beta-1 blocker with ISA (para-butyramide + ortho-acetyl; active metabolite diacetolol)',
                 acceptedId: 'acebutolol',
                 rationale: 'Structure IV (Acebutolol) is the only active clinical beta-1 antagonist on this slide.',
+              },
+              {
+                id: 'c',
+                label: 'Lookalike trap: aryloxypropanolamine fragment with cyclic 3° piperazine amine — late INa antianginal (NOT a beta-blocker)',
+                acceptedId: 'ranolazine',
+                rationale: 'Structure I (Ranolazine) lacks the 2° amine N-H required for beta-receptor binding and instead inhibits cardiac late INa.',
+              },
+              {
+                id: 'd',
+                label: 'Endogenous primary catecholethylamine (lacks N-alkyl bulk -> alpha1/alpha2/beta1 agonist, negligible beta2)',
+                acceptedId: 'norepinephrine',
+                rationale: 'Structure II (Norepinephrine) is a primary arylethanolamine vasopressor, NOT a beta-blocker.',
               },
             ],
             explanation:
@@ -1756,15 +1775,15 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which structural feature disqualifies Structure I (Ranolazine) from beta-blockade, and why does Structure III lose activity relative to parent atenolol?',
             options: [
-              'Structure I has a cyclic tertiary piperazine amine (no 2° N-isopropyl/t-butyl amine); Structure III ionizes to an anionic para-carboxylate (-CH2COO-) instead of neutral -CH2CONH2',
               'Structure I lacks an oxygen linker; Structure III has a naphthalene ring',
+              'Structure I has a cyclic tertiary piperazine amine (no 2° N-isopropyl/t-butyl amine); Structure III ionizes to an anionic para-carboxylate (-CH2COO-) instead of neutral -CH2CONH2',
               'Structure I is a primary catecholamine; Structure III contains an active butyramide',
               'Both I and III act as irreversible beta-1 blockers',
             ],
-            correctIndex: 0,
+            correctIndex: 1,
             optionExplanations: [
-              'Correct: Beta-blockers require a secondary amine (typically N-isopropyl or N-tert-butyl) and tolerate neutral H-bonding para groups (like atenolol amide), not an ionized phenylacetic acid.',
               'Incorrect: Ranolazine retains an aryloxypropanolamine-like linker; Atenolol acid has a single benzene ring.',
+              'Correct: Beta-blockers require a secondary amine (typically N-isopropyl or N-tert-butyl) and tolerate neutral H-bonding para groups (like atenolol amide), not an ionized phenylacetic acid.',
               'Incorrect: Structure II is the primary catecholamine and Structure IV has the para-butyramide.',
               'Incorrect: Neither is a beta-blocker.',
             ],
@@ -1813,27 +1832,27 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Nonselective naphthalene prototype with high lipophilicity (BBB entry) and membrane-stabilizing activity',
-                acceptedId: 'propranolol',
-                rationale: 'Structure I (Propranolol) crosses the BBB (used in anxiety/migraine; causes vivid dreams) and blocks fast Na+ channels.',
-              },
-              {
-                id: 'b',
                 label: 'Cardioselective beta-1 blocker (para-diethylurea) with vasodilatory/bronchodilatory beta-2 partial agonism & tert-butylamine',
                 acceptedId: 'celiprolol',
                 rationale: 'Structure II (Celiprolol) combines beta-1 blockade with beta-2 partial agonist vasodilation and low CNS entry.',
               },
               {
-                id: 'c',
-                label: 'Ultrashort IV beta-1 soft drug (para-methyl ester cleaved by RBC esterases, t1/2 ~9 min)',
-                acceptedId: 'esmolol',
-                rationale: 'Structure III (Esmolol) is designed for rapid ER/ICU IV titration via erythrocyte esterase inactivation.',
-              },
-              {
-                id: 'd',
+                id: 'b',
                 label: 'Nonselective indole beta-blocker with prominent intrinsic sympathomimetic activity (ISA) minimizing bradycardia',
                 acceptedId: 'pindolol',
                 rationale: 'Structure IV (Pindolol) has an indole ring conferring partial agonist ISA and mild MSA.',
+              },
+              {
+                id: 'c',
+                label: 'Nonselective naphthalene prototype with high lipophilicity (BBB entry) and membrane-stabilizing activity',
+                acceptedId: 'propranolol',
+                rationale: 'Structure I (Propranolol) crosses the BBB (used in anxiety/migraine; causes vivid dreams) and blocks fast Na+ channels.',
+              },
+              {
+                id: 'd',
+                label: 'Ultrashort IV beta-1 soft drug (para-methyl ester cleaved by RBC esterases, t1/2 ~9 min)',
+                acceptedId: 'esmolol',
+                rationale: 'Structure III (Esmolol) is designed for rapid ER/ICU IV titration via erythrocyte esterase inactivation.',
               },
             ],
             explanation:
@@ -1850,17 +1869,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which stereochemical configuration is active across aryloxypropanolamines I–IV, and which agent is preferred for acute IV rate/BP control in the ER?',
             options: [
-              '(2S)-enantiomer (superimposes on (1R)-epinephrine); Structure III (Esmolol, t1/2 ~9 min via RBC esterases)',
-              '(2R)-enantiomer; Structure I (Propranolol)',
               'Racemic mixture only; Structure II (Celiprolol)',
               '(2S)-enantiomer; Structure IV (Pindolol)',
+              '(2S)-enantiomer (superimposes on (1R)-epinephrine); Structure III (Esmolol, t1/2 ~9 min via RBC esterases)',
+              '(2R)-enantiomer; Structure I (Propranolol)',
             ],
-            correctIndex: 0,
+            correctIndex: 2,
             optionExplanations: [
-              'Correct: Due to CIP priority of the phenoxymethyl ether oxygen, active aryloxypropanolamines have the (2S) configuration; Esmolol (III) is rapidly cleared by RBC cytosolic esterases.',
-              'Incorrect: (2R) is ~50–100x less active.',
               'Incorrect: Only the (2S)-eutomer drives high-affinity beta-blockade.',
               'Incorrect: Pindolol is an oral ISA agent, not an ultrashort IV soft drug.',
+              'Correct: Due to CIP priority of the phenoxymethyl ether oxygen, active aryloxypropanolamines have the (2S) configuration; Esmolol (III) is rapidly cleared by RBC cytosolic esterases.',
+              'Incorrect: (2R) is ~50–100x less active.',
             ],
             explanation:
               '(2S)-aryloxypropanolamines align identically in 3D space with (1R)-arylethanolamines. Esmolol’s para-methyl ester is cleaved by erythrocyte esterases to an inactive carboxylic acid.',
@@ -1946,17 +1965,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which pair correctly matches the active metabolite of Drug I (Minoxidil) and the inactive metabolite of Drug II (Hydralazine)?',
             options: [
-              'Drug I active metabolite: Minoxidil-O-sulfate; Drug II inactive metabolite: N-Acetylhydralazine (3-methyl-s-triazolo[3,4-a]phthalazine)',
+              'Both drugs act solely as unchanged parent molecules',
               'Drug I active metabolite: N-Acetylminoxidil; Drug II inactive metabolite: Hydralazine-O-sulfate',
               'Drug I active metabolite: Minoxidil glucuronide; Drug II inactive metabolite: Phthalic acid',
-              'Both drugs act solely as unchanged parent molecules',
+              'Drug I active metabolite: Minoxidil-O-sulfate; Drug II inactive metabolite: N-Acetylhydralazine (3-methyl-s-triazolo[3,4-a]phthalazine)',
             ],
-            correctIndex: 0,
+            correctIndex: 3,
             optionExplanations: [
-              'Correct: SULT1A1 sulfonates minoxidil’s N-oxide oxygen to active minoxidil-O-sulfate; NAT2 acetylates hydralazine, which cyclizes to inactive methyltriazolophthalazine.',
+              'Incorrect: Minoxidil is an obligate prodrug.',
               'Incorrect: The Phase II reactions are reversed.',
               'Incorrect: Glucuronidation inactivates minoxidil.',
-              'Incorrect: Minoxidil is an obligate prodrug.',
+              'Correct: SULT1A1 sulfonates minoxidil’s N-oxide oxygen to active minoxidil-O-sulfate; NAT2 acetylates hydralazine, which cyclizes to inactive methyltriazolophthalazine.',
             ],
             explanation:
               'Phase II conjugation activates Minoxidil (sulfonation) but inactivates Hydralazine (acetylation).',
@@ -1992,16 +2011,16 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
               'What dual role does the ortho-nitro (-NO2) substituent on the 4-phenyl ring play in Nifedipine (Prototype)?',
             options: [
               'Electronic (electron-withdrawing) and steric: it clashes with C3/C5 methyl esters to lock the 4-phenyl ring perpendicular to the 1,4-DHP boat ring',
-              'Purely hydrophilic to enable immediate IV bolus formulation',
               'Prodrug moiety cleaved by ALDH2 to release nitric oxide',
               'Irreversible covalent cross-linker inside Cav1.2',
+              'Purely hydrophilic to enable immediate IV bolus formulation',
             ],
             correctIndex: 0,
             optionExplanations: [
               'Correct: An ortho or meta substituent (-NO2 or -Cl) sterically locks the 4-phenyl ring orthogonal to the puckered 1,4-DHP ring — essential for Cav1.2 binding.',
-              'Incorrect: It does not render nifedipine water-soluble for IV bolus.',
               'Incorrect: 1,4-DHPs do not release NO.',
               'Incorrect: 1,4-DHPs are reversible allosteric channel modulators.',
+              'Incorrect: It does not render nifedipine water-soluble for IV bolus.',
             ],
             explanation:
               'Ortho/meta substitution prevents free rotation of the 4-phenyl ring, locking the perpendicular bioactive conformation needed for Cav1.2 blockade.',
@@ -2086,27 +2105,27 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Organic nitrate prodrug bioactivated by mitochondrial ALDH2 to release NO (nitrate tolerance risk)',
-                acceptedId: 'isosorbide_dinitrate',
-                rationale: 'Structure I (Isosorbide dinitrate) releases nitric oxide via ALDH2 denitration to elevate cGMP.',
-              },
-              {
-                id: 'b',
-                label: 'Arylhydrazine arterial vasodilator inactivated by NAT2 acetylation (DILE in slow acetylators)',
-                acceptedId: 'hydralazine',
-                rationale: 'Structure II (Hydralazine) is paired with I (ISDN) in BiDil for HFrEF.',
-              },
-              {
-                id: 'c',
                 label: 'IV 1,4-DHP soft drug with remote butyryloxymethyl double ester cleared by blood esterases (t1/2 ~1–2 min)',
                 acceptedId: 'clevidipine',
                 rationale: 'Structure III (Clevidipine) acts independently of hepatic or renal function during acute perioperative BP control.',
               },
               {
-                id: 'd',
+                id: 'b',
                 label: 'Pyrazolopyridine direct sGC stimulator for PAH/CTEPH (contraindicated with nitrates or PDE5i; REMS teratogen)',
                 acceptedId: 'riociguat',
                 rationale: 'Structure IV (Riociguat) directly stimulates sGC and sensitizes it to endogenous NO.',
+              },
+              {
+                id: 'c',
+                label: 'Organic nitrate prodrug bioactivated by mitochondrial ALDH2 to release NO (nitrate tolerance risk)',
+                acceptedId: 'isosorbide_dinitrate',
+                rationale: 'Structure I (Isosorbide dinitrate) releases nitric oxide via ALDH2 denitration to elevate cGMP.',
+              },
+              {
+                id: 'd',
+                label: 'Arylhydrazine arterial vasodilator inactivated by NAT2 acetylation (DILE in slow acetylators)',
+                acceptedId: 'hydralazine',
+                rationale: 'Structure II (Hydralazine) is paired with I (ISDN) in BiDil for HFrEF.',
               },
             ],
             explanation:
@@ -2123,17 +2142,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which structure (I–IV) is safe to titrate IV during surgery regardless of severe hepatic AND renal failure, and why?',
             options: [
-              'Structure III (Clevidipine), because its butyryloxymethyl remote double ester is instantaneously hydrolyzed by ubiquitous blood/tissue esterases',
-              'Structure I (Isosorbide dinitrate), because it is excreted unchanged in urine',
               'Structure II (Hydralazine), because NAT2 is an erythrocyte enzyme',
+              'Structure III (Clevidipine), because its butyryloxymethyl remote double ester is instantaneously hydrolyzed by ubiquitous blood/tissue esterases',
               'Structure IV (Riociguat), because it is not metabolized by CYPs',
+              'Structure I (Isosorbide dinitrate), because it is excreted unchanged in urine',
             ],
-            correctIndex: 0,
+            correctIndex: 1,
             optionExplanations: [
-              'Correct: Clevidipine’s acyloxyalkyl double ester releases an unstable hydroxymethyl intermediate -> formaldehyde + inactive carboxylic acid in 1–2 min via blood esterases.',
-              'Incorrect: ISDN undergoes hepatic denitration and ALDH2 bioactivation.',
               'Incorrect: NAT2 is hepatic.',
+              'Correct: Clevidipine’s acyloxyalkyl double ester releases an unstable hydroxymethyl intermediate -> formaldehyde + inactive carboxylic acid in 1–2 min via blood esterases.',
               'Incorrect: Riociguat undergoes hepatic CYP metabolism.',
+              'Incorrect: ISDN undergoes hepatic denitration and ALDH2 bioactivation.',
             ],
             explanation:
               'Clevidipine demonstrates the remote/double ester soft-drug strategy for organ-independent ultra-short IV clearance.',
@@ -2180,27 +2199,27 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Benzazepine dicarboxylate ethyl ester prodrug (hepatic CES1 -> benazeprilat)',
-                acceptedId: 'benazepril',
-                rationale: 'Structure I (Benazepril) is a bicyclic benzazepine ester prodrug.',
-              },
-              {
-                id: 'b',
                 label: 'Active lysine dicarboxylate di-zwitterion (NOT a prodrug; 100% renal clearance; preferred in liver failure)',
                 acceptedId: 'lisinopril',
                 rationale: 'Structure II (Lisinopril) pairs its lysine epsilon-NH3+ with two carboxylates to form an orally absorbed di-zwitterion.',
               },
               {
-                id: 'c',
-                label: 'Active sulfhydryl (-SH) prototype with shortest duration (<2h) causing dysgeusia & skin rash',
-                acceptedId: 'captopril',
-                rationale: 'Structure III (Captopril) uses a free thiol to bind Zn2+ and forms mixed disulfides.',
-              },
-              {
-                id: 'd',
+                id: 'b',
                 label: 'Phosphinate (-PO2-) acyloxyalkyl ester prodrug with dual hepatic/renal elimination',
                 acceptedId: 'fosinopril',
                 rationale: 'Structure IV (Fosinopril) has compensatory biliary + renal clearance, avoiding dose adjustment in mild/moderate CKD.',
+              },
+              {
+                id: 'c',
+                label: 'Benzazepine dicarboxylate ethyl ester prodrug (hepatic CES1 -> benazeprilat)',
+                acceptedId: 'benazepril',
+                rationale: 'Structure I (Benazepril) is a bicyclic benzazepine ester prodrug.',
+              },
+              {
+                id: 'd',
+                label: 'Active sulfhydryl (-SH) prototype with shortest duration (<2h) causing dysgeusia & skin rash',
+                acceptedId: 'captopril',
+                rationale: 'Structure III (Captopril) uses a free thiol to bind Zn2+ and forms mixed disulfides.',
               },
             ],
             explanation:
@@ -2216,17 +2235,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which agent among I–IV requires NO hepatic bioactivation (safest in severe liver failure), and which avoids accumulation in isolated renal impairment via dual clearance?',
             options: [
-              'Structure II (Lisinopril) needs no hepatic bioactivation; Structure IV (Fosinopril) has dual hepatic/renal elimination',
               'Structure I needs no hepatic bioactivation; Structure II has dual elimination',
-              'Structure IV needs no hepatic bioactivation; Structure III has dual elimination',
               'All four require hepatic CES1 activation before inhibiting ACE',
+              'Structure II (Lisinopril) needs no hepatic bioactivation; Structure IV (Fosinopril) has dual hepatic/renal elimination',
+              'Structure IV needs no hepatic bioactivation; Structure III has dual elimination',
             ],
-            correctIndex: 0,
+            correctIndex: 2,
             optionExplanations: [
-              'Correct: Lisinopril (II) and Captopril (III) are active drugs needing no hepatic activation (Lisinopril is 100% renally cleared); Fosinoprilat (from IV) undergoes ~50% biliary / ~50% renal clearance.',
               'Incorrect: Benazepril (I) is an ethyl ester prodrug requiring hepatic esterase cleavage.',
-              'Incorrect: Fosinopril (IV) is a prodrug; Captopril (III) is predominantly renal.',
               'Incorrect: Captopril and Lisinopril are active parent drugs.',
+              'Correct: Lisinopril (II) and Captopril (III) are active drugs needing no hepatic activation (Lisinopril is 100% renally cleared); Fosinoprilat (from IV) undergoes ~50% biliary / ~50% renal clearance.',
+              'Incorrect: Fosinopril (IV) is a prodrug; Captopril (III) is predominantly renal.',
             ],
             explanation:
               'Lisinopril bypasses liver metabolism completely (100% renal); Fosinopril has balanced hepatobiliary and renal elimination after bioactivation.',
@@ -2273,27 +2292,27 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Active prototype (5-CH2OH imidazole) oxidized by CYP2C9/3A4 to 10–40x insurmountable acid EXP3174',
-                acceptedId: 'losartan',
-                rationale: 'Structure I (Losartan) forms EXP3174 which makes extra ionic interactions with Lys199/Arg167.',
-              },
-              {
-                id: 'b',
-                label: 'GIT-activated carbonate ester prodrug (cilexetil) whose C2-ethoxy undergoes minor hepatic O-de-ethylation',
-                acceptedId: 'candesartan_cilexetil',
-                rationale: 'Structure II (Candesartan cilexetil) is cleaved completely in the gut wall during absorption.',
-              },
-              {
-                id: 'c',
                 label: 'Active spirocyclopentane imidazolone biphenyltetrazole lacking a Phe-like C-terminal carboxylate',
                 acceptedId: 'irbesartan',
                 rationale: 'Structure III (Irbesartan) is an active drug featuring a lipophilic spirocyclopentyl group.',
               },
               {
-                id: 'd',
+                id: 'b',
                 label: 'Non-biphenyl, non-tetrazole thienyl-acrylic dicarboxylic acid active ARB (~90% biliary unchanged)',
                 acceptedId: 'eprosartan',
                 rationale: 'Structure IV (Eprosartan) replaces the classic biphenyl-tetrazole with dual carboxylic acids.',
+              },
+              {
+                id: 'c',
+                label: 'Active prototype (5-CH2OH imidazole) oxidized by CYP2C9/3A4 to 10–40x insurmountable acid EXP3174',
+                acceptedId: 'losartan',
+                rationale: 'Structure I (Losartan) forms EXP3174 which makes extra ionic interactions with Lys199/Arg167.',
+              },
+              {
+                id: 'd',
+                label: 'GIT-activated carbonate ester prodrug (cilexetil) whose C2-ethoxy undergoes minor hepatic O-de-ethylation',
+                acceptedId: 'candesartan_cilexetil',
+                rationale: 'Structure II (Candesartan cilexetil) is cleaved completely in the gut wall during absorption.',
               },
             ],
             explanation:
@@ -2309,17 +2328,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which structure among I–IV lacks the biphenyl-tetrazole pharmacophore, and which is an inactive prodrug cleaved in the GI tract?',
             options: [
+              'Structure II lacks biphenyl-tetrazole; Structure IV is cleaved in the GIT',
+              'Structure III lacks biphenyl-tetrazole; Structure I is cleaved in the GIT',
               'Structure IV (Eprosartan) lacks biphenyl-tetrazole; Structure II (Candesartan cilexetil) is cleaved in the GIT',
               'Structure I lacks biphenyl-tetrazole; Structure III is a GIT prodrug',
-              'Structure III lacks biphenyl-tetrazole; Structure I is cleaved in the GIT',
-              'Structure II lacks biphenyl-tetrazole; Structure IV is cleaved in the GIT',
             ],
-            correctIndex: 0,
+            correctIndex: 2,
             optionExplanations: [
+              'Incorrect: Candesartan cilexetil retains the biphenyltetrazole.',
+              'Incorrect: Irbesartan retains the biphenyltetrazole.',
               'Correct: Eprosartan uses a p-carboxybenzyl + thienylacrylic acid instead of biphenyltetrazole; Candesartan cilexetil is hydrolyzed by GI mucosal esterases.',
               'Incorrect: Losartan has a biphenyltetrazole and is active (oxidized in liver to EXP3174).',
-              'Incorrect: Irbesartan retains the biphenyltetrazole.',
-              'Incorrect: Candesartan cilexetil retains the biphenyltetrazole.',
             ],
             explanation:
               'Eprosartan is the distinctive non-biphenyl, non-tetrazole ARB; Candesartan cilexetil uses a cilexetil carbonate ester cleaved in the gut wall.',
@@ -2366,27 +2385,27 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: '7-Substituted 3,5-dihydroxyheptanoic acid inhibiting hepatic HMG-CoA reductase (hepatocytes)',
-                acceptedId: 'atorvastatin',
-                rationale: 'Structure I (Atorvastatin) mimics the HMG-CoA tetrahedral transition state in hepatocytes to upregulate LDL-R.',
-              },
-              {
-                id: 'b',
                 label: 'Non-absorbed quaternary ammonium polyallylamine polymer binding intestinal bile acids (safest in pregnancy)',
                 acceptedId: 'colesevelam',
                 rationale: 'Structure II (Colesevelam) stays 100% inside the GI lumen, conferring Category B pregnancy safety.',
               },
               {
-                id: 'c',
-                label: 'Trisubstituted beta-lactam blocking enterocyte NPC1L1 cholesterol absorption (active phenolic glucuronide)',
-                acceptedId: 'ezetimibe',
-                rationale: 'Structure III (Ezetimibe) selectively blocks cholesterol (not TG) absorption and recirculates as an active O-glucuronide.',
-              },
-              {
-                id: 'd',
+                id: 'b',
                 label: 'Isobutyrate isopropyl ester prodrug activating PPAR-alpha (Phase II glucuronidation only)',
                 acceptedId: 'fenofibrate',
                 rationale: 'Structure IV (Fenofibrate) is hydrolyzed to fenofibric acid (~20h t1/2), lowering VLDL/triglycerides via LPL induction.',
+              },
+              {
+                id: 'c',
+                label: '7-Substituted 3,5-dihydroxyheptanoic acid inhibiting hepatic HMG-CoA reductase (hepatocytes)',
+                acceptedId: 'atorvastatin',
+                rationale: 'Structure I (Atorvastatin) mimics the HMG-CoA tetrahedral transition state in hepatocytes to upregulate LDL-R.',
+              },
+              {
+                id: 'd',
+                label: 'Trisubstituted beta-lactam blocking enterocyte NPC1L1 cholesterol absorption (active phenolic glucuronide)',
+                acceptedId: 'ezetimibe',
+                rationale: 'Structure III (Ezetimibe) selectively blocks cholesterol (not TG) absorption and recirculates as an active O-glucuronide.',
               },
             ],
             explanation:
@@ -2475,21 +2494,21 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Salicylic acid acetyl ester; active oral drug irreversibly acetylating COX-1 Ser529',
-                acceptedId: 'aspirin',
-                rationale: 'Structure I (Aspirin) blocks TXA2 synthesis for the platelet lifespan (7–10 days).',
-              },
-              {
-                id: 'b',
                 label: 'Achiral 1st-gen thienopyridine oral prodrug covalently blocking P2Y12 (neutropenia, aplastic anemia, TTP)',
                 acceptedId: 'ticlopidine',
                 rationale: 'Structure II (Ticlopidine) forms cytotoxic pyridinium metabolites from its unsubstituted tetrahydropyridine ring.',
               },
               {
-                id: 'c',
+                id: 'b',
                 label: 'Non-peptide N-sulfonyl tyrosine RGD peptidomimetic; active IV reversible GPIIb/IIIa antagonist',
                 acceptedId: 'tirofiban',
                 rationale: 'Structure III (Tirofiban) mimics Arg (basic piperidine) and Asp (carboxylate) to reversibly block fibrinogen binding.',
+              },
+              {
+                id: 'c',
+                label: 'Salicylic acid acetyl ester; active oral drug irreversibly acetylating COX-1 Ser529',
+                acceptedId: 'aspirin',
+                rationale: 'Structure I (Aspirin) blocks TXA2 synthesis for the platelet lifespan (7–10 days).',
               },
             ],
             explanation:
@@ -2624,16 +2643,16 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
               'Why does Cangrelor (II) incorporate a dichloromethylene (-CCl2-) bridge between its beta and gamma phosphorus atoms?',
             options: [
               'To replace the labile anhydride oxygen with a non-hydrolyzable bioisostere that resists rapid blood ectonucleotidase cleavage during IV infusion',
+              'To convert Cangrelor into a prodrug activated by CYP2C19',
               'To enable covalent disulfide bonding with Cys17 of P2Y12',
               'To confer high oral bioavailability across enterocytes',
-              'To convert Cangrelor into a prodrug activated by CYP2C19',
             ],
             correctIndex: 0,
             optionExplanations: [
               'Correct: The -CCl2- bisphosphonate resists instant hydrolysis, giving a controlled 3–6 min half-life during continuous IV infusion.',
+              'Incorrect: Cangrelor is directly active.',
               'Incorrect: Cangrelor is reversible and non-covalent.',
               'Incorrect: Polyanionic phosphonate charges prevent oral absorption.',
-              'Incorrect: Cangrelor is directly active.',
             ],
             explanation:
               'Replacing the pyrophosphate P–O–P oxygen with P–CCl2–P prevents premature ectonucleotidase cleavage and converts the nucleotide into a potent competitive antagonist.',
@@ -2668,15 +2687,15 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which statement accurately describes the high-affinity D–E–F–G–H pentasaccharide domain of UFH?',
             options: [
-              'D = Glucosamine, E = Glucuronic acid (alpha(1-4) D->E, beta(1-4) E->F), F = Glucosamine carrying the strictly essential 3-O-sulfate, G = Iduronic acid, H = Glucosamine',
               'D = Iduronic acid, E = Glucose, F = Galactose lacking 3-O-sulfate',
+              'D = Glucosamine, E = Glucuronic acid (alpha(1-4) D->E, beta(1-4) E->F), F = Glucosamine carrying the strictly essential 3-O-sulfate, G = Iduronic acid, H = Glucosamine',
               'D–E linkage is beta(1-4) and E–F linkage is alpha(1-4)',
               'The pentasaccharide binds ATIII via hydrophobic stacking without sulfates',
             ],
-            correctIndex: 0,
+            correctIndex: 1,
             optionExplanations: [
-              'Correct: D(GlcN)-alpha(1-4)-E(GlcA)-beta(1-4)-F(GlcN-3-OS)-G(IdoA)-H(GlcN); the 3-O-sulfate on central Unit F is strictly essential for ATIII recognition.',
               'Incorrect: Wrong sugar sequence and missing 3-O-sulfate.',
+              'Correct: D(GlcN)-alpha(1-4)-E(GlcA)-beta(1-4)-F(GlcN-3-OS)-G(IdoA)-H(GlcN); the 3-O-sulfate on central Unit F is strictly essential for ATIII recognition.',
               'Incorrect: D–E is alpha(1-4) and E–F is beta(1-4).',
               'Incorrect: Binding is overwhelmingly electrostatic/ionic with Arg/Lys on ATIII.',
             ],
@@ -2693,17 +2712,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'What is the anticoagulant activity of (1) a 30-saccharide heparin chain LACKING DEFGH, (2) a 10-saccharide chain HAVING DEFGH, and (3) a 50-saccharide chain HAVING DEFGH?',
             options: [
-              '(1) Inactive; (2) Inhibits Factor Xa only; (3) Inhibits both Factor Xa and Thrombin (IIa)',
-              '(1) Inhibits Thrombin only; (2) Inhibits both Xa and IIa; (3) Inactive',
               '(1) Inhibits Factor Xa only; (2) Inactive; (3) Inhibits Thrombin only',
               'All three inhibit both Factor Xa and Thrombin equally',
+              '(1) Inactive; (2) Inhibits Factor Xa only; (3) Inhibits both Factor Xa and Thrombin (IIa)',
+              '(1) Inhibits Thrombin only; (2) Inhibits both Xa and IIa; (3) Inactive',
             ],
-            correctIndex: 0,
+            correctIndex: 2,
             optionExplanations: [
-              'Correct: Without DEFGH -> zero ATIII activation. 5–17 saccharides with DEFGH -> allosteric Xa inhibition only. >=18 saccharides with DEFGH -> bridges ATIII + IIa to inhibit both Xa and IIa.',
-              'Incorrect: Violates both the DEFGH requirement and 18-saccharide bridging rule.',
               'Incorrect: Lacking DEFGH renders any length inactive.',
               'Incorrect: Chain length and DEFGH presence dictate selectivity.',
+              'Correct: Without DEFGH -> zero ATIII activation. 5–17 saccharides with DEFGH -> allosteric Xa inhibition only. >=18 saccharides with DEFGH -> bridges ATIII + IIa to inhibit both Xa and IIa.',
+              'Incorrect: Violates both the DEFGH requirement and 18-saccharide bridging rule.',
             ],
             explanation:
               'Factor Xa inhibition needs only allosteric ATIII activation (>=5 units with DEFGH); thrombin inhibition requires a ternary bridge (>=18 units with DEFGH).',
@@ -2872,17 +2891,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which statement accurately contrasts the stereoselective potency and hepatic metabolism of (S)-Warfarin versus (R)-Warfarin?',
             options: [
-              '(S)-Warfarin is 3–5x more potent and metabolized primarily via CYP2C9 (7-hydroxylation), whereas (R)-Warfarin is cleared via CYP1A2/CYP3A4 and side-chain ketone reduction',
+              'Warfarin acts directly on thrombin and its bleeding is reversed by protamine sulfate',
               '(R)-Warfarin is 5x more potent and cleared exclusively by CYP2C9',
               'Both enantiomers have identical potency and are excreted 90% unchanged in urine',
-              'Warfarin acts directly on thrombin and its bleeding is reversed by protamine sulfate',
+              '(S)-Warfarin is 3–5x more potent and metabolized primarily via CYP2C9 (7-hydroxylation), whereas (R)-Warfarin is cleared via CYP1A2/CYP3A4 and side-chain ketone reduction',
             ],
-            correctIndex: 0,
+            correctIndex: 3,
             optionExplanations: [
-              'Correct: (S)-Warfarin drives ~70% of anticoagulant effect (CYP2C9 6-/7-OH); (R)-Warfarin undergoes CYP1A2/3A4 oxidation and aldo-keto reductase reduction.',
+              'Incorrect: Warfarin indirectly inhibits VKORC1 and is reversed by Vitamin K1 / 4-factor PCC (NOT protamine).',
               'Incorrect: (S) is the more potent eutomer cleared by CYP2C9.',
               'Incorrect: <2% is excreted unchanged; extensive CYP metabolism governs clearance.',
-              'Incorrect: Warfarin indirectly inhibits VKORC1 and is reversed by Vitamin K1 / 4-factor PCC (NOT protamine).',
+              'Correct: (S)-Warfarin drives ~70% of anticoagulant effect (CYP2C9 6-/7-OH); (R)-Warfarin undergoes CYP1A2/3A4 oxidation and aldo-keto reductase reduction.',
             ],
             explanation:
               'Racemic warfarin sodium (~100% oral F, ~99% albumin bound) shows stereoselective PK/PD: (S)-warfarin is 3–5x more potent and metabolized by CYP2C9 (*2/*3 poor metabolizers bleed easily), while (R)-warfarin uses CYP1A2/CYP3A4.',
@@ -3006,16 +3025,16 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
               'Which pharmacophore in Dabigatran (I) interacts with Asp189 in thrombin’s S1 pocket, and why is active dabigatran formulated as dabigatran etexilate?',
             options: [
               'Basic positively charged benzamidine (amidino) forms an ionic salt bridge with Asp189; ester + hexyl carbamate masking hides both ionic charges for oral absorption',
-              'Acidic carboxylate binds Asp189; amide hydrolysis activates it in blood',
               'Chlorothiophene binds Asp189; S-oxidation activates it in the liver',
               'Guanidine binds Factor Xa S4; phosphorylation enables oral absorption',
+              'Acidic carboxylate binds Asp189; amide hydrolysis activates it in blood',
             ],
             correctIndex: 0,
             optionExplanations: [
               'Correct: Asp189 is anionic and binds the cationic amidine; dabigatran etexilate masks both the -COOH (ethyl ester) and amidine (hexyl carbamate) to allow GI absorption.',
-              'Incorrect: Anionic carboxylate would repel Asp189.',
               'Incorrect: Chlorothiophene is Rivaroxaban’s S1 substituent.',
               'Incorrect: Argatroban has guanidine; Dabigatran has amidine.',
+              'Incorrect: Anionic carboxylate would repel Asp189.',
             ],
             explanation:
               'Dabigatran etexilate is a classic double prodrug cleaved by esterases to unmask both the carboxylate and benzamidine.',
@@ -3050,17 +3069,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'How is Quinidine (Prototype) classified chemically and electrophysiologically, and how does it alter the cardiac action potential?',
             options: [
-              'Cinchona quinoline alkaloid (dextrorotatory diastereomer of quinine); Class IA agent blocking Nav1.5 (moderately depresses Phase 0) and IKr (prolongs APD/QT -> TdP)',
-              'Xylene amide; Class IB agent shortening APD without QT prolongation',
               'Benzofuran; Class III agent with zero Na+ channel blockade',
+              'Cinchona quinoline alkaloid (dextrorotatory diastereomer of quinine); Class IA agent blocking Nav1.5 (moderately depresses Phase 0) and IKr (prolongs APD/QT -> TdP)',
               'Phenylalkylamine; Class IV AV nodal L-type Ca2+ channel blocker',
+              'Xylene amide; Class IB agent shortening APD without QT prolongation',
             ],
-            correctIndex: 0,
+            correctIndex: 1,
             optionExplanations: [
-              'Correct: Quinidine is a Class IA Cinchona alkaloid blocking both fast Na+ (Phase 0) and IKr K+ channels (Phase 3 repolarization -> TdP treated with IV MgSO4).',
-              'Incorrect: Describes Lidocaine.',
               'Incorrect: Describes Amiodarone.',
+              'Correct: Quinidine is a Class IA Cinchona alkaloid blocking both fast Na+ (Phase 0) and IKr K+ channels (Phase 3 repolarization -> TdP treated with IV MgSO4).',
               'Incorrect: Describes Verapamil.',
+              'Incorrect: Describes Lidocaine.',
             ],
             explanation:
               'Class IA agents moderately depress Phase 0 upstroke while blocking IKr to prolong APD and effective refractory period, creating TdP risk.',
@@ -3075,17 +3094,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which nitrogen atom in Quinidine is dramatically more basic (protonated at pH 7.4), and what are its key CYP450 substrate/inhibitor interactions?',
             options: [
-              'Aliphatic quinuclidine tertiary amine (pKa ~8.8) >> aromatic quinoline nitrogen (pKa ~4.2); metabolized by CYP3A4 to active 3-hydroxyquinidine and is a strong CYP2D6 inhibitor',
               'Aromatic quinoline nitrogen (pKa ~10) >> quinuclidine amine; excreted 100% unchanged',
-              'Both nitrogens are strongly acidic; metabolized by NAT2 acetylation',
               'Quinidine is neutral and induces CYP2C9',
+              'Aliphatic quinuclidine tertiary amine (pKa ~8.8) >> aromatic quinoline nitrogen (pKa ~4.2); metabolized by CYP3A4 to active 3-hydroxyquinidine and is a strong CYP2D6 inhibitor',
+              'Both nitrogens are strongly acidic; metabolized by NAT2 acetylation',
             ],
-            correctIndex: 0,
+            correctIndex: 2,
             optionExplanations: [
-              'Correct: The sp3 quinuclidine bridgehead amine is strongly basic (protonated cationic at pH 7.4 for Na+ channel pore block); CYP3A4 forms active 3-OH-quinidine while Quinidine potently inhibits CYP2D6.',
               'Incorrect: Aromatic sp2 quinoline N has weak basicity (~4.2).',
-              'Incorrect: Quinidine is a dibasic alkaloid.',
               'Incorrect: Quinidine inhibits CYP2D6 (blocking codeine -> morphine bioactivation).',
+              'Correct: The sp3 quinuclidine bridgehead amine is strongly basic (protonated cationic at pH 7.4 for Na+ channel pore block); CYP3A4 forms active 3-OH-quinidine while Quinidine potently inhibits CYP2D6.',
+              'Incorrect: Quinidine is a dibasic alkaloid.',
             ],
             explanation:
               'Quinidine has 4 chiral centers, a protonated quinuclidine amine (pKa 8.8), active CYP3A4 metabolite 3-hydroxyquinidine, and strong CYP2D6 inhibition.',
@@ -3154,30 +3173,30 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             title: 'Rank Cardiac Na+ Channel Affinity / Phase 0 Depression',
             category: 'Antiarrhythmics',
             questionStem:
-              'Rank Structures I (Propafenone), II (Lidocaine), and III (Disopyramide) in DECREASING order of cardiac Na+ channel affinity / Phase 0 depression (Strongest to Weakest):',
-            rankingPrompt: 'Order from Rank 1 (Strongest Na+ blockade / slowest off-rate) to Rank 3 (Weakest / fastest off-rate):',
+              'Rank Structures I, II, and III in DECREASING order of cardiac Na+ channel affinity / Phase 0 depression (Strongest to Weakest):',
+            rankingPrompt: 'Order from Rank 1 (Strongest Na+ blockade) to Rank 3 (Weakest):',
             rankingLabels: {
-              top: 'Rank 1: Strongest (Class IC)',
-              bottom: 'Rank 3: Weakest (Class IB)',
+              top: 'Rank 1: Strongest Na+ Blockade',
+              bottom: 'Rank 3: Weakest Na+ Blockade',
             },
             items: [
               {
                 id: 'lidocaine',
-                label: 'Structure II — Lidocaine (Class IB: rapid dissociation <1s, minimal normal-tissue Phase 0 block)',
+                label: 'Structure II (2,6-Xylidide glycine amide scaffold)',
                 correctRank: 3,
-                rationale: 'Rank 3: Class IB agents dissociate rapidly (<1s), targeting ischemic depolarized tissue and shortening APD.',
+                rationale: 'Rank 3 (Weakest, Class IB — Lidocaine): dissociates rapidly (<1s), targeting ischemic depolarized tissue and shortening APD.',
               },
               {
                 id: 'propafenone',
-                label: 'Structure I — Propafenone (Class IC: slowest dissociation >10s, strongest Phase 0 depression)',
+                label: 'Structure I (Phenoxypropanolamine aryl ketone scaffold)',
                 correctRank: 1,
-                rationale: 'Rank 1: Class IC agents bind most tightly and dissociate slowest from Nav1.5, markedly slowing Phase 0.',
+                rationale: 'Rank 1 (Strongest, Class IC — Propafenone): binds most tightly and dissociates slowest (>10s) from Nav1.5, markedly slowing Phase 0.',
               },
               {
                 id: 'disopyramide',
-                label: 'Structure III — Disopyramide (Class IA: intermediate dissociation 1–10s, moderate Phase 0 + IKr block)',
+                label: 'Structure III (Pyridine diisopropylamide scaffold)',
                 correctRank: 2,
-                rationale: 'Rank 2: Class IA agents show intermediate Na+ channel kinetics plus APD prolongation.',
+                rationale: 'Rank 2 (Intermediate, Class IA — Disopyramide): exhibits intermediate dissociation kinetics (1–10s) plus IKr/APD prolongation.',
               },
             ],
             structuresDisplayed: [
@@ -3204,21 +3223,21 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
+                label: 'Amino butamide (Class IA): prolongs APD/QT (TdP); strong anticholinergic side effects & negative inotropy',
+                acceptedId: 'disopyramide',
+                rationale: 'Structure III (Disopyramide) causes urinary retention, dry mouth, blurred vision, and worsens glaucoma/HF.',
+              },
+              {
+                id: 'b',
                 label: 'Phenoxypropanolamine (Class IC): no APD change; CYP2D6 polymorphism & beta-blocking bronchospasm/bradycardia',
                 acceptedId: 'propafenone',
                 rationale: 'Structure I (Propafenone) shares the aryloxypropanolamine backbone of beta-blockers and depends on CYP2D6.',
               },
               {
-                id: 'b',
+                id: 'c',
                 label: 'Xylene amide (Class IB): shortens APD; IV only for acute ventricular arrhythmias (ortho-methyl shield)',
                 acceptedId: 'lidocaine',
                 rationale: 'Structure II (Lidocaine) suffers high hepatic first-pass clearance (active MEGX metabolite) and is restricted to IV.',
-              },
-              {
-                id: 'c',
-                label: 'Amino butamide (Class IA): prolongs APD/QT (TdP); strong anticholinergic side effects & negative inotropy',
-                acceptedId: 'disopyramide',
-                rationale: 'Structure III (Disopyramide) causes urinary retention, dry mouth, blurred vision, and worsens glaucoma/HF.',
               },
             ],
             explanation:
@@ -3292,17 +3311,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Despite markedly prolonging the QT interval, why does Amiodarone rarely precipitate Torsades de Pointes (TdP), and how does Dronedarone modify its structure?',
             options: [
+              'Amiodarone is excreted unchanged in urine within 2 hours',
+              'Amiodarone only blocks beta-1 receptors; Dronedarone removes the benzofuran ring',
               'Amiodarone concurrently blocks inward L-type Ca2+ and late Na+ currents preventing early afterdepolarizations; Dronedarone deletes both iodines and adds a C5-methanesulfonamide to lower lipophilicity',
               'Amiodarone fails to enter cardiac myocytes; Dronedarone adds two bromine atoms',
-              'Amiodarone only blocks beta-1 receptors; Dronedarone removes the benzofuran ring',
-              'Amiodarone is excreted unchanged in urine within 2 hours',
             ],
-            correctIndex: 0,
+            correctIndex: 2,
             optionExplanations: [
+              'Incorrect: Amiodarone is hepatically/biliary cleared with a ~58-day half-life.',
+              'Incorrect: Dronedarone retains the 2-butylbenzofuran core.',
               'Correct: Balanced multi-channel blockade suppresses EADs despite QT prolongation; Dronedarone removes iodine (no thyroid toxicity) and adds polar -NHSO2Me (shorter t1/2).',
               'Incorrect: Amiodarone concentrates heavily in myocardium; Dronedarone is unhalogenated.',
-              'Incorrect: Dronedarone retains the 2-butylbenzofuran core.',
-              'Incorrect: Amiodarone is hepatically/biliary cleared with a ~58-day half-life.',
             ],
             explanation:
               'Dronedarone preserves the benzofuran multi-channel scaffold while eliminating iodine toxicity and excessive adipose accumulation.',
@@ -3338,16 +3357,16 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
               'Which statement accurately separates the pharmacodynamic and pharmacokinetic domains of Digoxin (Prototype)?',
             options: [
               'The aglycone (U-shaped cis/trans/cis steroid + C14-beta-OH + C17-beta unsaturated lactone) binds Na+/K+-ATPase (PD), whereas the trisaccharide glycone slows dissociation and governs distribution/t1/2 ~36–48h (PK)',
+              'Digoxin activates Na+/K+-ATPase to lower intracellular Ca2+ transients',
               'The trisaccharide glycone directly inhibits Na+/K+-ATPase (PD), whereas the steroid core merely improves water solubility (PK)',
               'A planar trans/trans/trans glucocorticoid ring junction is required for positive inotropy',
-              'Digoxin activates Na+/K+-ATPase to lower intracellular Ca2+ transients',
             ],
             correctIndex: 0,
             optionExplanations: [
               'Correct: Aglycone = PD (U-shaped cis/trans/cis + C14-beta-OH + C17-beta unsaturated butyrolactone); Glycone = PK (3 digitoxose sugars).',
+              'Incorrect: Digoxin INHIBITS Na+/K+-ATPase, raising intracellular Na+, decreasing NCX Ca2+ extrusion, and increasing SR Ca2+ release.',
               'Incorrect: Reverses PD and PK roles.',
               'Incorrect: Planar trans/trans/trans glucocorticoids lack positive inotropic cardenolide activity.',
-              'Incorrect: Digoxin INHIBITS Na+/K+-ATPase, raising intracellular Na+, decreasing NCX Ca2+ extrusion, and increasing SR Ca2+ release.',
             ],
             explanation:
               'Aglycone = PD target engagement; Glycone = PK distribution/dissociation/half-life. Inhibition of Na+/K+-ATPase raises intracellular Ca2+ (+inotropy) and increases vagal tone (-chronotropy/AV slowing).',
@@ -3428,15 +3447,15 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Oral aryloxypropanolamine cardioselective beta-1 antagonist improving chronic HFrEF survival (negative inotrope/chronotrope)',
-                acceptedId: 'metoprolol',
-                rationale: 'Structure I (Metoprolol succinate) prevents chronic catecholamine toxicity and improves mortality in HFrEF.',
-              },
-              {
-                id: 'b',
                 label: 'IV catecholethylamine lacking beta-OH; dose-dependent D1/beta-1/alpha-1 agonist for acute shock resuscitation (COMT/MAO substrate)',
                 acceptedId: 'dopamine',
                 rationale: 'Structure II (Dopamine) increases contractility acutely via beta-1 and vasoconstricts via alpha-1 at higher infusion rates.',
+              },
+              {
+                id: 'b',
+                label: 'Oral aryloxypropanolamine cardioselective beta-1 antagonist improving chronic HFrEF survival (negative inotrope/chronotrope)',
+                acceptedId: 'metoprolol',
+                rationale: 'Structure I (Metoprolol succinate) prevents chronic catecholamine toxicity and improves mortality in HFrEF.',
               },
             ],
             explanation:
@@ -3452,15 +3471,15 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Why is Structure I (Metoprolol) orally bioavailable while Structure II (Dopamine) must be administered by continuous IV infusion?',
             options: [
-              'Structure II possesses an ortho-dihydroxy catechol ring and primary amine rapidly destroyed by GI/hepatic COMT and MAO; Structure I lacks a catechol ring',
               'Structure I is a quaternary ammonium salt; Structure II is a steroid lactone',
+              'Structure II possesses an ortho-dihydroxy catechol ring and primary amine rapidly destroyed by GI/hepatic COMT and MAO; Structure I lacks a catechol ring',
               'Structure II is inactivated by RBC esterases within 1 minute',
               'Structure I is transported across enterocytes via LAT1',
             ],
-            correctIndex: 0,
+            correctIndex: 1,
             optionExplanations: [
-              'Correct: COMT strictly targets ortho-dihydroxybenzene (catechol) rings and MAO oxidizes the unsubstituted primary ethylamine of Dopamine.',
               'Incorrect: Neither is quaternary or a steroid.',
+              'Correct: COMT strictly targets ortho-dihydroxybenzene (catechol) rings and MAO oxidizes the unsubstituted primary ethylamine of Dopamine.',
               'Incorrect: RBC esterases cleave esmolol/clevidipine.',
               'Incorrect: LAT1 transports amino acids like methyldopa.',
             ],
@@ -3629,17 +3648,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Why is Ivabradine (I) restricted to patients in normal sinus rhythm, and what unique visual symptom occurs due to retinal Ih channel blockade?',
             options: [
-              'If channels reside in the SA node (ineffective in atrial fibrillation); cross-blockade of retinal Ih channels causes luminous visual phenomena (phosphenes)',
-              'If channels reside in ventricular Purkinje fibers; triggers xanthopsia (yellow halos)',
               'Ivabradine blocks AV nodal L-type Ca2+ channels causing optic neuritis',
               'Ivabradine releases retinal nitric oxide causing corneal microdeposits',
+              'If channels reside in the SA node (ineffective in atrial fibrillation); cross-blockade of retinal Ih channels causes luminous visual phenomena (phosphenes)',
+              'If channels reside in ventricular Purkinje fibers; triggers xanthopsia (yellow halos)',
             ],
-            correctIndex: 0,
+            correctIndex: 2,
             optionExplanations: [
-              'Correct: SA-nodal pacing requires sinus rhythm; homologous retinal Ih channels mediate transient brightness/phosphenes.',
-              'Incorrect: Xanthopsia is digoxin toxicity.',
               'Incorrect: L-type Ca2+ channel blockers are Class IV.',
               'Incorrect: Corneal microdeposits are caused by amiodarone.',
+              'Correct: SA-nodal pacing requires sinus rhythm; homologous retinal Ih channels mediate transient brightness/phosphenes.',
+              'Incorrect: Xanthopsia is digoxin toxicity.',
             ],
             explanation:
               'Ivabradine blocks cardiac SA-nodal If (requiring sinus rhythm) and retinal Ih (causing transient phosphenes).',
@@ -3682,15 +3701,15 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Direct 2-aminoimidazoline alpha-2 agonist prototype; ortho-chlorines drop pKa to ~8.0 & lock perpendicular twist for passive BBB entry',
-                acceptedId: 'clonidine',
-                rationale: 'Structure I (Clonidine) acts directly in the medulla and causes rebound hypertension if abruptly stopped.',
-              },
-              {
-                id: 'b',
                 label: 'Amino acid prodrug actively transported via LAT1 across BBB and converted in two enzymatic steps to (1R,2S)-alpha-methylnorepinephrine',
                 acceptedId: 'methyldopa',
                 rationale: 'Structure II (Methyldopa) has slow onset (2–4h) and is a first-line pregnancy-safe antihypertensive.',
+              },
+              {
+                id: 'b',
+                label: 'Direct 2-aminoimidazoline alpha-2 agonist prototype; ortho-chlorines drop pKa to ~8.0 & lock perpendicular twist for passive BBB entry',
+                acceptedId: 'clonidine',
+                rationale: 'Structure I (Clonidine) acts directly in the medulla and causes rebound hypertension if abruptly stopped.',
               },
             ],
             explanation:
@@ -3706,17 +3725,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'How do the two ortho-chlorines in Clonidine enable central action, and which two enzymes bioactivate Methyldopa inside central adrenergic neurons?',
             options: [
-              'Clonidine ortho-Cl: add lipophilicity, lower guanidine pKa (13.5 -> 8.0) for ~20% unionized BBB transit, and enforce perpendicular conformation; Methyldopa: Aromatic L-amino acid decarboxylase + Dopamine beta-hydroxylase',
+              'Neither drug crosses the blood-brain barrier',
               'Clonidine ortho-Cl: raise pKa to 14 and flatten rings coplanar; Methyldopa: COMT + MAO',
               'Clonidine ortho-Cl: serve as covalent leaving groups; Methyldopa: SULT1A1 + NAT2',
-              'Neither drug crosses the blood-brain barrier',
+              'Clonidine ortho-Cl: add lipophilicity, lower guanidine pKa (13.5 -> 8.0) for ~20% unionized BBB transit, and enforce perpendicular conformation; Methyldopa: Aromatic L-amino acid decarboxylase + Dopamine beta-hydroxylase',
             ],
-            correctIndex: 0,
+            correctIndex: 3,
             optionExplanations: [
-              'Correct: Clonidine’s 2,6-dichlorines drop pKa to ~8.0 and force orthogonal ring geometry; Methyldopa undergoes decarboxylation -> alpha-methyldopamine -> beta-hydroxylation -> (1R,2S)-alpha-methylnorepinephrine.',
+              'Incorrect: Both are centrally acting antihypertensives.',
               'Incorrect: COMT and MAO degrade rather than bioactivate methyldopa.',
               'Incorrect: Neither acts via covalent binding or Phase II conjugation for activation.',
-              'Incorrect: Both are centrally acting antihypertensives.',
+              'Correct: Clonidine’s 2,6-dichlorines drop pKa to ~8.0 and force orthogonal ring geometry; Methyldopa undergoes decarboxylation -> alpha-methyldopamine -> beta-hydroxylation -> (1R,2S)-alpha-methylnorepinephrine.',
             ],
             explanation:
               'Both agents lower sympathetic outflow from the brainstem: Clonidine directly via passive BBB penetration, Methyldopa via LAT1 + 2-step neuronal bioactivation.',
@@ -3796,16 +3815,16 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
               'Which structural motif defines the active metabolite of Clopidogrel, and why does Prasugrel have a much faster onset (~30 min vs 2h–2d)?',
             options: [
               'Opened thiolactone with a free -SH thiol; Prasugrel already bears a C2 acetoxy oxygen (gut esterase cleavage leaves only 1 hepatic CYP step)',
-              'Methyl ester carboxylic acid; Prasugrel skips hepatic metabolism completely',
               'Pyridinium cation; Prasugrel is administered intravenously',
               '2-Oxo-thiolactone; Prasugrel depends exclusively on CYP2C19',
+              'Methyl ester carboxylic acid; Prasugrel skips hepatic metabolism completely',
             ],
             correctIndex: 0,
             optionExplanations: [
               'Correct: Active clopidogrel requires thiolactone ring opening to expose -SH; Prasugrel bypasses the first CYP2C19 step because C2 is pre-oxygenated.',
-              'Incorrect: Carboxylic acid is the 85% inactive CES1 metabolite; Prasugrel still needs 1 CYP step.',
               'Incorrect: Pyridinium causes ticlopidine toxicity; Prasugrel is oral.',
               'Incorrect: 2-oxo-clopidogrel is an intermediate; Prasugrel uses CYP3A4/2B6.',
+              'Incorrect: Carboxylic acid is the 85% inactive CES1 metabolite; Prasugrel still needs 1 CYP step.',
             ],
             explanation:
               'Pre-oxygenation at C2 lets Prasugrel use intestinal esterases + 1 CYP step (30 min onset), whereas Clopidogrel requires 2 CYP2C19 steps.',
@@ -3856,39 +3875,39 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Non-heterocyclic L-valine biphenyltetrazole ARB (active; combined with sacubitril in Entresto)',
-                acceptedId: 'valsartan',
-                rationale: 'Structure I (Valsartan) lacks a central imidazole ring and is cleared ~83% unchanged in bile.',
-              },
-              {
-                id: 'b',
-                label: 'Prototype 5-hydroxymethyl imidazole ARB bioactivated by CYP2C9/3A4 to EXP3174',
-                acceptedId: 'losartan',
-                rationale: 'Structure II (Losartan) forms 10–40x more potent carboxylic acid EXP3174.',
-              },
-              {
-                id: 'c',
-                label: 'Active lysine dicarboxylate ACE inhibitor forming an orally absorbed di-zwitterion',
-                acceptedId: 'lisinopril',
-                rationale: 'Structure III (Lisinopril) requires no ester prodrug and is excreted 100% unchanged in urine.',
-              },
-              {
-                id: 'd',
-                label: 'Active sulfhydryl (-SH) L-proline ACE inhibitor causing metallic taste and skin rash',
-                acceptedId: 'captopril',
-                rationale: 'Structure IV (Captopril) has the shortest duration (<2h) due to thiol oxidation.',
-              },
-              {
-                id: 'e',
                 label: 'Phosphinate (-PO2-) acyloxyalkyl ester prodrug ACE inhibitor with dual hepatic/renal elimination',
                 acceptedId: 'fosinopril',
                 rationale: 'Structure V (Fosinopril) avoids renal dose adjustment via compensatory biliary excretion.',
               },
               {
-                id: 'f',
+                id: 'b',
+                label: 'Active lysine dicarboxylate ACE inhibitor forming an orally absorbed di-zwitterion',
+                acceptedId: 'lisinopril',
+                rationale: 'Structure III (Lisinopril) requires no ester prodrug and is excreted 100% unchanged in urine.',
+              },
+              {
+                id: 'c',
                 label: 'Medoxomil carbonate ester prodrug ARB activated in GIT and eliminated unchanged without hepatic CYP metabolism',
                 acceptedId: 'olmesartan_medoxomil',
                 rationale: 'Structure VI (Olmesartan medoxomil) is cleaved in the GI wall and excreted unchanged (sprue-like enteropathy warning).',
+              },
+              {
+                id: 'd',
+                label: 'Non-heterocyclic L-valine biphenyltetrazole ARB (active; combined with sacubitril in Entresto)',
+                acceptedId: 'valsartan',
+                rationale: 'Structure I (Valsartan) lacks a central imidazole ring and is cleared ~83% unchanged in bile.',
+              },
+              {
+                id: 'e',
+                label: 'Prototype 5-hydroxymethyl imidazole ARB bioactivated by CYP2C9/3A4 to EXP3174',
+                acceptedId: 'losartan',
+                rationale: 'Structure II (Losartan) forms 10–40x more potent carboxylic acid EXP3174.',
+              },
+              {
+                id: 'f',
+                label: 'Active sulfhydryl (-SH) L-proline ACE inhibitor causing metallic taste and skin rash',
+                acceptedId: 'captopril',
+                rationale: 'Structure IV (Captopril) has the shortest duration (<2h) due to thiol oxidation.',
               },
             ],
             explanation:
@@ -3904,17 +3923,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which structures (I–VI) are ACE inhibitors, which are ARBs, and which ARB is co-formulated with sacubitril (Entresto)?',
             options: [
-              'ACEIs: III, IV, V; ARBs: I, II, VI; Entresto uses Structure I (Valsartan)',
-              'ACEIs: I, II, VI; ARBs: III, IV, V; Entresto uses Structure II (Losartan)',
               'ACEIs: III, IV; ARBs: I, II, V, VI; Entresto uses Structure VI (Olmesartan)',
+              'ACEIs: III, IV, V; ARBs: I, II, VI; Entresto uses Structure I (Valsartan)',
               'All six structures inhibit ACE directly',
+              'ACEIs: I, II, VI; ARBs: III, IV, V; Entresto uses Structure II (Losartan)',
             ],
-            correctIndex: 0,
+            correctIndex: 1,
             optionExplanations: [
-              'Correct: III (Lisinopril), IV (Captopril), V (Fosinopril) inhibit ACE; I (Valsartan), II (Losartan), VI (Olmesartan medoxomil) block AT1; Valsartan pairs with sacubitril (requires 36h washout from ACEIs).',
-              'Incorrect: Swaps ACEIs and ARBs.',
               'Incorrect: Fosinopril (V) is an ACEI.',
+              'Correct: III (Lisinopril), IV (Captopril), V (Fosinopril) inhibit ACE; I (Valsartan), II (Losartan), VI (Olmesartan medoxomil) block AT1; Valsartan pairs with sacubitril (requires 36h washout from ACEIs).',
               'Incorrect: Only III, IV, and V are ACEIs.',
+              'Incorrect: Swaps ACEIs and ARBs.',
             ],
             explanation:
               'Never combine ACEIs (III, IV, V) with neprilysin inhibitor sacubitril due to dual bradykinin accumulation and life-threatening angioedema; Valsartan (I) is used instead.',
@@ -4026,17 +4045,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which structure (I–VI) is activated in the GIT during absorption and subsequently eliminated largely unchanged without significant hepatic CYP metabolism?',
             options: [
-              'Structure VI (Olmesartan medoxomil)',
               'Structure II (Losartan)',
-              'Structure V (Fosinopril)',
               'Structure III (Lisinopril)',
+              'Structure VI (Olmesartan medoxomil)',
+              'Structure V (Fosinopril)',
             ],
-            correctIndex: 0,
+            correctIndex: 2,
             optionExplanations: [
-              'Correct: Olmesartan medoxomil is cleaved completely by gut-wall esterases to active olmesartan and cleared unchanged (~40% renal, ~60% biliary).',
               'Incorrect: Losartan is an active drug oxidized hepatically by CYP2C9/3A4 to EXP3174.',
-              'Incorrect: Fosinopril is activated hepatically to fosinoprilat.',
               'Incorrect: Lisinopril is NOT a prodrug.',
+              'Correct: Olmesartan medoxomil is cleaved completely by gut-wall esterases to active olmesartan and cleared unchanged (~40% renal, ~60% biliary).',
+              'Incorrect: Fosinopril is activated hepatically to fosinoprilat.',
             ],
             explanation:
               'Olmesartan medoxomil (VI) uniquely combines GI-wall medoxomil ester cleavage with absence of downstream hepatic CYP metabolism.',
@@ -4085,33 +4104,33 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Endogenous glucocorticoid (cortisol) inactivated in renal collecting duct by 11beta-HSD2',
-                acceptedId: 'hydrocortisone',
-                rationale: 'Structure A (Hydrocortisone) causes apparent mineralocorticoid excess only if licorice inhibits 11beta-HSD2.',
-              },
-              {
-                id: 'b',
-                label: 'Non-selective 17-spirolactone MRA with 7alpha-thioacetyl group (converted to canrenone; causes gynecomastia)',
-                acceptedId: 'spironolactone',
-                rationale: 'Structure B (Spironolactone) blocks AR and activates PR, causing gynecomastia and menstrual irregularity.',
-              },
-              {
-                id: 'c',
                 label: 'Selective 9,11alpha-epoxy 17-spirolactone MRA (>1000x MR selectivity, zero gynecomastia)',
                 acceptedId: 'eplerenone',
                 rationale: 'Structure C (Eplerenone) introduces the 9,11-epoxide to sterically exclude androgen/progesterone receptors.',
               },
               {
-                id: 'd',
-                label: 'Endogenous master mineralocorticoid with C18-aldehyde / C11–C18 hemiacetal protecting 11beta-OH from 11beta-HSD2',
-                acceptedId: 'aldosterone',
-                rationale: 'Structure D (Aldosterone) is ~3000x more potent at MR in vivo than cortisol.',
-              },
-              {
-                id: 'e',
+                id: 'b',
                 label: 'Synthetic 9alpha-fluorohydrocortisone with potent salt-retaining mineralocorticoid activity (~300–800x cortisol)',
                 acceptedId: 'fludrocortisone',
                 rationale: 'Structure E (Fludrocortisone) demonstrates how 9alpha-fluorination inductively amplifies 11beta-OH acidity and MR potency.',
+              },
+              {
+                id: 'c',
+                label: 'Endogenous glucocorticoid (cortisol) inactivated in renal collecting duct by 11beta-HSD2',
+                acceptedId: 'hydrocortisone',
+                rationale: 'Structure A (Hydrocortisone) causes apparent mineralocorticoid excess only if licorice inhibits 11beta-HSD2.',
+              },
+              {
+                id: 'd',
+                label: 'Non-selective 17-spirolactone MRA with 7alpha-thioacetyl group (converted to canrenone; causes gynecomastia)',
+                acceptedId: 'spironolactone',
+                rationale: 'Structure B (Spironolactone) blocks AR and activates PR, causing gynecomastia and menstrual irregularity.',
+              },
+              {
+                id: 'e',
+                label: 'Endogenous master mineralocorticoid with C18-aldehyde / C11–C18 hemiacetal protecting 11beta-OH from 11beta-HSD2',
+                acceptedId: 'aldosterone',
+                rationale: 'Structure D (Aldosterone) is ~3000x more potent at MR in vivo than cortisol.',
               },
             ],
             explanation:
@@ -4127,17 +4146,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Why does Aldosterone (D) selectively activate renal MR despite 1000-fold higher circulating Cortisol (A), and why does Fludrocortisone (E) exert strong mineralocorticoid effects?',
             options: [
+              'Eplerenone activates 11beta-HSD1 in renal collecting ducts',
+              'Fludrocortisone inhibits 11beta-HSD2 completely; Spironolactone is an MR agonist',
               'Renal 11beta-HSD2 oxidizes A to inactive cortisone while D’s C11–C18 hemiacetal resists oxidation; E’s 9alpha-F withdraws electrons to boost 11beta-OH H-bond acidity',
               'Cortisol cannot bind MR even in vitro; Aldosterone has a 9,11-epoxide',
-              'Fludrocortisone inhibits 11beta-HSD2 completely; Spironolactone is an MR agonist',
-              'Eplerenone activates 11beta-HSD1 in renal collecting ducts',
             ],
-            correctIndex: 0,
+            correctIndex: 2,
             optionExplanations: [
+              'Incorrect: Eplerenone is a selective MR antagonist.',
+              'Incorrect: Fludrocortisone is a direct 9alpha-F agonist; Spironolactone is an antagonist.',
               'Correct: 11beta-HSD2 shields MR from cortisol (inhibited by glycyrrhizic acid in black licorice); 9alpha-F amplifies both GR and MR binding.',
               'Incorrect: Cortisol binds MR with equal affinity to aldosterone in vitro.',
-              'Incorrect: Fludrocortisone is a direct 9alpha-F agonist; Spironolactone is an antagonist.',
-              'Incorrect: Eplerenone is a selective MR antagonist.',
             ],
             explanation:
               'Renal 11beta-HSD2 converts cortisol (11beta-OH) to cortisone (11-keto); aldosterone’s C11–C18 hemiacetal shields C11 from 11beta-HSD2.',
@@ -4173,71 +4192,71 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             title: 'Thyroid Biosynthesis Pathway Steps (a–g)',
             category: 'Endocrine Structures',
             questionStem:
-              'Referring to the thyroid follicular cell diagram below (steps a through g), evaluate each statement on iodide transport, organification, coupling, and hormone release:',
+              'Referring to the thyroid follicular cell diagram below (callout badges a through g), evaluate each statement on iodide transport, TPO/Tg processing, proteolysis, MCT8 export, and plasma protein binding:',
             diagramUrl: '/diagrams/exam4/q21_thyroid_biosynthesis.svg',
             diagramAlt:
-              'Thyroid Follicular Cell Biosynthesis Diagram showing steps a through g from basolateral blood to colloid lumen',
+              'Thyroid Follicular Cell Biosynthesis Diagram showing callouts a (NIS), b (Pendrin), c (TPO), d (Thyroglobulin), e (Endosome/Lysosomal proteolysis), f (MCT8), and g (TBG/TTR/Albumin)',
             items: [
               {
                 id: 'a',
                 statement:
-                  'Step a: Basolateral iodide (I-) uptake occurs via the Sodium-Iodide Symporter (NIS / SLC5A5), which is competitively inhibited by perchlorate (ClO4-) and thiocyanate.',
+                  'Step a: Basolateral NIS (Sodium-Iodide Symporter) actively cotransports 2 Na+ + I- into the follicular cell and is competitively inhibited by perchlorate (ClO4-) and thiocyanate.',
                 isCorrect: true,
-                rationale: 'True: NIS mediates secondary active basolateral I- uptake driven by Na+/K+-ATPase and is blocked by perchlorate/thiocyanate.',
-                keyPharmacophore: 'NIS (Step a)',
+                rationale: 'True: Badge (a) marks the basolateral NIS Symporter powered by the Na+/K+-ATPase gradient, blocked by ClO4- and SCN-.',
+                keyPharmacophore: 'NIS Symporter (Step a)',
               },
               {
                 id: 'b',
                 statement:
-                  'Step b: Apical iodide efflux into the colloid lumen is mediated by Pendrin (SLC26A4) rather than passive diffusion.',
+                  'Step b: Apical Pendrin (Cl-/I- exchanger) mediates iodide efflux from the follicular cytoplasm across the apical membrane into the colloid lumen.',
                 isCorrect: true,
-                rationale: 'True: Pendrin functions as the apical Cl-/I- exchanger moving iodide into the follicular colloid.',
+                rationale: 'True: Badge (b) marks apical Pendrin driving I- efflux into the follicular colloid; mutations cause Pendred syndrome.',
                 keyPharmacophore: 'Pendrin (Step b)',
               },
               {
                 id: 'c',
                 statement:
-                  'Step c: Thyroglobulin (TG) glycoprotein provides tyrosine side chains in the colloid lumen for subsequent iodination.',
-                isCorrect: true,
-                rationale: 'True: Synthesized in rough ER/Golgi and exocytosed into colloid (Step c) to furnish ~120–140 L-tyrosine residues.',
-                keyPharmacophore: 'Thyroglobulin (Step c)',
+                  'Step c: Methimazole and PTU inhibit basolateral NIS uptake at Step a rather than Thyroid Peroxidase (TPO; I- -> I+ / H2O2) at Step c.',
+                isCorrect: false,
+                rationale: 'False: Badge (c) marks Thyroid Peroxidase (TPO; I- -> I+ / H2O2). Thionamides (MMI and PTU) directly inhibit TPO, NOT NIS.',
+                keyPharmacophore: 'TPO (Step c)',
               },
               {
                 id: 'd',
                 statement:
-                  'Step d: Methimazole and PTU inhibit NIS-mediated basolateral iodide trapping at Step a but do not block TPO iodide oxidation or tyrosine organification at Step d.',
-                isCorrect: false,
-                rationale: 'False: Thionamides (MMI and PTU) inhibit Thyroid Peroxidase (TPO) at Steps d (organification to MIT/DIT) and e (coupling), NOT NIS at Step a.',
-                keyPharmacophore: 'TPO Organification (Step d)',
+                  'Step d: Thyroglobulin (Tg) in the colloid serves as the glycoprotein scaffold for iodotyrosine organification, MIT + DIT coupling into T4 (Structure I) and T3 (Structure II), and colloid matrix storage.',
+                isCorrect: true,
+                rationale: 'True: Badge (d) highlights Thyroglobulin (Tg) in the colloid lumen hosting MIT + DIT coupling and colloid matrix storage.',
+                keyPharmacophore: 'Thyroglobulin (Step d)',
               },
               {
                 id: 'e',
                 statement:
-                  'Step e: TPO catalyzes oxidative coupling of two DIT residues to form T4 (Structure I) and one MIT + one DIT to form T3 (Structure II), both inhibited by thionamides.',
+                  'Step e: Endosome endocytosis followed by Lysosomal proteolysis cleaves T4 and T3 from Tg, a secretion step acutely inhibited by high-dose iodide (SSKI / Lugol solution).',
                 isCorrect: true,
-                rationale: 'True: DIT + DIT -> T4 and MIT + DIT -> T3 occur on TG via TPO (Step e) and are inhibited by MMI/PTU.',
-                keyPharmacophore: 'TPO Coupling (Step e)',
+                rationale: 'True: Badge (e) marks Endosome resorption and Lysosomal proteolysis liberating free T4/T3; high-dose iodide rapidly halts release at this step.',
+                keyPharmacophore: 'Endosome / Lysosomal Proteolysis (Step e)',
               },
               {
                 id: 'f',
                 statement:
-                  'Step f: TSH promotes endocytosis / macropinocytosis of iodinated thyroglobulin colloid back into the follicular cell.',
+                  'Step f: Basolateral MCT8 transporter mediates export of T4 and T3 out of the thyroid follicular cell into capillary blood.',
                 isCorrect: true,
-                rationale: 'True: TSH stimulates apical colloid resorption (Step f) ahead of phagolysosomal fusion.',
-                keyPharmacophore: 'Endocytosis (Step f)',
+                rationale: 'True: Badge (f) marks the basolateral MCT8 transporter exporting synthesized T4 and T3 into systemic circulation.',
+                keyPharmacophore: 'MCT8 Transporter (Step f)',
               },
               {
                 id: 'g',
                 statement:
-                  'Step g: High-dose iodide (SSKI / Lugol solution) accelerates lysosomal proteolysis of thyroglobulin to hasten T4/T3 release into blood during thyroid storm.',
+                  'Step g: Over 99% of circulating T4/T3 travels unbound in plasma because TBG, TTR, and Albumin exhibit negligible hormone binding capacity.',
                 isCorrect: false,
-                rationale: 'False: High-dose iodide acutely INHIBITS lysosomal proteolysis and T4/T3 secretion (Step g), providing rapid hormone-release blockade in thyroid storm.',
-                keyPharmacophore: 'Proteolysis / Release (Step g)',
+                rationale: 'False: Badge (g) depicts plasma TBG, TTR, and Albumin binding >99.7% of circulating thyroid hormone as a buffered reservoir.',
+                keyPharmacophore: 'TBG / TTR / Albumin (Step g)',
               },
             ],
             explanation:
-              'Steps a–g: (a) Basolateral NIS uptake [Perchlorate]; (b) Apical Pendrin efflux; (c) Thyroglobulin synthesis/exocytosis; (d) TPO oxidation & organification [MMI/PTU]; (e) TPO coupling [MMI/PTU]; (f) Colloid endocytosis; (g) Lysosomal proteolysis & T4/T3 release [High-dose iodide].',
-            highYieldPearl: 'Targets: Step a = Perchlorate; Steps d & e = Methimazole/PTU; Step g = High-dose Iodide (SSKI).',
+              'SVG Callouts a–g: (a) Basolateral NIS [Perchlorate]; (b) Apical Pendrin (Cl-/I-); (c) TPO oxidation (I- -> I+ / H2O2) [MMI/PTU]; (d) Thyroglobulin (MIT + DIT coupling & colloid storage); (e) Endosome & Lysosomal proteolysis [High-dose iodide / SSKI]; (f) Basolateral MCT8 export; (g) Plasma TBG / TTR / Albumin (>99.7% bound buffer).',
+            highYieldPearl: 'Diagram targets: Step a = NIS (Perchlorate); Step c = TPO (MMI/PTU); Step e = Lysosomal proteolysis (High-dose Iodide / SSKI).',
           }),
           mcq({
             id: 9080,
@@ -4246,23 +4265,23 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             title: 'Pharmacological Intervention Nodes in Thyroid Biosynthesis',
             category: 'Endocrine Structures',
             questionStem:
-              'Which pairing correctly matches thyroid biosynthesis steps (a, d/e, g) with the drugs that block them?',
+              'Which pairing correctly matches thyroid biosynthesis diagram callouts (a, c, e, f, g) with their inhibitors or transporters?',
             options: [
-              'Step a: Potassium perchlorate (NIS); Steps d & e: Methimazole & PTU (TPO); Step g: High-dose iodide / SSKI (proteolysis & release)',
-              'Step a: Methimazole; Steps d & e: Perchlorate; Step g: Levothyroxine',
-              'Step b: PTU; Step c: Radioactive 131-I; Step f: Propranolol',
-              'Methimazole blocks peripheral 5\'-deiodinase exclusively without touching TPO',
+              'Step a: Potassium perchlorate (NIS); Step c: Methimazole & PTU (TPO); Step e: High-dose iodide / SSKI (Endosome/Lysosomal proteolysis); Step f: Basolateral MCT8 export; Step g: Plasma TBG/TTR/Albumin buffer',
+              'Methimazole selectively blocks peripheral 5\'-deiodinase without inhibiting TPO at Step c',
+              'Step a: Methimazole (NIS); Step c: Perchlorate (TPO); Step e: Levothyroxine infusion',
+              'Step b: PTU (Pendrin); Step d: Radioactive 131-I (TBG); Step f: Propranolol blocks MCT8',
             ],
             correctIndex: 0,
             optionExplanations: [
-              'Correct: Perchlorate blocks NIS (a); Thionamides block TPO organification/coupling (d/e); High-dose iodide rapidly inhibits proteolysis/release (g, Wolff-Chaikoff / thyroid storm).',
-              'Incorrect: Swaps perchlorate and methimazole.',
-              'Incorrect: Propranolol blocks beta receptors & peripheral D1, not colloid endocytosis.',
-              'Incorrect: PTU (not MMI) blocks peripheral D1; both inhibit TPO.',
+              'Correct: Perchlorate inhibits NIS (a); Thionamides inhibit TPO (c); High-dose iodide acutely suppresses endosomal/lysosomal proteolysis & release (e); MCT8 exports T4/T3 (f); TBG/TTR/Albumin buffer >99.7% in blood (g).',
+              'Incorrect: PTU (not MMI) inhibits peripheral 5\'-deiodinase D1; both MMI and PTU inhibit TPO at Step c.',
+              'Incorrect: Swaps perchlorate and methimazole across Steps a and c.',
+              'Incorrect: PTU inhibits TPO (c) and peripheral D1, not Pendrin (b); propranolol blocks beta receptors and peripheral D1, not MCT8 (f).',
             ],
             explanation:
-              'In thyroid storm: give PTU (blocks TPO steps d/e AND peripheral T4->T3 conversion) BEFORE high-dose iodide (blocks step g hormone release), alongside propranolol.',
-            highYieldPearl: 'Thyroid storm sequence: PTU first (steps d/e + peripheral D1), then wait ~1h before iodide (step g).',
+              'In thyroid storm: administer PTU first (blocks TPO at Step c AND peripheral T4->T3 conversion via D1) ~1h BEFORE high-dose iodide (SSKI, blocks Step e lysosomal proteolysis/release), alongside propranolol.',
+            highYieldPearl: 'Thyroid storm sequence: PTU first (Step c TPO + peripheral D1), then wait ~1h before SSKI iodide (Step e proteolysis/release).',
           }),
         ],
       },
@@ -4305,27 +4324,27 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: '3-Sulfate ester conjugate (0% intrinsic ER binding until cleaved by steroid sulfatase)',
-                acceptedId: 'estradiol_3_sulfate',
-                rationale: 'Structure A (Estradiol-3-sulfate) masks the mandatory phenolic 3-OH.',
-              },
-              {
-                id: 'b',
-                label: '16alpha,17beta-Triol (E3): weak short-acting estrogen (~1–5% affinity)',
-                acceptedId: 'estriol',
-                rationale: 'Structure B (Estriol) introduces a polar 16alpha-OH accelerating clearance.',
-              },
-              {
-                id: 'c',
                 label: '17-Ketone (E1): oxidized metabolite with ~10–15% affinity of estradiol',
                 acceptedId: 'estrone',
                 rationale: 'Structure C (Estrone) lacks the 17beta-OH H-bond donor.',
               },
               {
-                id: 'd',
+                id: 'b',
                 label: '17beta-Estradiol (E2): most potent natural estrogen (3-OH + 17beta-OH)',
                 acceptedId: 'estradiol',
                 rationale: 'Structure D (17beta-Estradiol) gives optimal dual H-bonding in the ER pocket.',
+              },
+              {
+                id: 'c',
+                label: '3-Sulfate ester conjugate (0% intrinsic ER binding until cleaved by steroid sulfatase)',
+                acceptedId: 'estradiol_3_sulfate',
+                rationale: 'Structure A (Estradiol-3-sulfate) masks the mandatory phenolic 3-OH.',
+              },
+              {
+                id: 'd',
+                label: '16alpha,17beta-Triol (E3): weak short-acting estrogen (~1–5% affinity)',
+                acceptedId: 'estriol',
+                rationale: 'Structure B (Estriol) introduces a polar 16alpha-OH accelerating clearance.',
               },
             ],
             explanation: 'A = Estradiol-3-sulfate; B = Estriol (E3); C = Estrone (E1); D = 17beta-Estradiol (E2).',
@@ -4337,33 +4356,33 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             label: 'Slide 36 · Estrogens Rank',
             title: 'Rank Estrogens A–D by Decreasing ER Potency',
             category: 'Endocrine Structures',
-            questionStem: 'Rank Estrogens A–D from MOST potent (Rank 1) to LEAST potent (Rank 4):',
-            rankingPrompt: 'Order from Rank 1 (Most Potent) to Rank 4 (Least Potent / Inactive Conjugate):',
-            rankingLabels: { top: 'Rank 1: Most Potent', bottom: 'Rank 4: Least Potent' },
+            questionStem: 'Rank Structures A–D from MOST potent ER agonist (Rank 1) to LEAST potent (Rank 4):',
+            rankingPrompt: 'Order from Rank 1 (Most Potent ER Agonist) to Rank 4 (Least Potent):',
+            rankingLabels: { top: 'Rank 1: Most Potent ER Agonist', bottom: 'Rank 4: Least Potent' },
             items: [
               {
                 id: 'estrone',
-                label: 'C — Estrone (E1: 17-ketone, ~10–15% potency)',
+                label: 'Structure C (Phenolic 3-OH, 17-ketone)',
                 correctRank: 2,
-                rationale: '17-carbonyl weakens binding ~10-fold compared with 17beta-OH.',
+                rationale: 'Rank 2 (Estrone / E1): ~10–15% potency; 17-carbonyl weakens binding ~10-fold compared with 17beta-OH.',
               },
               {
                 id: 'estradiol_3_sulfate',
-                label: 'A — Estradiol-3-Sulfate (inactive conjugate until desulfated)',
+                label: 'Structure A (3-Sulfate ester conjugate, 17beta-OH)',
                 correctRank: 4,
-                rationale: 'Anionic 3-sulfate blocks ER binding until hydrolyzed by sulfatase.',
+                rationale: 'Rank 4 (Estradiol-3-sulfate): inactive until desulfated because anionic 3-sulfate blocks ER H-bonding.',
               },
               {
                 id: 'estradiol',
-                label: 'D — 17beta-Estradiol (E2: 100% reference potency)',
+                label: 'Structure D (Phenolic 3-OH, 17beta-OH)',
                 correctRank: 1,
-                rationale: 'Optimal phenolic 3-OH + 17beta-OH ER engagement.',
+                rationale: 'Rank 1 (17beta-Estradiol / E2): 100% reference potency with optimal phenolic 3-OH + 17beta-OH ER engagement.',
               },
               {
                 id: 'estriol',
-                label: 'B — Estriol (E3: 16alpha,17beta-diol, ~1–5% potency)',
+                label: 'Structure B (Phenolic 3-OH, 16alpha,17beta-diol)',
                 correctRank: 3,
-                rationale: '16alpha-hydroxylation reduces ER residence time.',
+                rationale: 'Rank 3 (Estriol / E3): ~1–5% potency; 16alpha-hydroxylation reduces ER residence time.',
               },
             ],
             structuresDisplayed: [
@@ -4405,27 +4424,27 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: '17alpha-(1-Propynyl)-6alpha-methyltestosterone: bulky propynyl abolishes AR activity (acts as progestin)',
-                acceptedId: 'dimethisterone',
-                rationale: 'Structure A (Dimethisterone) creates steric clash in AR, making it the least androgenic.',
-              },
-              {
-                id: 'b',
                 label: 'Endogenous Delta-4-3-keto 17beta-OH androgen (substrate for 5alpha-reductase & aromatase)',
                 acceptedId: 'testosterone',
                 rationale: 'Structure B (Testosterone) is the primary circulating male hormone.',
               },
               {
-                id: 'c',
-                label: '5alpha-Reduced trans A/B androgen (most potent natural androgen; non-aromatizable)',
-                acceptedId: 'dihydrotestosterone',
-                rationale: 'Structure C (DHT) binds AR 2–3x tighter and dissociates 10x slower than testosterone.',
-              },
-              {
-                id: 'd',
+                id: 'b',
                 label: '3,17-Diketo prohormone (~10% potency of testosterone due to 17-ketone)',
                 acceptedId: 'androstenedione',
                 rationale: 'Structure D (Androstenedione) requires 17beta-HSD reduction to become fully potent.',
+              },
+              {
+                id: 'c',
+                label: '17alpha-(1-Propynyl)-6alpha-methyltestosterone: bulky propynyl abolishes AR activity (acts as progestin)',
+                acceptedId: 'dimethisterone',
+                rationale: 'Structure A (Dimethisterone) creates steric clash in AR, making it the least androgenic.',
+              },
+              {
+                id: 'd',
+                label: '5alpha-Reduced trans A/B androgen (most potent natural androgen; non-aromatizable)',
+                acceptedId: 'dihydrotestosterone',
+                rationale: 'Structure C (DHT) binds AR 2–3x tighter and dissociates 10x slower than testosterone.',
               },
             ],
             explanation: 'A = Dimethisterone; B = Testosterone; C = Dihydrotestosterone (DHT); D = Androstenedione.',
@@ -4438,32 +4457,32 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             title: 'Rank Androgenic Potency (Least to Most Potent)',
             category: 'Endocrine Structures',
             questionStem: 'Rank Structures A–D in INCREASING order of androgenic potency (Least Potent to Most Potent):',
-            rankingPrompt: 'Order from Rank 1 (Least Potent) to Rank 4 (Most Potent):',
-            rankingLabels: { top: 'Rank 1: Least Potent', bottom: 'Rank 4: Most Potent' },
+            rankingPrompt: 'Order from Rank 1 (Least Androgenic) to Rank 4 (Most Androgenic):',
+            rankingLabels: { top: 'Rank 1: Least Androgenic', bottom: 'Rank 4: Most Androgenic' },
             items: [
               {
                 id: 'testosterone',
-                label: 'B — Testosterone (benchmark Delta-4 17beta-OH androgen)',
+                label: 'Structure B (Delta-4-3-ketone, 17beta-OH)',
                 correctRank: 3,
-                rationale: 'Primary circulating androgen (Ki ~1 nM).',
+                rationale: 'Rank 3 (Testosterone): primary circulating Delta-4 androgen benchmark (Ki ~1 nM).',
               },
               {
                 id: 'dimethisterone',
-                label: 'A — Dimethisterone (17alpha-propynyl steric clash -> negligible AR)',
+                label: 'Structure A (6alpha-Methyl, 17alpha-propynyl sterol)',
                 correctRank: 1,
-                rationale: 'Bulky 17alpha-propynyl prevents AR agonist conformation.',
+                rationale: 'Rank 1 (Dimethisterone — least androgenic): bulky 17alpha-propynyl causes AR steric clash, acting as a progestin instead.',
               },
               {
                 id: 'dihydrotestosterone',
-                label: 'C — Dihydrotestosterone / 5alpha-DHT (most potent)',
+                label: 'Structure C (5alpha-Reduced trans A/B, 17beta-OH)',
                 correctRank: 4,
-                rationale: '5alpha-reduction locks planar trans A/B fusion (2–3x higher affinity).',
+                rationale: 'Rank 4 (5alpha-DHT — most potent): planar trans A/B ring fusion confers 2–3x higher AR affinity than testosterone.',
               },
               {
                 id: 'androstenedione',
-                label: 'D — Androstenedione (17-ketone weak precursor)',
+                label: 'Structure D (Delta-4-3,17-diketone)',
                 correctRank: 2,
-                rationale: 'Lacks 17beta-OH (~10% of testosterone potency).',
+                rationale: 'Rank 2 (Androstenedione): 17-ketone weak androgen precursor (~10% of testosterone potency).',
               },
             ],
             structuresDisplayed: [
@@ -4520,39 +4539,39 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: '6alpha-Methyl-19-nor-17alpha-ethynyl progestin (lacks C19 angular methyl)',
-                acceptedId: 'methyl_6alpha_norethindrone',
-                rationale: 'Structure A (6alpha-Methylnorethindrone) blocks C6 hydroxylation and 17beta-HSD oxidation.',
-              },
-              {
-                id: 'b',
-                label: '6alpha-Methyl-17alpha-(1-propynyl) C19-retaining progestin',
-                acceptedId: 'dimethisterone',
-                rationale: 'Structure B (Dimethisterone) retains C19 methyl and bears a bulky 17alpha-propynyl (-C≡C-CH3).',
-              },
-              {
-                id: 'c',
-                label: 'Endogenous C21 Delta-5-3beta-hydroxysteroid universal precursor (cholesterol -> P450scc)',
-                acceptedId: 'pregnenolone',
-                rationale: 'Structure C (Pregnenolone) has a 3beta-OH and B-ring C5–C6 alkene converted by 3beta-HSD.',
-              },
-              {
-                id: 'd',
-                label: '4th-Gen spironolactone-derived progestin with 17-spirolactone & two cyclopropyl rings (anti-MR + anti-AR)',
-                acceptedId: 'drospirenone',
-                rationale: 'Structure D (Drospirenone) prevents bloating/acne but carries hyperkalemia caution.',
-              },
-              {
-                id: 'e',
                 label: '3rd-Gen 13beta-ethyl gonane C3-oxime (=N-OH) & 17-acetate prodrug (low androgenicity)',
                 acceptedId: 'norgestimate',
                 rationale: 'Structure E (Norgestimate) is bioactivated to norelgestromin and levonorgestrel (approved for acne).',
               },
               {
-                id: 'f',
+                id: 'b',
+                label: 'Endogenous C21 Delta-5-3beta-hydroxysteroid universal precursor (cholesterol -> P450scc)',
+                acceptedId: 'pregnenolone',
+                rationale: 'Structure C (Pregnenolone) has a 3beta-OH and B-ring C5–C6 alkene converted by 3beta-HSD.',
+              },
+              {
+                id: 'c',
                 label: '1st-Gen C21 pregnane with 6alpha-methyl & 17alpha-acetoxy (Depo-Provera)',
                 acceptedId: 'medroxyprogesterone_acetate',
                 rationale: 'Structure F (Medroxyprogesterone acetate) protects both Ring A and the C20-ketone against reduction.',
+              },
+              {
+                id: 'd',
+                label: '6alpha-Methyl-19-nor-17alpha-ethynyl progestin (lacks C19 angular methyl)',
+                acceptedId: 'methyl_6alpha_norethindrone',
+                rationale: 'Structure A (6alpha-Methylnorethindrone) blocks C6 hydroxylation and 17beta-HSD oxidation.',
+              },
+              {
+                id: 'e',
+                label: '6alpha-Methyl-17alpha-(1-propynyl) C19-retaining progestin',
+                acceptedId: 'dimethisterone',
+                rationale: 'Structure B (Dimethisterone) retains C19 methyl and bears a bulky 17alpha-propynyl (-C≡C-CH3).',
+              },
+              {
+                id: 'f',
+                label: '4th-Gen spironolactone-derived progestin with 17-spirolactone & two cyclopropyl rings (anti-MR + anti-AR)',
+                acceptedId: 'drospirenone',
+                rationale: 'Structure D (Drospirenone) prevents bloating/acne but carries hyperkalemia caution.',
               },
             ],
             explanation:
@@ -4569,15 +4588,15 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Which compound (A–F) is the universal mitochondrial steroidogenesis precursor rather than a contraceptive progestin, and which is derived from spironolactone?',
             options: [
-              'Precursor: C (Pregnenolone, Delta-5-3beta-ol); Spironolactone analog: D (Drospirenone)',
               'Precursor: F (Medroxyprogesterone acetate); Spironolactone analog: E (Norgestimate)',
+              'Precursor: C (Pregnenolone, Delta-5-3beta-ol); Spironolactone analog: D (Drospirenone)',
               'Precursor: A (6alpha-Methylnorethindrone); Spironolactone analog: B (Dimethisterone)',
               'Precursor: D (Drospirenone); Spironolactone analog: C (Pregnenolone)',
             ],
-            correctIndex: 0,
+            correctIndex: 1,
             optionExplanations: [
-              'Correct: Pregnenolone (C) is formed from cholesterol by CYP11A1; Drospirenone (D) retains the 17-spirolactone core of spironolactone.',
               'Incorrect: F is a C21 pregnane progestin; E is a 3rd-gen gonane oxime prodrug.',
+              'Correct: Pregnenolone (C) is formed from cholesterol by CYP11A1; Drospirenone (D) retains the 17-spirolactone core of spironolactone.',
               'Incorrect: A is a 19-nor progestin; B is a propynyl progestin.',
               'Incorrect: Reverses C and D.',
             ],
@@ -4626,27 +4645,27 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Aromatic A-ring (3-OH) + 17alpha-ethinyl oral estrogen (blocks 17beta-HSD oxidation)',
-                acceptedId: 'ethinyl_estradiol',
-                rationale: 'Structure I (Ethinyl estradiol) is the standard oral estrogen component of combined contraceptives.',
-              },
-              {
-                id: 'b',
                 label: '19-Nor Delta-4-3-ketone + 6alpha-methyl + 17alpha-ethinyl synthetic progestin',
                 acceptedId: 'methyl_6alpha_norethindrone',
                 rationale: 'Structure II (6alpha-Methylnorethindrone) lacks C19 methyl and is not aromatized to an estrogen.',
               },
               {
-                id: 'c',
-                label: 'Endogenous C21 pregn-4-ene-3,20-dione (poor oral bioavailability due to rapid hepatic reduction unless micronized)',
-                acceptedId: 'progesterone',
-                rationale: 'Structure III (Progesterone) retains C18 and C19 methyls and C20 ketone without halogen/alkyl shielding.',
-              },
-              {
-                id: 'd',
+                id: 'b',
                 label: '9alpha-Fluoro-11beta,17alpha-dihydroxypregn-4-ene-3,20-dione halogenated progestin (lacks C21-OH)',
                 acceptedId: 'flugestone',
                 rationale: 'Structure IV (Flugestone) has 9alpha-F and 11beta-OH like fludrocortisone, but omits C21-OH, shifting activity to PR.',
+              },
+              {
+                id: 'c',
+                label: 'Aromatic A-ring (3-OH) + 17alpha-ethinyl oral estrogen (blocks 17beta-HSD oxidation)',
+                acceptedId: 'ethinyl_estradiol',
+                rationale: 'Structure I (Ethinyl estradiol) is the standard oral estrogen component of combined contraceptives.',
+              },
+              {
+                id: 'd',
+                label: 'Endogenous C21 pregn-4-ene-3,20-dione (poor oral bioavailability due to rapid hepatic reduction unless micronized)',
+                acceptedId: 'progesterone',
+                rationale: 'Structure III (Progesterone) retains C18 and C19 methyls and C20 ketone without halogen/alkyl shielding.',
               },
             ],
             explanation:
@@ -4663,17 +4682,17 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             questionStem:
               'Why is Structure I (Ethinyl estradiol) orally active unlike natural estradiol, and why does Structure IV (Flugestone) act as a progestin rather than a mineralocorticoid?',
             options: [
-              'Structure I’s 17alpha-ethinyl sterically blocks 17beta-HSD oxidation; Structure IV lacks the C21-hydroxyl group required for potent mineralocorticoid/glucocorticoid action',
-              'Structure I has a 3-methyl ether prodrug; Structure IV contains a C17-spirolactone ring',
               'Structure I lacks an aromatic A-ring; Structure IV is a 19-nor steroid',
               'Structure III has higher oral bioavailability than Structure I due to 6alpha-methylation',
+              'Structure I’s 17alpha-ethinyl sterically blocks 17beta-HSD oxidation; Structure IV lacks the C21-hydroxyl group required for potent mineralocorticoid/glucocorticoid action',
+              'Structure I has a 3-methyl ether prodrug; Structure IV contains a C17-spirolactone ring',
             ],
-            correctIndex: 0,
+            correctIndex: 2,
             optionExplanations: [
-              'Correct: 17alpha-ethinyl blocks 17beta-HSD oxidation (I); absence of C21-OH on the 9alpha-F/11beta-OH pregnane shifts activity toward PR (IV).',
-              'Incorrect: Mestranol is the 3-methyl ether; Drospirenone has a 17-spirolactone.',
               'Incorrect: Ethinyl estradiol has an aromatic A-ring; Flugestone retains C19.',
               'Incorrect: Progesterone (III) has very poor oral bioavailability unless micronized.',
+              'Correct: 17alpha-ethinyl blocks 17beta-HSD oxidation (I); absence of C21-OH on the 9alpha-F/11beta-OH pregnane shifts activity toward PR (IV).',
+              'Incorrect: Mestranol is the 3-methyl ether; Drospirenone has a 17-spirolactone.',
             ],
             explanation:
               'Small functional group switches determine receptor class and oral PK across steroids I–IV.',
@@ -4722,33 +4741,33 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             targets: [
               {
                 id: 'a',
-                label: 'Levothyroxine (T4; 3,5,3\',5\'-tetraiodo): circulating prohormone (~7-day t1/2; 5\'-iodine lowers TR affinity)',
-                acceptedId: 'levothyroxine',
-                rationale: 'Structure A (T4) requires outer-ring 5\'-deiodination (D1/D2) to generate active T3.',
-              },
-              {
-                id: 'b',
-                label: 'Liothyronine (T3; 3,5,3\'-triiodo): active natural hormone (~10–15x higher TR affinity than T4; ~1-day t1/2)',
-                acceptedId: 'liothyronine',
-                rationale: 'Structure B (T3) lacks the bulky 5\'-iodine, maximizing receptor binding.',
-              },
-              {
-                id: 'c',
-                label: '3\'-Nitro-3,5-diiodo-L-thyronine: polar electron-withdrawing 3\'-NO2 sharply reduces TR agonist potency',
-                acceptedId: 'nitro_3p_diiodothyronine',
-                rationale: 'Structure C demonstrates that the 3\'-TR subpocket prefers lipophilic bulk rather than polar EWGs.',
-              },
-              {
-                id: 'd',
                 label: '3\'-Methyl-3,5-diiodo-L-thyronine: halogen-free 3\'-alkyl analog proving lipophilic alkyls retain TR agonism',
                 acceptedId: 'methyl_3p_diiodothyronine',
                 rationale: 'Structure D shows 3\'-methyl out-performs polar 3\'-nitro in the hydrophobic TR pocket.',
               },
               {
-                id: 'e',
+                id: 'b',
                 label: '3\'-Ethyl-3,5-diiodo-L-thyronine: larger lipophilic 3\'-ethyl group increases potency over 3\'-methyl and 3\'-nitro',
                 acceptedId: 'ethyl_3p_diiodothyronine',
                 rationale: 'Structure E confirms progressive hydrophobic pocket filling: 3\'-iPr > 3\'-Et > 3\'-Me >> 3\'-NO2.',
+              },
+              {
+                id: 'c',
+                label: 'Liothyronine (T3; 3,5,3\'-triiodo): active natural hormone (~10–15x higher TR affinity than T4; ~1-day t1/2)',
+                acceptedId: 'liothyronine',
+                rationale: 'Structure B (T3) lacks the bulky 5\'-iodine, maximizing receptor binding.',
+              },
+              {
+                id: 'd',
+                label: 'Levothyroxine (T4; 3,5,3\',5\'-tetraiodo): circulating prohormone (~7-day t1/2; 5\'-iodine lowers TR affinity)',
+                acceptedId: 'levothyroxine',
+                rationale: 'Structure A (T4) requires outer-ring 5\'-deiodination (D1/D2) to generate active T3.',
+              },
+              {
+                id: 'e',
+                label: '3\'-Nitro-3,5-diiodo-L-thyronine: polar electron-withdrawing 3\'-NO2 sharply reduces TR agonist potency',
+                acceptedId: 'nitro_3p_diiodothyronine',
+                rationale: 'Structure C demonstrates that the 3\'-TR subpocket prefers lipophilic bulk rather than polar EWGs.',
               },
             ],
             explanation:
@@ -4762,39 +4781,39 @@ export const FINAL_EXAM_PAGES: ReviewPage[] = [
             title: 'Rank 3\'-Substituted Analogs (C–E) & Natural Hormones (A–B) by TR Potency',
             category: 'Endocrine Structures',
             questionStem:
-              'Rank the 3\'-substituted SAR analogs (C, D, E) alongside T3 (B) and T4 (A) from MOST potent TR agonist (Rank 1) to LEAST potent (Rank 5):',
-            rankingPrompt: 'Order from Rank 1 (Most Potent) to Rank 5 (Least Potent):',
-            rankingLabels: { top: 'Rank 1: Most Potent', bottom: 'Rank 5: Least Potent' },
+              'Rank Structures A–E from MOST potent TR agonist (Rank 1) to LEAST potent (Rank 5):',
+            rankingPrompt: 'Order from Rank 1 (Most Potent TR Agonist) to Rank 5 (Least Potent):',
+            rankingLabels: { top: 'Rank 1: Most Potent TR Agonist', bottom: 'Rank 5: Least Potent' },
             items: [
               {
                 id: 'methyl_3p_diiodothyronine',
-                label: 'D — 3\'-Methyl-3,5-diiodothyronine (moderate lipophilic agonist)',
+                label: 'Structure D (3,5-Diiodo-3\'-methyl thyronine)',
                 correctRank: 3,
-                rationale: 'Retains substantial agonism via methyl lipophilicity, though weaker than ethyl.',
+                rationale: 'Rank 3 (3\'-Methyl analog): moderate lipophilic TR agonism, weaker than 3\'-ethyl due to smaller hydrophobic bulk.',
               },
               {
                 id: 'levothyroxine',
-                label: 'A — Levothyroxine (T4: 5\'-iodine steric hindrance)',
+                label: 'Structure A (3,5,3\',5\'-Tetraiodo thyronine)',
                 correctRank: 4,
-                rationale: 'Natural prohormone (~10–15% direct TR affinity of T3; relies on 5\'-deiodination).',
+                rationale: 'Rank 4 (Levothyroxine / T4): natural prohormone (~10–15% direct TR affinity of T3 due to 5\'-iodine steric hindrance).',
               },
               {
                 id: 'liothyronine',
-                label: 'B — Liothyronine (T3: 3\'-iodo, ~4x T4 potency)',
+                label: 'Structure B (3,5,3\'-Triiodo thyronine)',
                 correctRank: 1,
-                rationale: 'Unmatched 3\'-iodo hydrophobic fit without 5\'-steric clash.',
+                rationale: 'Rank 1 (Liothyronine / T3): ~4x T4 potency; unmatched 3\'-iodo hydrophobic fit without 5\'-steric clash.',
               },
               {
                 id: 'nitro_3p_diiodothyronine',
-                label: 'C — 3\'-Nitro-3,5-diiodothyronine (polar EWG penalty)',
+                label: 'Structure C (3,5-Diiodo-3\'-nitro thyronine)',
                 correctRank: 5,
-                rationale: 'Polar electron-withdrawing nitro group clashes with the hydrophobic 3\'-pocket.',
+                rationale: 'Rank 5 (3\'-Nitro analog — least potent): polar electron-withdrawing nitro group clashes with the hydrophobic 3\'-pocket.',
               },
               {
                 id: 'ethyl_3p_diiodothyronine',
-                label: 'E — 3\'-Ethyl-3,5-diiodothyronine (strongest 3\'-alkyl here)',
+                label: 'Structure E (3,5-Diiodo-3\'-ethyl thyronine)',
                 correctRank: 2,
-                rationale: 'Lipophilic ethyl fills the hydrophobic 3\'-pocket more effectively than methyl.',
+                rationale: 'Rank 2 (3\'-Ethyl analog): lipophilic ethyl fills the hydrophobic 3\'-pocket more effectively than 3\'-methyl and outranks T4.',
               },
             ],
             structuresDisplayed: [

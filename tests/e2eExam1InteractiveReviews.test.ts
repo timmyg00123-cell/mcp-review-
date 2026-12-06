@@ -23,7 +23,7 @@ assert.deepStrictEqual(
 );
 
 const allModules = loadAllReviewModules();
-assert.strictEqual(allModules.length, 11, 'Total built-in modules must equal 11 (2 for Exam 1, 5 for Exam 2, 4 for Exam 3)');
+assert.strictEqual(allModules.length, 16, 'Total built-in modules must equal 16 (2 Exam 1, 5 Exam 2, 4 Exam 3, 4 Exam 4, 1 Final Exam)');
 
 const exam1Modules = getModulesForExam('exam_1', allModules);
 assert.strictEqual(exam1Modules.length, 2, 'Exam 1 module selector must show strictly 2 review modules');

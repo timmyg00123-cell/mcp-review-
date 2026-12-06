@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import type { SubStatement } from '../src/types/reviewModule';
 import {
   FINAL_EXAM_STRUCTURES,
   getFinalExamStructure,
@@ -130,6 +131,7 @@ assert.equal(mod.pages.length, 39, 'Final exam module must contain exactly 39 pa
 
 const seenQuestionIds = new Set<number>();
 const harvestedSlideStructureIds = new Set<string>();
+const mcqs: Array<{ id: number; correctIndex: number }> = [];
 
 for (let i = 0; i < 39; i++) {
   const page = mod.pages[i];
@@ -140,10 +142,27 @@ for (let i = 0; i < 39; i++) {
   for (const q of qs) {
     assert.ok(!seenQuestionIds.has(q.id), `Duplicate question id ${q.id} on Slide ${i + 1}`);
     seenQuestionIds.add(q.id);
+    if (i === 0) {
+      assert.ok(
+        !q.structuresDisplayed || q.structuresDisplayed.length === 0,
+        `Slide 1 Prototype Blueprint Q${q.id} must not expose structuresDisplayed (prevents blind-drill Option a leakage)`
+      );
+    }
     if (q.type === 'matching') {
-      const dispIds = new Set((q.structuresDisplayed || []).map((x) => x.id));
+      const disp = q.structuresDisplayed || [];
+      const dispIds = new Set(disp.map((x) => x.id));
+      const tgts = q.matchingTargets || [];
       assert.ok(dispIds.size > 0, `Matching Q${q.id} on Slide ${i + 1} must include structuresDisplayed`);
-      for (const t of q.matchingTargets || []) {
+      assert.ok(
+        !tgts.every((t, tIdx) => t.acceptedStructureIds[0] === disp[tIdx]?.id),
+        `Matching Q${q.id} targets must not be aligned 1-to-1 with structuresDisplayed`
+      );
+      for (const [tIdx, t] of tgts.entries()) {
+        assert.equal(
+          t.id,
+          String.fromCharCode(97 + tIdx),
+          `Matching Q${q.id} target index ${tIdx} must have sequential id ${String.fromCharCode(97 + tIdx)}`
+        );
         for (const aid of t.acceptedStructureIds) {
           assert.ok(dispIds.has(aid), `Matching Q${q.id} target ${t.id} acceptedId ${aid} missing from structuresDisplayed`);
         }
@@ -156,11 +175,33 @@ for (let i = 0; i < 39; i++) {
         assert.ok(ranks.has(r), `Ranking Q${q.id} missing correctRank ${r}`);
       }
       assert.ok(!items.every((it, idx) => it.correctRank === idx + 1), `Ranking Q${q.id} should not start pre-solved`);
+      for (const it of items) {
+        assert.ok(
+          !/%|most potent|least potent|strongest|weakest|inactive|rank\s*\d/i.test(it.label),
+          `Ranking Q${q.id} label must not contain rank or potency spoilers: "${it.label}"`
+        );
+      }
     } else if (q.type === 'multiple-choice') {
       assert.ok(
         q.options && q.correctIndex !== undefined && q.correctIndex >= 0 && q.correctIndex < q.options.length,
         `MCQ Q${q.id} invalid correctIndex`
       );
+      mcqs.push({ id: q.id, correctIndex: q.correctIndex });
+      if (q.optionExplanations) {
+        assert.equal(q.optionExplanations.length, q.options.length, `MCQ Q${q.id} optionExplanations length mismatch`);
+        assert.ok(
+          q.optionExplanations[q.correctIndex].startsWith('Correct:'),
+          `MCQ Q${q.id} optionExplanations[${q.correctIndex}] must start with "Correct:"`
+        );
+        for (let optIdx = 0; optIdx < q.options.length; optIdx++) {
+          if (optIdx !== q.correctIndex) {
+            assert.ok(
+              q.optionExplanations[optIdx].startsWith('Incorrect:'),
+              `MCQ Q${q.id} optionExplanations[${optIdx}] must start with "Incorrect:"`
+            );
+          }
+        }
+      }
     } else if (q.type === 'sub-statements') {
       assert.ok(q.subStatements && q.subStatements.length > 0, `T/F Q${q.id} missing subStatements`);
       for (const sub of q.subStatements) {
@@ -181,7 +222,34 @@ for (let i = 0; i < 39; i++) {
   }
 }
 
-assert.equal(mod.pages[34].sections[0].questions[0].diagramUrl, '/diagrams/exam4/q21_thyroid_biosynthesis.svg');
+assert.ok(
+  new Set(mcqs.map((q) => q.correctIndex)).size >= 3,
+  `MCQs must distribute correctIndex across >=3 answer slots (found ${[...new Set(mcqs.map((q) => q.correctIndex))].join(', ')})`
+);
+
+const slide35Q79 = mod.pages[34].sections[0].questions[0];
+assert.equal(slide35Q79.id, 9079);
+assert.equal(slide35Q79.diagramUrl, '/diagrams/exam4/q21_thyroid_biosynthesis.svg');
+const slide35ExpectedCallouts: Array<[string, string]> = [
+  ['a', 'NIS'],
+  ['b', 'Pendrin'],
+  ['c', 'TPO'],
+  ['d', 'Thyroglobulin'],
+  ['e', 'Lysosomal'],
+  ['f', 'MCT8'],
+  ['g', 'TBG'],
+];
+const slide35Statements: SubStatement[] = slide35Q79.subStatements ?? [];
+assert.equal(slide35Statements.length, 7, 'Slide 35 Q9079 must cover all 7 callouts a-g');
+for (let idx = 0; idx < slide35ExpectedCallouts.length; idx++) {
+  const [letter, keyword] = slide35ExpectedCallouts[idx];
+  const calloutItem: SubStatement = slide35Statements[idx];
+  assert.strictEqual(calloutItem.id, letter, `Slide 35 Q9079 item ${idx} must have id ${letter}`);
+  assert.ok(
+    (calloutItem.statement ?? '').includes(keyword),
+    `Slide 35 Q9079 callout ${letter} must mention "${keyword}" matching q21_thyroid_biosynthesis.svg`
+  );
+}
 
 for (const reqId of requiredIds) {
   assert.ok(
