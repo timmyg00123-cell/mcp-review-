@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import {
   buildFinalExamDrillCards,
+  extractStructureLeakTokens,
   filterFinalExamDrillCards,
 } from '../src/utils/finalExamDrillBuilder';
 import {
   getCumulativeQuestionBank,
   FINAL_EXAM_SYNTHESIS_QUESTIONS,
 } from '../src/data/cumulativeQuizData';
-import type { ChemicalStructure } from '../src/types/reviewModule';
+import type { ChemicalStructure, ReviewModule } from '../src/types/reviewModule';
 
 console.log('Testing Final Exam Blind Drill Builder & Cumulative Bank...');
 
@@ -37,6 +38,71 @@ for (const card of cards) {
 const slide35 = cards.find((c) => c.slideNumber === 35);
 assert.ok(slide35, 'Slide 35 card must exist');
 assert.equal(slide35.diagramUrl, '/diagrams/exam4/q21_thyroid_biosynthesis.svg');
+
+// Blind-drill safety: NO card's promptHighlights or quickCheck.prompt may leak displayed drug names
+for (const card of cards) {
+  const preRevealTexts = [...card.promptHighlights, card.quickCheck.prompt];
+  for (const text of preRevealTexts) {
+    assert.ok(!/\bundefined\b/i.test(text), `Slide ${card.slideNumber} leaked "undefined" in pre-reveal prompt`);
+    assert.ok(!/\(\s*I\s*>\s*III\s*>\s*II\s*\)/i.test(text), `Slide ${card.slideNumber} leaked ranking answer order`);
+    for (const s of card.structures) {
+      for (const token of extractStructureLeakTokens(s)) {
+        const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const rx = new RegExp(`\\b${escaped}\\b`, 'i');
+        assert.ok(
+          !rx.test(text),
+          `Slide ${card.slideNumber} pre-reveal prompt leaks "${token}" (${s.name}): "${text}"`
+        );
+      }
+    }
+  }
+}
+
+// Fallback quick-check safety: handles missing moa_summary/sarNotes/target and unblinded slide metadata cleanly
+const minimalStruct: ChemicalStructure = {
+  id: 'metolazone',
+  document_label: 'I',
+  name: 'Metolazone',
+  genericName: 'Metolazone',
+  tradeName: 'Zaroxolyn',
+  chemicalClass: 'Quinazolinone sulfonamide diuretic',
+  pharmacologicalClass: 'Thiazide-like diuretic',
+  target: '',
+  reversibility: 'Reversible',
+  route: 'Oral',
+  keyFunctionalGroups: [],
+  pkPdHighlights: { onset: '1h', duration: '12-24h', halfLife: '14h', elimination: 'Renal' },
+  sarNotes: '',
+};
+const fallbackMod: ReviewModule = {
+  id: 'fallback_test_mod',
+  title: 'Fallback Test',
+  subtitle: 'Test',
+  course: 'MCP II',
+  semester: 'Fall 2026',
+  pages: [
+    {
+      pageNumber: 5,
+      title: 'Fallback Slide',
+      sections: [
+        {
+          id: 'sec_5',
+          local_structures: [minimalStruct],
+          questions: [],
+        },
+      ],
+    },
+  ],
+};
+const fallbackCards = buildFinalExamDrillCards(fallbackMod);
+assert.equal(fallbackCards.length, 1);
+assert.ok(!/metolazone|zaroxolyn|undefined/i.test(fallbackCards[0].promptHighlights.join(' ')));
+assert.ok(!/metolazone|zaroxolyn|undefined/i.test(fallbackCards[0].quickCheck.prompt));
+assert.equal(fallbackCards[0].quickCheck.kind, 'mcq');
+assert.equal(fallbackCards[0].quickCheck.question.options?.length, 4);
+for (const opt of fallbackCards[0].quickCheck.question.options ?? []) {
+  assert.ok(!/undefined/i.test(opt), `Fallback option must not contain "undefined": "${opt}"`);
+}
 
 // Scope filters
 const exam1 = filterFinalExamDrillCards(cards, {

@@ -36,6 +36,256 @@ export interface FinalExamDrillCard {
   quickCheck: FinalExamDrillQuickCheck;
 }
 
+const DEFAULT_BLIND_IDENTIFY_PROMPT =
+  'Identify the displayed structure(s) by label, chemical class, pharmacological class, prototype/prodrug status, and key SAR.';
+
+const GENERIC_CHEMICAL_TOKENS = new Set([
+  'acid',
+  'active',
+  'alpha',
+  'analog',
+  'analogue',
+  'base',
+  'beta',
+  'binding',
+  'bromide',
+  'carboxylic',
+  'core',
+  'derivative',
+  'diiodo',
+  'domain',
+  'drug',
+  'ester',
+  'ethyl',
+  'form',
+  'gamma',
+  'group',
+  'hydrochloride',
+  'methyl',
+  'nitro',
+  'oral',
+  'pentasaccharide',
+  'phosphate',
+  'propionate',
+  'dipropionate',
+  'acetate',
+  'succinate',
+  'salt',
+  'sequence',
+  'sodium',
+  'structure',
+  'tetraiodo',
+  'thyronine',
+  'triiodo',
+  'unfractionated',
+]);
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function normalizeStructureLabel(structure: ChemicalStructure): string {
+  const raw = (structure.document_label || structure.id || '').trim();
+  const stripped = raw
+    .replace(/^\[?|\s*\]?$/g, '')
+    .replace(/^(Structure|Drug|Compound)\s+/i, '')
+    .replace(/\s*\(Prototype\)\s*$/i, '')
+    .trim();
+
+  if (!stripped || /^prototype$/i.test(raw)) {
+    return 'Prototype';
+  }
+  return stripped;
+}
+
+function labelReplacement(structure: ChemicalStructure): string {
+  const raw = (structure.document_label || '').trim();
+  if (/^Drug\s+[A-Z0-9]+$/i.test(raw)) {
+    return raw;
+  }
+  const clean = normalizeStructureLabel(structure);
+  return clean === 'Prototype' ? 'Prototype' : `Structure ${clean}`;
+}
+
+export function extractStructureLeakTokens(structure: ChemicalStructure): string[] {
+  const tokens = new Set<string>();
+  const add = (val?: string) => {
+    const trimmed = val?.trim();
+    if (trimmed && trimmed.length >= 3) {
+      tokens.add(trimmed);
+    }
+  };
+
+  add(structure.name);
+  add(structure.genericName);
+  add(structure.tradeName);
+  for (const brand of structure.brandNames ?? []) {
+    add(brand);
+  }
+
+  for (const source of [structure.name, structure.genericName]) {
+    if (!source) continue;
+    // Strip trailing parentheticals, e.g., "Hydrocortisone (Cortisol)" -> "Hydrocortisone"
+    const base = source.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+    add(base);
+
+    // Individual non-generic words (e.g., "Beclomethasone", "Atenolol", "Fluticasone")
+    for (const word of base.split(/[\s,/]+/)) {
+      const cleaned = word.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '');
+      if (
+        cleaned.length >= 5 &&
+        !GENERIC_CHEMICAL_TOKENS.has(cleaned.toLowerCase())
+      ) {
+        tokens.add(cleaned);
+      }
+    }
+
+    // Extract common abbreviations/aliases inside parentheses (e.g., "(Cortisol)", "(DHT / 5α-DHT)")
+    const parenMatches = source.matchAll(/\(([^)]+)\)/g);
+    for (const match of parenMatches) {
+      for (const part of match[1].split(/[/,;]+/)) {
+        const cleaned = part.trim();
+        if (
+          cleaned.length >= 3 &&
+          !/^(active form|prototype)$/i.test(cleaned) &&
+          !GENERIC_CHEMICAL_TOKENS.has(cleaned.toLowerCase())
+        ) {
+          tokens.add(cleaned);
+        }
+      }
+    }
+  }
+
+  if (
+    structure.id === 'heparin_pentasaccharide' ||
+    /unfractionated heparin/i.test(structure.genericName || '')
+  ) {
+    tokens.add('Unfractionated Heparin');
+    tokens.add('Heparin');
+    tokens.add('UFH');
+  }
+
+  return Array.from(tokens).sort((a, b) => b.length - a.length);
+}
+
+/**
+ * Strips or masks displayed drug names, trade names, parenthetical identity hints,
+ * and ranking answer spoilers so pre-reveal prompts never leak structure identities.
+ */
+export function sanitizeBlindPromptText(
+  text: string,
+  structures: ChemicalStructure[]
+): string {
+  if (!text || typeof text !== 'string') {
+    return '';
+  }
+
+  let sanitized = text
+    // Strip ranking order spoilers like "(I > III > II)" or "(D > C > B > A)"
+    .replace(/\s*\(\s*(?:[IVX]+|[A-F])\s*[><]\s*(?:[IVX]+|[A-F])(?:\s*[><]\s*(?:[IVX]+|[A-F]))*\s*\)/g, '')
+    // Strip "Identify RAAS matrix structures I–VI" name lists after parentheticals
+    .trim();
+
+  // First pass: remove parenthetical drug identities directly following a label token
+  const allTokens = structures.flatMap((s) =>
+    extractStructureLeakTokens(s).map((token) => ({
+      token,
+      structure: s,
+    }))
+  );
+  allTokens.sort((a, b) => b.token.length - a.token.length);
+
+  const containsDrugToken = (fragment: string): boolean => {
+    const lower = fragment.toLowerCase();
+    return allTokens.some(({ token }) => {
+      const rx = new RegExp(`\\b${escapeRegex(token.toLowerCase())}\\b`, 'i');
+      return rx.test(lower);
+    });
+  };
+
+  // Replace "Drug A (Theophylline)" -> "Drug A", "Structure I (Minoxidil)" -> "Structure I",
+  // "I (Aspirin)" -> "I", "Prototype (Hydrocortisone)" -> "Prototype"
+  sanitized = sanitized.replace(
+    /\b((?:Structure|Drug|Compound)\s+(?:I{1,3}|IV|V|VI|[A-F])|Prototype|I{1,3}|IV|V|VI|[A-F])\s*\(([^)]+)\)/g,
+    (fullMatch, labelPart: string, inner: string) => {
+      if (containsDrugToken(inner) || /\bprototype\b/i.test(inner)) {
+        return labelPart;
+      }
+      return fullMatch;
+    }
+  );
+
+  // Replace "<DrugName> (I, Prototype)" or "<DrugName> (Structure I)" or "<DrugName> (Prototype)"
+  for (const { token, structure } of allTokens) {
+    const replacement = labelReplacement(structure);
+    const escaped = escapeRegex(token);
+    const withLabelRx = new RegExp(
+      `\\b${escaped}\\s*\\((?:Structure\\s+)?(?:I{1,3}|IV|V|VI|[A-F]|Prototype)(?:\\s*,\\s*Prototype)?\\)`,
+      'gi'
+    );
+    sanitized = sanitized.replace(withLabelRx, replacement);
+  }
+
+  // Replace any remaining standalone occurrences of drug names / generic / brand tokens
+  for (const { token, structure } of allTokens) {
+    const replacement = labelReplacement(structure);
+    const escaped = escapeRegex(token);
+    try {
+      const rx = new RegExp(`\\b${escaped}\\b`, 'gi');
+      sanitized = sanitized.replace(rx, replacement);
+    } catch {
+      sanitized = sanitized.replaceAll(token, replacement);
+    }
+  }
+
+  // Clean up duplicate "Prototype (Prototype)" or double spaces / punctuation artifacts
+  sanitized = sanitized
+    .replace(/\b(Prototype)\s*\(\s*Prototype\s*\)/gi, '$1')
+    .replace(/\b(Structure\s+\S+)\s*\(\s*\1\s*\)/gi, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+([,.;:?!])/g, '$1')
+    .trim();
+
+  return sanitized;
+}
+
+function buildBlindPromptHighlights(
+  page: ReviewPage,
+  meta: FinalExamSlideMeta | undefined,
+  structures: ChemicalStructure[],
+  fallbackTitle: string
+): string[] {
+  const sectionInstructions = page.sections
+    .map((s) => s.block_instructions || s.headerNote)
+    .filter((text): text is string => Boolean(text && text.trim().length > 0))
+    .map((text) => sanitizeBlindPromptText(text, structures))
+    .filter((text) => text.length > 0);
+
+  if (sectionInstructions.length > 0) {
+    return Array.from(new Set(sectionInstructions));
+  }
+
+  const checklistRegex = /^(Compare and contrast|Consider|Identify each of the following|Rank)\b/i;
+  const pdfPrompts = (meta?.pdfPrompts ?? [])
+    .map((prompt) => {
+      if (/^Identify\b/i.test(prompt) && !/^Identify each of the following\b/i.test(prompt)) {
+        return DEFAULT_BLIND_IDENTIFY_PROMPT;
+      }
+      if (checklistRegex.test(prompt)) {
+        return sanitizeBlindPromptText(prompt, structures);
+      }
+      return sanitizeBlindPromptText(prompt, structures);
+    })
+    .filter((text) => text.length > 0);
+
+  if (pdfPrompts.length > 0) {
+    return Array.from(new Set(pdfPrompts));
+  }
+
+  const sanitizedFallback = sanitizeBlindPromptText(page.subtitle || fallbackTitle, structures);
+  return [sanitizedFallback || DEFAULT_BLIND_IDENTIFY_PROMPT];
+}
+
 function collectSlideStructures(page: ReviewPage): ChemicalStructure[] {
   const seen = new Set<string>();
   const collected: ChemicalStructure[] = [];
@@ -123,20 +373,34 @@ function toQuickCheckKind(
 function buildFallbackQuickCheck(
   page: ReviewPage,
   category: string,
-  structures: ChemicalStructure[],
-  promptHighlights: string[]
+  structures: ChemicalStructure[]
 ): FinalExamDrillQuickCheck {
-  const title = page.title || page.pageTitle || `Slide ${page.pageNumber}`;
+  const title = sanitizeBlindPromptText(
+    page.title || page.pageTitle || `Slide ${page.pageNumber}`,
+    structures
+  );
+
   if (structures.length >= 2) {
-    const prompt =
-      promptHighlights[0] ||
-      `Match each blinded structure on Slide ${page.pageNumber} to its chemical class and mechanism:`;
-    const targets: MatchingTarget[] = structures.map((s, idx) => ({
-      id: String.fromCharCode(97 + idx),
-      label: `${s.chemicalClass}${s.moa_summary ? ` — ${s.moa_summary}` : ''}`,
-      acceptedStructureIds: [s.id],
-      rationale: formatRecallBullet(s),
-    }));
+    const prompt = `Match each blinded structure on Slide ${page.pageNumber} to its chemical class and mechanism:`;
+    const targets: MatchingTarget[] = structures.map((s, idx) => {
+      const targetParts = [
+        s.chemicalClass,
+        s.pharmacologicalClass,
+        s.moa_summary,
+      ]
+        .filter((part): part is string => Boolean(part && part.trim().length > 0))
+        .map((part) => sanitizeBlindPromptText(part, structures));
+
+      return {
+        id: String.fromCharCode(97 + idx),
+        label:
+          targetParts.length > 0
+            ? targetParts.slice(0, 2).join(' — ')
+            : `Structure ${normalizeStructureLabel(s)} classification`,
+        acceptedStructureIds: [s.id],
+        rationale: formatRecallBullet(s),
+      };
+    });
     const question: AntiplateletQuestion = {
       id: 9500 + page.pageNumber,
       questionNumberLabel: `Slide ${page.pageNumber} · Quick Check`,
@@ -154,14 +418,27 @@ function buildFallbackQuickCheck(
   }
 
   const primary = structures[0];
-  const prompt =
-    promptHighlights[0] ||
-    (primary
-      ? `Which statement best characterizes the blinded structure on Slide ${page.pageNumber}?`
-      : `Which summary statement matches ${title}?`);
-  const correctStatement = primary
-    ? `${primary.chemicalClass}: ${primary.moa_summary || primary.sarNotes || primary.target}`
-    : promptHighlights[0] || title;
+  const prompt = primary
+    ? `Which chemical class and SAR hallmark best characterizes the blinded structure on Slide ${page.pageNumber}?`
+    : `Which summary statement best matches Slide ${page.pageNumber} (${category})?`;
+
+  const primaryDetail = [
+    primary?.moa_summary,
+    primary?.sarNotes,
+    primary?.target,
+    primary?.pharmacologicalClass,
+  ].find((part): part is string => Boolean(part && part.trim().length > 0));
+
+  const rawCorrectStatement = primary
+    ? [primary.chemicalClass, primaryDetail]
+        .filter((part): part is string => Boolean(part && part.trim().length > 0))
+        .join(': ')
+    : `${category} — ${title}`;
+
+  const correctStatement =
+    sanitizeBlindPromptText(rawCorrectStatement, structures) ||
+    `${category} structure profile`;
+
   const distractorPool = [
     'Irreversible P2Y12 thienopyridine prodrug requiring two-step hepatic CYP2C19 oxidation',
     'Synthetic sulfated pentasaccharide excreted 100% unchanged renally with Factor Xa-selective ATIII activation',
@@ -198,20 +475,22 @@ function buildFallbackQuickCheck(
 function selectQuickCheck(
   page: ReviewPage,
   category: string,
-  structures: ChemicalStructure[],
-  promptHighlights: string[]
+  structures: ChemicalStructure[]
 ): FinalExamDrillQuickCheck {
   const allQuestions = page.sections.flatMap((s) => s.questions);
   for (const question of allQuestions) {
     const kind = toQuickCheckKind(question.type);
     if (!kind) continue;
 
-    const prompt =
+    const rawPrompt =
       question.questionStem ||
       question.prompt ||
       question.title ||
-      promptHighlights[0] ||
       `Slide ${page.pageNumber} Quick Check`;
+    const prompt =
+      sanitizeBlindPromptText(rawPrompt, structures) ||
+      `Evaluate the displayed structure(s) on Slide ${page.pageNumber}:`;
+
     const normalizedQuestion: AntiplateletQuestion =
       kind === 'matching' &&
       (!question.structuresDisplayed || question.structuresDisplayed.length === 0) &&
@@ -226,7 +505,7 @@ function selectQuickCheck(
     };
   }
 
-  return buildFallbackQuickCheck(page, category, structures, promptHighlights);
+  return buildFallbackQuickCheck(page, category, structures);
 }
 
 function normalizeExamScope(
@@ -266,16 +545,9 @@ export function buildFinalExamDrillCards(mod?: ReviewModule): FinalExamDrillCard
         'Cumulative Review';
       const title = page.title || page.pageTitle || `Slide ${page.pageNumber}`;
       const subtitle = page.subtitle || category;
-      const promptHighlights =
-        meta?.pdfPrompts && meta.pdfPrompts.length > 0
-          ? [...meta.pdfPrompts]
-          : page.sections
-              .map((s) => s.block_instructions || s.headerNote)
-              .filter((text): text is string => Boolean(text && text.trim().length > 0));
-      const finalHighlights =
-        promptHighlights.length > 0 ? promptHighlights : [subtitle || title];
-      const recallSummary = buildRecallSummary(page, structures, finalHighlights);
-      const quickCheck = selectQuickCheck(page, category, structures, finalHighlights);
+      const promptHighlights = buildBlindPromptHighlights(page, meta, structures, title);
+      const recallSummary = buildRecallSummary(page, structures, promptHighlights);
+      const quickCheck = selectQuickCheck(page, category, structures);
 
       return {
         id: `final_slide_${page.pageNumber}`,
@@ -288,7 +560,7 @@ export function buildFinalExamDrillCards(mod?: ReviewModule): FinalExamDrillCard
         prototypeNames: meta?.prototypeNames ? [...meta.prototypeNames] : [],
         structures,
         ...(diagramUrl ? { diagramUrl } : {}),
-        promptHighlights: finalHighlights,
+        promptHighlights,
         recallSummary,
         quickCheck,
       };
