@@ -12,7 +12,31 @@ const NON_INDICATION_TERMS: readonly string[] = [
   'dose adjustment',
   'administration',
   'overdose',
+  'adult dosing',
+  'usual adult',
+  'adult',
+  'starting dose',
+  'maximum recommended dose',
+  'max dose',
+  'dose restriction',
+  'renal dosing',
+  'standard titration',
+  'titration',
+  'loading',
+  'warning',
+  'formulation',
+  'transdermal patch',
+  'gel-forming',
+  'oral systemic',
+  'moderate-intensity',
+  'opioid-naive',
+  'with concurrent',
+  'with verapamil',
+  'with amiodarone',
 ];
+
+const FORMULATION_ONLY_PARENS_RE =
+  /\s*\((?=[^)]*\b(?:immediate-release|extended-release|release|xl|cr|sr|er|patch|tablet|solution|gel|subcutaneous|oral|iv|im|mevacor|altoprev|niaspan|niacor|glucophage|glucotrol|toprol|calan|verelan|coreg|inderal|alphagan|lumify|mirvaso|timoptic|keppra|oxtellar|trokendi|qudexy|biaxin|ozempic|wegovy|rybelsus|hemangeol|sancuso|sustol|oleptro|bedtime dosing)\b)[^)]*\)/gi;
 
 /**
  * Sanitizes and cleans up indication label strings, removing trailing qualifiers
@@ -21,9 +45,13 @@ const NON_INDICATION_TERMS: readonly string[] = [
 function cleanIndicationLabel(raw: string): string {
   let cleaned = raw.trim();
 
-  // Strip trailing or isolated qualifiers like "(monotherapy)" or "monotherapy"
-  cleaned = cleaned.replace(/\(\s*monotherapy\s*\)/gi, '');
+  // Strip formulation/brand/dosing parentheticals & qualifiers
+  cleaned = cleaned.replace(FORMULATION_ONLY_PARENS_RE, '');
+  cleaned = cleaned.replace(/\(\s*(?:monotherapy|prn\s+dosing|daily\s+dosing)\s*\)/gi, '');
   cleaned = cleaned.replace(/\bmonotherapy\b/gi, '');
+  cleaned = cleaned.replace(/\b(?:extended-release|immediate-release)\b/gi, '');
+  cleaned = cleaned.replace(/\s+(?:subcutaneous|oral\s+tablet)\s*$/i, '');
+  cleaned = cleaned.replace(/^standard\s+infection\s*\/\s*/i, '');
 
   // Strip trailing punctuation artifacts left over
   cleaned = cleaned.replace(/[-–—,:;]+$/g, '').trim();
@@ -164,7 +192,10 @@ export function resolveClinicalIndications(
 
   for (const raw of rawCandidates) {
     const lower = raw.toLowerCase();
-    const isNonIndication = NON_INDICATION_TERMS.some((term) => lower.includes(term));
+    const isNonIndication =
+      NON_INDICATION_TERMS.some((term) => lower.includes(term)) ||
+      /^(?:extended-release|immediate-release|oral|iv|subcutaneous|topical|standard)\b/i.test(raw) ||
+      /\b\d+\s*mg\b/i.test(raw);
     if (isNonIndication) {
       continue;
     }

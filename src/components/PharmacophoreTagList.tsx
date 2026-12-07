@@ -7,6 +7,7 @@ import {
   PHARMACOPHORE_COLOR_PALETTE,
 } from '../utils/pharmacophoreData';
 import { Sparkles, RotateCcw, Info, Check, BookOpen, ChevronDown, ChevronUp } from 'lucide-react';
+import { findTargetInteraction } from '../utils/targetInteractionRegistry';
 
 export type { ColorPaletteItem };
 export { PHARMACOPHORE_COLOR_PALETTE };
@@ -202,9 +203,30 @@ export const PharmacophoreTagList: React.FC<PharmacophoreTagListProps> = ({
                     </span>
                   </div>
 
-                  <p className="text-[11px] text-slate-200 leading-relaxed">
-                    {group.description || group.purpose}
-                  </p>
+                  {(() => {
+                    const targetInt = findTargetInteraction(structure, group.name);
+                    return (
+                      <>
+                        {targetInt && (
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="rounded-full border border-cyan-500/40 bg-cyan-500/15 px-2 py-0.5 text-[10px] font-semibold text-cyan-200">
+                              {targetInt.partnerLabel}
+                              {targetInt.ionizationState ? ` · ${targetInt.ionizationState}` : ''}
+                            </span>
+                          </div>
+                        )}
+                        <p className="text-[11px] text-slate-200 leading-relaxed">
+                          {targetInt?.mechanismSummary || group.description || group.purpose}
+                        </p>
+                        {targetInt?.examTrap && (
+                          <div className="p-2 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-100 text-[11px] leading-snug">
+                            <span className="font-semibold text-amber-300">Exam Trap: </span>
+                            {targetInt.examTrap}
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
 
                   {group.casual_sar_explanation && (
                     <div className="p-2 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-200 text-[11px] leading-snug">
@@ -280,9 +302,30 @@ export const PharmacophoreTagList: React.FC<PharmacophoreTagListProps> = ({
                       {group.category || 'PHARMACOPHORE'}
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {group.description || group.purpose}
-                  </p>
+                  {(() => {
+                    const targetInt = findTargetInteraction(structure, group.name);
+                    return (
+                      <>
+                        {targetInt && (
+                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                            <span className="rounded-full border border-cyan-200 bg-cyan-50 px-2 py-0.5 text-[10px] font-semibold text-cyan-800 dark:border-cyan-800/70 dark:bg-cyan-950/50 dark:text-cyan-300">
+                              {targetInt.partnerLabel}
+                              {targetInt.ionizationState ? ` · ${targetInt.ionizationState}` : ''}
+                            </span>
+                          </div>
+                        )}
+                        <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                          {targetInt?.mechanismSummary || group.description || group.purpose}
+                        </p>
+                        {targetInt?.examTrap && (
+                          <div className="mt-1.5 text-[11px] text-amber-900 dark:text-amber-200 bg-amber-500/10 border border-amber-500/25 rounded p-1.5 leading-snug">
+                            <span className="font-semibold">Exam Trap: </span>
+                            {targetInt.examTrap}
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
                   {group.casual_sar_explanation && (
                     <div className="mt-1.5 text-[11px] text-amber-900 dark:text-amber-200 bg-amber-500/10 border border-amber-500/20 rounded p-1.5 italic leading-snug">
                       💡 {group.casual_sar_explanation}

@@ -280,11 +280,15 @@ export const StructureFlashcardCardFace: React.FC<StructureFlashcardCardFaceProp
   const chemicalClass = resolveChemicalClass(structure);
   const clinicalProfile: ClinicalPharmacologyProfile = resolveClinicalPharmacology(structure);
 
+  const monograph = useMemo(
+    () => resolveTopDrugClinicalMonograph(cleanName),
+    [cleanName]
+  );
+
   const clinicalIndications = useMemo(() => {
     if (Array.isArray(structure.clinicalIndications) && structure.clinicalIndications.length > 0) {
       return structure.clinicalIndications;
     }
-    const monograph = resolveTopDrugClinicalMonograph(cleanName);
     if (monograph) {
       const extracted = resolveClinicalIndications(monograph);
       if (extracted && extracted.length > 0) return extracted;
@@ -293,14 +297,33 @@ export const StructureFlashcardCardFace: React.FC<StructureFlashcardCardFaceProp
       return clinicalProfile.indications;
     }
     return [];
-  }, [structure.clinicalIndications, cleanName, clinicalProfile.indications]);
+  }, [structure.clinicalIndications, monograph, clinicalProfile.indications]);
 
-  const sarText =
+  const moaAndEffectsText =
+    structure.moa_summary ||
+    structure.moa ||
+    monograph?.mechanismOfAction ||
+    '';
+
+  const commonSideEffects = useMemo(
+    () => (monograph?.sideEffects?.common || []).slice(0, 5),
+    [monograph]
+  );
+
+  const keyLimitation =
+    structure.majorToxicityOrLimitation ||
+    monograph?.sideEffects?.severe?.[0] ||
+    '';
+
+  const rawSarText =
     structure.sarNotes ||
     structure.sar_rationale ||
-    structure.moa_summary ||
     clinicalProfile.clinicalPearls ||
     'Target binding mediated by key stereocenters and complementary electrostatic interactions.';
+  const sarText =
+    moaAndEffectsText && rawSarText.trim().toLowerCase() === moaAndEffectsText.trim().toLowerCase()
+      ? (clinicalProfile.clinicalPearls || 'Target binding mediated by key stereocenters and complementary electrostatic interactions.')
+      : rawSarText;
 
   const keyMoieties: string[] =
     structure.keyFunctionalGroups && structure.keyFunctionalGroups.length > 0
@@ -468,6 +491,43 @@ export const StructureFlashcardCardFace: React.FC<StructureFlashcardCardFaceProp
   // Helper renderer: Clinical Pharmacology Callouts
   const renderClinicalCallouts = () => (
     <div className="space-y-3.5">
+      {/* 0. Pharmacological Effects & Mechanism Card */}
+      {(moaAndEffectsText || commonSideEffects.length > 0 || keyLimitation) && (
+        <div className="p-3.5 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/40 space-y-2">
+          <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+            <Activity className="w-4 h-4 shrink-0" />
+            <span className="text-xs font-bold uppercase tracking-wider">
+              Pharmacological Effects &amp; Mechanism
+            </span>
+          </div>
+          {moaAndEffectsText && (
+            <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
+              {moaAndEffectsText}
+            </p>
+          )}
+          {commonSideEffects.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1 pt-0.5">
+              <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mr-1">
+                Effects / ADRs:
+              </span>
+              {commonSideEffects.map((eff, idx) => (
+                <span
+                  key={idx}
+                  className="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-900/70 border border-emerald-200/70 dark:border-emerald-800/50 text-[10px] font-medium text-slate-700 dark:text-slate-300"
+                >
+                  {eff}
+                </span>
+              ))}
+            </div>
+          )}
+          {keyLimitation && (
+            <p className="text-[11px] text-rose-700 dark:text-rose-300 leading-snug">
+              <strong className="font-semibold">Key Caution:</strong> {keyLimitation}
+            </p>
+          )}
+        </div>
+      )}
+
       {/* 1. Metabolism & Bioactivation Card */}
       <div className="p-3.5 rounded-xl bg-orange-50/40 dark:bg-orange-950/20 border border-orange-200/80 dark:border-orange-900/40 space-y-1">
         <div className="flex items-center gap-1.5 text-orange-700 dark:text-orange-400">
