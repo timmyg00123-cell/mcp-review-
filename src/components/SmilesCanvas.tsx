@@ -160,6 +160,8 @@ export interface SmilesCanvasProps {
   hoveredRegionId?: string | null;
   onRegionHover?: (regionId: string | null) => void;
   onRegionClick?: (regionId: string) => void;
+  /** Fires when a click resolves to a rendered atom that belongs to no interactive region. */
+  onUnmatchedAtomClick?: () => void;
   showRegionHotspots?: boolean;
   showTargetBindings?: boolean;
 }
@@ -380,6 +382,126 @@ export function mapElementClassToRegionId(
   return null;
 }
 
+/**
+ * Picks the region owning an atom. When regions overlap, the smallest region
+ * (fewest atoms) wins; ties keep the first-listed region.
+ */
+export function resolveClickedRegionId(
+  atomIndex: number,
+  regionAtomSets: Record<string, number[]>
+): string | null {
+  let bestId: string | null = null;
+  let bestSize = Infinity;
+  for (const [id, atoms] of Object.entries(regionAtomSets)) {
+    if (!atoms.includes(atomIndex)) continue;
+    if (atoms.length < bestSize) {
+      bestId = id;
+      bestSize = atoms.length;
+    }
+  }
+  return bestId;
+}
+
+/** Returns the nearest atom within `radius` of `point`, or null (no pixel-hunting). */
+export function findNearestAtomWithinRadius(
+  point: { x: number; y: number },
+  positions: Record<number, { x: number; y: number }>,
+  radius: number
+): number | null {
+  let best: number | null = null;
+  let bestDist = Infinity;
+  for (const [key, p] of Object.entries(positions)) {
+    const d = Math.hypot(p.x - point.x, p.y - point.y);
+    if (d <= radius && d < bestDist) {
+      best = Number(key);
+      bestDist = d;
+    }
+  }
+  return best;
+}
+
+/** First and last coordinate pair of a simple RDKit SVG path `d` attribute. */
+export function parsePathEndpoints(d: string): Array<{ x: number; y: number }> | null {
+  const nums = (d.match(/-?\d+(?:\.\d+)?(?:e-?\d+)?/gi) || []).map(Number);
+  if (nums.length < 4 || nums.some((n) => !Number.isFinite(n))) return null;
+  return [
+    { x: nums[0], y: nums[1] },
+    { x: nums[nums.length - 2], y: nums[nums.length - 1] },
+  ];
+}
+
+/**
+ * Estimates atom positions (SVG user units) from the rendered RDKit SVG:
+ * labelled atoms use their `.atom-N` element bbox center; other atoms are
+ * located at the shared endpoint of their bond paths (class `bond-i atom-a atom-b`).
+ * Also returns a bond-length estimate (median of distances between bonded atoms).
+ */
+function estimateAtomPositions(svgEl: SVGSVGElement): {
+  positions: Record<number, { x: number; y: number }>;
+  bondLength: number;
+} {
+  const positions: Record<number, { x: number; y: number }> = {};
+  const endpoints: Record<number, Array<{ x: number; y: number }[]>> = {};
+  const bonded: Array<[number, number]> = [];
+
+  svgEl.querySelectorAll('[class*="atom-"]').forEach((el) => {
+    const cls = el.getAttribute('class') || '';
+    const atomIds = Array.from(cls.matchAll(/\batom-(\d+)\b/g)).map((m) => Number(m[1]));
+    if (atomIds.length === 0) return;
+    if (/\bbond-\d+\b/.test(cls)) {
+      if (atomIds.length !== 2) return;
+      const ends = parsePathEndpoints(el.getAttribute('d') || '');
+      if (!ends) return;
+      bonded.push([atomIds[0], atomIds[1]]);
+      (endpoints[atomIds[0]] ||= []).push(ends);
+      (endpoints[atomIds[1]] ||= []).push(ends);
+    } else if (typeof (el as SVGGraphicsElement).getBBox === 'function') {
+      try {
+        const b = (el as SVGGraphicsElement).getBBox();
+        if (b.width > 0 || b.height > 0) {
+          positions[atomIds[0]] = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+        }
+      } catch {
+        // ignore unmeasurable label
+      }
+    }
+  });
+
+  // Unlabelled atoms: the point shared by all of the atom's bond paths.
+  Object.keys(endpoints).forEach((key) => {
+    const atom = Number(key);
+    if (positions[atom]) return;
+    const paths = endpoints[atom];
+    const candidates = paths.flat();
+    let best = candidates[0];
+    if (paths.length > 1) {
+      let bestScore = Infinity;
+      candidates.forEach((c) => {
+        let score = 0;
+        paths.forEach((p) => {
+          score += Math.min(Math.hypot(p[0].x - c.x, p[0].y - c.y), Math.hypot(p[1].x - c.x, p[1].y - c.y));
+        });
+        if (score < bestScore) {
+          bestScore = score;
+          best = c;
+        }
+      });
+    } else {
+      // Single path: RDKit draws from the first-listed atom to the second.
+      const bond = bonded.find(([a, b]) => a === atom || b === atom);
+      best = bond && bond[0] === atom ? paths[0][0] : paths[0][1];
+    }
+    positions[atom] = best;
+  });
+
+  const lengths = bonded
+    .map(([a, b]) => (positions[a] && positions[b] ? Math.hypot(positions[a].x - positions[b].x, positions[a].y - positions[b].y) : 0))
+    .filter((l) => l > 0)
+    .sort((x, y) => x - y);
+  const bondLength = lengths.length ? lengths[Math.floor(lengths.length / 2)] : 0;
+  return { positions, bondLength };
+}
+
 function findSubstructMatchesForSmarts(
   rdkit: MainModule,
   mol: Mol,
@@ -569,6 +691,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
   hoveredRegionId = null,
   onRegionHover,
   onRegionClick,
+  onUnmatchedAtomClick,
   showRegionHotspots = false,
   showTargetBindings = false,
 }) => {
@@ -1043,13 +1166,42 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
 
   const handleSvgClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!hasInteractiveRegions) return;
-      const regionId = resolveRegionFromEventTarget(e.target);
+      if (!hasInteractiveRegions && !onUnmatchedAtomClick) return;
+      const regionAtomSets: Record<string, number[]> = {};
+      Object.entries(regionMapping.regionMatches).forEach(([id, m]) => {
+        regionAtomSets[id] = m.atoms;
+      });
+
+      // 1. Direct hit on a tagged element (overlap-aware for plain atom elements).
+      let regionId = resolveRegionFromEventTarget(e.target);
       if (regionId) {
+        const cls = e.target instanceof Element ? e.target.getAttribute("class") || "" : "";
+        if (cls && !/\bbond-\d+\b/.test(cls) && !(e.target as Element).getAttribute("data-region-id")) {
+          const idx = Array.from(cls.matchAll(/\batom-(\d+)\b/g)).map((m) => Number(m[1]))[0];
+          if (idx !== undefined) regionId = resolveClickedRegionId(idx, regionAtomSets) ?? regionId;
+        }
         onRegionClick?.(regionId);
+        return;
       }
+
+      // 2. Nearest atom within one rendered bond length (near-misses still count).
+      const svgEl = svgWrapperRef.current?.querySelector("svg");
+      if (!svgEl || typeof svgEl.getScreenCTM !== "function") return;
+      const ctm = svgEl.getScreenCTM();
+      if (!ctm) return;
+      const pt = svgEl.createSVGPoint();
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+      const local = pt.matrixTransform(ctm.inverse());
+      const { positions, bondLength } = estimateAtomPositions(svgEl);
+      if (bondLength <= 0) return;
+      const atom = findNearestAtomWithinRadius({ x: local.x, y: local.y }, positions, bondLength);
+      if (atom === null) return;
+      regionId = resolveClickedRegionId(atom, regionAtomSets);
+      if (regionId) onRegionClick?.(regionId);
+      else onUnmatchedAtomClick?.();
     },
-    [hasInteractiveRegions, resolveRegionFromEventTarget, onRegionClick]
+    [hasInteractiveRegions, resolveRegionFromEventTarget, onRegionClick, onUnmatchedAtomClick, regionMapping]
   );
 
   const effectiveFallbackUrl = useMemo(() => {
@@ -1141,7 +1293,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
             aria-label={smiles ? `${altText}: ${smiles}` : altText}
             onMouseMove={hasInteractiveRegions ? handleSvgMouseMove : undefined}
             onMouseLeave={hasInteractiveRegions ? handleSvgMouseLeave : undefined}
-            onClick={hasInteractiveRegions ? handleSvgClick : undefined}
+            onClick={hasInteractiveRegions || onUnmatchedAtomClick ? handleSvgClick : undefined}
             className={`relative inline-flex items-center justify-center max-w-full max-h-full [&_svg]:block [&_svg]:max-w-full [&_svg]:max-h-full [&_svg]:w-auto [&_svg]:h-auto ${
               isHoveringRegion ? 'cursor-pointer' : ''
             }`}

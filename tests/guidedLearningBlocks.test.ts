@@ -737,3 +737,25 @@ assert.ok(
 );
 
 console.log('All guidedLearningBlocks tests passed!');
+
+// ---- Task 7: click resolution helpers ----
+{
+  const { resolveClickedRegionId, findNearestAtomWithinRadius, parsePathEndpoints } = await import(
+    '../src/components/SmilesCanvas'
+  );
+  const sets = { big: [0, 1, 2, 3], small: [2, 3], other: [7] };
+  assert.strictEqual(resolveClickedRegionId(7, sets), 'other');
+  assert.strictEqual(resolveClickedRegionId(0, sets), 'big');
+  assert.strictEqual(resolveClickedRegionId(2, sets), 'small', 'smallest region wins on overlap');
+  assert.strictEqual(resolveClickedRegionId(9, sets), null);
+
+  const pos = { 0: { x: 0, y: 0 }, 1: { x: 30, y: 0 } };
+  assert.strictEqual(findNearestAtomWithinRadius({ x: 4, y: 3 }, pos, 30), 0, 'near-miss selects nearest');
+  assert.strictEqual(findNearestAtomWithinRadius({ x: 20, y: 0 }, pos, 30), 1);
+  assert.strictEqual(findNearestAtomWithinRadius({ x: 200, y: 200 }, pos, 30), null);
+  assert.deepStrictEqual(parsePathEndpoints('M 10.5,20 L 30,40.25'), [
+    { x: 10.5, y: 20 },
+    { x: 30, y: 40.25 },
+  ]);
+  console.log('SmilesCanvas click helper tests passed');
+}
