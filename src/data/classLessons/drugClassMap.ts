@@ -29,7 +29,9 @@ const CLASS_DRUGS: Record<string, string[]> = {
   // --- Antiplatelets / anticoagulants / thrombolytics ---
   salicylates: ['aspirin', 'acetylsalicylic acid'],
   thienopyridines: ['clopidogrel', 'prasugrel', 'ticlopidine'],
-  nucleotide_p2y12_antagonists: ['ticagrelor', 'cangrelor', 'adenosine diphosphate'],
+  cyclopentyltriazolopyrimidine_p2y12_antagonists: ['ticagrelor'],
+  nucleotide_p2y12_antagonists: ['cangrelor'],
+  endogenous_p2y12_agonists: ['adenosine diphosphate'],
   gp2b3a_antagonists: ['tirofiban', 'eptifibatide'],
   direct_thrombin_inhibitors: ['argatroban', 'dabigatran', 'dabigatran etexilate'],
   factor_xa_inhibitors: ['apixaban', 'rivaroxaban'],
@@ -162,7 +164,9 @@ const CLASS_TITLES: Record<string, string> = {
 
   salicylates: 'Salicylates (Irreversible COX Inhibitors)',
   thienopyridines: 'Thienopyridine P2Y12 Antagonists',
-  nucleotide_p2y12_antagonists: 'Reversible P2Y12 Antagonists (Nucleotide Analogs)',
+  cyclopentyltriazolopyrimidine_p2y12_antagonists: 'Cyclopentyl-Triazolopyrimidine P2Y12 Antagonists',
+  nucleotide_p2y12_antagonists: 'Nucleotide-Analog (ATP-Analog) P2Y12 Antagonists',
+  endogenous_p2y12_agonists: 'Endogenous P2Y12 Agonist (ADP)',
   gp2b3a_antagonists: 'GP IIb/IIIa Antagonists',
   direct_thrombin_inhibitors: 'Direct Thrombin Inhibitors',
   factor_xa_inhibitors: 'Direct Factor Xa Inhibitors',
@@ -173,7 +177,7 @@ const CLASS_TITLES: Record<string, string> = {
   class_ia_antiarrhythmics: 'Class Ia Antiarrhythmics',
   class_ib_antiarrhythmics: 'Class Ib Antiarrhythmics',
   class_ic_antiarrhythmics: 'Class Ic Antiarrhythmics',
-  class_iii_antiarrhythmics: 'Class III Antiarrhythmics (Benzofurans)',
+  class_iii_antiarrhythmics: 'Class III Antiarrhythmics (K⁺ Channel Blockers)',
   non_dhp_ccbs: 'Non-Dihydropyridine Calcium Channel Blockers',
 
   thiazide_diuretics: 'Thiazide & Thiazide-like Diuretics',
@@ -234,26 +238,58 @@ export const CLASS_META: Record<string, ClassMeta> = Object.fromEntries(
   Object.entries(CLASS_TITLES).map(([classId, title]) => [classId, { classId, title }]),
 );
 
-function lookup(text: string | undefined): string | undefined {
+/**
+ * Secondary mechanisms: drug name -> extra classIds the drug should be cross-referenced
+ * from ("also see"). Never includes the drug's primary class. Keys go through
+ * normalizeDrugKey and must also exist in CLASS_DRUGS.
+ */
+const ALSO_SEE_DRUGS: Record<string, string[]> = {
+  carvedilol: ['alpha1_blockers'], // α1 blockade contributes to vasodilation
+  labetalol: ['alpha1_blockers'],
+  sotalol: ['class_iii_antiarrhythmics'], // d-isomer IKr (hERG) block
+  amiodarone: ['beta_blockers', 'non_dhp_ccbs'], // Vaughan Williams class II and IV actions
+  dronedarone: ['beta_blockers', 'non_dhp_ccbs'],
+  spironolactone: ['ar_antagonists'], // AR antagonism -> gynecomastia
+  ensifentrine: ['pde3_inhibitors'],
+  drospirenone: ['mr_antagonists', 'ar_antagonists'], // spironolactone-derived progestin
+};
+
+export const DRUG_ALSO_SEE: Record<string, string[]> = Object.fromEntries(
+  Object.entries(ALSO_SEE_DRUGS).map(([d, ids]) => [normalizeDrugKey(d), ids]),
+);
+
+type DrugNameFields = Pick<ChemicalStructure, 'name' | 'genericName' | 'tradeName' | 'brandNames'>;
+
+function lookupKey(text: string | undefined): string | undefined {
   if (!text) return undefined;
   const key = normalizeDrugKey(text);
-  return key && Object.prototype.hasOwnProperty.call(DRUG_CLASS_MAP, key) ? DRUG_CLASS_MAP[key] : undefined;
+  return key && Object.prototype.hasOwnProperty.call(DRUG_CLASS_MAP, key) ? key : undefined;
 }
 
-export function resolveClassId(
-  struct: Pick<ChemicalStructure, 'name' | 'genericName' | 'tradeName' | 'brandNames'>,
-): string | undefined {
-  const fromGeneric = lookup(struct.genericName);
+/** First mapped drug key for a structure: genericName, name, parenthetical text, trade/brand names. */
+function resolveDrugKey(struct: DrugNameFields): string | undefined {
+  const fromGeneric = lookupKey(struct.genericName);
   if (fromGeneric) return fromGeneric;
-  const fromName = lookup(struct.name);
+  const fromName = lookupKey(struct.name);
   if (fromName) return fromName;
   for (const m of (struct.name || '').matchAll(/\(([^)]*)\)/g)) {
-    const hit = lookup(m[1]);
+    const hit = lookupKey(m[1]);
     if (hit) return hit;
   }
   for (const b of [struct.tradeName, ...(struct.brandNames ?? [])]) {
-    const hit = lookup(b);
+    const hit = lookupKey(b);
     if (hit) return hit;
   }
   return undefined;
+}
+
+export function resolveClassId(struct: DrugNameFields): string | undefined {
+  const key = resolveDrugKey(struct);
+  return key ? DRUG_CLASS_MAP[key] : undefined;
+}
+
+/** Secondary classIds for a structure (same name resolution as resolveClassId); [] when none. */
+export function resolveAlsoSee(struct: DrugNameFields): string[] {
+  const key = resolveDrugKey(struct);
+  return key && Object.prototype.hasOwnProperty.call(DRUG_ALSO_SEE, key) ? [...DRUG_ALSO_SEE[key]] : [];
 }

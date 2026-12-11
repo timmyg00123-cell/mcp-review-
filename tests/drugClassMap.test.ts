@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import { normalizeDrugKey } from '../src/data/classLessons/drugKey';
-import { resolveClassId, CLASS_META, DRUG_CLASS_MAP } from '../src/data/classLessons/drugClassMap';
+import { resolveClassId, resolveAlsoSee, CLASS_META, DRUG_CLASS_MAP, DRUG_ALSO_SEE } from '../src/data/classLessons/drugClassMap';
 import { BUILT_IN_MODULES } from '../src/utils/moduleStorage';
 import { extractStructures } from '../src/utils/guidedLessonFallback';
 
@@ -35,4 +35,31 @@ for (const [id, factory] of Object.entries(BUILT_IN_MODULES))
 assert.deepStrictEqual(unmapped, []);
 for (const classId of new Set(Object.values(DRUG_CLASS_MAP))) assert.ok(CLASS_META[classId], `missing CLASS_META for ${classId}`);
 assert.ok(Object.keys(CLASS_META).length >= 40 && Object.keys(CLASS_META).length <= 110);
+
+// P2Y12 split: ADP is the endogenous agonist, not an antagonist; ticagrelor is not a nucleotide analog.
+const adpClass = resolveClassId({ name: 'Adenosine Diphosphate (ADP)' });
+assert.strictEqual(adpClass, 'endogenous_p2y12_agonists');
+assert.ok(!/antagonist/i.test(CLASS_META[adpClass!].title));
+assert.notStrictEqual(resolveClassId({ name: 'Ticagrelor' }), resolveClassId({ name: 'Cangrelor' }));
+assert.strictEqual(resolveClassId({ name: 'Cangrelor' }), 'nucleotide_p2y12_antagonists');
+assert.strictEqual(resolveClassId({ name: 'Clopidogrel' }), 'thienopyridines');
+
+// Secondary mechanisms ("also see").
+assert.ok(resolveAlsoSee({ name: 'Carvedilol' }).includes('alpha1_blockers'));
+assert.ok(resolveAlsoSee({ name: 'Labetalol' }).includes('alpha1_blockers'));
+assert.ok(resolveAlsoSee({ name: 'Sotalol' }).includes('class_iii_antiarrhythmics'));
+assert.ok(resolveAlsoSee({ name: 'Ensifentrine' }).includes('pde3_inhibitors'));
+assert.ok(resolveAlsoSee({ name: 'Spironolactone' }).includes('ar_antagonists'));
+assert.ok(resolveAlsoSee({ name: 'Betapace (sotalol hydrochloride)' }).includes('class_iii_antiarrhythmics')); // parenthetical path
+assert.deepStrictEqual(resolveAlsoSee({ name: 'Unknownazole' }), []);
+assert.deepStrictEqual(resolveAlsoSee({ name: 'Furosemide' }), []);
+for (const [key, ids] of Object.entries(DRUG_ALSO_SEE)) {
+  const primary = DRUG_CLASS_MAP[key];
+  assert.ok(primary, `DRUG_ALSO_SEE key ${key} has no primary class`);
+  assert.ok(ids.length > 0, `empty DRUG_ALSO_SEE for ${key}`);
+  for (const id of ids) {
+    assert.ok(CLASS_META[id], `DRUG_ALSO_SEE ${key} -> unknown class ${id}`);
+    assert.notStrictEqual(id, primary, `DRUG_ALSO_SEE ${key} repeats its primary class`);
+  }
+}
 console.log('drugClassMap tests passed');
