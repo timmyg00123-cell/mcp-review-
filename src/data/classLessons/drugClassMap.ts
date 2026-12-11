@@ -267,7 +267,7 @@ function lookupKey(text: string | undefined): string | undefined {
 }
 
 /** First mapped drug key for a structure: genericName, name, parenthetical text, trade/brand names. */
-function resolveDrugKey(struct: DrugNameFields): string | undefined {
+export function resolveDrugKey(struct: DrugNameFields): string | undefined {
   const fromGeneric = lookupKey(struct.genericName);
   if (fromGeneric) return fromGeneric;
   const fromName = lookupKey(struct.name);
