@@ -6,7 +6,6 @@ import {
   mapCategoryToRoleType,
   attributeSentencesToMoieties,
 } from '../src/utils/guidedLessonFallback';
-import { getGuidedLessonForModule } from '../src/data/guidedLessons';
 import { BUILT_IN_MODULES } from '../src/utils/moduleStorage';
 import { getDefaultRespiratoryBronchodilatorsModule } from '../src/data/exam1/respiratoryBronchodilatorsModuleData';
 import { getDefaultRespiratoryAntiinflammatoriesModule } from '../src/data/exam1/respiratoryAntiinflammatoriesModuleData';
@@ -57,10 +56,9 @@ const populatedModule: ReviewModule = {
   ],
 };
 
-const fallback = getGuidedLessonForModule(populatedModule);
-assert.strictEqual(fallback.isCurated, false);
-assert.strictEqual(fallback.lesson.chapters.length, 1);
-assert.strictEqual(fallback.lesson.chapters[0].blocks[0].type, 'moiety-role');
+const fallback = buildFallbackGuidedLesson(populatedModule);
+assert.strictEqual(fallback.chapters.length, 1);
+assert.strictEqual(fallback.chapters[0].blocks[0].type, 'moiety-role');
 
 // ============================================================================
 // 2. Unit tests: Enantiomer-safe merging & atomic smiles+pubchemMolBlock

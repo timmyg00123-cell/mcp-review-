@@ -226,7 +226,11 @@ const render = (chapter: AssembledClassChapter) =>
   const first = assembled.items.find((i) => i.kind === 'class');
   assert.ok(first && first.kind === 'class');
   assert.ok(html.includes(first.chapter.lesson.title), 'First class chapter title renders');
-  assert.ok(html.includes('basic auto-generated lesson'), 'Generated chapters show the badge');
+  assert.strictEqual(first.chapter.lesson.status, 'authored', 'HF classes are authored now');
+  assert.ok(
+    !html.includes('basic auto-generated lesson'),
+    'Authored chapters must not show the auto-generated badge',
+  );
 }
 
 console.log('All class lesson UI tests passed!');

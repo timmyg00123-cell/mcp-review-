@@ -71,9 +71,11 @@ const iodinePiece = piece('iodine', 'TOXICITY', 'cI');
 
 const fixtureRegistry: Record<string, ClassLesson> = { beta_blockers: betaFixture, [amioClass]: amioFixture };
 
-// Defaults exist and are empty for now
-assert.deepStrictEqual(CLASS_LESSONS_BY_ID, {});
-assert.deepStrictEqual(MODULE_INTROS, {});
+// Default registries: the authored Heart Failure classes are in place; no focus layers yet.
+for (const id of ['cardiac_glycosides', 'beta_blockers', 'ace_inhibitors', 'sgc_stimulators']) {
+  assert.strictEqual(CLASS_LESSONS_BY_ID[id]?.status, 'authored', ` should be authored`);
+}
+assert.ok(MODULE_INTROS['heart_failure_mcp2'], 'HF module intro should exist');
 assert.deepStrictEqual(MODULE_CLASS_FOCUS, {});
 
 // a) HF module with empty registry -> every chapter generated, <= 9 class chapters, no duplicate classIds

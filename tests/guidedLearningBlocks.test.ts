@@ -1,7 +1,8 @@
 import assert from 'node:assert';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { HEART_FAILURE_GUIDED_LESSON } from '../src/data/guidedLessons/heartFailureGuidedLesson';
+import { CLASS_LESSONS_BY_ID } from '../src/data/classLessons';
+import { MODULE_INTROS } from '../src/data/classLessons/moduleIntros';
 import type {
   MoietyRoleBlock,
   PerturbationLabBlock,
@@ -37,7 +38,10 @@ const decodeHtml = (html: string) =>
     .replace(/&#x27;/g, "'")
     .replace(/&quot;/g, '"');
 
-const allBlocks = HEART_FAILURE_GUIDED_LESSON.chapters.flatMap((c) => c.blocks);
+const allBlocks = [
+  ...Object.values(CLASS_LESSONS_BY_ID).flatMap((l) => l.extraBlocks ?? []),
+  ...Object.values(MODULE_INTROS).flatMap((i) => (i.comparisonSections ?? []).flatMap((s) => s.blocks)),
+];
 const moietyBlock = allBlocks.find((b): b is MoietyRoleBlock => b.type === 'moiety-role');
 const perturbationBlock = allBlocks.find(
   (b): b is PerturbationLabBlock => b.type === 'perturbation-lab'
@@ -83,24 +87,39 @@ const radialBlock: RadialMapBlock = {
   ],
 };
 
-// 1. CascadeSpineBar
+// 1. CascadeSpineBar (generator-produced cascade data; authored modules use ModuleIntroPanel)
+const cascadeFixture = {
+  clinicalProblem: 'Reduced cardiac output with neurohormonal compensation',
+  pathophysiologySummary: 'Low output triggers SNS and RAAS activation, raising rate, afterload and volume.',
+  stages: [
+    {
+      id: 'stage-low-output',
+      stepNumber: 1,
+      title: 'Reduced cardiac output',
+      description: 'Stroke volume falls and filling pressures rise.',
+      consequences: ['Congestion', 'Reduced renal perfusion'],
+      targetChapterIds: ['chapter-a'],
+    },
+  ],
+};
+
 const cascadeHtml = decodeHtml(
   renderToStaticMarkup(
     React.createElement(CascadeSpineBar, {
-      clinicalProblem: HEART_FAILURE_GUIDED_LESSON.cascadeIntro.clinicalProblem,
-      pathophysiologySummary: HEART_FAILURE_GUIDED_LESSON.cascadeIntro.pathophysiologySummary,
-      stages: HEART_FAILURE_GUIDED_LESSON.cascadeIntro.stages,
-      activeChapterId: HEART_FAILURE_GUIDED_LESSON.chapters[0].id,
+      clinicalProblem: cascadeFixture.clinicalProblem,
+      pathophysiologySummary: cascadeFixture.pathophysiologySummary,
+      stages: cascadeFixture.stages,
+      activeChapterId: 'chapter-a',
       onSelectChapter: () => {},
     })
   )
 );
 assert.ok(
-  cascadeHtml.includes(HEART_FAILURE_GUIDED_LESSON.cascadeIntro.clinicalProblem),
+  cascadeHtml.includes(cascadeFixture.clinicalProblem),
   'CascadeSpineBar must render clinicalProblem'
 );
 assert.ok(
-  cascadeHtml.includes(HEART_FAILURE_GUIDED_LESSON.cascadeIntro.stages[0].title),
+  cascadeHtml.includes(cascadeFixture.stages[0].title),
   'CascadeSpineBar must render stage titles'
 );
 

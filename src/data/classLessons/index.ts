@@ -1,4 +1,23 @@
 import type { ClassLesson } from '../../types/classLesson';
+import { CARDIAC_GLYCOSIDES_LESSON } from './heartFailure/cardiacGlycosides';
+import { CATECHOLAMINE_INOTROPES_LESSON } from './heartFailure/catecholamineInotropes';
+import { BETA_BLOCKERS_LESSON } from './heartFailure/betaBlockers';
+import { ACE_INHIBITORS_LESSON } from './heartFailure/aceInhibitors';
+import { ARBS_LESSON } from './heartFailure/arbs';
+import { NEPRILYSIN_INHIBITORS_LESSON } from './heartFailure/neprilysinInhibitors';
+import { IF_CHANNEL_BLOCKERS_LESSON } from './heartFailure/ifChannelBlockers';
+import { PDE3_INHIBITORS_LESSON } from './heartFailure/pde3Inhibitors';
+import { SGC_STIMULATORS_LESSON } from './heartFailure/sgcStimulators';
 
 /** Authored class lessons keyed by classId. Classes not listed here get a generated lesson. */
-export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {};
+export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
+  [CARDIAC_GLYCOSIDES_LESSON.classId]: CARDIAC_GLYCOSIDES_LESSON,
+  [CATECHOLAMINE_INOTROPES_LESSON.classId]: CATECHOLAMINE_INOTROPES_LESSON,
+  [BETA_BLOCKERS_LESSON.classId]: BETA_BLOCKERS_LESSON,
+  [ACE_INHIBITORS_LESSON.classId]: ACE_INHIBITORS_LESSON,
+  [ARBS_LESSON.classId]: ARBS_LESSON,
+  [NEPRILYSIN_INHIBITORS_LESSON.classId]: NEPRILYSIN_INHIBITORS_LESSON,
+  [IF_CHANNEL_BLOCKERS_LESSON.classId]: IF_CHANNEL_BLOCKERS_LESSON,
+  [PDE3_INHIBITORS_LESSON.classId]: PDE3_INHIBITORS_LESSON,
+  [SGC_STIMULATORS_LESSON.classId]: SGC_STIMULATORS_LESSON,
+};
