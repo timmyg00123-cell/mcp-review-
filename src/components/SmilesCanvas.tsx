@@ -178,7 +178,7 @@ const getRDKitInstance = async (): Promise<MainModule> => {
     const initPromise = (async () => {
       let wasmUrl: string | undefined;
       try {
-        const mod = await import('@rdkit/rdkit/Code/MinimalLib/dist/RDKit_minimal.wasm?url');
+        const mod = await import('@rdkit/rdkit/RDKit_minimal.wasm?url');
         wasmUrl = mod.default;
       } catch {
         // Fallback for non-Vite/test environments
