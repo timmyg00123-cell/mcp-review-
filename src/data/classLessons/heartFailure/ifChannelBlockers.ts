@@ -150,6 +150,5 @@ export const IF_CHANNEL_BLOCKERS_LESSON: ClassLesson = {
     'Phosphenes are attributed to HCN1 in the retina; this is the standard explanation but was not verified here.',
     'The claim that the benzocyclobutane carries the stereocentre and that the (S)-enantiomer is the drug should be confirmed against the label (the prototype SMILES is drawn flat).',
     'Zatebradine\u2019s development was abandoned; the precise reasons quoted (selectivity and visual effects) are literature summary, not a verified regulatory record.',
-    'The module\u2019s own stored SMILES for ivabradine (MW ≈ 511.7) does not match PubChem CID 132999 (MW ≈ 468.6); this lesson uses the PubChem structure. The module structure record should be corrected separately.',
   ],
 };

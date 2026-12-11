@@ -8,8 +8,10 @@ export const DIGOXIN_STEM_STRUCTURE: ChemicalStructure = {
   name: 'Digoxin',
   document_label: 'Digoxin (Lanoxin)',
   tradeName: 'Lanoxin',
-  smiles: 'CC1C(C(C(C(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CCC7(C6(CCC7C8=CC(=O)OC8)O)C)C)C)C)O)O)O',
-  canonical_smiles: 'CC1C(C(C(C(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CCC7(C6(CCC7C8=CC(=O)OC8)O)C)C)C)C)O)O)O',
+  // PubChem CID 2724385 connectivity: C12-beta-OH on the steroid, three 2,6-dideoxy
+  // (digitoxose) sugars. Must stay identical to CARDIAC_GLYCOSIDES_LESSON's prototype.
+  smiles: 'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7=CC(=O)OC7)CCC65O)C4)OC3C)OC2C)CC(O)C1O',
+  canonical_smiles: 'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7=CC(=O)OC7)CCC65O)C4)OC3C)OC2C)CC(O)C1O',
   cid: 2724385,
   mw: 780.9,
   chemicalClass: 'Cardiac Glycoside (Digitalis O-glycoside)',
@@ -35,9 +37,9 @@ export const DIGOXIN_STEM_STRUCTURE: ChemicalStructure = {
   pubchemAudit: {
     cid: 2724385,
     status: 'verified',
-    verifiedAt: '2026-11-05T00:00:00Z',
+    verifiedAt: '2026-12-11T00:00:00Z',
     source: 'nih_pug_rest',
-    canonicalSmiles: 'CC1C(C(C(C(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CCC7(C6(CCC7C8=CC(=O)OC8)O)C)C)C)C)O)O)O',
+    canonicalSmiles: 'CC1C(C(CC(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CC(C7(C6(CCC7C8=CC(=O)OC8)O)C)O)C)C)C)O)O',
     pubChemUrl: 'https://pubchem.ncbi.nlm.nih.gov/compound/2724385',
     molecularFormula: 'C41H64O14',
     molecularWeight: 780.9,
@@ -116,7 +118,9 @@ export const DIGOXIN_WORKBENCH_DATA: StructuralWorkbenchData = {
       {
         id: 'c14_beta_oh',
         label: 'C14-beta Tertiary Hydroxyl Group',
-        smarts: '[C;R]([OH])([C;R])[C;R]',
+        // Quaternary ring carbon bearing an -OH: unique to C14 in digoxin. The looser
+        // [C;R]([OH])([C;R])[C;R] also matched the six sugar/C12 carbinols (8 matches).
+        smarts: '[C;R;H0]([OH])([C;R])([C;R])[C;R]',
         isCorrect: true,
         rationale:
           'Essential pharmacophore: C14-beta OH is a hallmark of cardiac steroids, orienting the cis C-D ring junction essential for inotropic receptor fit.',

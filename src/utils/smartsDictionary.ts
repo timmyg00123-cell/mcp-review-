@@ -108,7 +108,10 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'phenazine': 'c1ccc2nc3ccccc3nc2c1',
   'carboline': 'c1ccc2c(c1)[nH]c3ncccc23',
   'benzazepine': 'c1ccc2c(c1)CCCCN2',
-  'benzazepinone': 'O=[#6;R](-c1ccccc1)-[#7;R]-[#6;R]',
+  // Seven-membered lactam ring of a benzazepin-2-one. The previous pattern required the
+  // carbonyl on an aromatic carbon, which is an aryl amide/isoindolinone, not a benzazepinone:
+  // it matched no real benzazepinone (ivabradine CID 132999, benazepril) at all.
+  'benzazepinone': 'O=[#6;R]1[#7;R]~[#6;R]~[#6;R]~[#6;R]~[#6;R]~[#6;R]1',
   'benzodiazepine': 'c1ccc2c(c1)NCC(=O)Nc3ccccc23',
   'thienopyridine': '[#6;R]1-[#7;R]-[#6;R]-[#6;R]-[#6;R]2~[#6;R]1~[#6,#16;R]~[#6;R]~[#16,#6;R]2',
   'yohimbane': 'c1ccc2[nH]c3c(c2c1)CCN4CC5CCCCC5CC34',

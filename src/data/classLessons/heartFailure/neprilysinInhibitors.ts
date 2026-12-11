@@ -168,7 +168,6 @@ export const NEPRILYSIN_INHIBITORS_LESSON: ClassLesson = {
     'The 6 : 6 : 18 sacubitril : valsartan : Na⁺ co-crystal stoichiometry is as stated in the existing module content.',
     'Buried-surface estimate for the biphenyl (~150–200 Å²) is an illustrative figure, not computed.',
     'Carboxylic-acid pKa ≈ 4 for the succinate arm is a generic value for an aliphatic half-amide acid.',
-    'The module\u2019s own stored SMILES for sacubitril (MW ≈ 469.5) does not match PubChem CID 9811834 sacubitril (MW ≈ 411.5); this lesson uses the PubChem structure. The module structure record should be corrected separately.',
     'Omapatrilat and thiorphan SMILES are written flat (stereochemistry dropped) for rendering.',
   ],
   extraBlocks: [

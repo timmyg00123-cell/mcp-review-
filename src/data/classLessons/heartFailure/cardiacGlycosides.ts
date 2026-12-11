@@ -128,7 +128,6 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
     hint: 'Ignore the sugars and the steroid — look for the small flat ring with a C=C and a C=O.',
   },
   flaggedClaims: [
-    'The module/curated SMILES stored for digoxin is a constitutional isomer: it lacks the C12-β-OH and carries an extra sugar hydroxyl instead (same formula, MW 780.9). This lesson and its ported blocks use the PubChem CID 2724385 connectivity; the module structure record should be corrected separately.',
     'Computed logP values differ by method: PubChem\u2019s REST XLogP gives digoxin 1.3 and digitoxin 2.3, while the compound pages\u2019 XLogP3-AA values are higher (digitoxin about 2.8). Only the direction of the change is taught.',
     'Digoxin, digitoxin, ouabain and the lactone variants are drawn flat (no stereocentres) for rendering, so the cis/trans/cis geometry is taught in words rather than shown.',
     'Residue-level detail for the digitalis site on Na⁺/K⁺-ATPase is given only as "the extracellular K⁺-binding cavity between TM1–TM2 and TM4–TM6"; specific residue numbers (e.g. Thr797, Phe783, Gln111) were not confirmed here.',

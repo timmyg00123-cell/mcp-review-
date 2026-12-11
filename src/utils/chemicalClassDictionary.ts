@@ -274,7 +274,8 @@ export const CID_CHEMICAL_CLASS_MAP: Record<number, string> = {
   5388962: 'Dicarboxylate-containing ACE inhibitor monoethyl ester prodrug', // Enalapril
   5462445: 'Dicarboxylate-containing active diacid ACE inhibitor', // Enalaprilat
   5362119: 'Dicarboxylate-containing lysine analog ACE inhibitor (active diacid)', // Lisinopril
-  55891: 'Phosphinate-containing (phosphinyl-alkanoic acid) ACE inhibitor prodrug', // Fosinopril
+  9601226: 'Phosphinate-containing (phosphinyl-alkanoic acid) ACE inhibitor prodrug', // Fosinopril
+  55891: 'Phosphinate-containing (phosphinyl-alkanoic acid) ACE inhibitor prodrug', // Fosinopril (partial-stereo PubChem deposit)
   3961: 'Biphenyl tetrazole imidazole ARB (imidazole-5-carbinol)', // Losartan
   60846: 'Non-heterocyclic biphenyl tetrazole acylvaline ARB', // Valsartan
   9811834: 'Biphenyl ethyl ester prodrug (neprilysin inhibitor)', // Sacubitril

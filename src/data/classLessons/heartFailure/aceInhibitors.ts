@@ -195,7 +195,6 @@ export const ACE_INHIBITORS_LESSON: ClassLesson = {
     hint: 'Look for an atom that is neither C, N nor O, carrying a double-bonded oxygen in the middle of the chain.',
   },
   flaggedClaims: [
-    'The module SMILES stored for fosinopril (MW ≈ 539.7) does not match PubChem CID 9601226 fosinopril (MW ≈ 563.7); this lesson uses the PubChem structure (4-phenylbutyl on phosphorus, acyloxy ester). The module record should be corrected separately.',
     'Lisinopril lipophilicity is given as a range because PubChem\u2019s REST XLogP (−2.9) and the compound page\u2019s XLogP3-AA (about −1.2) disagree.',
     'Captopril potency is described as "low-nanomolar"; reported values vary (roughly 2–25 nM depending on assay).',
     'ACE residue numbers (His513, Tyr520, Lys511, Arg522) are given as "in human ACE numbering" from general literature and were not verified against a structure here.',

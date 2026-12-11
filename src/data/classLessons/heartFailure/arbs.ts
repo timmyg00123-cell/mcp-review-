@@ -208,7 +208,6 @@ export const ARBS_LESSON: ClassLesson = {
   },
   alsoSee: ['neprilysin_inhibitors'],
   flaggedClaims: [
-    'The module SMILES stored for losartan has an n-propyl chain (MW ≈ 408.9) instead of losartan’s n-butyl (MW ≈ 422.9); this lesson uses the PubChem CID 3961 structure. The module record should be corrected separately.',
     'AT₁ residue numbers (Lys199, His256, Arg167) come from general ARB literature and were not verified against a structure here.',
     'Tetrazole pKa ≈ 4.9 and "~10× more lipophilic than COOH" are standard bioisostere teaching values, not measured here.',
     'The EXP3174 potency figure (10–40×) and half-lives (losartan ~2 h, EXP3174 6–9 h) are carried from the existing module/curated content.',

@@ -217,7 +217,7 @@ const HF_RAAS_ARNI_BLOCKS: GuidedChapterBlock[] = [
         id: 'matrix-losartan',
         title: 'Losartan',
         subtitle: 'ARB Prototype (Biphenyl Tetrazole Imidazole)',
-        smiles: 'CCCC1=NC(=C(N1CC2=CC=C(C=C2)C3=CC=CC=C3C4=NNN=N4)Cl)CO',
+        smiles: 'CCCCC1=NC(=C(N1CC2=CC=C(C=C2)C3=CC=CC=C3C4=NNN=N4)CO)Cl',
         highlightSmarts: 'c1nnnn1',
         highlightColor: '#2563eb',
         verdictLabel: 'Blocks AT1 Only (No Bradykinin Accumulation)',
