@@ -37,7 +37,7 @@ export const NEPRILYSIN_INHIBITORS_LESSON: ClassLesson = {
         'Neprilysin prefers to cut peptides on the N-terminal side of a bulky hydrophobic residue, so its S1′ pocket is large and greasy. Click the part of sacubitril built to fill it.',
       hint: 'Two directly bonded benzene rings.',
       wrongClickNote:
-        'That is a polar group making electrostatic contacts. The S1′ filler is the large aromatic system.',
+        'That is the biphenyl that fills neprilysin\u2019s deep S1′ pocket.',
       explanation:
         'The biphenyl occupies the deep hydrophobic S1′ channel that normally accepts a Phe or Tyr side chain. It is the single largest source of binding energy and the main reason sacubitrilat is selective for neprilysin over ACE.',
       whyItMustBeThere:
@@ -57,9 +57,9 @@ export const NEPRILYSIN_INHIBITORS_LESSON: ClassLesson = {
       smarts: '[CX3](=O)[OX2H]',
       question:
         'Sacubitril carries one acid already unmasked. Click it — then ask why the molecule needs two acidic groups at opposite ends.',
-      hint: 'A –COOH at the end of the short chain attached to the amide nitrogen, away from the biphenyl.',
+      hint: 'A –COOH at the end of the short chain hanging off the amide carbonyl, away from the biphenyl.',
       wrongClickNote:
-        'That is the ester (a masked acid), not the free one. Look for the terminal –COOH.',
+        'That is the free succinate carboxylate, the salt bridge to the active-site arginine.',
       explanation:
         'This carboxylate makes a salt bridge with the arginine that normally binds a substrate\u2019s carbonyl/terminal charge, holding the molecule in register while the other end reaches the zinc.',
       whyItMustBeThere:
@@ -82,7 +82,7 @@ export const NEPRILYSIN_INHIBITORS_LESSON: ClassLesson = {
         'Neprilysin is a peptidase; it has to believe this molecule is a peptide. Click the group that supplies that illusion.',
       hint: 'An N–H next to a C=O, joining the succinate chain to the main backbone.',
       wrongClickNote:
-        'That group is an acid or an ester. Look for the N–H beside a carbonyl.',
+        'That is the amide that makes the enzyme read this molecule as a peptide.',
       explanation:
         'The secondary amide gives both an H-bond donor (N–H) and an acceptor (C=O) in the geometry the enzyme uses to read a substrate backbone, so the drug is recognized as a peptide analogue it cannot cleave.',
       whyItMustBeThere:
@@ -104,7 +104,7 @@ export const NEPRILYSIN_INHIBITORS_LESSON: ClassLesson = {
         'Sacubitril itself is a weak neprilysin inhibitor. Click the group that is deliberately covering up the active one.',
       hint: 'A C=O with an –O–CH₂CH₃ attached: an ester, not an acid.',
       wrongClickNote:
-        'That is a free acid or an amide. The mask is the ester — look for the ethyl group on an oxygen.',
+        'That is the ethyl ester: the prodrug mask sitting over the zinc-binding carboxylate.',
       explanation:
         'The carboxylate that will chelate the catalytic Zn²⁺ is shipped as an ethyl ester. Carboxylesterase (mainly CES1) cleaves it after absorption to give sacubitrilat (LBQ657), the real inhibitor.',
       whyItMustBeThere:

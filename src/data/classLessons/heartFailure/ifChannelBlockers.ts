@@ -35,7 +35,7 @@ export const IF_CHANNEL_BLOCKERS_LESSON: ClassLesson = {
         'Ivabradine reaches HCN4 from inside the cell and plugs the channel only while it is open. Click the centre that carries the positive charge doing the plugging.',
       hint: 'Two nitrogens are present; the one you want carries a methyl and two chains, and is not part of a C=O.',
       wrongClickNote:
-        'That nitrogen is the amide nitrogen of the lactam ring — it is not basic and carries no charge. Look for the freely basic nitrogen on the open chain.',
+        'That is the basic tertiary amine, the cation that plugs the open HCN4 pore (and the N-demethylation site).',
       explanation:
         'Protonated at physiological pH, this ammonium sits in the water-filled inner cavity of the open HCN4 pore and electrostatically obstructs ion flow — an open-channel, use-dependent block, so the faster the node fires, the more drug binds.',
       whyItMustBeThere:
@@ -58,7 +58,7 @@ export const IF_CHANNEL_BLOCKERS_LESSON: ClassLesson = {
         'The charged nitrogen alone would wash out of the pore in seconds. Click the large fused ring system with an amide built into it that keeps the molecule anchored.',
       hint: 'A seven-membered ring containing a C=O and a nitrogen, fused to a benzene ring.',
       wrongClickNote:
-        'That is the small strained bicycle at the other end, not the lactam. Look for the big ring carrying the C=O.',
+        'That is the dimethoxy-benzazepinone, the flat lactam head that holds the drug inside the pore.',
       explanation:
         'The benzazepinone gives a flat, polarizable aryl surface plus a lactam carbonyl for hydrogen bonding against the pore wall, so the cation is held in place long enough to slow the node at clinical concentrations.',
       whyItMustBeThere:
@@ -80,7 +80,7 @@ export const IF_CHANNEL_BLOCKERS_LESSON: ClassLesson = {
         'Ivabradine is contraindicated with clarithromycin, azoles, ritonavir and grapefruit juice. Click the groups that are the reason.',
       hint: 'Small –O–CH₃ groups on the aromatic rings; there are four of them.',
       wrongClickNote:
-        'That is a binding element. The metabolic handles here are the small methyl ethers on the rings.',
+        'Those are the aryl methoxy groups: CYP3A4 O-demethylation handles, not binding contacts.',
       explanation:
         'CYP3A4 performs two different jobs on this molecule: N-demethylation of the amine gives the active, equipotent metabolite S-18982, while O-demethylation of these aryl methyl ethers gives inactive products. Both routes run through one enzyme.',
       whyItMustBeThere:
@@ -95,7 +95,7 @@ export const IF_CHANNEL_BLOCKERS_LESSON: ClassLesson = {
         'The last piece is a small, unusual, strained ring fused to a benzene. Click it and ask why a medicinal chemist would accept the synthetic cost of making it.',
       hint: 'A four-membered carbon ring fused to an aromatic ring.',
       wrongClickNote:
-        'That ring is bigger than the one you want. Look for the four-membered ring fused to a benzene.',
+        'That is the strained benzocyclobutane cap, the rigid scaffold that presents the amine in one geometry.',
       explanation:
         'The benzocyclobutane is a rigid, compact, lipophilic cap. Its strain holds the attached CH₂–N arm at a fixed angle, so the cationic nitrogen is presented to the pore in one defined geometry rather than a dozen.',
       whyItMustBeThere:

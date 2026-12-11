@@ -35,7 +35,7 @@ export const PDE3_INHIBITORS_LESSON: ClassLesson = {
         'Milrinone has to out-compete cAMP in the PDE3 catalytic site, and every PDE grips its substrate through one invariant glutamine. Click the ring that supplies the matching donor/acceptor pair.',
       hint: 'A six-membered aromatic ring carrying both an N–H and a C=O.',
       wrongClickNote:
-        'That ring has no N–H and no carbonyl, so it cannot make the glutamine pair. Look for the ring with the C=O.',
+        'That is the 2-pyridone, the lactam that pairs with the invariant glutamine of the PDE3 pocket.',
       explanation:
         'The lactam offers an N–H to donate and a C=O to accept in the same geometry as the adenine edge of cAMP, so it is read as substrate by the invariant glutamine of the PDE catalytic pocket. This is competitive, reversible inhibition.',
       whyItMustBeThere:
@@ -57,7 +57,7 @@ export const PDE3_INHIBITORS_LESSON: ClassLesson = {
         'Milrinone is the second-generation drug: its predecessor amrinone carried an amino group here and was far weaker and caused thrombocytopenia. Click the group that replaced it.',
       hint: 'A linear two-atom group: a carbon triple-bonded to a nitrogen.',
       wrongClickNote:
-        'That is part of a ring. The group here sticks straight out of the ring and is only two atoms long.',
+        'That is the C5 carbonitrile, the electron-withdrawing group that replaced amrinone\u2019s amino.',
       explanation:
         'The nitrile is small, linear, strongly electron-withdrawing and a weak H-bond acceptor. It acidifies the pyridone N–H (strengthening the glutamine H-bond) and makes a polar contact of its own, raising PDE3 potency by roughly one to two orders of magnitude over the amino analogue.',
       whyItMustBeThere:
@@ -79,7 +79,7 @@ export const PDE3_INHIBITORS_LESSON: ClassLesson = {
         'Milrinone is given as a lactate salt in an IV bag, not as the free base. Click the ring whose nitrogen makes that possible.',
       hint: 'The second six-membered ring — the one containing a nitrogen but no C=O and no N–H.',
       wrongClickNote:
-        'That ring carries the carbonyl; it is the pyridone and is not basic. Look at the other ring.',
+        'That is the weakly basic pyridine ring (pKa ≈ 5.3): the lactate-salt handle for IV use.',
       explanation:
         'With a pyridine pKa around 5.3 the nitrogen is only weakly basic — barely protonated at pH 7.4, but basic enough to form a lactate salt, which is how an almost non-lipophilic, poorly soluble free base is delivered as a concentrated infusion.',
       whyItMustBeThere:

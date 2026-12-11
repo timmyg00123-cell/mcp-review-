@@ -2,7 +2,8 @@ import type { ClassLesson } from '../../../types/classLesson';
 
 const VERICIGUAT = 'COC(=O)NC1=C(N=C(N=C1N)C2=NN(C3=C2C=C(C=N3)F)CC4=CC=CC=C4F)N';
 const RIOCIGUAT = 'CN(C1=C(N=C(N=C1N)C2=NN(C3=C2C=CC=N3)CC4=CC=CC=C4F)N)C(=O)OC';
-const CINACIGUAT = 'OC(=O)CCCCN(CC1=CC=C(C=C1)C2=CC=C(C=C2)CCCCC(=O)O)CCCCOC3=CC=CC=C3';
+const CINACIGUAT =
+  'C1=CC=C(C=C1)CCC2=CC=C(C=C2)COC3=CC=CC=C3CCN(CCCCC(=O)O)CC4=CC=C(C=C4)C(=O)O';
 
 export const SGC_STIMULATORS_LESSON: ClassLesson = {
   classId: 'sgc_stimulators',
@@ -34,7 +35,7 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
         'The regulatory pocket of sGC is read by hydrogen bonds, not by a metal. Click the ring whose two free –NH₂ groups plus ring nitrogens give the drug a donor/acceptor array to read it with.',
       hint: 'A six-membered ring with two nitrogens in it that also carries free –NH₂ groups.',
       wrongClickNote:
-        'That part is lipophilic or a metabolic handle, not the hydrogen-bonding array. Look for the ring carrying the free amino groups.',
+        'That is the diaminopyrimidine, the hydrogen-bond array that stimulates sGC.',
       explanation:
         'The amino groups donate and the ring nitrogens accept, giving a dense, pre-organized hydrogen-bond pattern that matches the sGC regulatory (α/β-interface) site. This is why activation does not need the heme to be in its reduced state.',
       whyItMustBeThere:
@@ -56,7 +57,7 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
         'Click the flat fused bicyclic heteroaromatic that the rest of the molecule is built on — the part that holds the hydrogen-bonding ring and the benzyl arm at a fixed angle to each other.',
       hint: 'Two fused aromatic rings containing three nitrogens between them.',
       wrongClickNote:
-        'That is a single ring or a substituent. The core here is the fused bicyclic system with nitrogens in both rings.',
+        'That is the pyrazolo[3,4-b]pyridine core that holds the two business ends at a fixed angle.',
       explanation:
         'The bicyclic core is both scaffold and binding element: it stacks against aromatic residues in the pocket and fixes the dihedral between the diaminopyrimidine and the fluorobenzyl arm, so both engage simultaneously.',
       whyItMustBeThere:
@@ -78,7 +79,7 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
         'One arm is a plain aromatic ring on a one-carbon tether, carrying a single fluorine. Click it, and ask what a lipophilic arm is for in a pocket already full of hydrogen bonds.',
       hint: 'A benzene ring attached through a CH₂ to a ring nitrogen; it carries one fluorine.',
       wrongClickNote:
-        'That ring carries nitrogens — it is part of the heteroaromatic core. The arm you want is a plain benzene on a CH₂.',
+        'That is the 2-fluorobenzyl arm that fills a lipophilic side channel of the stimulator site.',
       explanation:
         'The benzyl group fills a lipophilic channel of the stimulator site; the ortho-fluorine tunes the ring\u2019s electronics and conformation and blocks that position against oxidative metabolism.',
       whyItMustBeThere:
@@ -100,7 +101,7 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
         'Riociguat is dosed three times a day; vericiguat is dosed once. Click the two single atoms most responsible for that difference.',
       hint: 'Two identical halogen atoms, one on each ring system.',
       wrongClickNote:
-        'That group is a binding element or the carbamate. The atoms here are single halogens.',
+        'Those are the two fluorines: metabolic blocking, not binding.',
       explanation:
         'Fluorine on an aromatic ring deactivates it toward CYP-mediated hydroxylation at that position. Blocking the two most oxidizable sites is one of the structural changes that give vericiguat a much longer effective half-life (about 30 h in HFrEF patients) than riociguat.',
       whyItMustBeThere:
@@ -115,7 +116,7 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
         'Vericiguat is notable for having very few CYP drug interactions. Click the group that carries its main route of elimination instead.',
       hint: 'A C=O flanked by an –O–CH₃ on one side and a nitrogen on the other.',
       wrongClickNote:
-        'That is a binding group or a halogen. The handle here is the small ester-like group attached to a nitrogen.',
+        'That is the methyl carbamate, the UGT1A9/1A1 glucuronidation handle.',
       explanation:
         'The carbamate is the principal site of UGT1A9/UGT1A1 N-glucuronidation, so clearance is conjugative rather than oxidative — few CYP interactions, and little dependence on CYP genotype.',
       whyItMustBeThere:

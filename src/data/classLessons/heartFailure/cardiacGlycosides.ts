@@ -1,8 +1,8 @@
 import type { ClassLesson } from '../../../types/classLesson';
 
-const DIGOXIN = 'CC1C(C(C(C(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CCC7(C6(CCC7C8=CC(=O)OC8)O)C)C)C)C)O)O)O';
-const DIGITOXIN = 'CC1C(C(C(C(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CCC7(C6(CCC7C8=CC(=O)OC8)O)C)C)C)C)O)O)O';
-const OUABAIN = 'CC1OC(OC2CC3(O)CCC4C(O)(CO)C5CCC6(CC(O)C(=O)OC6)C5(O)CCC4C3(O)CC2O)CC(O)C1O';
+const DIGOXIN = 'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7=CC(=O)OC7)CCC65O)C4)OC3C)OC2C)CC(O)C1O';
+const DIGITOXIN = 'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CCC5(C)C(C7=CC(=O)OC7)CCC65O)C4)OC3C)OC2C)CC(O)C1O';
+const OUABAIN = 'CC1OC(OC2CC(C3(C4C(CCC3(C2)O)C2(CCC(C2(CC4O)C)C3=CC(=O)OC3)O)CO)O)C(O)C(O)C1O';
 
 export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
   classId: 'cardiac_glycosides',
@@ -34,7 +34,7 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
         'Digoxin has to wedge into the K⁺ site of Na⁺/K⁺-ATPase and hold there. One small ring at the far end of the steroid is flat, conjugated and electron-poor — the part that makes contact first. Click it.',
       hint: 'Look at the end of the molecule farthest from the sugars: a five-membered ring containing one ring oxygen, one C=C and one C=O.',
       wrongClickNote:
-        'That is not the contact ring. Look for the small ring that has both a C=C and a C=O in it.',
+        'That is the C17 butenolide: the flat conjugated lactone that actually inhibits the pump, and it gets its own step.',
       explanation:
         'The butenolide (cardenolide lactone) is the business end. Conjugation of C=C with C=O makes the ring flat and puts a strong partial negative charge on the carbonyl oxygen, which accepts hydrogen bonds deep in the pump\u2019s extracellular cavity.',
       whyItMustBeThere:
@@ -58,7 +58,7 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
         'Cholesterol and cortisol are flat steroids and neither touches the pump. Digoxin\u2019s steroid is bent into a U. Click the single oxygen-bearing ring-junction carbon that locks the C/D rings into that bend.',
       hint: 'Find the one ring carbon that carries an OH and no hydrogen of its own — it sits where the C and D rings join, near the lactone.',
       wrongClickNote:
-        'That group does not control ring geometry. You want a hydroxyl sitting on a fully substituted ring-fusion carbon, not on a sugar or a side chain.',
+        'That hydroxyl sits on the C14 ring-fusion carbon; its job is to bend the steroid into its U-shape.',
       explanation:
         'The C14 β-OH forces the C/D ring junction into a cis fusion. With A/B cis and B/C trans, the steroid folds into the U-shape that matches the pump cavity, and the OH itself donates a hydrogen bond.',
       whyItMustBeThere:
@@ -81,7 +81,7 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
         'The sugars are not needed to inhibit the pump at all. Click them anyway, and ask what they are for.',
       hint: 'The three linked oxygen-rich rings at the opposite end from the lactone.',
       wrongClickNote:
-        'That part belongs to the pump-binding half of the molecule. The sugars are the three oxygen-rich rings strung together at C3.',
+        'Those are the three digitoxose sugars. They set distribution and renal clearance, not pump binding.',
       explanation:
         'Three D-digitoxose units on a β-glycosidic bond at C3 set digoxin\u2019s distribution and clearance: a large tissue volume of distribution (≈ 450 L), slow equilibration into myocardium (hence the delay between dose and effect), and clearance mostly as unchanged drug.',
       whyItMustBeThere:
@@ -109,7 +109,7 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
       drugKey: 'dihydrodigoxin',
       name: 'Dihydrodigoxin (gut-flora metabolite)',
       smiles:
-        'CC1C(C(C(C(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CCC7(C6(CCC7C8CCC(=O)O8)O)C)C)C)C)O)O)O',
+        'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7CCC(=O)O7)CCC65O)C4)OC3C)OC2C)CC(O)C1O',
       changedSmarts: 'C1CCC(=O)O1',
       whatChanged: 'The C17 lactone C=C has been reduced by intestinal Eggerthella lenta.',
       whatItBuys:
@@ -128,6 +128,8 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
     hint: 'Ignore the sugars and the steroid — look for the small flat ring with a C=C and a C=O.',
   },
   flaggedClaims: [
+    'The module/curated SMILES stored for digoxin is a constitutional isomer: it lacks the C12-β-OH and carries an extra sugar hydroxyl instead (same formula, MW 780.9). This lesson and its ported blocks use the PubChem CID 2724385 connectivity; the module structure record should be corrected separately.',
+    'Digoxin, digitoxin, ouabain and the lactone variants are drawn flat (no stereocentres) for rendering, so the cis/trans/cis geometry is taught in words rather than shown.',
     'Residue-level detail for the digitalis site on Na⁺/K⁺-ATPase is given only as "the extracellular K⁺-binding cavity between TM1–TM2 and TM4–TM6"; specific residue numbers (e.g. Thr797, Phe783, Gln111) were not confirmed here.',
     'Digoxin Vd ≈ 450 L, t½ 36–48 h and 60–80% unchanged renal excretion are standard clinical teaching values carried over from the existing module content; they were not re-checked against a primary label.',
     'The ~60° aglycone bend is an illustrative figure for the U-shape, not a measured dihedral.',
@@ -149,7 +151,7 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
           badge: 'Active Cardenolide',
           category: 'structural',
           smiles:
-            'CC1C(C(C(C(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CCC7(C6(CCC7C8=CC(=O)OC8)O)C)C)C)C)O)O)O',
+            'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7=CC(=O)OC7)CCC65O)C4)OC3C)OC2C)CC(O)C1O',
           highlightSmarts: 'C1=CC(=O)OC1',
           highlightColor: '#16a34a',
           metrics: [
@@ -166,7 +168,7 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
           badge: 'Very Weak (<<<<<)',
           category: 'structural',
           smiles:
-            'CC1C(C(C(C(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CCC7(C6(CCC7C8CCC(=O)O8)O)C)C)C)C)O)O)O',
+            'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7CCC(=O)O7)CCC65O)C4)OC3C)OC2C)CC(O)C1O',
           highlightSmarts: 'C1CCC(=O)O1',
           highlightColor: '#dc2626',
           metrics: [
@@ -183,7 +185,7 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
           badge: 'Retains Activity',
           category: 'structural',
           smiles:
-            'CC1C(C(C(C(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CCC7(C6(CCC7C=CC#N)O)C)C)C)C)O)O)O',
+            'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C=CC#N)CCC65O)C4)OC3C)OC2C)CC(O)C1O',
           highlightSmarts: 'C=CC#N',
           highlightColor: '#2563eb',
           metrics: [
@@ -200,7 +202,7 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
           badge: 'Active (Animal/Toad)',
           category: 'structural',
           smiles:
-            'CC1C(C(C(C(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CCC7(C6(CCC7C8=COC(=O)C=C8)O)C)C)C)C)O)O)O',
+            'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7=COC(=O)C=C7)CCC65O)C4)OC3C)OC2C)CC(O)C1O',
           highlightSmarts: 'c1coc(=O)cc1',
           highlightColor: '#0891b2',
           metrics: [
@@ -217,7 +219,7 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
           badge: 'Physiological',
           category: 'physiological',
           smiles:
-            'CC1C(C(C(C(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CCC7(C6(CCC7C8=CC(=O)OC8)O)C)C)C)C)O)O)O',
+            'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7=CC(=O)OC7)CCC65O)C4)OC3C)OC2C)CC(O)C1O',
           highlightSmarts: 'C1=CC(=O)OC1',
           highlightColor: '#d97706',
           metrics: [
@@ -315,7 +317,7 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
           title: 'Digoxin',
           subtitle: 'Cardiac O-Glycoside (Positive Inotrope)',
           smiles:
-            'CC1C(C(C(C(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CCC7(C6(CCC7C8=CC(=O)OC8)O)C)C)C)C)O)O)O',
+            'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7=CC(=O)OC7)CCC65O)C4)OC3C)OC2C)CC(O)C1O',
           highlightSmarts: 'C1=CC(=O)OC1',
           highlightColor: '#16a34a',
           verdictLabel: 'Active Positive Inotrope',

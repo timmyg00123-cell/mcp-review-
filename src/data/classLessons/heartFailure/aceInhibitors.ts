@@ -4,7 +4,7 @@ const CAPTOPRIL = 'CC(CS)C(=O)N1CCCC1C(=O)O';
 const ENALAPRIL = 'CCOC(=O)C(CCc1ccccc1)NC(C)C(=O)N1CCCC1C(=O)O';
 const ENALAPRILAT = 'CC(C(=O)N1CCCC1C(=O)O)NC(CCc1ccccc1)C(=O)O';
 const LISINOPRIL = 'C1CC(N(C1)C(=O)C(CCCCN)NC(CCC2=CC=CC=C2)C(=O)O)C(=O)O';
-const FOSINOPRIL = 'CCCC1=CC=C(C=C1)COP(=O)(CCC2=CC=CC=C2)CC(=O)N3CC(CC3C(=O)O)C4CCCCC4';
+const FOSINOPRIL = 'CCC(=O)OC(C(C)C)OP(=O)(CCCCC1=CC=CC=C1)CC(=O)N2CC(CC2C(=O)O)C3CCCCC3';
 const RAMIPRIL = 'CCOC(=O)C(CCc1ccccc1)NC(C)C(=O)N1C(C(=O)O)CC2CCCC12';
 
 export const ACE_INHIBITORS_LESSON: ClassLesson = {
@@ -37,7 +37,7 @@ export const ACE_INHIBITORS_LESSON: ClassLesson = {
         'ACE cannot work without its catalytic Zn²⁺. Captopril\u2019s whole design is to take that zinc away from the substrate. Click the atom that grabs it.',
       hint: 'There is exactly one sulfur in the molecule.',
       wrongClickNote:
-        'That is an oxygen-based group — a good hydrogen-bonding partner, but not the metal binder here. Look for the sulfur.',
+        'That is the free thiol: the zinc binder, and the source of captopril\u2019s rash and metallic taste.',
       explanation:
         'The thiolate coordinates the active-site Zn²⁺ directly. Sulfur is a soft, polarizable donor and zinc is a borderline-soft acceptor, so the Zn–S bond is unusually strong — captopril reaches low-nanomolar potency with a molecule of only 217 Da.',
       whyItMustBeThere:
@@ -57,10 +57,10 @@ export const ACE_INHIBITORS_LESSON: ClassLesson = {
       roleType: 'PD',
       smarts: '[CH3][CX4H;$(C[CX4][SX2H])]',
       question:
-        'ACE normally cleaves …-Phe-His-Leu from angiotensin I, so its subsites expect small hydrophobic side chains. Click the small hydrocarbon that occupies one of them.',
+        'ACE works by snipping the C-terminal His-Leu off angiotensin I, so its subsites are shaped for small hydrophobic side chains. Click the small hydrocarbon that occupies one of them.',
       hint: 'A lone methyl group on the carbon next to the thiol-bearing arm.',
       wrongClickNote:
-        'That group is making a polar contact. The piece here is a plain methyl filling a hydrophobic subsite.',
+        'That is the α-methyl that fills the S1′ subsite and fixes the stereochemistry of the zinc arm.',
       explanation:
         'The (S)-methyl sits in the S1′ subsite and fixes the stereochemistry of the zinc arm. Its configuration is not optional: the (R)-epimer is roughly 100-fold weaker.',
       whyItMustBeThere:
@@ -82,7 +82,7 @@ export const ACE_INHIBITORS_LESSON: ClassLesson = {
         'Captopril is a peptide impostor. Click the bond that makes the enzyme read it as a peptide at all.',
       hint: 'A C=O joined to the nitrogen of the ring.',
       wrongClickNote:
-        'That is a terminal acid or the zinc binder. Look for the carbonyl attached to the ring nitrogen — an amide.',
+        'That is the amide that mimics the peptide bond ACE would cleave.',
       explanation:
         'This amide occupies the position of the peptide bond ACE would hydrolyse and hydrogen bonds to the backbone-recognition residues of the site, so the enzyme engages the drug as substrate — but there is nothing here it can cleave.',
       whyItMustBeThere:
@@ -104,7 +104,7 @@ export const ACE_INHIBITORS_LESSON: ClassLesson = {
         'ACE is a C-terminal-cutting peptidase: it needs to see the free acid end of its substrate. Click the group that supplies it.',
       hint: 'The terminal –COOH, the group at the far end from the sulfur.',
       wrongClickNote:
-        'That is not the terminal acid. Find the carbon carrying both a double-bonded and a single-bonded oxygen at the end of the chain.',
+        'That is the C-terminal carboxylate that salt-bridges the substrate-recognition pocket.',
       explanation:
         'Ionized at pH 7.4 (pKa ≈ 3.7), this carboxylate makes a salt bridge to the cationic residues that normally hold a substrate\u2019s C-terminus, orienting the whole molecule so the zinc binder lands on the metal.',
       whyItMustBeThere:
@@ -127,7 +127,7 @@ export const ACE_INHIBITORS_LESSON: ClassLesson = {
         'The last piece is the ring itself. Click it and ask why a proline, of all amino acids, closes every molecule in this class.',
       hint: 'The five-membered ring containing the nitrogen.',
       wrongClickNote:
-        'That is a substituent, not the ring. Click the five-membered nitrogen-containing ring.',
+        'That is the proline ring: the rigid scaffold holding the zinc binder and the terminal acid a fixed distance apart.',
       explanation:
         'Proline came from the snake-venom peptide teprotide, whose ACE-inhibiting fragments all ended in Pro. The ring restricts rotation around the amide and holds the carboxylate at a fixed distance and angle from the zinc binder.',
       whyItMustBeThere:
@@ -195,6 +195,8 @@ export const ACE_INHIBITORS_LESSON: ClassLesson = {
     hint: 'Look for an atom that is neither C, N nor O, carrying a double-bonded oxygen in the middle of the chain.',
   },
   flaggedClaims: [
+    'The module SMILES stored for fosinopril (MW ≈ 539.7) does not match PubChem CID 9601226 fosinopril (MW ≈ 563.7); this lesson uses the PubChem structure (4-phenylbutyl on phosphorus, acyloxy ester). The module record should be corrected separately.',
+    'Captopril potency is described as "low-nanomolar"; reported values vary (roughly 2–25 nM depending on assay).',
     'ACE residue numbers (His513, Tyr520, Lys511, Arg522) are given as "in human ACE numbering" from general literature and were not verified against a structure here.',
     'Captopril pKa values (thiol ≈ 9.8, carboxyl ≈ 3.7) are literature-typical; the ionization percentages follow from them.',
     'The "~100-fold weaker (R)-epimer" and "orders of magnitude weaker without the thiol" figures are order-of-magnitude teaching values.',

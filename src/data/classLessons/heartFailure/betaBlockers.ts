@@ -36,7 +36,7 @@ export const BETA_BLOCKERS_LESSON: ClassLesson = {
         'Propranolol has to occupy the same pocket norepinephrine uses. Click the two-group unit that copies the transmitter: one charged centre plus one hydrogen-bond donor.',
       hint: 'Look for the nitrogen and the nearby OH on the flexible side chain — not the ring.',
       wrongClickNote:
-        'That part is the lipophilic half of the molecule; it fills the pocket but does not make the key polar contacts. Look at the side chain.',
+        'That is the ethanolamine head (β-OH plus secondary amine): the part that copies norepinephrine.',
       explanation:
         'The protonated amine makes the salt bridge to the conserved TM3 aspartate and the β-OH hydrogen bonds to the TM6/TM7 asparagine — the same two contacts norepinephrine makes. What is missing is the catechol, so the receptor binds but never switches on.',
       whyItMustBeThere:
@@ -60,7 +60,7 @@ export const BETA_BLOCKERS_LESSON: ClassLesson = {
         'Norepinephrine\u2019s nitrogen is unsubstituted and it hits α receptors as well as β. Click the group on propranolol\u2019s nitrogen that removes α activity.',
       hint: 'A small branched hydrocarbon hanging off the nitrogen: two methyls on one carbon.',
       wrongClickNote:
-        'That group is not on the nitrogen. Find the branched three-carbon group attached to N.',
+        'That is the N-isopropyl group, the bulk on nitrogen that trades α affinity for β.',
       explanation:
         'Bulk on the nitrogen is the α/β switch: isopropyl (or larger) fills a lipophilic sub-pocket that β receptors have and α₁ does not, so α affinity falls away while β affinity rises.',
       whyItMustBeThere:
@@ -82,7 +82,7 @@ export const BETA_BLOCKERS_LESSON: ClassLesson = {
         'One half of propranolol is a flat, fat, two-ring aromatic. It explains why propranolol causes vivid dreams and why its oral dose is much larger than its IV dose. Click it.',
       hint: 'The fused double aromatic ring at the opposite end from the nitrogen.',
       wrongClickNote:
-        'That is a polar group. The piece here is the large fused aromatic system.',
+        'That is the naphthalene: a lipophilic anchor, and the reason for CNS effects and heavy first-pass metabolism.',
       explanation:
         'The naphthalene fills the aromatic slot of the receptor, but its main clinical consequence is pharmacokinetic: with XLogP ≈ 3.0 propranolol crosses membranes freely, enters the CNS (fatigue, nightmares) and is heavily extracted on first pass by CYP2D6/1A2, so oral bioavailability is only around a quarter of the dose.',
       whyItMustBeThere:
@@ -97,7 +97,7 @@ export const BETA_BLOCKERS_LESSON: ClassLesson = {
         'Between the ring and the ethanolamine head sits one extra oxygen that norepinephrine does not have. Click it, and ask what inserting an atom there does.',
       hint: 'The oxygen bridging the aromatic ring to the side chain.',
       wrongClickNote:
-        'That is not the bridge. Look for the single oxygen that connects the ring directly to a CH₂ of the side chain.',
+        'That is the aryloxy ether bridge, the one-atom spacer that turns an agonist skeleton into an antagonist one.',
       explanation:
         'The ether oxygen lengthens the ring-to-nitrogen distance by one atom relative to the catecholamines and adds a weak acceptor. That extra spacing is what converts an agonist skeleton into an antagonist one.',
       whyItMustBeThere:
@@ -157,6 +157,7 @@ export const BETA_BLOCKERS_LESSON: ClassLesson = {
   alsoSee: ['alpha1_blockers'],
   flaggedClaims: [
     'Residue numbering is β₂ (Asp113, Asn293) and labelled as such; β₁-specific numbering was not confirmed.',
+    'The claim that propranolol\u2019s (R)-enantiomer inhibits thyroxine deiodination is literature-reported and not verified here.',
     'Propranolol amine pKa ≈ 9.5 is the conventional value (reported ~9.4–9.5); the 99% protonated figure follows from it.',
     'XLogP values (propranolol 3.0, metoprolol 1.9, atenolol 0.2, esmolol 1.9, carvedilol 4.2) are PubChem computed values, not measured logP.',
     'Esmolol half-life ~9 min and propranolol oral bioavailability ~25% are standard label/teaching figures, not re-derived.',

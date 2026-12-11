@@ -36,7 +36,7 @@ export const CATECHOLAMINE_INOTROPES_LESSON: ClassLesson = {
         'β₁ has a buried aspartate that every adrenergic agonist and antagonist must reach. Click the group on norepinephrine that carries a positive charge at pH 7.4 to meet it.',
       hint: 'Only one nitrogen is present. Click it.',
       wrongClickNote:
-        'That group is a hydrogen-bond partner, not the charged one. Look for the nitrogen.',
+        'That is the basic amine: the group that carries the positive charge for the TM3 aspartate.',
       explanation:
         'Protonated at physiological pH, the ammonium forms a salt bridge with the conserved TM3 aspartate — the anchor point of the whole adrenergic pharmacophore.',
       whyItMustBeThere:
@@ -59,7 +59,7 @@ export const CATECHOLAMINE_INOTROPES_LESSON: ClassLesson = {
         'One hydroxyl in norepinephrine is NOT on the ring. It sits on a carbon that is a stereocentre, and losing it costs roughly a hundred-fold potency. Click it.',
       hint: 'Follow the two-carbon chain from the nitrogen to the ring; the OH is on the carbon next to the ring.',
       wrongClickNote:
-        'Those hydroxyls are on the aromatic ring (the catechol). The one you want hangs off the side chain.',
+        'That is the benzylic β-hydroxyl, the chiral hydrogen-bond donor that locks the side-chain conformation.',
       explanation:
         'The β-OH hydrogen bonds to an asparagine in the receptor and fixes the side-chain conformation. Only the (R)-enantiomer presents it correctly, which is why the natural transmitter is (R)-(−)-norepinephrine.',
       whyItMustBeThere:
@@ -82,7 +82,7 @@ export const CATECHOLAMINE_INOTROPES_LESSON: ClassLesson = {
         'Two more hydroxyls sit next to each other on the ring. They decide full agonist efficacy — and they are also the reason this drug cannot be swallowed. Click them.',
       hint: 'Adjacent (ortho) hydroxyls on the aromatic ring: positions 3 and 4.',
       wrongClickNote:
-        'That is part of the side chain, not the ring. Look for the two OH groups that are neighbours on the ring.',
+        'Those are the 3,4-catechol hydroxyls: serine hydrogen-bond donors, and the COMT methylation site.',
       explanation:
         'The meta- and para-OH donate hydrogen bonds to two serines on TM5. That pair is what converts simple binding into full receptor activation, so partial loss of either OH gives a weaker agonist.',
       whyItMustBeThere:
@@ -105,7 +105,7 @@ export const CATECHOLAMINE_INOTROPES_LESSON: ClassLesson = {
         'What is left is the flat ring itself. Click it and ask why a flat ring, rather than a flexible chain, carries the two hydroxyls.',
       hint: 'The six-membered aromatic ring, ignoring its hydroxyls.',
       wrongClickNote:
-        'That is a polar contact group. The piece here is the flat carbon ring they are attached to.',
+        'That is the aromatic ring itself, the flat platform that stacks in the receptor\u2019s phenylalanine cage.',
       explanation:
         'The ring sits in an aromatic cage of phenylalanines in TM6, giving π-stacking and hydrophobic contact, and it fixes the two catechol OHs at the exact spacing the serines expect.',
       whyItMustBeThere:
@@ -172,6 +172,6 @@ export const CATECHOLAMINE_INOTROPES_LESSON: ClassLesson = {
     'Norepinephrine amine pKa ≈ 8.6 and catechol phenol pKa ≈ 9.5–10 are literature-typical values, not re-measured; the ~94% protonated figure follows from the 8.6 value.',
     'The "roughly 100-fold" cost of deleting the β-OH and the "~2 orders of magnitude" (S)-enantiomer penalty are order-of-magnitude teaching figures.',
     'Dobutamine isomer pharmacology ((+) β₁ agonist/α₁ antagonist, (−) α₁ agonist) is carried over from the module structure notes.',
-    'Ouabain/dopamine-style dose-range breakpoints for dopamine (D₁ → β₁ → α₁) are conventional clinical teaching, not restated as exact infusion rates.',
+    'Dopamine’s dose-dependent receptor sequence (D₁ → β₁ → α₁) is conventional clinical teaching; no infusion-rate breakpoints are asserted.',
   ],
 };

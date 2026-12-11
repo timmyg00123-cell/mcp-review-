@@ -1,7 +1,7 @@
 import type { ClassLesson } from '../../../types/classLesson';
 
-const LOSARTAN = 'CCCC1=NC(=C(N1CC2=CC=C(C=C2)C3=CC=CC=C3C4=NNN=N4)Cl)CO';
-const EXP3174 = 'CCCC1=NC(=C(N1CC2=CC=C(C=C2)C3=CC=CC=C3C4=NNN=N4)Cl)C(=O)O';
+const LOSARTAN = 'CCCCC1=NC(=C(N1CC2=CC=C(C=C2)C3=CC=CC=C3C4=NNN=N4)CO)Cl';
+const EXP3174 = 'CCCCC1=NC(=C(N1CC2=CC=C(C=C2)C3=CC=CC=C3C4=NNN=N4)C(=O)O)Cl';
 const VALSARTAN = 'CCCCC(=O)N(CC1=CC=C(C=C1)C2=CC=CC=C2C3=NNN=N3)C(C(C)C)C(=O)O';
 const CANDESARTAN_CILEXETIL =
   'CCOC1=NC2=CC=CC(=C2N1CC3=CC=C(C=C3)C4=CC=CC=C4C5=NNN=N5)C(=O)OC(C)OC(=O)OC6CCCCC6';
@@ -40,7 +40,7 @@ export const ARBS_LESSON: ClassLesson = {
         'Angiotensin II ends in a free carboxylic acid (Phe8), and AT₁ has a cationic residue waiting for it. Click the ring on losartan that plays that acid.',
       hint: 'A five-membered ring made almost entirely of nitrogens, on the far ring of the biphenyl.',
       wrongClickNote:
-        'That ring is not acidic. Look for the five-membered ring containing four nitrogen atoms.',
+        'That is the tetrazole, the acidic group that copies angiotensin II\u2019s C-terminal carboxylate.',
       explanation:
         'A tetrazole is a classic carboxylate bioisostere: similar pKa, similar planar geometry, similar charge delocalization — but about ten times more lipophilic and far more resistant to metabolism than a –COOH.',
       whyItMustBeThere:
@@ -63,7 +63,7 @@ export const ARBS_LESSON: ClassLesson = {
         'The acidic group has to reach deep into AT₁ while the rest of the molecule stays in a different subsite. Click the rigid two-ring unit that measures that distance.',
       hint: 'Two benzene rings joined directly to each other, between the imidazole and the tetrazole.',
       wrongClickNote:
-        'That is a polar or aliphatic piece. Look for the two directly bonded aromatic rings.',
+        'That is the biphenyl spacer, the rigid ruler that sets the distance to the acid-binding site.',
       explanation:
         'The biphenyl is a rigid, twisted ruler: it places the tetrazole roughly where angiotensin II\u2019s C-terminus sits while keeping the imidazole in its own hydrophobic groove, and it makes aromatic contacts of its own on the way.',
       whyItMustBeThere:
@@ -80,12 +80,12 @@ export const ARBS_LESSON: ClassLesson = {
       id: 'imidazole-cl',
       label: 'Chloro-imidazole ring',
       roleType: 'PD',
-      smarts: 'c1(Cl)[nX3]c[nX2]c1',
+      smarts: 'c1([#17])[nX2]c[nX3]c1',
       question:
         'Losartan grew out of an imidazole lead. Click the ring (with its halogen) that the rest of the molecule is built on.',
       hint: 'The five-membered ring with two nitrogens that carries a chlorine.',
       wrongClickNote:
-        'That ring has four nitrogens — it is the tetrazole. The one here has two nitrogens and a Cl.',
+        'That is the chloro-imidazole core, the scaffold the benzyl, butyl and hydroxymethyl groups hang on.',
       explanation:
         'The imidazole is the scaffold that positions the benzyl, the butyl and the hydroxymethyl, and its C4 chlorine fills a small lipophilic pocket while withdrawing electrons from the ring.',
       whyItMustBeThere:
@@ -102,12 +102,12 @@ export const ARBS_LESSON: ClassLesson = {
       id: 'butyl',
       label: 'n-Butyl chain on the imidazole',
       roleType: 'PD',
-      smarts: '[CH3][CH2][CH2]c',
+      smarts: '[CH3][CH2][CH2][CH2]c',
       question:
         'One last lipophilic arm mimics a hydrophobic side chain of the natural peptide. Click the straight hydrocarbon chain.',
       hint: 'A four-carbon chain hanging off the imidazole ring.',
       wrongClickNote:
-        'That group is aromatic or polar. Look for the plain saturated carbon chain.',
+        'That is the n-butyl chain filling the aliphatic cleft of AT₁.',
       explanation:
         'The n-butyl occupies the lipophilic cleft that angiotensin II fills with an aliphatic side chain. Chain length is tuned, not arbitrary: shorter loses contact, much longer gains nothing and costs solubility.',
       whyItMustBeThere:
@@ -129,7 +129,7 @@ export const ARBS_LESSON: ClassLesson = {
         'Losartan is only part of its own effect: an oxidation in the liver makes something 10–40× more potent. Click the group that gets oxidized.',
       hint: 'A single –CH₂–OH on the imidazole ring.',
       wrongClickNote:
-        'That piece is a binding element. The one here is a small alcohol — a metabolic handle, not a contact.',
+        'That is the –CH₂OH that CYP2C9 oxidizes to EXP3174: a metabolic handle, not a binding contact.',
       explanation:
         'CYP2C9 (with CYP3A4) oxidizes this primary alcohol to the carboxylic acid EXP3174, an insurmountable AT₁ antagonist 10–40 times more potent than losartan, with a 6–9 h half-life versus ~2 h for the parent.',
       whyItMustBeThere:
@@ -208,6 +208,7 @@ export const ARBS_LESSON: ClassLesson = {
   },
   alsoSee: ['neprilysin_inhibitors'],
   flaggedClaims: [
+    'The module SMILES stored for losartan has an n-propyl chain (MW ≈ 408.9) instead of losartan’s n-butyl (MW ≈ 422.9); this lesson uses the PubChem CID 3961 structure. The module record should be corrected separately.',
     'AT₁ residue numbers (Lys199, His256, Arg167) come from general ARB literature and were not verified against a structure here.',
     'Tetrazole pKa ≈ 4.9 and "~10× more lipophilic than COOH" are standard bioisostere teaching values, not measured here.',
     'The EXP3174 potency figure (10–40×) and half-lives (losartan ~2 h, EXP3174 6–9 h) are carried from the existing module/curated content.',
