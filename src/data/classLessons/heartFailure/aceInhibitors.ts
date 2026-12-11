@@ -102,7 +102,7 @@ export const ACE_INHIBITORS_LESSON: ClassLesson = {
       smarts: '[CX3](=O)[OX2H]',
       question:
         'ACE is a C-terminal-cutting peptidase: it needs to see the free acid end of its substrate. Click the group that supplies it.',
-      hint: 'The terminal –COOH, the group at the far end from the sulfur.',
+      hint: 'Go to the end of the molecule opposite the sulfur; one carbon there carries two oxygens.',
       wrongClickNote:
         'That is the C-terminal carboxylate that salt-bridges the substrate-recognition pocket.',
       explanation:
@@ -161,7 +161,7 @@ export const ACE_INHIBITORS_LESSON: ClassLesson = {
       changedSmarts: '[NX3;H2][CX4][CX4][CX4][CX4]',
       whatChanged: 'A lysine-like 4-aminobutyl side chain replaces enalapril\u2019s methyl; no ester.',
       whatItBuys:
-        'An active, non-prodrug di-acid with a protonated side-chain amine: very polar (XLogP ≈ −2.9), not metabolized at all, excreted unchanged renally, long acting (once daily). Liver disease does not matter; kidney disease does.',
+        'An active, non-prodrug di-acid with a protonated side-chain amine: one of the most hydrophilic ACE inhibitors (computed logP around −1 to −3 depending on method), not metabolized at all, excreted unchanged renally, long acting (once daily). Liver disease does not matter; kidney disease does.',
     },
     {
       drugKey: 'fosinopril',
@@ -188,14 +188,15 @@ export const ACE_INHIBITORS_LESSON: ClassLesson = {
     name: 'Fosinopril',
     smiles: FOSINOPRIL,
     prompt:
-      'Fosinopril looks nothing like captopril at first glance. Click the group that does captopril\u2019s thiol job — coordinating the catalytic Zn²⁺.',
+      'Fosinopril looks nothing like captopril at first glance. Click the group that will do captopril\u2019s thiol job — coordinating the catalytic Zn²⁺ — once esterases have unmasked it.',
     answerSmarts: '[PX4](=O)',
     explanation:
-      'The phosphinate. Phosphorus with a P=O and P–O⁻ presents an anionic, tetrahedral oxygen set to the zinc, mimicking the transition state of peptide hydrolysis. Everything else — amide, ring, terminal acid — is the familiar pharmacophore; only the metal binder changed (thiol → carboxylate → phosphinate).',
+      'The phosphinate. Note what is drawn: one phosphinate oxygen is still esterified, so this is the prodrug and it cannot chelate zinc yet. After esterases cleave that ester, fosinoprilat presents an anionic, tetrahedral P=O / P–O⁻ pair to the metal, mimicking the transition state of peptide hydrolysis. Everything else — amide, ring, terminal acid — is the familiar pharmacophore; only the metal binder changed (thiol → carboxylate → phosphinate).',
     hint: 'Look for an atom that is neither C, N nor O, carrying a double-bonded oxygen in the middle of the chain.',
   },
   flaggedClaims: [
     'The module SMILES stored for fosinopril (MW ≈ 539.7) does not match PubChem CID 9601226 fosinopril (MW ≈ 563.7); this lesson uses the PubChem structure (4-phenylbutyl on phosphorus, acyloxy ester). The module record should be corrected separately.',
+    'Lisinopril lipophilicity is given as a range because PubChem\u2019s REST XLogP (−2.9) and the compound page\u2019s XLogP3-AA (about −1.2) disagree.',
     'Captopril potency is described as "low-nanomolar"; reported values vary (roughly 2–25 nM depending on assay).',
     'ACE residue numbers (His513, Tyr520, Lys511, Arg522) are given as "in human ACE numbering" from general literature and were not verified against a structure here.',
     'Captopril pKa values (thiol ≈ 9.8, carboxyl ≈ 3.7) are literature-typical; the ionization percentages follow from them.',

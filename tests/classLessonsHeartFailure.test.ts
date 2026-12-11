@@ -6,11 +6,12 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { CLASS_LESSONS_BY_ID } from '../src/data/classLessons';
 import { MODULE_INTROS } from '../src/data/classLessons/moduleIntros';
-import { validateClassLesson } from '../src/utils/classLessonValidation';
+import { validateClassLesson, pieceAtomSet } from '../src/utils/classLessonValidation';
 import { assembleModuleLesson } from '../src/utils/moduleLessonAssembly';
 import { getDefaultHeartFailureModule } from '../src/data/heartFailureModuleData';
 import { GuidedLearningView } from '../src/components/GuidedLearningView';
 import type { ClassLesson } from '../src/types/classLesson';
+import type { GuidedChapterBlock } from '../src/types/guidedLesson';
 
 const require = createRequire(import.meta.url);
 const initRDKit = require('@rdkit/rdkit');
@@ -183,6 +184,142 @@ for (const id of [
 ]) {
   assert.ok(allComparisonBlockIds.includes(id), `comparison sections missing ported block ${id}`);
 }
+
+// ---------------------------------------------------------------------------
+// 7a. Connectivity guards: prototypes whose constitutional isomers have the
+//     same formula/MW are compared against PubChem connectivity, not MW.
+// ---------------------------------------------------------------------------
+const PUBCHEM_CONNECTIVITY: Record<string, string> = {
+  // CID 132999 — benzazepin-2-one lactam (Ar-CH2-C(=O)-N), not an aryl ketone.
+  if_channel_blockers: 'CN(CCCN1CCC2=CC(=C(C=C2CC1=O)OC)OC)CC3CC4=CC(=C(C=C34)OC)OC',
+  // CID 4197 — nitrile beside the carbonyl, methyl beside the NH.
+  pde3_inhibitors: 'CC1=C(C=C(C(=O)N1)C#N)C2=CC=NC=C2',
+  // CID 2724385 — carries the C12-beta-OH on the steroid, not an extra sugar OH.
+  cardiac_glycosides:
+    'CC1C(C(CC(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CC(O)C7(C6(CCC7C8=CC(=O)OC8)O)C)C)C)C)O)O',
+};
+
+function canonicalSmiles(smiles: string): string {
+  let mol: any = null;
+  try {
+    mol = rdkit.get_mol(smiles);
+    return mol && (!mol.is_valid || mol.is_valid()) ? mol.get_smiles() : '';
+  } catch {
+    return '';
+  } finally {
+    try { mol?.delete(); } catch { /* ignore */ }
+  }
+}
+
+for (const [classId, reference] of Object.entries(PUBCHEM_CONNECTIVITY)) {
+  const canonicalReference = canonicalSmiles(reference);
+  assert.ok(canonicalReference, `${classId}: reference SMILES does not parse`);
+  assert.strictEqual(
+    canonicalSmiles(CLASS_LESSONS_BY_ID[classId].prototype.smiles),
+    canonicalReference,
+    `${classId}: prototype connectivity differs from PubChem (watch for same-MW isomers)`,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 7b. Every ported block's chemistry: SMILES parse, highlight SMARTS match,
+//     and a perturbation lab's baseline state must be the lesson's prototype.
+//     (Recovers the coverage the retired heartFailureGuidedLesson test gave.)
+// ---------------------------------------------------------------------------
+function assertSmilesAndSmarts(context: string, smiles: string, smarts?: string): void {
+  const atomsForSelf = pieceAtomSet(rdkit, smiles, '[*]');
+  assert.ok(atomsForSelf !== null, `${context}: invalid SMILES "${smiles}"`);
+  if (!smarts || !smarts.trim()) return;
+  const atoms = pieceAtomSet(rdkit, smiles, smarts);
+  assert.ok(atoms !== null, `${context}: invalid SMARTS "${smarts}"`);
+  assert.ok(atoms!.length > 0, `${context}: SMARTS "${smarts}" matched nothing in "${smiles}"`);
+}
+
+/** Canonical SMILES with simple counterions/co-formers dropped, for comparing a salt to its free base. */
+function canonicalCore(smiles: string): string {
+  const parts = smiles.split('.');
+  const main = parts.reduce((a, b) => (b.length > a.length ? b : a), '');
+  let mol: any = null;
+  try {
+    mol = rdkit.get_mol(main);
+    return mol && (!mol.is_valid || mol.is_valid()) ? mol.get_smiles() : '';
+  } catch {
+    return '';
+  } finally {
+    try { mol?.delete(); } catch { /* ignore */ }
+  }
+}
+
+let checkedBlockSmiles = 0;
+let checkedBlockSmarts = 0;
+
+function checkBlock(context: string, block: GuidedChapterBlock, prototypeSmiles?: string): void {
+  const tag = `${context}/${block.id}`;
+  if (block.type === 'moiety-role') {
+    assertSmilesAndSmarts(tag, block.smiles);
+    checkedBlockSmiles++;
+    for (const moiety of block.moieties) {
+      if (!moiety.smarts?.trim()) continue;
+      assertSmilesAndSmarts(`${tag}/moiety:${moiety.id}`, block.smiles, moiety.smarts);
+      checkedBlockSmarts++;
+    }
+  } else if (block.type === 'perturbation-lab') {
+    const baseline = block.states.find((s) => s.id === block.baselineStateId);
+    assert.ok(baseline, `${tag}: baselineStateId "${block.baselineStateId}" is not one of its states`);
+    for (const state of block.states) {
+      assertSmilesAndSmarts(`${tag}/state:${state.id}`, state.smiles, state.highlightSmarts);
+      checkedBlockSmiles++;
+      if (state.highlightSmarts?.trim()) checkedBlockSmarts++;
+    }
+    if (prototypeSmiles) {
+      assert.strictEqual(
+        canonicalCore(baseline!.smiles),
+        canonicalCore(prototypeSmiles),
+        `${tag}: baseline state ${baseline!.id} is not the same molecule as the lesson prototype`,
+      );
+    }
+  } else if (block.type === 'contrast-check') {
+    if (block.mode === 'trap-picker') {
+      assert.ok(
+        block.items.some((i) => i.isTargetMatch === true),
+        `${tag}: a trap-picker needs one isTargetMatch item`,
+      );
+    }
+    for (const item of block.items) {
+      if (!item.smiles?.trim()) continue;
+      assertSmilesAndSmarts(`${tag}/item:${item.id}`, item.smiles, item.highlightSmarts);
+      checkedBlockSmiles++;
+      if (item.highlightSmarts?.trim()) checkedBlockSmarts++;
+    }
+  } else if (block.type === 'radial-map') {
+    assertSmilesAndSmarts(`${tag}/center`, block.centerSmiles);
+    checkedBlockSmiles++;
+    for (const branch of block.branches) {
+      assertSmilesAndSmarts(`${tag}/branch:${branch.id}`, branch.targetSmiles, branch.highlightSmarts);
+      checkedBlockSmiles++;
+      if (branch.highlightSmarts?.trim()) checkedBlockSmarts++;
+    }
+  } else if (block.type === 'comparison-table') {
+    assert.ok(block.columns.length > 0 && block.rows.length > 0, `${tag}: comparison table needs columns and rows`);
+    for (const row of block.rows) {
+      for (const col of block.columns) {
+        assert.ok(row.cells[col.key], `${tag}/${row.id}: missing cell for column ${col.key}`);
+      }
+    }
+  }
+}
+
+for (const classId of HF_CLASS_IDS) {
+  const lesson = CLASS_LESSONS_BY_ID[classId];
+  for (const block of lesson.extraBlocks ?? []) {
+    checkBlock(classId, block, lesson.prototype.smiles);
+  }
+}
+for (const section of comparisons) {
+  for (const block of section.blocks) checkBlock(`comparison:${section.id}`, block);
+}
+assert.ok(checkedBlockSmiles >= 15, `expected to validate at least 15 block structures, did ${checkedBlockSmiles}`);
+assert.ok(checkedBlockSmarts >= 15, `expected to validate at least 15 block highlight SMARTS, did ${checkedBlockSmarts}`);
 
 // ---------------------------------------------------------------------------
 // 8. Cross-links: carvedilol relative in beta_blockers, Entresto in both classes

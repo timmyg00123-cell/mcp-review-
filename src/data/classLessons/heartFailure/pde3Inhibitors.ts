@@ -1,6 +1,6 @@
 import type { ClassLesson } from '../../../types/classLesson';
 
-const MILRINONE = 'CC1=C(C(=O)NC=C1C#N)C2=CC=NC=C2';
+const MILRINONE = 'CC1=C(C=C(C(=O)N1)C#N)C2=CC=NC=C2';
 const INAMRINONE = 'C1=CN=CC=C1C2=CNC(=O)C(=C2)N';
 const ENOXIMONE = 'CC1=C(NC(=O)N1)C(=O)C2=CC=C(C=C2)SC';
 const CILOSTAZOL = 'C1CCC(CC1)N2C(=NN=N2)CCCCOC3=CC4=C(C=C3)NC(=O)CC4';
@@ -59,14 +59,14 @@ export const PDE3_INHIBITORS_LESSON: ClassLesson = {
       wrongClickNote:
         'That is the C5 carbonitrile, the electron-withdrawing group that replaced amrinone\u2019s amino.',
       explanation:
-        'The nitrile is small, linear, strongly electron-withdrawing and a weak H-bond acceptor. It acidifies the pyridone N–H (strengthening the glutamine H-bond) and makes a polar contact of its own, raising PDE3 potency by roughly one to two orders of magnitude over the amino analogue.',
+        'The nitrile sits at C5, right beside the ring carbonyl. It is small, linear, strongly electron-withdrawing and a weak H-bond acceptor: through the ring it acidifies the lactam N–H (strengthening the glutamine H-bond) and it makes a polar contact of its own, raising PDE3 potency by roughly one to two orders of magnitude over the amino analogue.',
       whyItMustBeThere:
         'It is the step that made the class clinically usable: amrinone\u2019s aromatic amine is also a metabolic/immunological liability (acetylation, thrombocytopenia), and the nitrile has neither problem. Electronics plus a small polar contact, in one two-atom group.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
         partner: 'A polar sub-pocket of the PDE3 catalytic site adjacent to the metal-binding region.',
         theory:
-          'A weak acceptor interaction amplified by an inductive effect: the nitrile pulls electron density from the ring, lowering the pyridone N–H pKa and so strengthening the key glutamine hydrogen bond. Much of the potency gain is electronic rather than from direct contact.',
+          'A weak acceptor interaction amplified by an electronic effect: from C5 the nitrile withdraws density through the conjugated ring, lowering the lactam N–H pKa and so strengthening the key glutamine hydrogen bond. Much of the potency gain is electronic rather than from direct contact.',
         breaksIf: 'The nitrile is hydrolysed to an amide/acid, or replaced by an electron-donating group such as –NH₂ (that is inamrinone).',
       },
     },
@@ -148,7 +148,7 @@ export const PDE3_INHIBITORS_LESSON: ClassLesson = {
           label: '1. Milrinone Free Base',
           badge: 'Poor Aqueous Solubility',
           category: 'salt-form',
-          smiles: 'CC1=C(C(=O)NC=C1C#N)C2=CC=NC=C2',
+          smiles: 'CC1=C(C=C(C(=O)N1)C#N)C2=CC=NC=C2',
           highlightSmarts: 'c1ccncc1',
           highlightColor: '#d97706',
           preserveCounterion: false,

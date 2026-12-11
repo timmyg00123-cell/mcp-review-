@@ -47,8 +47,8 @@ const HF_RATE_VS_INOTROPY_BLOCKS: GuidedChapterBlock[] = [
         title: 'Ivabradine',
         subtitle: 'Benzoazepin-2-one (Selective SA-Node If Blocker)',
         smiles:
-          'COc1cc2c(cc1OC)C(CN(C)CCCN1CCc3cc(OC)c(OC)cc3C(=O)C1)C2',
-        highlightSmarts: 'O=C1CNCCc2ccccc21',
+          'COc1cc2c(cc1OC)C(CN(C)CCCN1CCc3cc(OC)c(OC)cc3CC1=O)C2',
+        highlightSmarts: 'O=C1Cc2ccccc2CCN1',
         highlightColor: '#16a34a',
         verdictLabel: '↓ HR WITHOUT ↓ Contractility',
         rationale:

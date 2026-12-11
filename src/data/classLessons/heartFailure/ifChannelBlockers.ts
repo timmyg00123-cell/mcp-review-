@@ -1,7 +1,7 @@
 import type { ClassLesson } from '../../../types/classLesson';
 
-const IVABRADINE = 'COc1cc2c(cc1OC)C(CN(C)CCCN1CCc3cc(OC)c(OC)cc3C(=O)C1)C2';
-const S18982 = 'COc1cc2c(cc1OC)C(CNCCCN1CCc3cc(OC)c(OC)cc3C(=O)C1)C2';
+const IVABRADINE = 'COc1cc2c(cc1OC)C(CN(C)CCCN1CCc3cc(OC)c(OC)cc3CC1=O)C2';
+const S18982 = 'COc1cc2c(cc1OC)C(CNCCCN1CCc3cc(OC)c(OC)cc3CC1=O)C2';
 const ZATEBRADINE = 'CN(CCCN1CCC2=CC(=C(C=C2CC1=O)OC)OC)CCC3=CC(=C(C=C3)OC)OC';
 const VERAPAMIL = 'CC(C)C(CCCN(C)CCC1=CC(=C(C=C1)OC)OC)(C#N)C2=CC(=C(C=C2)OC)OC';
 
@@ -53,7 +53,7 @@ export const IF_CHANNEL_BLOCKERS_LESSON: ClassLesson = {
       id: 'benzazepinone',
       label: 'Dimethoxy-benzazepin-2-one (the lactam aryl head)',
       roleType: 'PD',
-      smarts: 'O=C1[CX4][NX3][CX4][CX4]c2ccccc21',
+      smarts: 'O=C1Cc2ccccc2CCN1',
       question:
         'The charged nitrogen alone would wash out of the pore in seconds. Click the large fused ring system with an amide built into it that keeps the molecule anchored.',
       hint: 'A seven-membered ring containing a C=O and a nitrogen, fused to a benzene ring.',

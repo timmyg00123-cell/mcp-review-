@@ -18,7 +18,7 @@ export const ARBS_LESSON: ClassLesson = {
   goal: {
     target: 'The AT₁ receptor (a Gq-coupled GPCR) — blocked at the receptor, downstream of wherever the angiotensin II came from.',
     intendedEffect:
-      'Insurmountable blockade of AT₁ → no Ang II-driven vasoconstriction, aldosterone release, sympathetic facilitation, or hypertrophic signalling. Bradykinin metabolism is untouched, so there is no bradykinin-mediated cough.',
+      'Block AT₁ → no Ang II-driven vasoconstriction, aldosterone release, sympathetic facilitation, or hypertrophic signalling. Losartan itself is a surmountable (competitive) antagonist; its EXP3174 metabolite and most later ARBs dissociate so slowly that the block is effectively insurmountable. Bradykinin metabolism is untouched, so there is no bradykinin-mediated cough.',
     problemSolved:
       'The same RAAS problem ACE inhibitors treat, for patients who cannot tolerate an ACE inhibitor — and the problem of "ACE escape", where Ang II is still made by chymase and other non-ACE routes. Hyperkalemia, GFR drop and fetal toxicity remain.',
   },
@@ -204,7 +204,7 @@ export const ARBS_LESSON: ClassLesson = {
     answerSmarts: 'c1nnnn1',
     explanation:
       'The tetrazole on the distal phenyl of the biphenyl. Valsartan replaces the imidazole scaffold with an acylated valine but keeps the two things that matter: the acidic tetrazole and the biphenyl that positions it. Its own carboxylate is a second acidic group, but the tetrazole is the angiotensin-mimicking anchor.',
-    hint: 'Valsartan has two acidic groups. Find the one that is a ring of four nitrogens.',
+    hint: 'Valsartan has two acidic groups. Only one of them is a ring — pick that one.',
   },
   alsoSee: ['neprilysin_inhibitors'],
   flaggedClaims: [

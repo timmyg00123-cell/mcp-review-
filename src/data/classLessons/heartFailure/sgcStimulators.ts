@@ -33,7 +33,7 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
       smarts: '[NX3;H2]-[#6]1:[#7]:[#6]:[#7]:[#6]:[#6]:1',
       question:
         'The regulatory pocket of sGC is read by hydrogen bonds, not by a metal. Click the ring whose two free –NH₂ groups plus ring nitrogens give the drug a donor/acceptor array to read it with.',
-      hint: 'A six-membered ring with two nitrogens in it that also carries free –NH₂ groups.',
+      hint: 'A single (not fused) six-membered ring with two nitrogens in it and two very small substituents.',
       wrongClickNote:
         'That is the diaminopyrimidine, the hydrogen-bond array that stimulates sGC.',
       explanation:
@@ -98,12 +98,12 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
       roleType: 'PK',
       smarts: '[F]',
       question:
-        'Riociguat is dosed three times a day; vericiguat is dosed once. Click the two single atoms most responsible for that difference.',
+        'Riociguat is dosed three times a day; vericiguat is dosed once. Click the two single atoms that protect this molecule from oxidation — one of them is the difference.',
       hint: 'Two identical halogen atoms, one on each ring system.',
       wrongClickNote:
         'Those are the two fluorines: metabolic blocking, not binding.',
       explanation:
-        'Fluorine on an aromatic ring deactivates it toward CYP-mediated hydroxylation at that position. Blocking the two most oxidizable sites is one of the structural changes that give vericiguat a much longer effective half-life (about 30 h in HFrEF patients) than riociguat.',
+        'Fluorine on an aromatic ring deactivates it toward CYP-mediated hydroxylation at that position. Riociguat already carries the benzyl fluorine; the one vericiguat adds is on the pyrazolopyridine, and that extra ring fluorine is one of the changes credited with its much longer effective half-life (about 30 h in HFrEF patients).',
       whyItMustBeThere:
         'This is the classic metabolic-blocking use of fluorine: same size as hydrogen, no steric cost, big change in oxidative stability. It also moves clearance away from CYP1A1 (riociguat, inducible by smoking) toward UGT glucuronidation, which matters in polypharmacy.',
     },
@@ -120,7 +120,7 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
       explanation:
         'The carbamate is the principal site of UGT1A9/UGT1A1 N-glucuronidation, so clearance is conjugative rather than oxidative — few CYP interactions, and little dependence on CYP genotype.',
       whyItMustBeThere:
-        'It is a deliberate PK choice: a carbamate is more hydrolytically stable than a plain ester yet still offers a conjugation site, giving predictable once-daily kinetics. Note the drug\u2019s hard limit is not metabolic — vericiguat is contraindicated in pregnancy (embryo-fetal toxicity) and must not be combined with PDE5 inhibitors, riociguat or long-acting nitrates.',
+        'It is a deliberate PK choice: a carbamate is more hydrolytically stable than a plain ester yet still offers a conjugation site, giving predictable once-daily kinetics. Note the drug\u2019s hard limits are not metabolic — vericiguat is contraindicated in pregnancy (embryo-fetal toxicity) and alongside another sGC stimulator such as riociguat; PDE5 inhibitors are not recommended.',
     },
   ],
   relatives: [
@@ -162,7 +162,7 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
     answerSmarts: '[NX3;H2]-[#6]1:[#7]:[#6]:[#7]:[#6]:[#6]:1',
     explanation:
       'The same diaminopyrimidine array. Riociguat differs only in PK-relevant decoration — an N-methyl carbamate and no pyridine fluorine — which changes dosing frequency and CYP dependence, not the mechanism.',
-    hint: 'Ignore the carbamate and the fluorobenzyl. Look for the ring carrying two free –NH₂ groups.',
+    hint: 'Ignore the carbamate and the benzyl arm. Of the remaining rings, pick the single six-membered one — its two substituents are the smallest in the molecule.',
   },
   flaggedClaims: [
     'The stimulator binding site is described as "the regulatory pocket at the α₁/β₁ interface, distinct from the β₁ heme"; no residue-level contacts are asserted.',
@@ -170,6 +170,7 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
     'The attribution of vericiguat\u2019s longer half-life specifically to the ring fluorine blocking aromatic hydroxylation is a structure-activity inference from the existing curated lesson, not a cited metabolic study.',
     'UGT1A9/UGT1A1 as the principal conjugating enzymes, and CYP1A1 for riociguat, come from the existing curated content.',
     'Aryl-amine pKa "well below 7" is a general statement, not a measured value for vericiguat.',
+    'Nitrate co-administration: vericiguat\u2019s label does not contraindicate organic nitrates (they were allowed in VICTORIA); only other sGC stimulators and pregnancy are contraindications, and PDE5 inhibitors are "not recommended". No nitrate claim is made in the lesson text.',
     'The ported vericiguat moiety block carried cid 71667028, which PubChem resolves to an unrelated opioid carbamate; it has been corrected to 54674461 (vericiguat).',
     'Cinaciguat SMILES is written flat and was assembled from its published structure; the discontinuation reason (hypotension) is literature summary.',
   ],

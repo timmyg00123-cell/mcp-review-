@@ -94,12 +94,12 @@ export const BETA_BLOCKERS_LESSON: ClassLesson = {
       roleType: 'CORE',
       smarts: 'c[OX2][CX4]',
       question:
-        'Between the ring and the ethanolamine head sits one extra oxygen that norepinephrine does not have. Click it, and ask what inserting an atom there does.',
+        'Between the ring and the ethanolamine head sits one extra oxygen that norepinephrine does not have. Click it, and ask what inserting an atom there buys.',
       hint: 'The oxygen bridging the aromatic ring to the side chain.',
       wrongClickNote:
-        'That is the aryloxy ether bridge, the one-atom spacer that turns an agonist skeleton into an antagonist one.',
+        'That is the aryloxy ether bridge, the one-atom spacer that sets the ring-to-nitrogen distance in this class.',
       explanation:
-        'The ether oxygen lengthens the ring-to-nitrogen distance by one atom relative to the catecholamines and adds a weak acceptor. That extra spacing is what converts an agonist skeleton into an antagonist one.',
+        'The ether oxygen lengthens the ring-to-nitrogen distance by one atom relative to the catecholamines and adds a weak acceptor. It is a geometry and synthesis decision, not the reason the drug is an antagonist: antagonism comes from the missing catechol (piece 1), and aryl-ethanolamines without this oxygen — pronethalol, the first β-blocker — block β receptors too.',
       whyItMustBeThere:
         'It is the defining bond of the aryloxypropanolamine class: it sets the geometry, it is chemically robust, and it is where almost every β-blocker is assembled from an aryl phenol plus epichlorohydrin plus an amine.',
     },
