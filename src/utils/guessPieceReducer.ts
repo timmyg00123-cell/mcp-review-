@@ -1,0 +1,58 @@
+/**
+ * Guess-first state machine for the Guided Learn tab.
+ *
+ * A student clicks the piece of a structure they think performs a job.
+ * Right -> 'correct'. First miss -> 'hinted'. Second miss -> 'revealed'.
+ */
+
+export interface GuessState {
+  status: 'asking' | 'hinted' | 'correct' | 'revealed';
+  misses: number;
+  lastFeedback?:
+    | { kind: 'other-piece'; pieceId: string }
+    | { kind: 'scaffold' };
+}
+
+export type GuessAction =
+  | { type: 'click-piece'; pieceId: string }
+  | { type: 'click-scaffold' }
+  | { type: 'reveal' };
+
+export function guessPieceReducer(
+  state: GuessState,
+  action: GuessAction,
+  targetPieceId: string,
+): GuessState {
+  if (state.status === 'correct' || state.status === 'revealed') {
+    return state;
+  }
+
+  if (action.type === 'reveal') {
+    return { status: 'revealed', misses: state.misses, lastFeedback: state.lastFeedback };
+  }
+
+  if (action.type === 'click-piece' && action.pieceId === targetPieceId) {
+    return { status: 'correct', misses: state.misses, lastFeedback: state.lastFeedback };
+  }
+
+  const feedback: NonNullable<GuessState['lastFeedback']> =
+    action.type === 'click-piece'
+      ? { kind: 'other-piece', pieceId: action.pieceId }
+      : { kind: 'scaffold' };
+
+  if (state.status === 'hinted') {
+    return { status: 'revealed', misses: 2, lastFeedback: feedback };
+  }
+
+  return { status: 'hinted', misses: 1, lastFeedback: feedback };
+}
+
+export function initialGuessState(opts: {
+  justShowMe: boolean;
+  smartsMatched: boolean;
+}): GuessState {
+  if (opts.justShowMe || !opts.smartsMatched) {
+    return { status: 'revealed', misses: 0 };
+  }
+  return { status: 'asking', misses: 0 };
+}
