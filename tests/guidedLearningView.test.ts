@@ -2,7 +2,7 @@ import assert from 'node:assert';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { getDefaultHeartFailureModule } from '../src/data/heartFailureModuleData';
-import { HEART_FAILURE_GUIDED_LESSON } from '../src/data/guidedLessons/heartFailureGuidedLesson';
+import { assembleModuleLesson } from '../src/utils/moduleLessonAssembly';
 import {
   loadCompletedChapters,
   toggleCompletedChapter,
@@ -101,9 +101,10 @@ const decodeHtml = (html: string) =>
   }
 }
 
-// 3. Render GuidedLearningView with getDefaultHeartFailureModule()
+// 3. Render GuidedLearningView with getDefaultHeartFailureModule() -> shared class lessons
 {
   const hfModule = getDefaultHeartFailureModule();
+  const assembled = assembleModuleLesson(hfModule);
   const html = decodeHtml(
     renderToStaticMarkup(
       React.createElement(GuidedLearningView, {
@@ -114,21 +115,23 @@ const decodeHtml = (html: string) =>
     )
   );
 
-  assert.ok(html.includes(HEART_FAILURE_GUIDED_LESSON.title), 'Should render lesson title');
-  assert.ok(html.includes(HEART_FAILURE_GUIDED_LESSON.subtitle), 'Should render lesson subtitle');
-  assert.ok(html.includes('Pathophysiology Cascade Spine'), 'Should render CascadeSpineBar');
-
-  const firstChapter = HEART_FAILURE_GUIDED_LESSON.chapters[0];
-  assert.ok(firstChapter, 'Heart failure lesson must have at least one chapter');
-  assert.ok(html.includes(firstChapter.title), 'Should render first chapter title');
-  assert.ok(html.includes(firstChapter.drugClassLabel), 'Should render drugClassLabel');
-  assert.ok(html.includes(firstChapter.learningGoal), 'Should render learningGoal');
-  assert.ok(html.includes(firstChapter.moaMechanismSummary), 'Should render moaMechanismSummary');
+  assert.ok(html.includes(hfModule.title), 'Should render module title');
+  assert.ok(!html.includes('Pathophysiology Cascade Spine'), 'Template cascade stages are no longer shown');
+  const classChapters = assembled.items.flatMap((i) => (i.kind === 'class' ? [i.chapter] : []));
+  assert.ok(classChapters.length > 0, 'Heart failure module must assemble at least one class chapter');
+  for (const c of classChapters) {
+    assert.ok(html.includes(c.lesson.title), `Sidebar should list class chapter ${c.lesson.title}`);
+  }
+  const first = classChapters[0];
+  if (first.lesson.pieces[0]) {
+    assert.ok(html.includes(first.lesson.pieces[0].question), 'Active chapter shows first piece question');
+    assert.ok(html.includes(`piece 1 of ${first.lesson.pieces.length}`), 'Active chapter shows piece counter');
+  }
   assert.ok(html.includes('Previous Chapter'), 'Should render Previous Chapter button');
-  assert.ok(html.includes('Mark Complete & Next Chapter'), 'Should render Mark Complete & Next Chapter button');
+  assert.ok(html.includes('Next Chapter'), 'Should render Next Chapter button');
   assert.ok(html.includes('Review Deck'), 'Should render Review Deck CTA');
   assert.ok(html.includes('Practice Lab'), 'Should render Practice Lab CTA');
-  assert.ok(!html.includes('Auto-derived overview'), 'Curated module should not show Auto-derived overview badge');
+  assert.ok(!html.includes('Auto-derived overview'), 'Old auto-derived badge is gone');
   assert.ok(
     html.includes('Hide Chapters'),
     'Should render collapsible chapter sidebar toggle control'
@@ -143,7 +146,7 @@ const decodeHtml = (html: string) =>
   );
 }
 
-// 4. Render GuidedLearningView with a non-curated module containing a prototype structure
+// 4. Render GuidedLearningView with a custom single-drug module -> generated class lesson
 {
   const hfModule = getDefaultHeartFailureModule();
   const pool =
@@ -174,23 +177,12 @@ const decodeHtml = (html: string) =>
     )
   );
 
-  assert.ok(html.includes('Auto-derived overview'), 'Non-curated module should show Auto-derived overview badge');
-  assert.ok(html.includes('Focused Drug Spotlight'), 'Single-drug chapter should show Focused Drug Spotlight badge');
-  assert.ok(
-    html.includes(`Open in 3D Lab: ${sampleStructure.name}`),
-    'Should render Open in 3D Lab button for prototype structure'
-  );
-  assert.ok(
-    html.includes('Clinical Info'),
-    'Should pass matchedStructure into MoietyRoleCard so Clinical Info action renders'
-  );
-  assert.ok(
-    html.includes('>3D Lab<'),
-    'Should pass matchedStructure and onOpenIn3DLab into MoietyRoleCard so 3D Lab toolbar action renders'
-  );
+  assert.ok(html.includes('basic auto-generated lesson'), 'Custom module chapter shows generated badge');
+  assert.ok(html.includes('Single-drug fallback test'), 'No intro -> module description (fallbackDescription)');
+  assert.ok(html.includes(sampleStructure.name), 'Prototype drug name renders');
 }
 
-// 5. Render GuidedLearningView with an empty non-curated module
+// 5. Render GuidedLearningView with an empty custom module
 {
   const emptyModule: ReviewModule = {
     id: 'empty_custom_module',
@@ -213,7 +205,7 @@ const decodeHtml = (html: string) =>
     )
   );
 
-  assert.ok(html.includes('Auto-derived overview'), 'Non-curated module should show Auto-derived overview badge');
+  assert.ok(html.includes('No guided chapters available yet'), 'Empty module shows empty state');
   assert.ok(html.includes('Review Deck'), 'Empty state should offer navigation to Review Deck');
 }
 

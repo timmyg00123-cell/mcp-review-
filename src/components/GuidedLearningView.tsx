@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
-  Box,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -10,22 +9,23 @@ import {
   Layers,
   PanelLeftClose,
   PanelLeftOpen,
-  Sparkles,
-  Target,
+  Scale,
 } from 'lucide-react';
 import type { ChemicalStructure, ReviewModule } from '../types/reviewModule';
-import type { GuidedChapter, GuidedChapterBlock } from '../types/guidedLesson';
-import { getGuidedLessonForModule } from '../data/guidedLessons';
-import {
-  loadCompletedChapters,
-  toggleCompletedChapter,
-} from '../utils/guidedProgressStorage';
-import { CascadeSpineBar } from './guided/CascadeSpineBar';
+import type { GuidedChapterBlock } from '../types/guidedLesson';
+import type { AssembledModuleLesson } from '../types/classLesson';
+import { assembleModuleLesson } from '../utils/moduleLessonAssembly';
+import { isChapterComplete } from '../utils/guidedProgressStorage';
+import type { RDKitModule } from '../utils/classLessonValidation';
+import { CLASS_META } from '../data/classLessons/drugClassMap';
+import { getRDKitInstance } from './SmilesCanvas';
 import { MoietyRoleCard } from './guided/MoietyRoleCard';
 import { PerturbationLabCard } from './guided/PerturbationLabCard';
 import { ContrastCheckCard } from './guided/ContrastCheckCard';
 import { RadialMapCard } from './guided/RadialMapCard';
 import { ComparisonTableCard } from './guided/ComparisonTableCard';
+import { ClassLessonChapter } from './guided/class/ClassLessonChapter';
+import { ModuleIntroPanel } from './guided/class/ModuleIntroPanel';
 
 export interface GuidedLearningViewProps {
   activeModule: ReviewModule;
@@ -33,21 +33,6 @@ export interface GuidedLearningViewProps {
   onNavigateToPracticeLab: () => void;
   onOpenIn3DLab?: (structure: ChemicalStructure) => void;
 }
-
-const DEPTH_BADGE_LABELS: Record<GuidedChapter['depthMode'], string> = {
-  'full-sar': 'Full SAR Lab',
-  'concise-single-drug': 'Focused Drug Spotlight',
-  'contrast-pair': 'Compare & Contrast',
-};
-
-const DEPTH_BADGE_STYLES: Record<GuidedChapter['depthMode'], string> = {
-  'full-sar':
-    'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300',
-  'concise-single-drug':
-    'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
-  'contrast-pair':
-    'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
-};
 
 function normalizeDrugKey(value?: string): string {
   return (value ?? '').trim().toLowerCase();
@@ -125,9 +110,45 @@ function renderChapterBlock(
   }
 }
 
+
+type NavItem = {
+  id: string;
+  title: string;
+  subtitle: string;
+  item: AssembledModuleLesson['items'][number];
+};
+
+const classItemId = (classId: string) => classId;
+const comparisonItemId = (sectionId: string) => `comparison:${sectionId}`;
+
+function buildNavItems(assembled: AssembledModuleLesson): NavItem[] {
+  const titles = new Map<string, string>();
+  for (const it of assembled.items) {
+    if (it.kind === 'class') titles.set(it.chapter.lesson.classId, it.chapter.lesson.title);
+  }
+  return assembled.items.map((it) => {
+    if (it.kind === 'class') {
+      const { lesson } = it.chapter;
+      return {
+        id: classItemId(lesson.classId),
+        title: lesson.title,
+        subtitle: lesson.prototype.name,
+        item: it,
+      };
+    }
+    const names = it.section.afterClassIds.map((id) => titles.get(id) ?? CLASS_META[id]?.title ?? id);
+    return {
+      id: comparisonItemId(it.section.id),
+      title: `Compare: ${names.join(' vs ')}`,
+      subtitle: 'Comparison',
+      item: it,
+    };
+  });
+}
+
 /**
- * Guided Learning container hosting the pathophysiology cascade spine, chapter navigator,
- * and adaptive SAR / PK / clinical contrast blocks for the active review module.
+ * Guided Learning: the module opening, then one shared class lesson per drug class
+ * (guess-first pharmacophore steps) with comparison sections between them.
  */
 export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
   activeModule,
@@ -135,42 +156,67 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
   onNavigateToPracticeLab,
   onOpenIn3DLab,
 }) => {
-  const { lesson, isCurated } = useMemo(
-    () => getGuidedLessonForModule(activeModule),
-    [activeModule]
+  // RDKit (browser build) for transfer checks and SMARTS confirmation; absent during SSR.
+  const [rdkit, setRdkit] = useState<RDKitModule | null>(() =>
+    typeof window !== 'undefined' && window.RDKit ? window.RDKit : null
+  );
+  useEffect(() => {
+    if (rdkit) return;
+    let live = true;
+    getRDKitInstance()
+      .then((instance) => {
+        if (live) setRdkit(instance);
+      })
+      .catch((err) => {
+        console.error('[GuidedLearningView] RDKit failed to load:', err);
+      });
+    return () => {
+      live = false;
+    };
+  }, [rdkit]);
+
+  const assembled = useMemo(
+    () => assembleModuleLesson(activeModule, undefined, undefined, undefined, rdkit ?? undefined),
+    [activeModule, rdkit]
+  );
+  const navItems = useMemo(() => buildNavItems(assembled), [assembled]);
+  const classIds = useMemo(
+    () =>
+      assembled.items.flatMap((it) => (it.kind === 'class' ? [it.chapter.lesson.classId] : [])),
+    [assembled]
   );
 
-  const [activeChapterId, setActiveChapterId] = useState<string>(
-    () => lesson.chapters[0]?.id ?? ''
-  );
-  const [completedChapterIds, setCompletedChapterIds] = useState<string[]>(() =>
-    loadCompletedChapters(activeModule.id)
-  );
+  const [activeItemId, setActiveItemId] = useState<string>(() => navItems[0]?.id ?? '');
+  const [progressTick, setProgressTick] = useState(0);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
 
   useEffect(() => {
-    setActiveChapterId(lesson.chapters[0]?.id ?? '');
-    setCompletedChapterIds(loadCompletedChapters(activeModule.id));
-  }, [activeModule.id, lesson]);
+    setActiveItemId(navItems[0]?.id ?? '');
+    // Only reset the selection when the module changes, not when RDKit re-assembles it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeModule.id]);
 
-  const activeChapterIndex = useMemo(() => {
-    const idx = lesson.chapters.findIndex((c) => c.id === activeChapterId);
+  const activeIndex = useMemo(() => {
+    const idx = navItems.findIndex((n) => n.id === activeItemId);
     return idx >= 0 ? idx : 0;
-  }, [lesson.chapters, activeChapterId]);
+  }, [navItems, activeItemId]);
+  const activeNav = navItems[activeIndex];
 
-  const activeChapter = lesson.chapters[activeChapterIndex];
+  const completedIds = useMemo(() => {
+    const done = new Set<string>();
+    for (const n of navItems) {
+      if (n.item.kind === 'class' && isChapterComplete(n.item.chapter, activeModule.id)) done.add(n.id);
+    }
+    return done;
+    // progressTick re-reads localStorage after progress is written.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [navItems, activeModule.id, progressTick]);
 
-  const completedCount = useMemo(() => {
-    const chapterIds = new Set(lesson.chapters.map((c) => c.id));
-    return completedChapterIds.filter((id) => chapterIds.has(id)).length;
-  }, [completedChapterIds, lesson.chapters]);
+  const classCount = classIds.length;
+  const completedCount = completedIds.size;
+  const progressPercent = classCount > 0 ? Math.round((completedCount / classCount) * 100) : 0;
 
-  const progressPercent =
-    lesson.chapters.length > 0
-      ? Math.round((completedCount / lesson.chapters.length) * 100)
-      : 0;
-
-  const moduleStructuresById = useMemo(() => {
+  const moduleStructures = useMemo(() => {
     const byId = new Map<string, ChemicalStructure>();
     const register = (list?: ChemicalStructure[]) => {
       if (!Array.isArray(list)) return;
@@ -190,20 +236,8 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
         }
       }
     }
-    return byId;
+    return Array.from(byId.values());
   }, [activeModule]);
-
-  const moduleStructures = useMemo(
-    () => Array.from(moduleStructuresById.values()),
-    [moduleStructuresById]
-  );
-
-  const prototypeStructures = useMemo(() => {
-    if (!activeChapter) return [];
-    return activeChapter.prototypeDrugIds
-      .map((id) => moduleStructuresById.get(id))
-      .filter((s): s is ChemicalStructure => Boolean(s));
-  }, [activeChapter, moduleStructuresById]);
 
   const handleOpenIn3DLab = (structure: ChemicalStructure) => {
     if (onOpenIn3DLab) {
@@ -219,27 +253,27 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
     }
   };
 
-  const handleToggleChapterComplete = (chapterId: string) => {
-    setCompletedChapterIds(toggleCompletedChapter(activeModule.id, chapterId));
+  const renderBlock = (block: GuidedChapterBlock) =>
+    renderChapterBlock(block, { moduleStructures, onOpenIn3DLab: handleOpenIn3DLab });
+
+  const handleProgress = useCallback(() => setProgressTick((t) => t + 1), []);
+  const selectClass = (classId: string) => setActiveItemId(classItemId(classId));
+
+  const handlePrevious = () => {
+    if (activeIndex > 0) setActiveItemId(navItems[activeIndex - 1].id);
+  };
+  const handleNext = () => {
+    if (activeIndex < navItems.length - 1) setActiveItemId(navItems[activeIndex + 1].id);
   };
 
-  const handlePreviousChapter = () => {
-    if (activeChapterIndex > 0) {
-      setActiveChapterId(lesson.chapters[activeChapterIndex - 1].id);
-    }
-  };
-
-  const handleMarkCompleteAndNext = () => {
-    if (!activeChapter) return;
-    if (!completedChapterIds.includes(activeChapter.id)) {
-      setCompletedChapterIds(
-        toggleCompletedChapter(activeModule.id, activeChapter.id)
-      );
-    }
-    if (activeChapterIndex < lesson.chapters.length - 1) {
-      setActiveChapterId(lesson.chapters[activeChapterIndex + 1].id);
-    }
-  };
+  const statusIcon = (n: NavItem, size: string) =>
+    n.item.kind === 'comparison' ? (
+      <Scale className={`${size} text-slate-400`} />
+    ) : completedIds.has(n.id) ? (
+      <CheckCircle2 className={`${size} text-emerald-500`} />
+    ) : (
+      <Circle className={`${size} text-slate-400`} />
+    );
 
   return (
     <div className="flex w-full flex-col gap-5">
@@ -250,45 +284,31 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
             <BookOpen className="h-3.5 w-3.5" />
             Guided Learning
           </span>
-          {!isCurated && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
-              <Sparkles className="h-3 w-3" />
-              Auto-derived overview
-            </span>
-          )}
         </div>
         <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
-          {lesson.title}
+          {assembled.title}
         </h1>
-        <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-          {lesson.subtitle}
-        </p>
-        {lesson.authorNote && (
-          <p className="mt-3 rounded-xl border border-indigo-100 bg-indigo-50/50 px-3.5 py-2.5 text-xs leading-relaxed text-indigo-900 dark:border-indigo-900/50 dark:bg-indigo-950/30 dark:text-indigo-200">
-            {lesson.authorNote}
-          </p>
-        )}
       </header>
 
-      {/* Pathophysiology Cascade Spine */}
-      <CascadeSpineBar
-        clinicalProblem={lesson.cascadeIntro.clinicalProblem}
-        pathophysiologySummary={lesson.cascadeIntro.pathophysiologySummary}
-        stages={lesson.cascadeIntro.stages}
-        activeChapterId={activeChapterId}
-        onSelectChapter={setActiveChapterId}
+      {/* Module opening */}
+      <ModuleIntroPanel
+        intro={assembled.intro}
+        fallbackDescription={assembled.fallbackDescription}
+        classes={navItems
+          .filter((n) => n.item.kind === 'class')
+          .map((n) => ({ classId: n.id, title: n.title }))}
+        onSelectClass={selectClass}
       />
 
-      {/* Empty State vs Chapter Workspace */}
-      {lesson.chapters.length === 0 ? (
+      {navItems.length === 0 ? (
         <section className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
           <BookOpen className="h-10 w-10 text-slate-400" />
           <h2 className="mt-3 text-lg font-bold text-slate-900 dark:text-slate-100">
             No guided chapters available yet
           </h2>
           <p className="mt-1 max-w-md text-sm text-slate-600 dark:text-slate-300">
-            This module does not have structures or curated chapters yet. Head to
-            the Review Deck to explore or add structures first.
+            This module does not have structures yet. Head to the Review Deck to explore or add
+            structures first.
           </p>
           <button
             type="button"
@@ -309,7 +329,7 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
             <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
               <span>Chapters</span>
               <span>
-                {completedCount} / {lesson.chapters.length} completed
+                {completedCount} / {classCount} completed
               </span>
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
@@ -319,27 +339,22 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
               />
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1">
-              {lesson.chapters.map((chapter, idx) => {
-                const isActive = chapter.id === activeChapter?.id;
-                const isDone = completedChapterIds.includes(chapter.id);
+              {navItems.map((n, idx) => {
+                const isActive = n.id === activeNav?.id;
                 return (
                   <button
-                    key={chapter.id}
+                    key={n.id}
                     type="button"
-                    onClick={() => setActiveChapterId(chapter.id)}
+                    onClick={() => setActiveItemId(n.id)}
                     className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
                       isActive
                         ? 'border-indigo-500 bg-indigo-50 text-indigo-800 dark:border-indigo-400 dark:bg-indigo-950/60 dark:text-indigo-200'
                         : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                     }`}
                   >
-                    {isDone ? (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                    ) : (
-                      <Circle className="h-3.5 w-3.5 text-slate-400" />
-                    )}
+                    {statusIcon(n, 'h-3.5 w-3.5')}
                     <span>
-                      {idx + 1}. {chapter.title}
+                      {idx + 1}. {n.title}
                     </span>
                   </button>
                 );
@@ -368,7 +383,7 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
                   <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     <span>Chapters</span>
                     <span className="text-slate-800 dark:text-slate-200">
-                      {completedCount}/{lesson.chapters.length}
+                      {completedCount}/{classCount}
                     </span>
                   </div>
                   <button
@@ -391,43 +406,29 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                {lesson.chapters.map((chapter, idx) => {
-                  const isActive = chapter.id === activeChapter?.id;
-                  const isDone = completedChapterIds.includes(chapter.id);
+                {navItems.map((n, idx) => {
+                  const isActive = n.id === activeNav?.id;
                   return (
-                    <div
-                      key={chapter.id}
-                      className={`flex items-start gap-2 rounded-xl border p-2.5 transition ${
+                    <button
+                      key={n.id}
+                      type="button"
+                      onClick={() => setActiveItemId(n.id)}
+                      className={`flex items-start gap-2 rounded-xl border p-2.5 text-left transition ${
                         isActive
                           ? 'border-indigo-500 bg-indigo-50/70 dark:border-indigo-400 dark:bg-indigo-950/40'
                           : 'border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60'
                       }`}
                     >
-                      <button
-                        type="button"
-                        aria-label={`Toggle completion for ${chapter.title}`}
-                        onClick={() => handleToggleChapterComplete(chapter.id)}
-                        className="mt-0.5 shrink-0 text-slate-400 hover:text-emerald-500"
-                      >
-                        {isDone ? (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                        ) : (
-                          <Circle className="h-4 w-4" />
-                        )}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setActiveChapterId(chapter.id)}
-                        className="flex flex-1 flex-col text-left"
-                      >
+                      <span className="mt-0.5 shrink-0">{statusIcon(n, 'h-4 w-4')}</span>
+                      <span className="flex flex-1 flex-col">
                         <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                          {idx + 1}. {chapter.title}
+                          {idx + 1}. {n.title}
                         </span>
                         <span className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                          {chapter.drugClassLabel}
+                          {n.subtitle}
                         </span>
-                      </button>
-                    </div>
+                      </span>
+                    </button>
                   );
                 })}
               </div>
@@ -435,104 +436,35 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
           )}
 
           {/* Active Chapter Stage */}
-          {activeChapter && (
+          {activeNav && (
             <main className="flex min-w-0 flex-1 flex-col gap-6">
-              {/* Chapter Header Card */}
-              <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                      {activeChapter.drugClassLabel}
-                    </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${DEPTH_BADGE_STYLES[activeChapter.depthMode]}`}
-                    >
-                      {DEPTH_BADGE_LABELS[activeChapter.depthMode]}
-                    </span>
-                  </div>
-
-                  {prototypeStructures.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-2">
-                      {prototypeStructures.map((structure) => (
-                        <button
-                          key={structure.id}
-                          type="button"
-                          onClick={() => handleOpenIn3DLab(structure)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 transition hover:bg-sky-100 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-300 dark:hover:bg-sky-900/60"
-                        >
-                          <Box className="h-3.5 w-3.5" />
-                          <span>Open in 3D Lab: {structure.name}</span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
+              {activeNav.item.kind === 'class' ? (
+                <ClassLessonChapter
+                  key={activeNav.id}
+                  chapter={activeNav.item.chapter}
+                  moduleId={activeModule.id}
+                  rdkit={rdkit}
+                  onProgress={handleProgress}
+                  onSelectClass={selectClass}
+                  availableClassIds={classIds}
+                  renderBlock={renderBlock}
+                />
+              ) : (
+                <div className="flex flex-col gap-5">
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 sm:text-2xl">
+                    {activeNav.title}
+                  </h2>
+                  {activeNav.item.section.blocks.map((block) => renderBlock(block))}
                 </div>
-
-                <h2 className="mt-3 text-xl font-bold text-slate-900 dark:text-slate-100 sm:text-2xl">
-                  {activeChapter.title}
-                </h2>
-
-                <div className="mt-3 flex items-start gap-2 rounded-xl bg-slate-50 p-3.5 text-sm text-slate-700 dark:bg-slate-800/60 dark:text-slate-200">
-                  <Target className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
-                  <div>
-                    <span className="font-semibold">Learning Goal: </span>
-                    {activeChapter.learningGoal}
-                  </div>
-                </div>
-
-                <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-                  <div className="rounded-xl border border-slate-100 p-3.5 dark:border-slate-800">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      Cascade Anchor
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                      {activeChapter.cascadeAnchorNote}
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-slate-100 p-3.5 dark:border-slate-800">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      Mechanism of Action
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                      {activeChapter.moaMechanismSummary}
-                    </p>
-                  </div>
-                </div>
-
-                {activeChapter.clinicalTakeaways.length > 0 && (
-                  <div className="mt-4 rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/20">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-                      Clinical Takeaways
-                    </h3>
-                    <ul className="mt-2 space-y-1.5 text-sm text-emerald-950 dark:text-emerald-200">
-                      {activeChapter.clinicalTakeaways.map((takeaway, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
-                          <span>{takeaway}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </section>
-
-              {/* Adaptive Chapter Blocks */}
-              <div className="flex flex-col gap-5">
-                {activeChapter.blocks.map((block) =>
-                  renderChapterBlock(block, {
-                    moduleStructures,
-                    onOpenIn3DLab: handleOpenIn3DLab,
-                  })
-                )}
-              </div>
+              )}
 
               {/* Bottom Navigation & Next-Step CTAs */}
               <footer className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <button
                     type="button"
-                    onClick={handlePreviousChapter}
-                    disabled={activeChapterIndex === 0}
+                    onClick={handlePrevious}
+                    disabled={activeIndex === 0}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                   >
                     <ChevronLeft className="h-4 w-4" />
@@ -541,11 +473,11 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
 
                   <button
                     type="button"
-                    onClick={handleMarkCompleteAndNext}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+                    onClick={handleNext}
+                    disabled={activeIndex >= navItems.length - 1}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    <CheckCircle2 className="h-4 w-4" />
-                    <span>Mark Complete &amp; Next Chapter</span>
+                    <span>Next Chapter</span>
                     <ChevronRight className="h-4 w-4" />
                   </button>
                 </div>

@@ -171,7 +171,8 @@ export interface SmilesCanvasProps {
  */
 let rdkitModulePromise: Promise<MainModule> | null = null;
 
-const getRDKitInstance = async (): Promise<MainModule> => {
+/** Shared RDKit loader (singleton). Resolves to the browser RDKit module; sets window.RDKit. */
+export const getRDKitInstance = async (): Promise<MainModule> => {
   if (typeof window !== 'undefined' && window.RDKit) {
     return window.RDKit;
   }
