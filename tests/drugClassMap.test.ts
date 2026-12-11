@@ -6,7 +6,10 @@ assert.strictEqual(normalizeDrugKey('Metoprolol Tartrate'), 'metoprolol');
 assert.strictEqual(normalizeDrugKey('Lopressor (metoprolol)'), 'lopressor');
 assert.strictEqual(normalizeDrugKey('Levalbuterol'), 'levalbuterol');
 assert.strictEqual(normalizeDrugKey('Esomeprazole Sodium'), 'esomeprazole');
-assert.notStrictEqual(normalizeDrugKey('(R)-albuterol'), normalizeDrugKey('(S)-albuterol'));
+assert.strictEqual(normalizeDrugKey('(R)-albuterol'), 'r_albuterol');
+assert.strictEqual(normalizeDrugKey('(S)-albuterol'), 's_albuterol');
+assert.notStrictEqual(normalizeDrugKey('(S)-albuterol'), normalizeDrugKey('Salbuterol'));
+assert.strictEqual(normalizeDrugKey('Salbuterol'), 'salbuterol');
 
 assert.strictEqual(resolveClassId({ name: 'Lopressor (metoprolol tartrate)', genericName: 'Metoprolol' }), 'beta_blockers');
 assert.strictEqual(resolveClassId({ name: 'METOPROLOL' }), 'beta_blockers');
