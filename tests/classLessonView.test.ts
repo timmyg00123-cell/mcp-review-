@@ -161,6 +161,46 @@ const render = (chapter: AssembledClassChapter) =>
   assert.ok(html.includes('dual NEP/AT1 blockade'), 'promoted combination relative renders expanded');
 }
 
+// 2b. A module drug the lesson never writes up is visibly marked, not silently dropped.
+{
+  const lesson: ClassLesson = {
+    ...authored,
+    relatives: [
+      ...authored.relatives,
+      { drugKey: 'nebivolol', name: 'Nebivolol', smiles: 'OC(CN)COc1ccc2OC(CO)CCc2c1', whatChanged: 'Beta-1 blocker with beta-3 mediated nitric oxide release.', whatItBuys: '', notYetWrittenUp: true },
+    ],
+  };
+  const html = render(chapterOf(lesson, { moduleDrugKeys: ['propranolol', 'metoprolol', 'nebivolol'] }));
+  assert.ok(html.includes('Nebivolol'), 'a module drug with no write-up still appears');
+  assert.ok(html.includes('Not yet written up'), 'the gap is marked with a badge');
+  assert.ok(
+    html.indexOf('Not yet written up') < html.indexOf('Other drugs in this class'),
+    'the marked drug belongs to the "in this module" list',
+  );
+}
+
+// 2c. An appended relative with no SMILES (a biologic) still shows its name and
+// badge, draws no structure frame, and does not throw. `RelativeCard` skips the
+// canvas when `smiles` is empty; this pins that for appended relatives too.
+// SmilesCanvas stamps its wrapper with `role="img" aria-label="<altText>: ..."`,
+// so the absence of that label is the absence of a structure frame.
+{
+  const lesson: ClassLesson = {
+    ...authored,
+    relatives: [
+      ...authored.relatives,
+      { drugKey: 'somebiologic', name: 'Somebiologic', smiles: '', whatChanged: '', whatItBuys: '', notYetWrittenUp: true },
+    ],
+  };
+  let html = '';
+  assert.doesNotThrow(() => {
+    html = render(chapterOf(lesson, { moduleDrugKeys: ['propranolol', 'somebiologic'] }));
+  }, 'a relative without SMILES must not throw while rendering');
+  assert.ok(html.includes('Somebiologic'), 'a module drug without SMILES still appears by name');
+  assert.ok(html.includes('Not yet written up'), 'and it is marked as not yet written up');
+  assert.ok(!html.includes('aria-label="Somebiologic'), 'no structure frame is drawn for a relative without SMILES');
+}
+
 // 3. Generated badge
 {
   const html = render(chapterOf({ ...authored, status: 'generated' }));

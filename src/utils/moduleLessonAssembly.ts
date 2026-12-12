@@ -9,6 +9,7 @@ import type {
   PharmacophorePiece,
 } from '../types/classLesson';
 import { resolveClassId } from '../data/classLessons/drugClassMap';
+import { normalizeDrugKey } from '../data/classLessons/drugKey';
 import { CLASS_LESSONS_BY_ID } from '../data/classLessons';
 import { MODULE_INTROS } from '../data/classLessons/moduleIntros';
 import { MODULE_CLASS_FOCUS, type ModuleFocusRegistry } from '../data/classLessons/moduleFocus';
@@ -68,6 +69,51 @@ export function labelClassId(struct: ChemicalStructure): string {
   return `label_${key || 'general'}`;
 }
 
+/** First sentence of the best short description a module structure carries, capped for a card. */
+function structureNote(struct: ChemicalStructure): string {
+  const source = [struct.sarNotes, struct.moa_summary, struct.chemicalClass, struct.pharmacologicalClass]
+    .map((s) => (typeof s === 'string' ? s.trim() : ''))
+    .find(Boolean);
+  if (!source) return '';
+  const first = source.split(/(?<=[.!?])\s+/)[0] ?? source;
+  return first.length > 320 ? `${first.slice(0, 317).trimEnd()}...` : first;
+}
+
+/**
+ * Appends the module's own drugs of this class that the authored lesson never
+ * mentions (not the prototype, not a relative, not the transfer drug), each
+ * flagged `notYetWrittenUp`. Without this an authored lesson, which is reused
+ * verbatim, silently drops those drugs from Guided Learn even though the module
+ * teaches them. Returns a new lesson; the input is never mutated.
+ */
+function withModuleOnlyRelatives(lesson: ClassLesson, structs: ChemicalStructure[]): ClassLesson {
+  const rostered = new Set(
+    [
+      lesson.prototype?.drugKey,
+      ...(lesson.relatives ?? []).map((r) => r.drugKey),
+      ...(lesson.transferCheck ? [lesson.transferCheck.drugKey] : []),
+    ]
+      .filter((k): k is string => Boolean(k))
+      .map((k) => normalizeDrugKey(k)),
+  );
+  const extra: ClassLesson['relatives'] = [];
+  for (const struct of structs) {
+    const key = normalizeDrugKey(structureDrugKey(struct));
+    if (!key || rostered.has(key)) continue;
+    rostered.add(key);
+    extra.push({
+      drugKey: key,
+      name: struct.name || struct.genericName || key,
+      smiles: (struct.smiles || struct.canonical_smiles || struct.canonicalSmiles || '').trim(),
+      whatChanged: structureNote(struct),
+      whatItBuys: '',
+      notYetWrittenUp: true,
+    });
+  }
+  if (extra.length === 0) return lesson;
+  return { ...lesson, relatives: [...(lesson.relatives ?? []), ...extra] };
+}
+
 function anchorIndex(section: ComparisonSection, classOrder: string[]): number {
   if (section.afterClassIds.length === 0) return -1;
   let last = -1;
@@ -108,10 +154,14 @@ export function assembleModuleLesson(
   const moduleFocus = focus[module.id] ?? {};
   const chapters: AssembledClassChapter[] = [];
   for (const [classId, structs] of groups) {
-    const shared = registry[classId] ?? generateClassLesson(classId, structs, rdkit);
+    const registered = registry[classId];
+    // structuredClone: the registry lesson is shared by every module, so it is
+    // never handed out by reference and never mutated here.
+    const shared = registered ? structuredClone(registered) : generateClassLesson(classId, structs, rdkit);
     const f = moduleFocus[classId];
+    const focused = f ? applyModuleFocus(shared, f) : shared;
     chapters.push({
-      lesson: f ? applyModuleFocus(shared, f) : shared,
+      lesson: registered ? withModuleOnlyRelatives(focused, structs) : focused,
       moduleDrugKeys: [...new Set(structs.map(structureDrugKey).filter(Boolean))],
       ...(f ? { focus: f } : {}),
       modulePieceIds: (f?.extraPieces ?? []).map((p) => p.id),

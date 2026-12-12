@@ -44,6 +44,12 @@ export interface ClassLesson {
     changedSmarts?: string;
     whatChanged: string;
     whatItBuys: string;
+    /**
+     * Set by module assembly, never by an author: a drug the module teaches in
+     * this class that the authored lesson has no write-up for yet. The UI marks
+     * it so the gap is visible instead of the drug silently disappearing.
+     */
+    notYetWrittenUp?: boolean;
   }>;
   transferCheck?: ClassTransferCheck;
   extraBlocks?: GuidedChapterBlock[];

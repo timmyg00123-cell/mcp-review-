@@ -5,6 +5,7 @@ import { generateClassLesson } from '../src/utils/classLessonGenerator';
 import { validateClassLesson } from '../src/utils/classLessonValidation';
 import { extractStructures } from '../src/utils/guidedLessonFallback';
 import { resolveClassId } from '../src/data/classLessons/drugClassMap';
+import { normalizeDrugKey } from '../src/data/classLessons/drugKey';
 import { CLASS_LESSONS_BY_ID } from '../src/data/classLessons';
 import { MODULE_INTROS } from '../src/data/classLessons/moduleIntros';
 import { MODULE_CLASS_FOCUS, type ModuleFocusRegistry } from '../src/data/classLessons/moduleFocus';
@@ -113,12 +114,24 @@ assert.deepStrictEqual(MODULE_CLASS_FOCUS, {});
   assert.strictEqual(chapters(a)[0].lesson.status, 'generated');
 }
 
-// c) authored beta_blockers applies across modules (drug match), unchanged
+// c) authored beta_blockers applies across modules (drug match); the authored
+//    content itself is unchanged, and the module's own drugs that the lesson
+//    does not write up are appended, flagged, and only those.
 for (const id of ['antihypertensives_2_mcp2', 'antiarrhythmics_mcp2', 'final_exam_mcp2']) {
   const ch = chapterFor(assembleModuleLesson(mod(id), fixtureRegistry, {}, {}, rdkit), 'beta_blockers');
   assert.ok(ch, `${id} has beta_blockers chapter`);
   assert.strictEqual(ch!.lesson.status, 'authored');
-  assert.deepStrictEqual(ch!.lesson, betaFixture);
+  assert.deepStrictEqual({ ...ch!.lesson, relatives: [] }, betaFixture, `${id}: authored content altered`);
+  assert.ok(ch!.lesson.relatives.length > 0, `${id}: module drugs should be appended`);
+  assert.ok(
+    ch!.lesson.relatives.every((r) => r.notYetWrittenUp),
+    `${id}: appended relatives must be flagged as not yet written up`,
+  );
+  assert.deepStrictEqual(
+    ch!.lesson.relatives.map((r) => r.drugKey).filter((k) => k === 'propranolol'),
+    [],
+    `${id}: the prototype must not be appended as its own relative`,
+  );
 }
 
 // d) focus layer on a user-edited thyroid module containing amiodarone
@@ -274,6 +287,62 @@ for (const registry of [CLASS_LESSONS_BY_ID, fixtureRegistry]) {
     }
   }
 }
+// i) An authored chapter must roster every module drug of its class.
+//
+// The authored lesson is shared verbatim across modules, so a module drug that
+// is neither the prototype, a relative nor the transfer drug used to vanish
+// from Guided Learn entirely (17 drug/module instances - labetalol, pindolol,
+// nadolol, nebivolol, quinapril, benazepril, olmesartan, sotalol ...), a
+// regression against the generated chapters those drugs used to get.
+{
+  const missing: string[] = [];
+  const appended: string[] = [];
+  for (const id of Object.keys(BUILT_IN_MODULES)) {
+    const a = assembleModuleLesson(mod(id), CLASS_LESSONS_BY_ID, MODULE_INTROS, MODULE_CLASS_FOCUS, rdkit);
+    for (const ch of chapters(a)) {
+      if (ch.lesson.status !== 'authored') continue;
+      // A module that lists one drug as both salt and free base must not get two
+      // cards for a single key. Keys that normalize differently stay distinct.
+      const relativeKeys = ch.lesson.relatives.map((r) => normalizeDrugKey(r.drugKey));
+      assert.deepStrictEqual(
+        relativeKeys,
+        [...new Set(relativeKeys)],
+        `${id}/${ch.lesson.classId}: two relatives share one drug key`,
+      );
+      const rostered = new Set(
+        [
+          ch.lesson.prototype.drugKey,
+          ...ch.lesson.relatives.map((r) => r.drugKey),
+          ...(ch.lesson.transferCheck ? [ch.lesson.transferCheck.drugKey] : []),
+        ]
+          .filter(Boolean)
+          .map((k) => normalizeDrugKey(k)),
+      );
+      for (const key of ch.moduleDrugKeys) {
+        if (!rostered.has(normalizeDrugKey(key))) missing.push(`${id}/${ch.lesson.classId}: ${key}`);
+      }
+      for (const r of ch.lesson.relatives) {
+        if (!r.notYetWrittenUp) continue;
+        appended.push(`${id}/${ch.lesson.classId}: ${r.drugKey}`);
+        assert.ok(
+          ch.moduleDrugKeys.map((k) => normalizeDrugKey(k)).includes(normalizeDrugKey(r.drugKey)),
+          `${id}/${ch.lesson.classId}: appended ${r.drugKey} is not one of the module's drugs`,
+        );
+        assert.ok(r.name.trim(), `${id}/${ch.lesson.classId}: appended ${r.drugKey} needs a name`);
+      }
+      // The shared registry lesson must never be mutated or handed out by reference.
+      const shared = CLASS_LESSONS_BY_ID[ch.lesson.classId];
+      assert.notStrictEqual(ch.lesson, shared, `${id}/${ch.lesson.classId}: registry lesson returned by reference`);
+      assert.ok(
+        shared.relatives.every((r) => !(r as { notYetWrittenUp?: boolean }).notYetWrittenUp),
+        `${id}/${ch.lesson.classId}: the shared registry lesson was mutated`,
+      );
+    }
+  }
+  assert.deepStrictEqual(missing, [], `module drugs absent from their authored chapter:\n${missing.join('\n')}`);
+  assert.ok(appended.length > 0, 'expected some module drugs to be appended as not-yet-written-up relatives');
+}
+
 // default-argument path works without explicit registries / rdkit
 assert.ok(assembleModuleLesson(mod('heart_failure_mcp2')).items.length >= 1);
 

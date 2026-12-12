@@ -21,7 +21,20 @@ const RelativeCard: React.FC<{ relative: Relative }> = ({ relative }) => (
       </div>
     )}
     <div className="min-w-0 text-sm">
-      <p className="font-semibold text-slate-900 dark:text-slate-100">{relative.name}</p>
+      <p className="flex flex-wrap items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+        <span>{relative.name}</span>
+        {relative.notYetWrittenUp && (
+          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+            Not yet written up
+          </span>
+        )}
+      </p>
+      {relative.notYetWrittenUp && (
+        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          This module teaches it in this class, but the lesson has no write-up for it yet — compare it with the
+          prototype above yourself.
+        </p>
+      )}
       {relative.whatChanged && (
         <p className="mt-1 text-slate-700 dark:text-slate-300">
           <span className="font-semibold">What changed: </span>
