@@ -13,6 +13,18 @@ assert.strictEqual(normalizeDrugKey('(S)-albuterol'), 's_albuterol');
 assert.notStrictEqual(normalizeDrugKey('(S)-albuterol'), normalizeDrugKey('Salbuterol'));
 assert.strictEqual(normalizeDrugKey('Salbuterol'), 'salbuterol');
 
+// Release-form suffixes, after a salt word or on their own, must not defeat the
+// lookup (the plan's own Review Focus #2 scenario: "Metoprolol Succinate ER" is
+// how a product is named on a slide). Only a whole trailing word after a space is
+// stripped, so "Carvedilol" keeps its "il" and "Nifedipine" its final "e".
+assert.strictEqual(normalizeDrugKey('Metoprolol Succinate ER'), 'metoprolol');
+assert.strictEqual(normalizeDrugKey('Metoprolol ER Succinate'), 'metoprolol');
+assert.strictEqual(normalizeDrugKey('Nifedipine XL'), 'nifedipine');
+assert.strictEqual(normalizeDrugKey('Diltiazem CD'), 'diltiazem');
+assert.strictEqual(normalizeDrugKey('Metoprolol Tartrate'), 'metoprolol'); // unchanged behaviour
+assert.strictEqual(normalizeDrugKey('Carvedilol'), 'carvedilol'); // no false strip
+assert.strictEqual(resolveClassId({ name: 'Metoprolol Succinate ER' }), 'beta_blockers');
+
 assert.strictEqual(resolveClassId({ name: 'Lopressor (metoprolol tartrate)', genericName: 'Metoprolol' }), 'beta_blockers');
 assert.strictEqual(resolveClassId({ name: 'METOPROLOL' }), 'beta_blockers');
 assert.strictEqual(resolveClassId({ name: 'Lopressor (metoprolol tartrate)' }), 'beta_blockers'); // generic only inside parentheses
