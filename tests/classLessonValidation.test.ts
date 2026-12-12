@@ -29,7 +29,38 @@ const valid: ClassLesson = {
 assert.deepStrictEqual(validateClassLesson(valid, rdkit), []);
 assert.deepStrictEqual(pieceAtomSet(rdkit, 'CCO', '[N]'), []);
 assert.strictEqual(pieceAtomSet(rdkit, 'CCO', '[[bad'), null);
+// One match, so first-match and union agree: this assertion keeps its meaning.
 assert.ok((pieceAtomSet(rdkit, 'CCO', 'CO') ?? []).length === 2);
+
+// A SMARTS that matches more than once covers EVERY match, because SmilesCanvas
+// paints and hit-tests every match (get_substruct_matches) and unions them into
+// one region per piece. Returning only the first match made the validator reason
+// about atoms the student never sees as that piece.
+assert.deepStrictEqual(
+  pieceAtomSet(rdkit, 'COc1ccc(OC)cc1', '[CH3][OX2]c'),
+  [0, 1, 2, 5, 6, 7],
+  'both methyl ethers of a dimethoxybenzene belong to the piece, not just the first',
+);
+
+// Two pieces can paint the same atoms through different match counts: '[F]' is
+// two single-atom matches and '[F].[F]' is one two-atom match, so they are the
+// same region on the canvas while their first matches differ. Only union
+// semantics can see that they are the same piece.
+const difluoro: ClassLesson = {
+  classId: 'difluoro_fixture',
+  title: 'Difluoro fixture',
+  status: 'authored',
+  goal: { target: 't', intendedEffect: 'e', problemSolved: 'p' },
+  prototype: { drugKey: 'd', name: 'D', smiles: 'FCc1ccccc1F', pharmacophoreSummary: 's' },
+  pieces: [piece('one-f', 'PD', '[F]'), piece('both-f', 'PK', '[F].[F]')],
+  relatives: [],
+};
+assert.deepStrictEqual(pieceAtomSet(rdkit, 'FCc1ccccc1F', '[F]'), [0, 8]);
+assert.deepStrictEqual(pieceAtomSet(rdkit, 'FCc1ccccc1F', '[F].[F]'), [0, 8]);
+assert.ok(
+  validateClassLesson(difluoro, rdkit).some(m => m.includes('identical atom set')),
+  `expected the union-only overlap to be reported: ${JSON.stringify(validateClassLesson(difluoro, rdkit))}`,
+);
 
 const has = (l: ClassLesson, s: string) => {
   const p = validateClassLesson(l, rdkit);

@@ -156,9 +156,10 @@ for (const classId of HF_CLASS_IDS) {
   }
 
   // A piece whose question asks for two atoms must resolve to two atoms through
-  // `pieceAtomSet`, which returns the FIRST SMARTS match only. '[F]' matched one
-  // fluorine there while SmilesCanvas (get_substruct_matches) painted both, so
-  // the validator and the canvas disagreed about what the piece is.
+  // `pieceAtomSet`, which unions every SMARTS match, exactly as SmilesCanvas
+  // paints and hit-tests a region. While it kept only the first match, '[F]'
+  // resolved to one fluorine here while the canvas painted both, so the
+  // validator and the canvas disagreed about what the piece is.
   const fluorines = sgc.pieces.find((p) => p.id === 'fluorines');
   assert.ok(fluorines, 'sgc_stimulators needs its fluorines piece');
   const fluorineAtoms = pieceAtomSet(rdkit, sgc.prototype.smiles, fluorines!.smarts);
@@ -168,6 +169,40 @@ for (const classId of HF_CLASS_IDS) {
     `sgc_stimulators/fluorines asks for two atoms but its SMARTS '${fluorines!.smarts}' resolves to ` +
       `${fluorineAtoms?.length} atom(s) through pieceAtomSet`,
   );
+}
+
+// ---------------------------------------------------------------------------
+// 4b. Every piece must stay clickable under the canvas's own click resolution.
+//
+// `pieceAtomSet` now unions every SMARTS match, which is what SmilesCanvas
+// paints as one region, so pieces really can share atoms (the benzyl fluorine
+// belongs to both the fluorobenzyl arm and the fluorine pair; an aryl methoxy
+// SMARTS owns the aromatic carbon it hangs off). SmilesCanvas resolves a click
+// on a shared atom with `resolveClickedRegionId`: the smallest region wins,
+// ties keep the first-listed region. Shared atoms are therefore fine, but a
+// piece every one of whose atoms is claimed by a smaller piece can never be
+// clicked correctly, however good its question is.
+// ---------------------------------------------------------------------------
+for (const classId of HF_CLASS_IDS) {
+  const lesson = CLASS_LESSONS_BY_ID[classId];
+  const sets = lesson.pieces.map((p) => ({
+    id: p.id,
+    atoms: pieceAtomSet(rdkit, lesson.prototype.smiles, p.smarts) ?? [],
+  }));
+  for (const piece of sets) {
+    const reachable = piece.atoms.filter((atom) => {
+      const owner = sets.reduce<{ id: string; atoms: number[] } | null>((best, candidate) => {
+        if (!candidate.atoms.includes(atom)) return best;
+        return !best || candidate.atoms.length < best.atoms.length ? candidate : best;
+      }, null);
+      return owner?.id === piece.id;
+    });
+    assert.ok(
+      reachable.length > 0,
+      `${classId}/${piece.id}: every one of its ${piece.atoms.length} painted atoms resolves to a smaller ` +
+        'piece, so no click on the structure can ever select it',
+    );
+  }
 }
 
 // ---------------------------------------------------------------------------

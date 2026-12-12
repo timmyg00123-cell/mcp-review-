@@ -4,6 +4,37 @@ import type { ClassLesson, ModuleClassFocus, PharmacophorePiece } from '../types
 // Loose type: tests pass the Node RDKit build, the app passes the browser one.
 export type RDKitModule = Pick<MainModule, 'get_mol' | 'get_qmol'>;
 
+/**
+ * Atoms of every match of `qmol` in `mol`, the way `SmilesCanvas` resolves a
+ * region: `get_substruct_matches` first, falling back to the single
+ * `get_substruct_match` when the multi-match call yields nothing (older or
+ * partial RDKit builds expose no `get_substruct_matches`, and it returns `{}`
+ * rather than `[]` when there is no match).
+ *
+ * The canvas's further leniencies - relaxing ':'/'=' to '~' and widening
+ * '[*;R]' to '[*]' - are deliberately NOT mirrored here: they only fire when a
+ * SMARTS matches nothing, and an authored SMARTS that does not literally match
+ * its own prototype is an authoring error this validator must keep reporting.
+ */
+function matchedAtoms(mol: any, qmol: any): number[] {
+  const atoms = new Set<number>();
+  if (typeof mol.get_substruct_matches === 'function') {
+    try {
+      const parsed = JSON.parse(mol.get_substruct_matches(qmol) || '[]');
+      if (Array.isArray(parsed)) {
+        for (const match of parsed) {
+          if (Array.isArray(match?.atoms)) for (const a of match.atoms) atoms.add(a);
+        }
+      }
+    } catch { /* fall through to the single-match call */ }
+  }
+  if (atoms.size === 0) {
+    const parsed = JSON.parse(mol.get_substruct_match(qmol) || '{}');
+    if (Array.isArray(parsed.atoms)) for (const a of parsed.atoms) atoms.add(a);
+  }
+  return [...atoms];
+}
+
 const ROLE_RANK: Record<PharmacophorePiece['roleType'], number> = {
   PD: 0,
   PK: 1,
@@ -12,7 +43,11 @@ const ROLE_RANK: Record<PharmacophorePiece['roleType'], number> = {
   CORE: 3,
 };
 
-/** Sorted atom indices of the first SMARTS match; null if SMILES/SMARTS fail to parse, [] if no match. */
+/**
+ * Sorted atom indices of the union of ALL SMARTS matches - the atoms
+ * `SmilesCanvas` paints and hit-tests as one region for that piece. `null` if
+ * the SMILES or SMARTS fails to parse, `[]` if nothing matches.
+ */
 export function pieceAtomSet(rdkit: RDKitModule, smiles: string, smarts: string): number[] | null {
   let mol: any = null;
   let qmol: any = null;
@@ -21,9 +56,7 @@ export function pieceAtomSet(rdkit: RDKitModule, smiles: string, smarts: string)
     if (!mol || (typeof mol.is_valid === 'function' && !mol.is_valid())) return null;
     qmol = rdkit.get_qmol(smarts);
     if (!qmol || (typeof qmol.is_valid === 'function' && !qmol.is_valid())) return null;
-    const parsed = JSON.parse(mol.get_substruct_match(qmol) || '{}');
-    const atoms: number[] = Array.isArray(parsed.atoms) ? parsed.atoms : [];
-    return [...atoms].sort((a, b) => a - b);
+    return matchedAtoms(mol, qmol).sort((a, b) => a - b);
   } catch {
     return null;
   } finally {

@@ -199,13 +199,19 @@ export const DIGOXIN_WORKBENCH_DATA: StructuralWorkbenchData = {
     candidates: [
       {
         id: 'steroid_a_cardiac_aglycone',
-        name: 'Steroid A: U-shaped cis/trans/cis Aglycone with C17-beta Unsaturated Lactone',
-        label: 'Steroid A: U-shaped cis/trans/cis Aglycone with C17-beta Unsaturated Lactone',
-        smiles: 'CC12CCC3C(C1CCC2(C4=CC(=O)OC4)O)CCC5C3(CCC(C5)O)C',
+        name: 'Steroid A: Digoxigenin - U-shaped cis/trans/cis Aglycone with C17-beta Unsaturated Lactone',
+        label: 'Steroid A: Digoxigenin - U-shaped cis/trans/cis Aglycone with C17-beta Unsaturated Lactone',
+        // Digoxigenin, PubChem CID 15478 ConnectivitySMILES: digoxin's own aglycone
+        // (3beta,12beta,14beta-triol cardenolide). The C14-OH sits on the ring-D
+        // junction carbon and the butenolide on C17, two carbons apart through C13.
+        // The previous SMILES hung BOTH off one carbon - not a cardenolide at all,
+        // and at the molecular weight of digitoxigenin (374.52), so no MW check
+        // could have caught it.
+        smiles: 'CC12CCC(CC1CCC3C2CC(C4(C3(CCC4C5=CC(=O)OC5)O)C)O)O',
         isCorrect: true,
         classification: 'active',
         rationale:
-          'Retains positive inotropic activity: Features the required A/B cis, B/C trans, and C/D cis U-shaped steroid core with beta-oriented C14-OH and C17-beta alpha,beta-unsaturated butyrolactone.',
+          'Retains positive inotropic activity: This is digoxigenin, the aglycone released from digoxin itself. It has the required A/B cis, B/C trans, C/D cis U-shaped steroid core, the beta-oriented C14-OH on the C/D ring junction, the C12-beta OH that distinguishes digoxin from digitoxin, and the C17-beta alpha,beta-unsaturated butyrolactone on a separate carbon of ring D.',
       },
       {
         id: 'steroid_b_planar_glucocorticoid',
@@ -225,8 +231,9 @@ export const DIGOXIN_WORKBENCH_DATA: StructuralWorkbenchData = {
         // lactone ring, a free -COOH and a -CH2OH in its place. Chosen over the old
         // "C17-alpha inverted diastereomer" distractor, whose SMILES was byte-identical
         // to Steroid A's and which a flat (stereochemistry-free) rendering could never
-        // have distinguished from the correct answer.
-        smiles: 'CC12CCC3C(C1CCC2(C(=CC(=O)O)CO)O)CCC5C3(CCC(C5)O)C',
+        // have distinguished from the correct answer. Rebuilt on the corrected
+        // digoxigenin skeleton (Steroid A with 'C5=CC(=O)OC5' -> 'C(=CC(=O)O)CO').
+        smiles: 'CC12CCC(CC1CCC3C2CC(C4(C3(CCC4C(=CC(=O)O)CO)O)C)O)O',
         isCorrect: false,
         classification: 'degradant',
         rationale:
@@ -234,13 +241,16 @@ export const DIGOXIN_WORKBENCH_DATA: StructuralWorkbenchData = {
       },
       {
         id: 'steroid_d_saturated_lactone',
-        name: 'Steroid D: Saturated C17 Butyrolactone (Dihydroaglycone)',
-        label: 'Steroid D: Saturated C17 Butyrolactone (Dihydroaglycone)',
-        smiles: 'CC12CCC3C(C1CCC2(C4CCC(=O)O4)O)CCC5C3(CCC(C5)O)C',
+        name: 'Steroid D: Dihydrodigoxigenin - Saturated C17 Butyrolactone',
+        label: 'Steroid D: Dihydrodigoxigenin - Saturated C17 Butyrolactone',
+        // Dihydrodigoxigenin, PubChem CID 94291 ConnectivitySMILES: exactly Steroid A
+        // with the butenolide double bond reduced ('C5=CC(=O)OC5' -> 'C5CC(=O)OC5').
+        // This is the aglycone of the dihydrodigoxin that Eggerthella lenta produces.
+        smiles: 'CC12CCC(CC1CCC3C2CC(C4(C3(CCC4C5CC(=O)OC5)O)C)O)O',
         isCorrect: false,
         classification: 'degradant',
         rationale:
-          'Inactive: Saturating the lactone double bond removes pi-electron conjugation required for essential hydrogen-bonding interactions with target Gln111 and Glu117.',
+          'Inactive: This is dihydrodigoxigenin, the aglycone of the dihydrodigoxin gut flora make. Saturating the lactone double bond removes pi-electron conjugation required for essential hydrogen-bonding interactions with target Gln111 and Glu117.',
       },
     ],
   },

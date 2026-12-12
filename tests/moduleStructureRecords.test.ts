@@ -281,6 +281,113 @@ for (const [workbenchKey, workbench] of Object.entries(HEART_FAILURE_WORKBENCHES
 }
 
 // ---------------------------------------------------------------------------
+// 2c. Every digoxin step-2d candidate is pinned to the compound it claims to be
+//
+// The keyed-correct answer used to draw the C14-OH and the C17 butenolide on the
+// SAME carbon, which contradicts its own rationale ("C14-OH and C17-beta
+// lactone") and is not a cardenolide at all. It had the molecular weight of
+// digitoxigenin (374.52) while being a different molecule, so no MW check could
+// see it: every assertion here is canonical-SMILES equality against PubChem
+// connectivity, plus a SMARTS check of the C14/C17 relationship itself.
+//
+// Steroid A is digoxigenin, not digitoxigenin: this workbench is the digoxin
+// workbench, step 2a labels the aglycone domain "Aglycone (Digoxigenin Steroid
+// Core)", and the digoxigenin core (C3/C12/C14 oxygens) is a substructure of
+// the stem digoxin structure. Steroid D is then digoxin's own dihydro
+// (gut-flora) aglycone, which keeps the whole step inside one drug's chemistry.
+// ---------------------------------------------------------------------------
+type Step2dExpectation =
+  | { relation: 'pubchem'; cid: number; compound: string; connectivity: string }
+  | { relation: 'edit-of-correct'; replace: string; replacement: string; what: string };
+
+/** PubChem ConnectivitySMILES, pasted verbatim from the PUG REST property table. */
+const DIGOXIN_STEP2D_EXPECTATIONS: Record<string, Step2dExpectation> = {
+  steroid_a_cardiac_aglycone: {
+    relation: 'pubchem',
+    cid: 15478,
+    compound: 'Digoxigenin - the aglycone of digoxin itself (3beta,12beta,14beta-triol cardenolide)',
+    connectivity: 'CC12CCC(CC1CCC3C2CC(C4(C3(CCC4C5=CC(=O)OC5)O)C)O)O',
+  },
+  steroid_b_planar_glucocorticoid: {
+    relation: 'pubchem',
+    cid: 5754,
+    compound: 'Cortisol (hydrocortisone) - the planar glucocorticoid foil',
+    connectivity: 'CC12CCC(=O)C=C1CCC3C2C(CC4(C3CCC4(C(=O)CO)O)C)O',
+  },
+  steroid_d_saturated_lactone: {
+    relation: 'pubchem',
+    cid: 94291,
+    compound: 'Dihydrodigoxigenin - digoxin’s own gut-flora aglycone, lactone saturated',
+    connectivity: 'CC12CCC(CC1CCC3C2CC(C4(C3(CCC4C5CC(=O)OC5)O)C)O)O',
+  },
+  // No PubChem deposit: a hydrolysis product built on the corrected skeleton on
+  // purpose, so it is pinned as a declared edit of the correct candidate instead.
+  steroid_c_ring_opened_butenolide: {
+    relation: 'edit-of-correct',
+    replace: 'C5=CC(=O)OC5',
+    replacement: 'C(=CC(=O)O)CO',
+    what: 'the butenolide of Steroid A hydrolysed open to a free -COOH plus a -CH2OH',
+  },
+};
+
+{
+  const candidates = DIGOXIN_WORKBENCH_DATA.step2d_activeForm?.candidates ?? [];
+  assert.deepStrictEqual(
+    candidates.map((c) => c.id).sort(),
+    Object.keys(DIGOXIN_STEP2D_EXPECTATIONS).sort(),
+    'DIGOXIN_STEP2D_EXPECTATIONS must declare exactly the shipped step-2d candidates',
+  );
+
+  const correct = candidates.find((c) => c.isCorrect);
+  assert.ok(correct, 'digoxin/step2d_activeForm needs a correct candidate');
+  const correctSmiles = correct!.smiles ?? '';
+
+  // The rationale claims a C14-OH and a C17-beta lactone, i.e. two DIFFERENT
+  // carbons of ring D (C14 carries the OH, C17 the lactone, joined through C13).
+  // The old structure hung both off one carbon, which this pair of SMARTS pins.
+  const SAME_CARBON = '[C]([OX2H])C1=CC(=O)OC1';
+  const D_RING_C14_C17 = '[OX2H][C;R]1[C;R][C;R][C;R]([C;R]1)C1=CC(=O)OC1';
+  assert.strictEqual(
+    uniqueMatchCount(correctSmiles, SAME_CARBON),
+    0,
+    'digoxin/step2d correct candidate puts the hydroxyl and the butenolide on the SAME carbon, ' +
+      'but its rationale claims a C14-OH and a separate C17-beta lactone',
+  );
+  assert.strictEqual(
+    uniqueMatchCount(correctSmiles, D_RING_C14_C17),
+    1,
+    'digoxin/step2d correct candidate does not show the cardenolide C14-OH / C17-lactone arrangement ' +
+      '(hydroxyl-bearing ring-D carbon joined through C13 to the butenolide-bearing carbon)',
+  );
+
+  for (const candidate of candidates) {
+    const expectation = DIGOXIN_STEP2D_EXPECTATIONS[candidate.id];
+    const smiles = candidate.smiles ?? '';
+    if (expectation.relation === 'pubchem') {
+      const reference = canonical(expectation.connectivity);
+      assert.ok(reference, `digoxin/step2d/${candidate.id}: pinned PubChem SMILES does not parse`);
+      assert.strictEqual(
+        canonical(smiles),
+        reference,
+        `digoxin/step2d/${candidate.id} should draw ${expectation.compound} (PubChem CID ${expectation.cid}), ` +
+          'but it is a different molecule',
+      );
+    } else {
+      assert.ok(
+        correctSmiles.includes(expectation.replace),
+        `digoxin/step2d/${candidate.id}: the declared edit replaces '${expectation.replace}', which is not in ` +
+          'the correct candidate’s SMILES - the declaration is stale',
+      );
+      assert.strictEqual(
+        canonical(smiles),
+        canonical(correctSmiles.replace(expectation.replace, expectation.replacement)),
+        `digoxin/step2d/${candidate.id} should be ${expectation.what}, but it draws a different molecule`,
+      );
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 3. Pharmacophore SMARTS for these drugs must hit exactly the intended group
 //
 // Covers both the hand-curated pharmacophoreData entries (losartan) and the

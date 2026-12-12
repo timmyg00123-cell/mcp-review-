@@ -96,11 +96,12 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
       id: 'fluorines',
       label: 'The two fluorines (metabolic blocking)',
       roleType: 'PK',
-      // Two disconnected components, so this is ONE match covering BOTH fluorines.
-      // Plain '[F]' is two separate matches, and `pieceAtomSet` keeps only the
-      // first of them, which left the validator seeing a single-atom piece while
-      // SmilesCanvas painted both.
-      smarts: '[F].[F]',
+      // Plain '[F]': two matches, and both the canvas and `pieceAtomSet` now take
+      // the union of every match, so the piece is both fluorines. (It was written
+      // as the two-component query '[F].[F]' while `pieceAtomSet` kept only the
+      // first match; that workaround would also have under-covered any analogue
+      // carrying a third fluorine.)
+      smarts: '[F]',
       question:
         'Riociguat is dosed three times a day; vericiguat is dosed once. Click the two single atoms that protect this molecule from oxidation — one of them is the difference.',
       hint: 'Two identical halogen atoms, one on each ring system.',
