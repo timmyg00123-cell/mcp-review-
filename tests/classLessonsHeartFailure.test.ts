@@ -6,7 +6,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { CLASS_LESSONS_BY_ID } from '../src/data/classLessons';
 import { MODULE_INTROS } from '../src/data/classLessons/moduleIntros';
-import { validateClassLesson, pieceAtomSet } from '../src/utils/classLessonValidation';
+import { validateClassLesson, pieceAtomSet, unclickablePieceIds } from '../src/utils/classLessonValidation';
 import { assembleModuleLesson } from '../src/utils/moduleLessonAssembly';
 import { getDefaultHeartFailureModule } from '../src/data/heartFailureModuleData';
 import { GuidedLearningView } from '../src/components/GuidedLearningView';
@@ -246,35 +246,24 @@ for (const classId of HF_CLASS_IDS) {
 // ---------------------------------------------------------------------------
 // 4b. Every piece must stay clickable under the canvas's own click resolution.
 //
-// `pieceAtomSet` now unions every SMARTS match, which is what SmilesCanvas
-// paints as one region, so pieces really can share atoms (the benzyl fluorine
-// belongs to both the fluorobenzyl arm and the fluorine pair; an aryl methoxy
-// SMARTS owns the aromatic carbon it hangs off). SmilesCanvas resolves a click
-// on a shared atom with `resolveClickedRegionId`: the smallest region wins,
-// ties keep the first-listed region. Shared atoms are therefore fine, but a
-// piece every one of whose atoms is claimed by a smaller piece can never be
-// clicked correctly, however good its question is.
+// `pieceAtomSet` unions every SMARTS match, which is what SmilesCanvas paints as
+// one region, so pieces really can share atoms (the benzyl fluorine belongs to
+// both the fluorobenzyl arm and the fluorine pair; an aryl methoxy SMARTS owns
+// the aromatic carbon it hangs off). SmilesCanvas resolves a click on a shared
+// atom with `resolveClickedRegionId`: the smallest region wins, ties keep the
+// first-listed region. Shared atoms are therefore fine, but a piece every one of
+// whose atoms is claimed by a smaller piece can never be clicked correctly,
+// however good its question is. `unclickablePieceIds` applies that rule; the
+// generator uses the same helper, and section j of moduleLessonAssembly.test.ts
+// runs it over every generated chapter.
 // ---------------------------------------------------------------------------
 for (const classId of HF_CLASS_IDS) {
   const lesson = CLASS_LESSONS_BY_ID[classId];
-  const sets = lesson.pieces.map((p) => ({
-    id: p.id,
-    atoms: pieceAtomSet(rdkit, lesson.prototype.smiles, p.smarts) ?? [],
-  }));
-  for (const piece of sets) {
-    const reachable = piece.atoms.filter((atom) => {
-      const owner = sets.reduce<{ id: string; atoms: number[] } | null>((best, candidate) => {
-        if (!candidate.atoms.includes(atom)) return best;
-        return !best || candidate.atoms.length < best.atoms.length ? candidate : best;
-      }, null);
-      return owner?.id === piece.id;
-    });
-    assert.ok(
-      reachable.length > 0,
-      `${classId}/${piece.id}: every one of its ${piece.atoms.length} painted atoms resolves to a smaller ` +
-        'piece, so no click on the structure can ever select it',
-    );
-  }
+  assert.deepStrictEqual(
+    unclickablePieceIds(rdkit, lesson.prototype.smiles, lesson.pieces),
+    [],
+    `${classId}: a piece no click on the structure can ever select`,
+  );
 }
 
 // ---------------------------------------------------------------------------

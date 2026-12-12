@@ -68,6 +68,37 @@ export function pieceAtomSet(rdkit: RDKitModule, smiles: string, smarts: string)
 
 const blank = (s: unknown) => typeof s !== 'string' || s.trim() === '';
 
+/**
+ * Ids of the pieces that no click on the structure can ever select, in input order.
+ *
+ * `SmilesCanvas` gives a click on a shared atom to the region with the fewest
+ * atoms, and keeps the first-listed region on a tie (`resolveClickedRegionId`).
+ * A piece every one of whose atoms is therefore claimed by another piece can
+ * never be answered correctly, however good its question is.
+ *
+ * A piece whose SMARTS does not parse or match (`pieceAtomSet` null or empty) is
+ * not reported: validation already rejects it, and it must not mask this case.
+ */
+export function unclickablePieceIds(
+  rdkit: RDKitModule,
+  smiles: string,
+  pieces: Array<{ id: string; smarts: string }>,
+): string[] {
+  const sets = pieces.map((p) => ({ id: p.id, atoms: pieceAtomSet(rdkit, smiles, p.smarts) ?? [] }));
+  const owned = new Set<string>();
+  for (const { atoms } of sets) {
+    for (const atom of atoms) {
+      let winner: { id: string; atoms: number[] } | null = null;
+      for (const candidate of sets) {
+        if (candidate.atoms.length === 0 || !candidate.atoms.includes(atom)) continue;
+        if (!winner || candidate.atoms.length < winner.atoms.length) winner = candidate;
+      }
+      if (winner) owned.add(winner.id);
+    }
+  }
+  return sets.filter((s) => s.atoms.length > 0 && !owned.has(s.id)).map((s) => s.id);
+}
+
 export function validateClassLesson(
   lesson: ClassLesson,
   rdkit: RDKitModule,

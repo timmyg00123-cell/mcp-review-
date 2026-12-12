@@ -2,7 +2,7 @@ import assert from 'node:assert';
 import { createRequire } from 'node:module';
 import { assembleModuleLesson, applyModuleFocus } from '../src/utils/moduleLessonAssembly';
 import { generateClassLesson } from '../src/utils/classLessonGenerator';
-import { validateClassLesson } from '../src/utils/classLessonValidation';
+import { validateClassLesson, unclickablePieceIds } from '../src/utils/classLessonValidation';
 import { extractStructures } from '../src/utils/guidedLessonFallback';
 import { resolveClassId } from '../src/data/classLessons/drugClassMap';
 import { normalizeDrugKey } from '../src/data/classLessons/drugKey';
@@ -341,6 +341,32 @@ for (const registry of [CLASS_LESSONS_BY_ID, fixtureRegistry]) {
   }
   assert.deepStrictEqual(missing, [], `module drugs absent from their authored chapter:\n${missing.join('\n')}`);
   assert.ok(appended.length > 0, 'expected some module drugs to be appended as not-yet-written-up relatives');
+}
+
+// j) No generated chapter ships a piece no click can select.
+//
+// Section 4b of classLessonsHeartFailure.test.ts guards the nine authored
+// lessons. The generator builds pieces from a drug's pharmacophore tags, and a
+// tag can cover only atoms that smaller tags already own
+// (bile_acid_sequestrants/col_crosslink in antihyperlipidemics_mcp2 and
+// final_exam_mcp2). Such a step can never be answered, because the canvas gives
+// a shared atom to the smallest region.
+{
+  const unclickable: string[] = [];
+  for (const id of Object.keys(BUILT_IN_MODULES)) {
+    const a = assembleModuleLesson(mod(id), CLASS_LESSONS_BY_ID, MODULE_INTROS, MODULE_CLASS_FOCUS, rdkit);
+    for (const ch of chapters(a)) {
+      if (ch.lesson.status !== 'generated' || !ch.lesson.prototype.smiles) continue;
+      for (const pieceId of unclickablePieceIds(rdkit, ch.lesson.prototype.smiles, ch.lesson.pieces)) {
+        unclickable.push(`${id}/${ch.lesson.classId}/${pieceId}`);
+      }
+    }
+  }
+  assert.deepStrictEqual(
+    unclickable,
+    [],
+    `generated pieces no click can select:\n${unclickable.join('\n')}`,
+  );
 }
 
 // default-argument path works without explicit registries / rdkit

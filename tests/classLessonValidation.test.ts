@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import { createRequire } from 'node:module';
-import { validateClassLesson, pieceAtomSet } from '../src/utils/classLessonValidation';
+import { validateClassLesson, pieceAtomSet, unclickablePieceIds } from '../src/utils/classLessonValidation';
 import type { ClassLesson, PharmacophorePiece } from '../src/types/classLesson';
 
 const require = createRequire(import.meta.url);
@@ -106,5 +106,34 @@ assert.deepStrictEqual(
 assert.deepStrictEqual(validateClassLesson(valid, rdkit, [{ focusNote: 'n', pieceOrder: ['naph'], pieceOverrides: { chain: { hint: 'x' } }, extraPieces: [piece('x', 'PD', 'CC(C)N')] }]), []);
 const f = validateClassLesson(valid, rdkit, [{ focusNote: 'n', pieceOrder: ['nope'], pieceOverrides: { nope2: {} }, extraPieces: [piece('x', 'PD', 'C#N')] }]);
 assert.ok(f.some(m => m.includes('nope')) && f.some(m => m.includes('nope2')) && f.some(m => m.includes('extra piece')), JSON.stringify(f));
+
+// A piece every one of whose atoms is claimed by a smaller piece can never be
+// selected by a click: the canvas gives a shared atom to the smallest region.
+// Acetic acid: 'big' is the whole molecule, 'acid' the carboxyl group, 'me' the methyl.
+assert.deepStrictEqual(
+  unclickablePieceIds(rdkit, 'CC(=O)O', [
+    { id: 'big', smarts: 'CC(=O)O' },
+    { id: 'acid', smarts: 'C(=O)O' },
+    { id: 'me', smarts: '[CH3]' },
+  ]),
+  ['big'],
+);
+// A piece whose SMARTS does not match is validation's problem, not this helper's:
+// it is not reported here, so it cannot mask a genuinely unclickable piece.
+assert.deepStrictEqual(
+  unclickablePieceIds(rdkit, 'CCO', [
+    { id: 'broken', smarts: 'C#N' },
+    { id: 'eth', smarts: 'CCO' },
+  ]),
+  [],
+);
+// Every piece owning at least one atom reports nothing.
+assert.deepStrictEqual(
+  unclickablePieceIds(rdkit, 'CCO', [
+    { id: 'me', smarts: '[CH3]' },
+    { id: 'oh', smarts: '[OH]' },
+  ]),
+  [],
+);
 
 console.log('classLessonValidation tests passed');

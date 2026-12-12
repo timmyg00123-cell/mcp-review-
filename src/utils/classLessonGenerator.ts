@@ -7,7 +7,7 @@ import { getPharmacophoresForStructure, hasCuratedPharmacophores } from './pharm
 import { getCorrectedSmarts, isBiologicOrMacromolecule } from './smartsDictionary';
 import { findTargetInteraction } from './targetInteractionRegistry';
 import { findPrototypeContrast } from './prototypeContrastRegistry';
-import { pieceAtomSet, type RDKitModule } from './classLessonValidation';
+import { pieceAtomSet, unclickablePieceIds, type RDKitModule } from './classLessonValidation';
 
 export const PIECE_ROLE_RANK: Record<PharmacophorePiece['roleType'], number> = {
   PD: 0,
@@ -165,7 +165,15 @@ export function generateClassLesson(
 ): ClassLesson {
   const proto = pickPrototype(structures);
   const smiles = proto ? pieceSmiles(proto) : '';
-  const pieces = proto ? buildPieces(proto, smiles) : [];
+  let pieces = proto ? buildPieces(proto, smiles) : [];
+  // A piece no click can select (every atom claimed by a smaller piece) is dropped
+  // rather than shipped as a step nobody can complete. Without RDKit nothing can be
+  // checked, so generation is unchanged there.
+  const chemistry = resolveRDKit(rdkit);
+  if (chemistry && smiles && pieces.length) {
+    const dead = new Set(unclickablePieceIds(chemistry, smiles, pieces));
+    if (dead.size) pieces = sortPiecesByRole(pieces.filter((p) => !dead.has(p.id)));
+  }
   const title = classTitle(classId, structures);
 
   const alsoSee = [
