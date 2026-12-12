@@ -36,13 +36,14 @@ const host = '0.0.0.0';
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
-// Unified SDK initialized for Vertex AI or Gemini API key
+// Unified SDK initialized for Vertex AI or Gemini API key.
+// The SDK's options are flat: `vertexai` is a boolean flag and `project` / `location`
+// sit beside it (GoogleGenAIOptions in @google/genai).
 const ai = process.env.GOOGLE_CLOUD_PROJECT
   ? new GoogleGenAI({
-      vertexai: {
-        project: process.env.GOOGLE_CLOUD_PROJECT,
-        location: process.env.GOOGLE_CLOUD_LOCATION || 'us-central1',
-      },
+      vertexai: true,
+      project: process.env.GOOGLE_CLOUD_PROJECT,
+      location: process.env.GOOGLE_CLOUD_LOCATION || 'us-central1',
     })
   : new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 

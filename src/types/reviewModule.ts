@@ -29,7 +29,9 @@ export interface PharmacophoreGroup {
   name: string; // e.g. "Carboxylic acid (-COOH)"
   purpose: string; // Molecular role, SAR explanation, receptor binding contribution
   casual_sar_explanation?: string; // Conversational plain-language analogy for non-chemists
-  category?: 'binding' | 'pk' | 'prodrug' | 'stability' | 'solubility';
+  // 'pharmacophore', 'metabolism' and 'scaffold' are used by the curated entries in
+  // pharmacophoreData.ts; the other five are what the ingestion schema emits.
+  category?: 'binding' | 'pk' | 'prodrug' | 'stability' | 'solubility' | 'pharmacophore' | 'metabolism' | 'scaffold';
   region?: PharmacophoreRegion;
   smarts?: string; // Exact SMARTS pattern string for cheminformatics highlight (e.g. "[#6]1:[#6]:[#6]:[#6]:[#6]:[#6]1")
   description?: string; // Brief note on its purpose
