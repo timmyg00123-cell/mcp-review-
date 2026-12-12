@@ -138,6 +138,29 @@ const render = (chapter: AssembledClassChapter) =>
   }
 }
 
+// 2a. "In this module" promotion normalizes both sides of the drugKey compare.
+//
+// Module drug keys come from `structureDrugKey`/`normalizeDrugKey`, so an
+// authored relative written the way a pharmacist writes it ('candesartan
+// cilexetil', 'sacubitril/valsartan') never matched its own module structure
+// and was buried under "Other drugs in this class".
+{
+  const lesson: ClassLesson = {
+    ...authored,
+    relatives: [
+      { drugKey: 'candesartan cilexetil', name: 'Candesartan cilexetil', smiles: 'COCCc1ccc(OCC(O)CNC(C)C)cc1', whatChanged: 'carbonate ester prodrug', whatItBuys: 'oral absorption of the tetrazole acid' },
+      { drugKey: 'sacubitril/valsartan', name: 'Sacubitril/valsartan', smiles: 'CC(C)NCC(O)COc1cccc2ccccc12', whatChanged: 'co-crystal', whatItBuys: 'dual NEP/AT1 blockade' },
+    ],
+  };
+  const html = render(chapterOf(lesson, { moduleDrugKeys: ['candesartancilexetil', 'sacubitrilvalsartan'] }));
+  assert.ok(
+    !html.includes('Other drugs in this class'),
+    'relatives whose drugKey normalizes to a module drug key belong in the "in this module" list',
+  );
+  assert.ok(html.includes('oral absorption of the tetrazole acid'), 'promoted relative renders expanded');
+  assert.ok(html.includes('dual NEP/AT1 blockade'), 'promoted combination relative renders expanded');
+}
+
 // 3. Generated badge
 {
   const html = render(chapterOf({ ...authored, status: 'generated' }));

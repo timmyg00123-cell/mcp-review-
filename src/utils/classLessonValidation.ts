@@ -1,5 +1,6 @@
 import type { MainModule } from '@rdkit/rdkit';
 import type { ClassLesson, ModuleClassFocus, PharmacophorePiece } from '../types/classLesson';
+import { normalizeDrugKey } from '../data/classLessons/drugKey';
 
 // Loose type: tests pass the Node RDKit build, the app passes the browser one.
 export type RDKitModule = Pick<MainModule, 'get_mol' | 'get_qmol'>;
@@ -81,6 +82,23 @@ export function validateClassLesson(
   }
   if (blank(lesson.prototype?.smiles)) problems.push(`${id}: empty prototype.smiles`);
   if (blank(lesson.prototype?.pharmacophoreSummary)) problems.push(`${id}: empty pharmacophoreSummary`);
+
+  // Every drugKey must already be in normalizeDrugKey form. Consumers compare a
+  // lesson's drugKeys against module drug keys that have been normalized
+  // (structureDrugKey), so a raw 'candesartan cilexetil' or
+  // 'sacubitril/valsartan' silently fails to match its own module structure.
+  const keyed: Array<[string, string | undefined]> = [
+    ['prototype', lesson.prototype?.drugKey],
+    ...(lesson.relatives ?? []).map((r, i) => [`relative ${i}`, r.drugKey] as [string, string | undefined]),
+    ...(lesson.transferCheck ? [['transfer', lesson.transferCheck.drugKey] as [string, string | undefined]] : []),
+  ];
+  for (const [where, key] of keyed) {
+    if (!key) continue;
+    const normalized = normalizeDrugKey(key);
+    if (normalized !== key) {
+      problems.push(`${id}/${where}: drugKey "${key}" is not normalized - use "${normalized}"`);
+    }
+  }
 
   const protoSmiles = lesson.prototype?.smiles ?? '';
   const pieces = lesson.pieces ?? [];

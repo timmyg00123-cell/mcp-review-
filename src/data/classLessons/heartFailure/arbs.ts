@@ -157,7 +157,7 @@ export const ARBS_LESSON: ClassLesson = {
         'Proof that the imidazole was scaffolding, not pharmacophore — the tetrazole, the biphenyl and a lipophilic arm are enough. Valsartan is active as given (no CYP activation), is not a CYP2C9 substrate for activity, and is the ARB used in the ARNI combination.',
     },
     {
-      drugKey: 'candesartan cilexetil',
+      drugKey: 'candesartancilexetil',
       name: 'Candesartan cilexetil',
       smiles: CANDESARTAN_CILEXETIL,
       changedSmarts: '[CX3](=O)[OX2][CX4]',
@@ -186,7 +186,7 @@ export const ARBS_LESSON: ClassLesson = {
         'The most lipophilic ARB, with the longest half-life (~24 h) and partial PPARγ agonism. It shows the tetrazole is replaceable if the rest of the molecule supplies enough binding energy.',
     },
     {
-      drugKey: 'sacubitril/valsartan',
+      drugKey: 'sacubitrilvalsartan',
       name: 'Sacubitril/valsartan (Entresto)',
       smiles: SACUBITRIL_VALSARTAN,
       whatChanged:

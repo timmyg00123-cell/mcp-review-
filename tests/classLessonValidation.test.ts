@@ -73,6 +73,35 @@ has({ ...valid, pieces: [valid.pieces[1], valid.pieces[0]] }, 'role order');
 has({ ...valid, pieces: [{ ...valid.pieces[0], hint: ' ' }, valid.pieces[1]] }, 'empty hint');
 has({ ...valid, transferCheck: { ...valid.transferCheck!, answerSmarts: 'C#N' } }, 'transfer');
 
+// Every drugKey must already be in normalizeDrugKey form, or "in this module"
+// promotion silently fails: RelativesPanel compares against module drug keys
+// that have been through normalizeDrugKey, so a raw 'sacubitril/valsartan' or
+// 'candesartan cilexetil' can never match its own module structure.
+has({ ...valid, prototype: { ...valid.prototype, drugKey: 'Propranolol HCl' } }, 'drugKey');
+has(
+  {
+    ...valid,
+    relatives: [
+      { drugKey: 'candesartan cilexetil', name: 'Candesartan cilexetil', smiles: 'CCOC(=O)N', whatChanged: 'w', whatItBuys: 'b' },
+    ],
+  },
+  'candesartancilexetil',
+);
+has({ ...valid, transferCheck: { ...valid.transferCheck!, drugKey: 's-18982' } }, 's18982');
+assert.deepStrictEqual(
+  validateClassLesson(
+    {
+      ...valid,
+      relatives: [
+        { drugKey: 'sacubitrilvalsartan', name: 'Sacubitril/valsartan', smiles: 'CCOC(=O)N', whatChanged: 'w', whatItBuys: 'b' },
+      ],
+    },
+    rdkit,
+  ),
+  [],
+  'an already-normalized drugKey must be accepted',
+);
+
 // focus checks
 assert.deepStrictEqual(validateClassLesson(valid, rdkit, [{ focusNote: 'n', pieceOrder: ['naph'], pieceOverrides: { chain: { hint: 'x' } }, extraPieces: [piece('x', 'PD', 'CC(C)N')] }]), []);
 const f = validateClassLesson(valid, rdkit, [{ focusNote: 'n', pieceOrder: ['nope'], pieceOverrides: { nope2: {} }, extraPieces: [piece('x', 'PD', 'C#N')] }]);

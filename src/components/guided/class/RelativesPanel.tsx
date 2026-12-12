@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import type { ClassLesson } from '../../../types/classLesson';
+import { normalizeDrugKey } from '../../../data/classLessons/drugKey';
 import { SmilesCanvas } from '../../SmilesCanvas';
 
 type Relative = ClassLesson['relatives'][number];
@@ -47,9 +48,13 @@ export interface RelativesPanelProps {
 /** Section 4: relatives in this module first; the rest under a collapsed "Other drugs in this class". */
 export const RelativesPanel: React.FC<RelativesPanelProps> = ({ relatives, moduleDrugKeys, alsoSee = [], onSelectClass }) => {
   const [showOthers, setShowOthers] = useState(false);
-  const inModule = new Set(moduleDrugKeys);
-  const primary = relatives.filter((r) => inModule.has(r.drugKey));
-  const others = relatives.filter((r) => !inModule.has(r.drugKey));
+  // Both sides go through normalizeDrugKey: moduleDrugKeys come from
+  // structureDrugKey, while an authored relative may be written the way a
+  // pharmacist writes it ('candesartan cilexetil', 'sacubitril/valsartan').
+  const inModule = new Set(moduleDrugKeys.map((k) => normalizeDrugKey(k)));
+  const isInModule = (r: Relative) => inModule.has(normalizeDrugKey(r.drugKey));
+  const primary = relatives.filter(isInModule);
+  const others = relatives.filter((r) => !isInModule(r));
 
   return (
     <div className="flex flex-col gap-3">

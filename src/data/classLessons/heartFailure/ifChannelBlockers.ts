@@ -104,7 +104,7 @@ export const IF_CHANNEL_BLOCKERS_LESSON: ClassLesson = {
   ],
   relatives: [
     {
-      drugKey: 's-18982',
+      drugKey: 's18982',
       name: 'S-18982 (N-desmethylivabradine)',
       smiles: S18982,
       changedSmarts: '[NX3;H1]([CX4])[CX4]',
@@ -133,7 +133,7 @@ export const IF_CHANNEL_BLOCKERS_LESSON: ClassLesson = {
     },
   ],
   transferCheck: {
-    drugKey: 's-18982',
+    drugKey: 's18982',
     name: 'S-18982 (the active metabolite)',
     smiles: S18982,
     prompt:

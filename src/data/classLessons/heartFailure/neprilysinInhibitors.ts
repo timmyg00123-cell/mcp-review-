@@ -122,7 +122,7 @@ export const NEPRILYSIN_INHIBITORS_LESSON: ClassLesson = {
         'The active drug: the freed carboxylate coordinates the catalytic Zn²⁺, which with the succinate salt bridge and the biphenyl gives potent, long-lasting neprilysin inhibition. Being a di-anion it stays extracellular and is cleared by the kidney.',
     },
     {
-      drugKey: 'sacubitril/valsartan',
+      drugKey: 'sacubitrilvalsartan',
       name: 'Sacubitril/valsartan (Entresto)',
       smiles: SACUBITRIL_VALSARTAN,
       whatChanged:
