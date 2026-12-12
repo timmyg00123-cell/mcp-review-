@@ -9,16 +9,16 @@ const dashboardContent = fs.readFileSync('src/components/Dashboard.tsx', 'utf-8'
 
 // 1. Navbar checks
 assert.ok(
-  navbarContent.includes("Compass"),
-  'Navbar.tsx must import Compass from lucide-react'
+  navbarContent.includes('<Compass'),
+  'Navbar.tsx must render the Compass icon on the Guided Learn tab'
 );
 assert.ok(
   navbarContent.includes("'guided-learning'"),
   "NavbarProps activeTab and onSelectTab must include 'guided-learning'"
 );
 assert.ok(
-  navbarContent.includes('hidden md:flex'),
-  'Navbar desktop/tablet segmented tab bar must retain hidden md:flex'
+  navbarContent.includes('<nav className="flex items-center gap-1 sm:gap-1.5">'),
+  'Navbar navigation tabs must render in the always-visible tier-2 flex nav (2026-12-05 redesign; no hidden md:flex gating)'
 );
 assert.ok(
   navbarContent.includes("<span>Guided Learn</span>"),
