@@ -1,5 +1,6 @@
 import assert from 'node:assert';
 import {
+  clearClassProgress,
   isChapterComplete,
   loadClassProgress,
   loadJustShowMe,
@@ -110,6 +111,37 @@ withStorage(makeStorage(), () => {
   assert.strictEqual(loadJustShowMe(), true);
   saveJustShowMe(false);
   assert.strictEqual(loadJustShowMe(), false);
+});
+
+// clearClassProgress ("Practice again"): clears the class + module-focus progress
+withStorage(makeStorage(), () => {
+  markPieceRevealed('c', 'p1', 'm');
+  markPieceRevealed('c', 'p2');
+  markTransferDone('c');
+  clearClassProgress('c', 'm');
+  assert.deepStrictEqual(loadClassProgress('c'), { revealedPieceIds: [], transferDone: false });
+  assert.deepStrictEqual(loadModuleFocusProgress('m', 'c'), []);
+});
+
+// clearClassProgress for one class does not touch another class
+withStorage(makeStorage(), () => {
+  markPieceRevealed('c', 'p1', 'm');
+  markTransferDone('c');
+  markPieceRevealed('other', 'q1');
+  markTransferDone('other');
+  clearClassProgress('c', 'm');
+  assert.deepStrictEqual(loadClassProgress('other'), { revealedPieceIds: ['q1'], transferDone: true });
+  // without moduleId, only the shared class progress is cleared
+  markPieceRevealed('c', 'p1', 'm');
+  markPieceRevealed('c', 'p2');
+  clearClassProgress('c');
+  assert.deepStrictEqual(loadClassProgress('c'), { revealedPieceIds: [], transferDone: false });
+  assert.deepStrictEqual(loadModuleFocusProgress('m', 'c'), ['p1']);
+});
+
+// clearClassProgress tolerates missing localStorage
+withStorage(undefined, () => {
+  clearClassProgress('c', 'm');
 });
 
 console.log('guided progress v2 tests passed');

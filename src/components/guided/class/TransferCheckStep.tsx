@@ -9,6 +9,8 @@ export interface TransferCheckStepProps {
   check: ClassTransferCheck;
   rdkit?: RDKitModule | null;
   rdkitFailed?: boolean;
+  /** Start resolved (the transfer was already done on an earlier visit). */
+  alreadyResolved?: boolean;
   onProgress?: () => void;
 }
 
@@ -20,6 +22,7 @@ export const TransferCheckStep: React.FC<TransferCheckStepProps> = ({
   check,
   rdkit,
   rdkitFailed = false,
+  alreadyResolved = false,
   onProgress,
 }) => {
   const regions = [{ id: ANSWER_ID, label: check.name, smarts: check.answerSmarts }];
@@ -27,7 +30,7 @@ export const TransferCheckStep: React.FC<TransferCheckStepProps> = ({
     <div className="flex flex-col gap-2">
       <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">{check.name}</p>
       <GuessPieceStep
-        key={`${classId}:${check.drugKey}`}
+        key={`${classId}:${check.drugKey}:${alreadyResolved ? 'done' : 'todo'}`}
         smiles={check.smiles}
         drugName={check.name}
         regions={regions}
@@ -36,6 +39,7 @@ export const TransferCheckStep: React.FC<TransferCheckStepProps> = ({
         hint={check.hint}
         rdkit={rdkit}
         rdkitFailed={rdkitFailed}
+        alreadyResolved={alreadyResolved}
         onResolved={() => {
           markTransferDone(classId);
           onProgress?.();

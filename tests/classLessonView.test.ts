@@ -318,4 +318,44 @@ const render = (chapter: AssembledClassChapter) =>
   );
 }
 
+// 10. Revisit: progress seeded before mount shows the saved answers on first
+// render (not a fresh guess prompt, not "Loading…"), and offers "Practice again".
+{
+  const store = new Map<string, string>([
+    [
+      'medchem_guided_progress_v2_beta_blockers',
+      JSON.stringify({ revealedPieceIds: ['chain'], transferDone: true }),
+    ],
+  ]);
+  const original = globalThis.localStorage;
+  globalThis.localStorage = {
+    getItem: (k: string) => (store.has(k) ? store.get(k)! : null),
+    setItem: (k: string, v: string) => void store.set(k, v),
+    removeItem: (k: string) => void store.delete(k),
+    clear: () => store.clear(),
+    key: (i: number) => Array.from(store.keys())[i] ?? null,
+    get length() {
+      return store.size;
+    },
+  } as Storage;
+  try {
+    const html = render(chapterOf(authored));
+    assert.ok(
+      html.includes(chainPiece.explanation),
+      'seeded revealed piece shows its explanation on first render',
+    );
+    assert.ok(html.includes('Answer'), 'seeded piece renders in the resolved "Answer" state');
+    assert.ok(!html.includes('Loading the structure so you can click it'), 'seeded revisit is not stuck loading');
+    assert.ok(
+      html.includes(authored.transferCheck!.explanation),
+      'seeded transfer-done shows the transfer explanation on first render',
+    );
+    assert.ok(html.includes('Practice again'), '"Practice again" button renders on a revisit');
+  } finally {
+    if (original !== undefined) globalThis.localStorage = original;
+    // @ts-expect-error restore missing localStorage
+    else delete globalThis.localStorage;
+  }
+}
+
 console.log('All class lesson UI tests passed!');

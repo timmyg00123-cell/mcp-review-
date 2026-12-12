@@ -1,9 +1,16 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, RotateCcw, Sparkles } from 'lucide-react';
 import type { AssembledClassChapter } from '../../../types/classLesson';
 import type { GuidedChapterBlock } from '../../../types/guidedLesson';
 import type { RDKitModule } from '../../../utils/classLessonValidation';
-import { loadJustShowMe, markPieceRevealed, saveJustShowMe } from '../../../utils/guidedProgressStorage';
+import {
+  clearClassProgress,
+  loadClassProgress,
+  loadJustShowMe,
+  loadModuleFocusProgress,
+  markPieceRevealed,
+  saveJustShowMe,
+} from '../../../utils/guidedProgressStorage';
 import { CLASS_META } from '../../../data/classLessons/drugClassMap';
 import { SmilesCanvas } from '../../SmilesCanvas';
 import { GoalPanel } from './GoalPanel';
@@ -53,7 +60,20 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
   const pieces = lesson.pieces;
   const [pieceIndex, setPieceIndex] = useState(0);
   const [justShowMe, setJustShowMe] = useState<boolean>(() => loadJustShowMe());
-  const [resolvedIds, setResolvedIds] = useState<string[]>([]);
+  // Revisit behaviour: seed from saved progress on mount (shared pieces plus
+  // this module's focus pieces), so a returning student sees prior answers.
+  const [resolvedIds, setResolvedIds] = useState<string[]>(() => {
+    const shared = loadClassProgress(lesson.classId).revealedPieceIds;
+    const moduleFocus = loadModuleFocusProgress(moduleId, lesson.classId);
+    return Array.from(new Set([...shared, ...moduleFocus]));
+  });
+  const [transferResolved, setTransferResolved] = useState<boolean>(
+    () => loadClassProgress(lesson.classId).transferDone,
+  );
+  const [practiceMode, setPracticeMode] = useState(false);
+  // Bumped on every "Practice again" so mounted guess steps remount fresh
+  // (their internal state is seeded only on mount, from `alreadyResolved`).
+  const [practiceEpoch, setPracticeEpoch] = useState(0);
 
   const index = Math.min(pieceIndex, Math.max(pieces.length - 1, 0));
   const piece = pieces[index];
@@ -66,6 +86,16 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
   const handlePieceResolved = (pieceId: string) => {
     markPieceRevealed(lesson.classId, pieceId, modulePieceIds.includes(pieceId) ? moduleId : undefined);
     setResolvedIds((ids) => (ids.includes(pieceId) ? ids : [...ids, pieceId]));
+    onProgress?.();
+  };
+
+  const handlePracticeAgain = () => {
+    clearClassProgress(lesson.classId, moduleId);
+    setResolvedIds([]);
+    setTransferResolved(false);
+    setPracticeMode(true);
+    setPracticeEpoch((epoch) => epoch + 1);
+    setPieceIndex(0);
     onProgress?.();
   };
 
@@ -89,6 +119,15 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
               basic auto-generated lesson
             </span>
           )}
+          <button
+            type="button"
+            onClick={handlePracticeAgain}
+            title="Clear saved answers for this chapter and start again"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>Practice again</span>
+          </button>
         </div>
       </header>
 
@@ -116,7 +155,7 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
       {piece && (
         <Section n={3} title="Why this shape">
           <GuessPieceStep
-            key={`${lesson.classId}:${piece.id}`}
+            key={`${lesson.classId}:${piece.id}:${practiceMode ? 'practice' : 'review'}:${practiceEpoch}`}
             smiles={lesson.prototype.smiles}
             drugName={lesson.prototype.name}
             regions={regions}
@@ -182,7 +221,15 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
 
       {lesson.transferCheck && (
         <Section n={relativesN + 1} title="Transfer check">
-          <TransferCheckStep classId={lesson.classId} check={lesson.transferCheck} rdkit={rdkit} rdkitFailed={rdkitFailed} onProgress={onProgress} />
+          <TransferCheckStep
+            key={`${lesson.classId}:transfer:${practiceEpoch}`}
+            classId={lesson.classId}
+            check={lesson.transferCheck}
+            rdkit={rdkit}
+            rdkitFailed={rdkitFailed}
+            alreadyResolved={transferResolved}
+            onProgress={onProgress}
+          />
         </Section>
       )}
 

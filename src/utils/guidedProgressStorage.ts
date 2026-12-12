@@ -60,6 +60,29 @@ export function markTransferDone(classId: string): void {
   writeV2(key, { ...readV2(key), transferDone: true });
 }
 
+function removeV2(key: string): void {
+  try {
+    if (typeof localStorage === 'undefined' || !localStorage) return;
+    if (typeof localStorage.removeItem === 'function') {
+      localStorage.removeItem(key);
+    } else {
+      writeV2(key, { revealedPieceIds: [], transferDone: false });
+    }
+  } catch {
+    // Ignore storage errors; a failed clear leaves the old value in place.
+  }
+}
+
+/**
+ * Clears saved progress for a class ("Practice again"): the revealed-piece ids
+ * and the transfer-done flag. With `moduleId`, also clears that module's
+ * focus-piece progress for the class. Other classes are untouched.
+ */
+export function clearClassProgress(classId: string, moduleId?: string): void {
+  removeV2(`${V2_PREFIX}${classId}`);
+  if (moduleId) removeV2(`${V2_PREFIX}${moduleId}__${classId}`);
+}
+
 /** Complete when all shared pieces and this module's own pieces are revealed, and the transfer is done if one exists. */
 export function isChapterComplete(chapter: AssembledClassChapter, moduleId: string): boolean {
   const classId = chapter.lesson.classId;
