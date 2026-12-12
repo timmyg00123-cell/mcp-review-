@@ -1937,7 +1937,7 @@ export const PROTOTYPE_CONTRASTS: PrototypeContrastEntry[] = [
         difference: 'Adds a 5-fluoro metabolic shield absent on riociguat’s pyrazolopyridine core.',
       },
       'vericiguat-pd-pyrimidine': {
-        whyItMatters: 'Preserves the 4,6-diaminopyrimidine H-bond array for heme-independent sGC stimulation.',
+        whyItMatters: 'Preserves the 4,6-diaminopyrimidine H-bond array for NO-independent stimulation of heme-containing sGC.',
       },
       'vericiguat-pk-carbamate': {
         whyItMatters: 'Primary N-H methylcarbamate directs clearance to UGT N-glucuronidation with minimal CYP DDI risk.',

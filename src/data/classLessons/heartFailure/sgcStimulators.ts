@@ -15,7 +15,7 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
     intendedEffect:
       'Stimulate sGC so it makes cGMP both on its own and synergistically with whatever nitric oxide is still available → PKG activation → vascular smooth muscle relaxation, lower afterload and preload, and less fibrotic/hypertrophic signalling in the myocardium.',
     problemSolved:
-      'In heart failure the endothelium is sick: NO production falls and oxidative stress converts sGC\u2019s heme iron to the ferric (or heme-free) state that nitrates cannot activate. A stimulator restores the NO–sGC–cGMP axis at the enzyme, after the point where the pathway broke, and it does so without the tolerance that limits nitrates.',
+      'In heart failure the endothelium is sick: NO production falls, so the enzyme sits idle even though it is still intact. A stimulator restarts the NO–sGC–cGMP axis at the enzyme, after the point where the pathway broke, and it does so without the tolerance that limits nitrates. It is heme-dependent: the β₁ heme must still be present and reduced (Fe²⁺), which is why enzyme already damaged by oxidative stress is the activators’ problem and not the stimulators’.',
   },
   prototype: {
     drugKey: 'vericiguat',
@@ -37,9 +37,9 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
       wrongClickNote:
         'That is the diaminopyrimidine, the hydrogen-bond array that stimulates sGC.',
       explanation:
-        'The amino groups donate and the ring nitrogens accept, giving a dense, pre-organized hydrogen-bond pattern that matches the sGC regulatory (α/β-interface) site. This is why activation does not need the heme to be in its reduced state.',
+        'The amino groups donate and the ring nitrogens accept, giving a dense, pre-organized hydrogen-bond pattern that matches the sGC regulatory (α/β-interface) site. Reading that site, and not the heme, is why the molecule can drive cGMP output with no NO present at all — provided the heme is still there and reduced.',
       whyItMustBeThere:
-        'It is the pharmacophore of the whole stimulator class — riociguat carries the same array. Remove or acylate the amines and heme-independent stimulation is lost; the molecule then has nothing to grip the regulatory site with.',
+        'It is the pharmacophore of the whole stimulator class — riociguat carries the same array. Remove or acylate the amines and NO-independent stimulation is lost; the molecule then has nothing to grip the regulatory site with.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
         partner: 'The sGC regulatory pocket at the α₁/β₁ interface (the site where the pyrazolopyridine stimulators bind), distinct from the β₁ heme.',
@@ -155,7 +155,7 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
       smiles: 'C(C(CO[N+](=O)[O-])O[N+](=O)[O-])O[N+](=O)[O-]',
       whatChanged: 'A different point of attack: NO donors that feed the pathway upstream of sGC.',
       whatItBuys:
-        'They need functional, reduced-heme sGC and they need bioactivation (ALDH2), so they develop tolerance and fail exactly where heart failure chemistry is worst. The contrast is the argument for stimulating the enzyme directly.',
+        'Like the stimulators they need sGC’s reduced heme, but on top of that they need bioactivation (ALDH2) and they work only by supplying more NO — so they develop tolerance and fade exactly where NO handling is worst. The contrast is the argument for driving the enzyme itself instead of feeding it more NO.',
     },
   ],
   transferCheck: {
@@ -209,11 +209,11 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
           colorHex: '#16a34a',
           smarts: 'Nc1ncnc(N)c1',
           summary:
-            'Hydrogen-bonding donor/acceptor array that mediates heme-independent stimulation of sGC, boosting cGMP synthesis even under oxidative stress.',
+            'Hydrogen-bonding donor/acceptor array that mediates NO-independent stimulation of heme-containing sGC, boosting cGMP synthesis when endogenous NO is scarce.',
           clinicalImpact:
             'Directly restores cGMP-dependent vasodilation and reduces hospitalization in worsening HFrEF.',
           whyItMatters:
-            'Directly stimulates oxidized/heme-free sGC in failing myocardium where nitric oxide bioavailability is depleted.',
+            'Directly stimulates reduced-heme sGC in failing myocardium where nitric oxide bioavailability is depleted, and sensitizes it to the NO that is left (the heme-free enzyme is the activators’ target, not a stimulator’s).',
           exampleDrugs: ['Vericiguat', 'Riociguat'],
         },
         {

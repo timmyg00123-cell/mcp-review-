@@ -143,6 +143,78 @@ for (const classId of HF_CLASS_IDS) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// 4a-i. sGC stimulator vs activator pharmacology.
+//
+// Stimulators (riociguat, vericiguat) are heme-DEPENDENT: they need the reduced
+// (Fe2+) heme, act independently of NO and synergise with the NO that remains.
+// Activators (cinaciguat) are the heme-INDEPENDENT agents that work on oxidized
+// or heme-free enzyme. The lesson once taught this backwards in five places
+// (goal, the diaminopyrimidine piece, and the ported moiety block), so every
+// string of the lesson except the cinaciguat relative - which is where the
+// activator contrast legitimately lives - is checked here.
+// ---------------------------------------------------------------------------
+{
+  const sgc = CLASS_LESSONS_BY_ID['sgc_stimulators'];
+  const collectStrings = (value: unknown, at: string, out: Array<[string, string]>): void => {
+    if (typeof value === 'string') out.push([at, value]);
+    else if (Array.isArray(value)) value.forEach((v, i) => collectStrings(v, `${at}[${i}]`, out));
+    else if (value && typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) collectStrings(v, `${at}.${k}`, out);
+    }
+  };
+  const texts: Array<[string, string]> = [];
+  collectStrings({ ...sgc, relatives: sgc.relatives.filter((r) => r.drugKey !== 'cinaciguat'), flaggedClaims: [] }, 'sgc_stimulators', texts);
+  assert.ok(texts.length > 40, `expected to scan the whole sGC lesson, scanned ${texts.length} strings`);
+
+  const sentences = texts.flatMap(([where, text]) =>
+    text.split(/(?<=[.;])\s+/).map((sentence) => [where, sentence] as [string, string]),
+  );
+  for (const [where, sentence] of sentences) {
+    assert.ok(
+      !/heme[- ]independent/i.test(sentence),
+      `${where}: calls sGC stimulation heme-independent - that is the ACTIVATOR mechanism (${sentence})`,
+    );
+    assert.ok(
+      !/(?:does not|doesn['’]t|without)\s+(?:need|requir)\w*[^.]{0,40}\b(?:reduced|heme)/i.test(sentence),
+      `${where}: says the stimulator does not need reduced heme - stimulators are heme-dependent (${sentence})`,
+    );
+    // Within the stimulator lesson the oxidized / heme-free enzyme may only be
+    // named as the activators' territory.
+    if (/oxidi[sz]ed|heme-free|ferric|Fe(?:3\+|³⁺|III)/i.test(sentence)) {
+      assert.ok(
+        /activator/i.test(sentence),
+        `${where}: mentions oxidized/heme-free sGC without placing it with the activators - ` +
+          `stimulators cannot act on it (${sentence})`,
+      );
+    }
+  }
+
+  // The nitrate contrast must not imply stimulators escape the reduced-heme requirement.
+  const nitrates = sgc.relatives.find((r) => r.drugKey === 'nitroglycerin');
+  assert.ok(nitrates, 'sgc_stimulators needs its nitrate contrast relative');
+  for (const sentence of `${nitrates!.whatChanged} ${nitrates!.whatItBuys}`.split(/(?<=[.;])\s+/)) {
+    if (/reduced/i.test(sentence)) {
+      assert.ok(
+        /stimulator/i.test(sentence),
+        `sgc_stimulators/nitroglycerin: names the reduced-heme requirement as a nitrate weakness without saying ` +
+          `stimulators share it (${sentence})`,
+      );
+    }
+  }
+
+  // The heme dependence must actually be taught, not merely not contradicted.
+  assert.ok(
+    /reduced[^.]{0,40}heme|heme-dependent|Fe(?:2\+|²⁺|II)/i.test(sgc.goal.problemSolved),
+    `sgc_stimulators.goal.problemSolved must state that stimulators need the reduced heme (${sgc.goal.problemSolved})`,
+  );
+  const cinaciguat = sgc.relatives.find((r) => r.drugKey === 'cinaciguat');
+  assert.ok(
+    cinaciguat && /heme-free|oxidi[sz]ed/i.test(`${cinaciguat.whatChanged} ${cinaciguat.whatItBuys}`),
+    'the cinaciguat relative must keep the activator (oxidized/heme-free) contrast',
+  );
+}
+
 // A guess-first question must not name the group it is asking the student to find.
 {
   const sgc = CLASS_LESSONS_BY_ID['sgc_stimulators'];
