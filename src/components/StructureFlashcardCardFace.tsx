@@ -36,6 +36,7 @@ import {
   ArrowRight,
   ChevronDown,
   Stethoscope,
+  Activity,
 } from 'lucide-react';
 import { ClinicalReferenceToolbar } from './ClinicalReferenceToolbar';
 import { ClassProfileAnchorDrawer } from './ClassProfileAnchorDrawer';
