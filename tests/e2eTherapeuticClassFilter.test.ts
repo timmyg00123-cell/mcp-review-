@@ -6,7 +6,7 @@ const labPath = 'src/components/PracticeLabView.tsx';
 const labContent = fs.readFileSync(labPath, 'utf-8');
 
 assert.ok(
-  labContent.includes("initialFilterMode={deckMode === 'top200' ? 'taxonomy' : 'curriculum'}"),
+  labContent.includes("initialFilterMode={deckMode === 'curriculum' ? 'curriculum' : 'taxonomy'}"),
   'PracticeLabView must set initialFilterMode based on deckMode'
 );
 
