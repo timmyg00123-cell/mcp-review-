@@ -247,6 +247,30 @@ for (const structure of respiratoryStructuresToAudit) {
   }
 }
 
+// Benzazepinone: the 7-membered lactam must be benzo-fused. Ivabradine and benazepril
+// match (their fused aromatic pair sits at different ring positions); caprolactam, a
+// non-aromatic 7-membered lactam, must not.
+{
+  const benzazepinoneSmarts = SMARTS_OVERRIDE_DICT['benzazepinone'];
+  assert.ok(benzazepinoneSmarts, 'benzazepinone SMARTS must exist');
+  const countMatches = (smiles: string): number => {
+    const mol = rdkit.get_mol(smiles);
+    const qmol = rdkit.get_qmol(benzazepinoneSmarts);
+    try {
+      // RDKit JS returns "{}" (not an array) when nothing matches.
+      const raw: unknown = JSON.parse(mol.get_substruct_matches(qmol) || '[]');
+      if (!Array.isArray(raw)) return 0;
+      return new Set(raw.map((m: { atoms: number[] }) => [...m.atoms].sort((a, b) => a - b).join(','))).size;
+    } finally {
+      qmol.delete();
+      mol.delete();
+    }
+  };
+  assert.ok(countMatches('CN(CCCN1CCC2=CC(=C(C=C2CC1=O)OC)OC)CC3CC4=CC(=C(C=C34)OC)OC') >= 1, 'ivabradine must match benzazepinone');
+  assert.ok(countMatches('CCOC(=O)C(CCC1=CC=CC=C1)NC2CCC3=CC=CC=C3N(C2=O)CC(=O)O') >= 1, 'benazepril must match benzazepinone');
+  assert.strictEqual(countMatches('C1CCC(=O)NCC1'), 0, 'caprolactam must not match benzazepinone');
+}
+
 console.log(
   `✓ All SMARTS dictionary, ${knownEntries.length}/${knownEntries.length} KNOWN_DRUG_SMILES, & ${respiratoryStructuresToAudit.length}/${respiratoryStructuresToAudit.length} Respiratory curated pharmacophore RDKit tests passed`
 );

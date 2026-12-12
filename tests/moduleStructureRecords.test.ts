@@ -539,6 +539,13 @@ for (const expectation of DERIVED_LABEL_EXPECTATIONS) {
 // ---------------------------------------------------------------------------
 // 4. Ported comparison blocks (module intros) must draw the same molecules
 // ---------------------------------------------------------------------------
+// Exact intro entry ids that stand for a corrected record. A substring match
+// would also match unrelated entries (e.g. "losartan" inside another id).
+const INTRO_ENTRY_TO_CORRECTED_KEY: Record<string, string> = {
+  'matrix-ivabradine': 'ivabradine',
+  'matrix-losartan': 'losartan',
+};
+
 const correctedByKey = new Map(
   GUARDED_RECORDS.map((rec) => [rec.drugKey, canonical(heartFailureStructures[rec.drugKey].smiles ?? '')]),
 );
@@ -558,7 +565,7 @@ for (const [moduleId, intro] of Object.entries(MODULE_INTROS)) {
     for (const entry of entries) {
       if (!entry.id || !entry.smiles) continue;
       for (const [drugKey, expected] of correctedByKey) {
-        if (!entry.id.toLowerCase().includes(drugKey)) continue;
+        if (INTRO_ENTRY_TO_CORRECTED_KEY[entry.id] !== drugKey) continue;
         assert.strictEqual(
           canonical(entry.smiles),
           expected,

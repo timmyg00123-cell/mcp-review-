@@ -195,7 +195,7 @@ export const DIGOXIN_WORKBENCH_DATA: StructuralWorkbenchData = {
   step2d_activeForm: {
     title: 'Step 4: Select Steroid Scaffolds Retaining Positive Inotropic Activity',
     prompt:
-      'Select the candidate steroid structure that retains positive inotropic activity (U-shaped cis/trans/cis steroid conformation with unsaturated lactone or conjugated nitrile bioisostere).',
+      'Select the candidate steroid structure that retains positive inotropic activity (U-shaped cis/trans/cis steroid with an unsaturated C17 lactone).',
     candidates: [
       {
         id: 'steroid_a_cardiac_aglycone',
@@ -215,13 +215,13 @@ export const DIGOXIN_WORKBENCH_DATA: StructuralWorkbenchData = {
       },
       {
         id: 'steroid_b_planar_glucocorticoid',
-        name: 'Steroid B: Planar trans/anti/trans Glucocorticoid Core',
-        label: 'Steroid B: Planar trans/anti/trans Glucocorticoid Core',
+        name: 'Steroid B: Flat Glucocorticoid Core (Cortisol)',
+        label: 'Steroid B: Flat Glucocorticoid Core (Cortisol)',
         smiles: 'CC12CCC(=O)C=C1CCC3C2C(CC4(C3CCC4(C(=O)CO)O)C)O',
         isCorrect: false,
         classification: 'intermediate',
         rationale:
-          'Inactive on Na+/K+-ATPase: Glucocorticoids have a flat, planar trans/trans/trans steroid ring junction that cannot fit into the curved cardiac pump receptor pocket.',
+          'Inactive on Na+/K+-ATPase: the Δ4-3-ketone makes C5 sp2, so the A ring is flattened and there is no A/B ring-fusion stereocentre. The B/C and C/D junctions are trans, giving a nearly flat steroid that cannot take the U shape the pump pocket needs.',
       },
       {
         id: 'steroid_c_ring_opened_butenolide',
@@ -250,7 +250,7 @@ export const DIGOXIN_WORKBENCH_DATA: StructuralWorkbenchData = {
         isCorrect: false,
         classification: 'degradant',
         rationale:
-          'Inactive: This is dihydrodigoxigenin, the aglycone of the dihydrodigoxin gut flora make. Saturating the lactone double bond removes pi-electron conjugation required for essential hydrogen-bonding interactions with target Gln111 and Glu117.',
+          'Inactive: This is dihydrodigoxigenin, the aglycone of the dihydrodigoxin gut flora make. Saturating the lactone double bond removes the conjugated pi system that gives the lactone its hydrogen-bonding and electrostatic contacts in the binding cleft of the sodium pump.',
       },
     ],
   },

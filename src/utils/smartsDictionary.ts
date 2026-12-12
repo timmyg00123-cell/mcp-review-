@@ -115,7 +115,10 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   // Seven-membered lactam ring of a benzazepin-2-one. The previous pattern required the
   // carbonyl on an aromatic carbon, which is an aryl amide/isoindolinone, not a benzazepinone:
   // it matched no real benzazepinone (ivabradine CID 132999, benazepril) at all.
-  'benzazepinone': 'O=[#6;R]1[#7;R]~[#6;R]~[#6;R]~[#6;R]~[#6;R]~[#6;R]1',
+  // The 7-membered lactam must also carry a fused aromatic pair: a plain 7-membered
+  // lactam (caprolactam) is not a benzazepinone. The fused pair sits at different
+  // ring positions in ivabradine and benazepril, so each is an alternative.
+  'benzazepinone': '[$(O=[#6;R]1[#7;R]~[#6;R]~[#6;R]~c:c~[#6;R]1),$(O=[#6;R]1[#7;R]~c:c~[#6;R]~[#6;R]~[#6;R]1)]',
   'benzodiazepine': 'c1ccc2c(c1)NCC(=O)Nc3ccccc23',
   'thienopyridine': '[#6;R]1-[#7;R]-[#6;R]-[#6;R]-[#6;R]2~[#6;R]1~[#6,#16;R]~[#6;R]~[#16,#6;R]2',
   'yohimbane': 'c1ccc2[nH]c3c(c2c1)CCN4CC5CCCCC5CC34',
