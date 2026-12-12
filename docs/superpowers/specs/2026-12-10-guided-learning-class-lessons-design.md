@@ -225,6 +225,15 @@ Added to `npm run test:guided`:
 
 **Scope of the first implementation plan:** Phases 1–2 only, plus the complete drug-to-class map for all built-in drugs. The plan **stops for the user's review** of the Heart Failure lessons. Phase 3 authoring is planned separately afterward, in batches (one module's classes per batch, each batch reviewed by the user).
 
+### 8.1 Amendments for the Phase 3 plan (from the Phase 1–2 final review)
+
+The Phase 3 plan inherits these. They were found in the whole-branch review of Phases 1–2 and deliberately not fixed there.
+
+1. **Combination products are not split per component.** §6.2 requires each component of a combination to map to its own class, but `resolveClassId` returns at most one id and nothing splits "Sacubitril/Valsartan" or "A + B". No built-in module ships a combination record, so there is no effect today; an imported combination lands in a `label_*` chapter. Phase 3: split on `/` and `+` in `resolveDrugKey`, return the first mapped component, surface the rest via `alsoSee`.
+2. **Generated class lessons are not actually shared.** `generateClassLesson(classId, structures)` is fed only the current module's drugs, so 16 of 63 generated classes teach different content in different modules (e.g. `statins` is lovastatin in Antihyperlipidemics and atorvastatin in the Final Exam). This breaks §2's "written once, appears everywhere" goal for unauthored classes. Progress is keyed by `classId` and piece ids differ, so there is no false completion. Phase 3: build the generator's structure pool from every built-in occurrence of the class's drugs and cache per `classId`. Each authored class removes one instance anyway.
+3. **Before authoring starts, run the validator and the clickability guard over generated chapters**, not just authored ones.
+4. **Every authored lesson needs PubChem-pinned structures** for its prototype, relatives and transfer drug (the Phase 1–2 fix wave added this for Heart Failure). Eight structures in Phases 1–2 were wrong, none detectable by molecular weight.
+
 ## 9. Calls Made by the Author (user should check)
 - PD → PK → TOX piece order.
 - Reveal after the 2nd miss; "Just show me" toggle exists, guessing on by default.
