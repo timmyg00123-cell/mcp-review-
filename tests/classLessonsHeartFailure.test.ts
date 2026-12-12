@@ -115,6 +115,62 @@ for (const classId of HF_CLASS_IDS) {
 }
 
 // ---------------------------------------------------------------------------
+// 4a. Factual guards on the prose itself.
+//
+// Each of these fired on real authored text, so each is a regression guard and
+// not a style rule.
+// ---------------------------------------------------------------------------
+for (const classId of HF_CLASS_IDS) {
+  const lesson = CLASS_LESSONS_BY_ID[classId];
+  for (const [name, text] of proseFields(lesson)) {
+    // Riociguat's and vericiguat's pyrimidine each carry FOUR substituents
+    // (2x -NH2, the carbamate nitrogen, the pyrazolopyridinyl group). A hint
+    // that calls them "its two substituents" makes a student counting
+    // substituents reject the correct ring.
+    assert.ok(
+      !/\btwo (?:very small |)substituents\b/.test(text),
+      `${name}: claims a ring has exactly two substituents - say "two OF its substituents" instead (${text})`,
+    );
+  }
+  for (const claim of lesson.flaggedClaims ?? []) {
+    // PubChem's REST XLogP property and the compound page's value are the same
+    // XLogP3 3.0 number (verified for digoxin 1.3, digitoxin 2.3, lisinopril
+    // -2.9); there is no separate "XLogP3-AA" field to blame a disagreement on.
+    assert.ok(
+      !/XLogP3-AA/.test(claim),
+      `${classId}: flagged claim invokes an unverified "XLogP3-AA" PubChem field (${claim})`,
+    );
+  }
+}
+
+// A guess-first question must not name the group it is asking the student to find.
+{
+  const sgc = CLASS_LESSONS_BY_ID['sgc_stimulators'];
+  const piece = sgc.pieces.find((p) => p.id === 'diaminopyrimidine');
+  assert.ok(piece, 'sgc_stimulators needs its diaminopyrimidine piece');
+  for (const giveaway of [/NH/, /amino/i, /amine/i, /diaminopyrimidine/i]) {
+    assert.ok(
+      !giveaway.test(piece!.question),
+      `sgc_stimulators/diaminopyrimidine: the question gives its own answer away (${piece!.question})`,
+    );
+  }
+
+  // A piece whose question asks for two atoms must resolve to two atoms through
+  // `pieceAtomSet`, which returns the FIRST SMARTS match only. '[F]' matched one
+  // fluorine there while SmilesCanvas (get_substruct_matches) painted both, so
+  // the validator and the canvas disagreed about what the piece is.
+  const fluorines = sgc.pieces.find((p) => p.id === 'fluorines');
+  assert.ok(fluorines, 'sgc_stimulators needs its fluorines piece');
+  const fluorineAtoms = pieceAtomSet(rdkit, sgc.prototype.smiles, fluorines!.smarts);
+  assert.strictEqual(
+    fluorineAtoms?.length,
+    2,
+    `sgc_stimulators/fluorines asks for two atoms but its SMARTS '${fluorines!.smarts}' resolves to ` +
+      `${fluorineAtoms?.length} atom(s) through pieceAtomSet`,
+  );
+}
+
+// ---------------------------------------------------------------------------
 // 5. Module assembly: 9 authored class chapters + 2 comparison sections in place
 // ---------------------------------------------------------------------------
 const hfModule = getDefaultHeartFailureModule();
@@ -250,6 +306,173 @@ function canonicalCore(smiles: string): string {
   }
 }
 
+/** Canonical SMILES of every dot-separated component, in input order. */
+function canonicalComponents(smiles: string): string[] {
+  return smiles.split('.').map((part) => {
+    let mol: any = null;
+    try {
+      mol = rdkit.get_mol(part);
+      return mol && (!mol.is_valid || mol.is_valid()) ? mol.get_smiles() : '';
+    } catch {
+      return '';
+    } finally {
+      try { mol?.delete(); } catch { /* ignore */ }
+    }
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 7b-i. Per-state scaffold identity for perturbation labs.
+//
+// Pinning only the baseline state left every other state unguarded: a probe
+// that replaced the non-baseline `milrinone-lactate-salt` SMILES with 'CCO'
+// (highlightSmarts 'CC') passed the whole suite. That is the shape of the
+// original milrinone defect, where two states were drawn as different
+// scaffolds. So every state of every perturbation lab is declared here -
+// either it IS the lesson prototype, or it is the prototype plus a named
+// co-former, or it is a named edit of the prototype SMILES, or it is a
+// different molecule pinned to an external reference. Canonical-SMILES
+// equality decides every case; molecular weight is never used (the digoxin
+// butenolide -> nitrile edit, for one, is nearly MW-neutral).
+// ---------------------------------------------------------------------------
+type StateExpectation =
+  | { relation: 'prototype' }
+  | { relation: 'prototype-plus-coformer'; coformer: string; what: string }
+  | { relation: 'edit-of-prototype'; replace: string; replacement: string; what: string }
+  | { relation: 'other-molecule'; reference: string; what: string };
+
+const PERTURBATION_STATE_EXPECTATIONS: Record<string, StateExpectation> = {
+  'digoxin-lactone-k-lab/digoxin-intact-lactone': { relation: 'prototype' },
+  'digoxin-lactone-k-lab/digoxin-saturated-lactone': {
+    relation: 'edit-of-prototype',
+    replace: 'C7=CC(=O)OC7',
+    replacement: 'C7CCC(=O)O7',
+    what: 'dihydrodigoxin - the C17 butenolide reduced to a saturated lactone',
+  },
+  'digoxin-lactone-k-lab/digoxin-unsaturated-nitrile': {
+    relation: 'edit-of-prototype',
+    replace: 'C7=CC(=O)OC7',
+    replacement: 'C=CC#N',
+    what: 'the ring-opened alpha,beta-unsaturated nitrile bioisostere',
+  },
+  'digoxin-lactone-k-lab/bufadienolide-6-ring': {
+    relation: 'edit-of-prototype',
+    replace: 'C7=CC(=O)OC7',
+    replacement: 'C7=COC(=O)C=C7',
+    what: 'the 6-membered alpha-pyrone lactone of the bufadienolides',
+  },
+  // Physiological toggle: same molecule, only serum K+ changes.
+  'digoxin-lactone-k-lab/digoxin-k-competition': { relation: 'prototype' },
+  'milrinone-salt-renal-lab/milrinone-free-base': { relation: 'prototype' },
+  'milrinone-salt-renal-lab/milrinone-lactate-salt': {
+    relation: 'prototype-plus-coformer',
+    coformer: 'CC(O)C(=O)O',
+    what: 'lactic acid, the co-former of the IV lactate salt',
+  },
+  'sacubitril-entresto-activation-lab/sacubitril-prodrug': { relation: 'prototype' },
+  'sacubitril-entresto-activation-lab/sacubitrilat-active': {
+    relation: 'edit-of-prototype',
+    replace: 'CCOC(=O)',
+    replacement: 'OC(=O)',
+    what: 'sacubitrilat (LBQ657) - the ethyl ester hydrolysed to the free acid',
+  },
+  'sacubitril-entresto-activation-lab/valsartan-na-cryst': {
+    relation: 'other-molecule',
+    // PubChem CID 60846 (Valsartan) ConnectivitySMILES, pasted verbatim. The state
+    // draws its sodium carboxylate, so [O-] is neutralised before comparison.
+    reference: 'CCCCC(=O)N(CC1=CC=C(C=C1)C2=CC=CC=C2C3=NNN=N3)C(C(C)C)C(=O)O',
+    what: 'the valsartan partner of the Entresto co-crystal - deliberately not a sacubitril analogue',
+  },
+};
+
+const declaredStateKeys = new Set<string>();
+
+function checkPerturbationState(
+  tag: string,
+  blockId: string,
+  stateId: string,
+  stateSmiles: string,
+  prototypeSmiles: string | undefined,
+): void {
+  const key = `${blockId}/${stateId}`;
+  const expectation = PERTURBATION_STATE_EXPECTATIONS[key];
+  assert.ok(
+    expectation,
+    `${tag}: perturbation state '${stateId}' declares no relationship to the lesson prototype - ` +
+      `add '${key}' to PERTURBATION_STATE_EXPECTATIONS`,
+  );
+  declaredStateKeys.add(key);
+
+  const stateCanonical = canonicalSmiles(stateSmiles);
+  assert.ok(stateCanonical || stateSmiles.includes('.'), `${tag}/state:${stateId}: SMILES does not parse`);
+
+  if (expectation.relation === 'other-molecule') {
+    const reference = canonicalCore(expectation.reference);
+    assert.ok(reference, `${tag}/state:${stateId}: pinned reference SMILES does not parse`);
+    assert.strictEqual(
+      canonicalCore(stateSmiles.replace(/\[O-\]/g, 'O')),
+      reference,
+      `${tag}/state:${stateId} should draw ${expectation.what}, but it is a different molecule`,
+    );
+    return;
+  }
+
+  assert.ok(
+    prototypeSmiles,
+    `${tag}/state:${stateId}: relation '${expectation.relation}' needs a lesson prototype to compare against`,
+  );
+  const protoCanonical = canonicalSmiles(prototypeSmiles!);
+  assert.ok(protoCanonical, `${tag}/state:${stateId}: lesson prototype SMILES does not parse`);
+
+  if (expectation.relation === 'prototype') {
+    assert.strictEqual(
+      stateCanonical,
+      protoCanonical,
+      `${tag}/state:${stateId} is declared to be the lesson prototype but is a different molecule`,
+    );
+    return;
+  }
+
+  if (expectation.relation === 'prototype-plus-coformer') {
+    const components = canonicalComponents(stateSmiles);
+    assert.strictEqual(
+      components.length,
+      2,
+      `${tag}/state:${stateId} should be the prototype plus ${expectation.what}, but it has ` +
+        `${components.length} component(s)`,
+    );
+    const coformer = canonicalSmiles(expectation.coformer);
+    assert.ok(coformer, `${tag}/state:${stateId}: declared co-former SMILES does not parse`);
+    assert.deepStrictEqual(
+      [...components].sort(),
+      [protoCanonical, coformer].sort(),
+      `${tag}/state:${stateId} should be exactly the prototype plus ${expectation.what}`,
+    );
+    return;
+  }
+
+  // edit-of-prototype
+  assert.ok(
+    prototypeSmiles!.includes(expectation.replace),
+    `${tag}/state:${stateId}: the declared edit replaces '${expectation.replace}', which is not in the ` +
+      `prototype SMILES - the declaration is stale`,
+  );
+  const edited = prototypeSmiles!.replace(expectation.replace, expectation.replacement);
+  const editedCanonical = canonicalSmiles(edited);
+  assert.ok(editedCanonical, `${tag}/state:${stateId}: the declared edit does not produce a valid molecule`);
+  assert.notStrictEqual(
+    editedCanonical,
+    protoCanonical,
+    `${tag}/state:${stateId}: the declared edit changes nothing - it is not a perturbation`,
+  );
+  assert.strictEqual(
+    stateCanonical,
+    editedCanonical,
+    `${tag}/state:${stateId} should be ${expectation.what} (the prototype with '${expectation.replace}' ` +
+      `-> '${expectation.replacement}'), but it draws a different molecule`,
+  );
+}
+
 let checkedBlockSmiles = 0;
 let checkedBlockSmarts = 0;
 
@@ -270,6 +493,7 @@ function checkBlock(context: string, block: GuidedChapterBlock, prototypeSmiles?
       assertSmilesAndSmarts(`${tag}/state:${state.id}`, state.smiles, state.highlightSmarts);
       checkedBlockSmiles++;
       if (state.highlightSmarts?.trim()) checkedBlockSmarts++;
+      checkPerturbationState(tag, block.id, state.id, state.smiles, prototypeSmiles);
     }
     if (prototypeSmiles) {
       assert.strictEqual(
@@ -318,6 +542,11 @@ for (const classId of HF_CLASS_IDS) {
 for (const section of comparisons) {
   for (const block of section.blocks) checkBlock(`comparison:${section.id}`, block);
 }
+assert.deepStrictEqual(
+  [...declaredStateKeys].sort(),
+  Object.keys(PERTURBATION_STATE_EXPECTATIONS).sort(),
+  'PERTURBATION_STATE_EXPECTATIONS lists states that no perturbation lab has any more',
+);
 assert.ok(checkedBlockSmiles >= 15, `expected to validate at least 15 block structures, did ${checkedBlockSmiles}`);
 assert.ok(checkedBlockSmarts >= 15, `expected to validate at least 15 block highlight SMARTS, did ${checkedBlockSmarts}`);
 

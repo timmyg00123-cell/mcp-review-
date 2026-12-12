@@ -218,14 +218,19 @@ export const DIGOXIN_WORKBENCH_DATA: StructuralWorkbenchData = {
           'Inactive on Na+/K+-ATPase: Glucocorticoids have a flat, planar trans/trans/trans steroid ring junction that cannot fit into the curved cardiac pump receptor pocket.',
       },
       {
-        id: 'steroid_c_alpha_lactone_isomer',
-        name: 'Steroid C: C17-alpha Lactone Inverted Diastereomer',
-        label: 'Steroid C: C17-alpha Lactone Inverted Diastereomer',
-        smiles: 'CC12CCC3C(C1CCC2(C4=CC(=O)OC4)O)CCC5C3(CCC(C5)O)C',
+        id: 'steroid_c_ring_opened_butenolide',
+        name: 'Steroid C: Ring-Opened (Hydrolysed) Butenolide Hydroxy-Acid',
+        label: 'Steroid C: Ring-Opened (Hydrolysed) Butenolide Hydroxy-Acid',
+        // The butenolide of Steroid A hydrolysed at its ester bond: no five-membered
+        // lactone ring, a free -COOH and a -CH2OH in its place. Chosen over the old
+        // "C17-alpha inverted diastereomer" distractor, whose SMILES was byte-identical
+        // to Steroid A's and which a flat (stereochemistry-free) rendering could never
+        // have distinguished from the correct answer.
+        smiles: 'CC12CCC3C(C1CCC2(C(=CC(=O)O)CO)O)CCC5C3(CCC(C5)O)C',
         isCorrect: false,
         classification: 'degradant',
         rationale:
-          'Inactive: Inverting the C17 lactone to the alpha-face misdirects hydrogen-bonding with the pump alpha-subunit, abolishing binding affinity.',
+          'Inactive: Alkaline hydrolysis of the C17 butenolide opens the ring to a flexible hydroxy-acid. The conjugated, planar lactone geometry is gone and the carboxylate is ionised at physiological pH, so the H-bond acceptor can no longer be presented to the pump alpha-subunit.',
       },
       {
         id: 'steroid_d_saturated_lactone',

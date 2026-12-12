@@ -285,7 +285,11 @@ export const heartFailureStructures: Record<string, ChemicalStructure> = {
     reversibility: 'Use-dependent reversible blocker',
     drug_state: 'Active drug',
     route: 'Oral (hydrochloride salt)',
-    keyFunctionalGroups: ['Benzazepinone core', 'Tertiary basic amine', 'Dimethoxybenzene', 'Cyclic amide'],
+    // 'Dimethoxybenzene' was ambiguous: ivabradine has two of them, and the
+    // derived halo landed on whichever benzene RDKit matched first. The
+    // benzazepinone's dimethoxy ring is covered by 'Benzazepinone core'; this
+    // label now names the other one, on the benzylamine arm.
+    keyFunctionalGroups: ['Benzazepinone core', 'Tertiary basic amine', 'Dimethoxybenzocyclobutane', 'Cyclic amide'],
     pkPdHighlights: {
       onset: '1-2 hours',
       duration: '12 hours',
@@ -314,7 +318,10 @@ export const heartFailureStructures: Record<string, ChemicalStructure> = {
     reversibility: 'Reversible Competitive',
     drug_state: 'Active drug',
     route: 'IV only (administered as lactate salt in acute decompensated HF)',
-    keyFunctionalGroups: ['Pyridine ring', '2-Pyridone heterocycle', 'Carbonitrile (-C#N)', 'Methyl group'],
+    // 'Pyridine ring' also matched milrinone's own 2-pyridone (both rings are
+    // aromatic to RDKit), so the halo could land on either half of the
+    // bipyridine. '4-Pyridyl ring' resolves to a two-connected ring nitrogen.
+    keyFunctionalGroups: ['4-Pyridyl ring', '2-Pyridone heterocycle', 'Carbonitrile (-C#N)', 'Methyl group'],
     pkPdHighlights: {
       onset: '5-15 minutes',
       duration: '3-5 hours',

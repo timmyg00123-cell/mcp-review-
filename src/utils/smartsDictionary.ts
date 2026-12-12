@@ -37,6 +37,10 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'pyridone': 'O=[#6]1~[#7]~[#6]~[#6]~[#6]~[#6]1',
   '4-pyridyl': 'c1ccncc1',
   'pyridyl': 'c1ccncc1',
+  // A true pyridine: the ring nitrogen is two-connected, so this does NOT also
+  // match a 2-pyridone's aromatic ring the way plain 'c1ccncc1' does. Needed on
+  // bipyridines such as milrinone, where both rings match the looser pattern.
+  '4-pyridyl ring': 'c1cc[nX2]cc1',
   '2,4-diaminopyrimidine': '[#6]1~[#6](~[#7])~[#7]~[#6](~[#7])~[#7]~[#6]1',
   'diaminopyrimidine': 'c1(N)ncnc(N)c1',
   'azacyclooctane': 'N1CCCCCCC1',
@@ -471,6 +475,11 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'saligenin': 'c1ccc(O)c(CO)c1',
   '3-hydroxymethyl-4-hydroxyphenol': 'c1ccc(O)c(CO)c1',
   'anisole': 'c1ccccc1OC',
+  // Ivabradine carries TWO 1,2-dimethoxybenzene rings, so a plain benzene or
+  // veratrole pattern is ambiguous on it. This one is pinned to the ring fused
+  // to the cyclobutane (the benzylamine arm); the other belongs to the
+  // benzazepinone core and is labelled there.
+  'dimethoxybenzocyclobutane': 'COc1cc2c(cc1OC)CC2',
   'methoxy': 'OC',
   'ethoxy': 'OCC',
   'chlorophenyl': 'c1ccccc1Cl',
@@ -490,6 +499,9 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'alcohol': '[OX2H]',
   'hydroxy': '[OX2H]',
   'oh': '[OX2H]',
+  // Without this, a 'Hydroxymethyl group' label fell through to 'methyl' -> [CH3],
+  // which halos any methyl (losartan's butyl terminus) instead of the -CH2OH.
+  'hydroxymethyl': '[CH2][OX2H]',
   'primary alcohol': '[CX4H2][OX2H]',
   'secondary alcohol': '[CX4H1]([#6])[OX2H]',
   'tertiary alcohol': '[CX4H0]([#6])([#6])[OX2H]',
@@ -527,6 +539,11 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'ribose': 'C1OC(CO)C(O)C1O',
   'trisaccharide glycone': 'OC1CC(O)C(OC2CC(O)C(OC3CC(O)C(O)C(C)O3)C(C)O2)C(C)O1',
   'steroid aglycone': 'C1CCC2(C(C1)CCC3C2CCC4(C3(CCC4C5=CC(=O)OC5)O)C)C',
+  // The cardiac-steroid C14 carbinol: a quaternary RING carbon bearing -OH. A bare
+  // [OX2H] matches all six digoxin carbinols (three sugar OH, C12-OH, C14-OH), so
+  // the halo landed on a sugar as often as on the pharmacophore.
+  'c14-beta oh': '[C;R;H0]([OH])([C;R])([C;R])[C;R]',
+  'c14-beta hydroxyl': '[C;R;H0]([OH])([C;R])([C;R])[C;R]',
   'homoargin': 'CCCN=C(N)N',
   'l-arginine': 'NC(CCCN=C(N)N)C(=O)',
   '8-d-arginine': 'NC(CCCNC(=N)N)C(=O)',

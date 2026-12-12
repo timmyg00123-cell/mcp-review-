@@ -32,8 +32,8 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
       roleType: 'PD',
       smarts: '[NX3;H2]-[#6]1:[#7]:[#6]:[#7]:[#6]:[#6]:1',
       question:
-        'The regulatory pocket of sGC is read by hydrogen bonds, not by a metal. Click the ring whose two free –NH₂ groups plus ring nitrogens give the drug a donor/acceptor array to read it with.',
-      hint: 'A single (not fused) six-membered ring with two nitrogens in it and two very small substituents.',
+        'The regulatory pocket of sGC is read by hydrogen bonds, not by a metal. Click the ring that does the reading — the one carrying the densest cluster of hydrogen-bond donors and acceptors in the molecule.',
+      hint: 'A single (not fused) six-membered ring with two nitrogens in it; of the four groups hanging off it, two are the smallest in the molecule.',
       wrongClickNote:
         'That is the diaminopyrimidine, the hydrogen-bond array that stimulates sGC.',
       explanation:
@@ -96,7 +96,11 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
       id: 'fluorines',
       label: 'The two fluorines (metabolic blocking)',
       roleType: 'PK',
-      smarts: '[F]',
+      // Two disconnected components, so this is ONE match covering BOTH fluorines.
+      // Plain '[F]' is two separate matches, and `pieceAtomSet` keeps only the
+      // first of them, which left the validator seeing a single-atom piece while
+      // SmilesCanvas painted both.
+      smarts: '[F].[F]',
       question:
         'Riociguat is dosed three times a day; vericiguat is dosed once. Click the two single atoms that protect this molecule from oxidation — one of them is the difference.',
       hint: 'Two identical halogen atoms, one on each ring system.',
@@ -162,7 +166,7 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
     answerSmarts: '[NX3;H2]-[#6]1:[#7]:[#6]:[#7]:[#6]:[#6]:1',
     explanation:
       'The same diaminopyrimidine array. Riociguat differs only in PK-relevant decoration — an N-methyl carbamate and no pyridine fluorine — which changes dosing frequency and CYP dependence, not the mechanism.',
-    hint: 'Ignore the carbamate and the benzyl arm. Of the remaining rings, pick the single six-membered one — its two substituents are the smallest in the molecule.',
+    hint: 'Ignore the carbamate and the benzyl arm. Of the remaining rings, pick the single six-membered one — it carries four substituents, two of which are the smallest in the molecule.',
   },
   flaggedClaims: [
     'The stimulator binding site is described as "the regulatory pocket at the α₁/β₁ interface, distinct from the β₁ heme"; no residue-level contacts are asserted.',

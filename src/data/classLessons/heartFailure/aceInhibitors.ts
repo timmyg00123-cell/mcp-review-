@@ -195,7 +195,7 @@ export const ACE_INHIBITORS_LESSON: ClassLesson = {
     hint: 'Look for an atom that is neither C, N nor O, carrying a double-bonded oxygen in the middle of the chain.',
   },
   flaggedClaims: [
-    'Lisinopril lipophilicity is given as a range because PubChem\u2019s REST XLogP (−2.9) and the compound page\u2019s XLogP3-AA (about −1.2) disagree.',
+    'Lisinopril lipophilicity is given as a range ("around −1 to −3 depending on method") because computed logP values for it disagree between predictors. PubChem reports XLogP3 −2.9 for CID 5362119 — the same number through its REST XLogP property and on its compound page (checked 2026-12-11) — while other predictors give less negative values. No single source is adopted.',
     'Captopril potency is described as "low-nanomolar"; reported values vary (roughly 2–25 nM depending on assay).',
     'ACE residue numbers (His513, Tyr520, Lys511, Arg522) are given as "in human ACE numbering" from general literature and were not verified against a structure here.',
     'Captopril pKa values (thiol ≈ 9.8, carboxyl ≈ 3.7) are literature-typical; the ionization percentages follow from them.',

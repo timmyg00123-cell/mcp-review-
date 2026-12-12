@@ -282,7 +282,7 @@ export const CID_CHEMICAL_CLASS_MAP: Record<number, string> = {
   5833: 'Steroidal 17-spirolactone mineralocorticoid receptor antagonist (MRA)', // Spironolactone
   115256: 'Steroidal 9,11-epoxy-17-spirolactone selective MRA', // Eplerenone
   3440: 'Anthranilic acid sulfonamide loop diuretic (furan-2-ylmethylamino)', // Furosemide
-  215996: 'Benzazepine derivative (hyperpolarization-activated cyclic nucleotide-gated channel blocker)', // Ivabradine
+  132999: 'Benzazepine derivative (hyperpolarization-activated cyclic nucleotide-gated channel blocker)', // Ivabradine (CID 215996 is an unrelated dithienylpiperidinium salt)
   4197: 'Bipyridine carbonitrile inodilator (PDE3 inhibitor)', // Milrinone
   2585: 'Carbazole aryloxypropanolamine (non-selective beta/alpha-1 blocker)', // Carvedilol
   4171: 'Phenoxypropanolamine (cardioselective beta-1 adrenergic antagonist)', // Metoprolol

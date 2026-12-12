@@ -128,7 +128,7 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
     hint: 'Ignore the sugars and the steroid — look for the small flat ring with a C=C and a C=O.',
   },
   flaggedClaims: [
-    'Computed logP values differ by method: PubChem\u2019s REST XLogP gives digoxin 1.3 and digitoxin 2.3, while the compound pages\u2019 XLogP3-AA values are higher (digitoxin about 2.8). Only the direction of the change is taught.',
+    'The logP figures quoted (digoxin 1.3, digitoxin 2.3) are PubChem XLogP3 3.0 values, the same number PubChem serves through its REST XLogP property and shows on the compound page (CID 2724385 and CID 441207, checked 2026-12-11). They are computed, not measured; other predictors and experimental logP values differ, so only the direction of the change is taught.',
     'Digoxin, digitoxin, ouabain and the lactone variants are drawn flat (no stereocentres) for rendering, so the cis/trans/cis geometry is taught in words rather than shown.',
     'Residue-level detail for the digitalis site on Na⁺/K⁺-ATPase is given only as "the extracellular K⁺-binding cavity between TM1–TM2 and TM4–TM6"; specific residue numbers (e.g. Thr797, Phe783, Gln111) were not confirmed here.',
     'Digoxin Vd ≈ 450 L, t½ 36–48 h and 60–80% unchanged renal excretion are standard clinical teaching values carried over from the existing module content; they were not re-checked against a primary label.',
