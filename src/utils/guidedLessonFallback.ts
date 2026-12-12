@@ -70,8 +70,14 @@ export function mapCategoryToRoleType(
     }
   }
 
-  if (category === 'binding') return 'PD';
-  if (category === 'pk' || category === 'solubility' || category === 'stability') return 'PK';
+  if (category === 'binding' || category === 'pharmacophore') return 'PD';
+  if (
+    category === 'pk' ||
+    category === 'solubility' ||
+    category === 'stability' ||
+    category === 'metabolism'
+  )
+    return 'PK';
   if (category === 'prodrug') return 'PRODRUG';
   return 'CORE';
 }

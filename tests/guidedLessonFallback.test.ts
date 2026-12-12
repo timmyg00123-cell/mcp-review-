@@ -187,6 +187,30 @@ assert.strictEqual(
   'TOXICITY'
 );
 
+// Table: every pre-existing category keeps its current result, and the
+// module-level 'pharmacophore' / 'metabolism' categories map to PD / PK.
+{
+  const table: Array<[string | undefined, string]> = [
+    ['binding', 'PD'],
+    ['pk', 'PK'],
+    ['solubility', 'PK'],
+    ['stability', 'PK'],
+    ['prodrug', 'PRODRUG'],
+    ['scaffold', 'CORE'],
+    [undefined, 'CORE'],
+    ['something-else', 'CORE'],
+    ['pharmacophore', 'PD'],
+    ['metabolism', 'PK'],
+  ];
+  for (const [category, expected] of table) {
+    assert.strictEqual(
+      mapCategoryToRoleType(category),
+      expected,
+      `mapCategoryToRoleType('${category}') must be ${expected}`,
+    );
+  }
+}
+
 // ============================================================================
 // 4. Unit tests: Sentence-to-moiety golden-pair test
 // ============================================================================
