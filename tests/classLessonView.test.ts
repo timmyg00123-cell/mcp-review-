@@ -296,4 +296,26 @@ const render = (chapter: AssembledClassChapter) =>
   );
 }
 
+// 9. RDKit that never loads: the guess step says so honestly and keeps Reveal,
+//    instead of promising a structure that will never be clickable.
+{
+  const renderWith = (extra: { rdkitFailed?: boolean }) =>
+    decodeHtml(
+      renderToStaticMarkup(
+        React.createElement(ClassLessonChapter, { chapter: chapterOf(authored), moduleId: 'sympatholytics_mcp2', ...extra }),
+      ),
+    );
+  const failed = renderWith({ rdkitFailed: true });
+  assert.ok(
+    failed.includes("The structure viewer couldn't load — use Reveal to read this piece"),
+    'failed RDKit shows the honest viewer-failure copy',
+  );
+  assert.ok(!failed.includes('Loading the structure so you can click it'), 'no endless loading copy after a failure');
+  assert.ok(failed.includes('Reveal'), 'Reveal stays available when the viewer fails');
+  assert.ok(
+    renderWith({}).includes('Loading the structure so you can click it'),
+    'while RDKit is still loading, the loading copy is kept',
+  );
+}
+
 console.log('All class lesson UI tests passed!');

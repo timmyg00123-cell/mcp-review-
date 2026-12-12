@@ -160,6 +160,7 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
   const [rdkit, setRdkit] = useState<RDKitModule | null>(() =>
     typeof window !== 'undefined' && window.RDKit ? window.RDKit : null
   );
+  const [rdkitFailed, setRdkitFailed] = useState(false);
   useEffect(() => {
     if (rdkit) return;
     let live = true;
@@ -169,6 +170,7 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
       })
       .catch((err) => {
         console.error('[GuidedLearningView] RDKit failed to load:', err);
+        if (live) setRdkitFailed(true);
       });
     return () => {
       live = false;
@@ -444,6 +446,7 @@ export const GuidedLearningView: React.FC<GuidedLearningViewProps> = ({
                   chapter={activeNav.item.chapter}
                   moduleId={activeModule.id}
                   rdkit={rdkit}
+                  rdkitFailed={rdkitFailed}
                   onProgress={handleProgress}
                   onSelectClass={selectClass}
                   availableClassIds={classIds}

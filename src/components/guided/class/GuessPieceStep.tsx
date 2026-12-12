@@ -55,6 +55,8 @@ export interface GuessPieceStepProps {
   /** Start resolved (e.g. the student already answered this step this visit). */
   alreadyResolved?: boolean;
   rdkit?: RDKitModule | null;
+  /** RDKit failed to load for good: say so rather than loading forever. */
+  rdkitFailed?: boolean;
   onResolved?: (outcome: 'correct' | 'revealed') => void;
   footer?: React.ReactNode;
 }
@@ -78,6 +80,7 @@ export const GuessPieceStep: React.FC<GuessPieceStepProps> = ({
   onToggleJustShowMe,
   alreadyResolved = false,
   rdkit,
+  rdkitFailed = false,
   onResolved,
   footer,
 }) => {
@@ -195,9 +198,11 @@ export const GuessPieceStep: React.FC<GuessPieceStepProps> = ({
       {!resolved && !guessable && (
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
           <span>
-            {match === 'pending'
+            {match === 'pending' && !rdkitFailed
               ? 'Loading the structure so you can click it…'
-              : 'This part cannot be located on the drawn structure, so reveal it instead.'}
+              : match === 'pending'
+                ? "The structure viewer couldn't load — use Reveal to read this piece"
+                : 'This part cannot be located on the drawn structure, so reveal it instead.'}
           </span>
           <button
             type="button"

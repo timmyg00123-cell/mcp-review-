@@ -17,6 +17,8 @@ export interface ClassLessonChapterProps {
   moduleId: string;
   /** Loaded RDKit; until present, guess steps stay reveal-able rather than click-to-guess. */
   rdkit?: RDKitModule | null;
+  /** RDKit failed to load; guess steps say so and offer Reveal. */
+  rdkitFailed?: boolean;
   /** Called after progress is written (piece revealed / transfer done). */
   onProgress?: () => void;
   /** Selects another class chapter in this module (for "Also see" links). */
@@ -41,6 +43,7 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
   chapter,
   moduleId,
   rdkit,
+  rdkitFailed = false,
   onProgress,
   onSelectClass,
   availableClassIds,
@@ -125,6 +128,7 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
             onToggleJustShowMe={toggleJustShowMe}
             alreadyResolved={resolvedIds.includes(piece.id)}
             rdkit={rdkit}
+            rdkitFailed={rdkitFailed}
             onResolved={() => handlePieceResolved(piece.id)}
             answer={
               <div className="space-y-1.5">
@@ -178,7 +182,7 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
 
       {lesson.transferCheck && (
         <Section n={relativesN + 1} title="Transfer check">
-          <TransferCheckStep classId={lesson.classId} check={lesson.transferCheck} rdkit={rdkit} onProgress={onProgress} />
+          <TransferCheckStep classId={lesson.classId} check={lesson.transferCheck} rdkit={rdkit} rdkitFailed={rdkitFailed} onProgress={onProgress} />
         </Section>
       )}
 
