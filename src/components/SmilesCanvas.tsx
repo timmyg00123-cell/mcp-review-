@@ -32,6 +32,8 @@ export interface CanvasAtomClickInfo {
   atomIndices: number[];
   /** Smallest-region id for the click (existing `onRegionClick` resolution), or null. */
   regionId: string | null;
+  /** True when the click landed on a bond: `atomIndices` are then its two endpoints. */
+  isBond?: boolean;
 }
 
 export interface GhostBondAnchor {
@@ -1247,7 +1249,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
           }
         }
         onRegionClick?.(regionId);
-        onAtomClick?.({ atomIndices, regionId });
+        onAtomClick?.({ atomIndices, regionId, isBond: !!cls && /\bbond-\d+\b/.test(cls) });
         return;
       }
 

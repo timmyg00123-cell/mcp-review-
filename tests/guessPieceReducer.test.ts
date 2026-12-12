@@ -129,4 +129,38 @@ const asking: GuessState = { status: 'asking', misses: 0 };
   assert.deepStrictEqual(action, { type: 'click-scaffold' });
 }
 
+// 13. A bond with only ONE endpoint in the target is not an answer to that piece,
+// even when the smallest-region resolution gave the bond to the target.
+{
+  const action = resolveGuessClick(
+    { atomIndices: [4, 9], regionId: TARGET, isBond: true },
+    TARGET,
+    [4, 5, 6],
+  );
+  assert.deepStrictEqual(action, { type: 'click-scaffold' }, 'half-in-target bond must not credit the target');
+  const s = guessPieceReducer(asking, action, TARGET);
+  assert.notStrictEqual(s.status, 'correct', 'half-in-target bond must not mark the target correct');
+}
+
+// 14. A bond with BOTH endpoints in the target is a correct answer.
+{
+  const action = resolveGuessClick(
+    { atomIndices: [4, 5], regionId: TARGET, isBond: true },
+    TARGET,
+    [4, 5, 6],
+  );
+  assert.deepStrictEqual(action, { type: 'click-piece', pieceId: TARGET });
+}
+
+// 15. A bond with one endpoint in the target and a region of another piece is
+// a wrong answer for that other piece.
+{
+  const action = resolveGuessClick(
+    { atomIndices: [4, 9], regionId: 'other', isBond: true },
+    TARGET,
+    [4, 5, 6],
+  );
+  assert.deepStrictEqual(action, { type: 'click-piece', pieceId: 'other' });
+}
+
 console.log('guessPieceReducer tests passed');

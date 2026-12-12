@@ -32,6 +32,15 @@ export function resolveGuessClick(
   targetId: string,
   targetAtoms: number[],
 ): GuessAction {
+  if (info.isBond) {
+    // A bond belongs to the target only when BOTH endpoints are in it. A bond that
+    // reaches out of the target is never credited to the target, even when the
+    // smallest-region rule resolved it there.
+    const both = info.atomIndices.length > 0 && info.atomIndices.every((a) => targetAtoms.includes(a));
+    if (both) return { type: 'click-piece', pieceId: targetId };
+    if (info.regionId && info.regionId !== targetId) return { type: 'click-piece', pieceId: info.regionId };
+    return { type: 'click-scaffold' };
+  }
   if (info.atomIndices.some((a) => targetAtoms.includes(a))) {
     return { type: 'click-piece', pieceId: targetId };
   }
