@@ -13,10 +13,33 @@ export interface GuessState {
     | { kind: 'scaffold' };
 }
 
+import type { CanvasAtomClickInfo } from '../components/SmilesCanvas';
+
 export type GuessAction =
   | { type: 'click-piece'; pieceId: string }
   | { type: 'click-scaffold' }
   | { type: 'reveal' };
+
+/**
+ * Maps a canvas atom click to the reducer action, fairly:
+ * 1. any clicked atom in `targetAtoms` -> correct (even if the smallest-region
+ *    resolution gave the click to a smaller overlapping piece);
+ * 2. otherwise a resolved region -> wrong-piece click for that region;
+ * 3. otherwise -> scaffold.
+ */
+export function resolveGuessClick(
+  info: CanvasAtomClickInfo,
+  targetId: string,
+  targetAtoms: number[],
+): GuessAction {
+  if (info.atomIndices.some((a) => targetAtoms.includes(a))) {
+    return { type: 'click-piece', pieceId: targetId };
+  }
+  if (info.regionId) {
+    return { type: 'click-piece', pieceId: info.regionId };
+  }
+  return { type: 'click-scaffold' };
+}
 
 export function guessPieceReducer(
   state: GuessState,

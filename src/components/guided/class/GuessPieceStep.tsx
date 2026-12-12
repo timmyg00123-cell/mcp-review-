@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Eye, HelpCircle, XCircle } from 'lucide-react';
-import { SmilesCanvas, resolveRenderableSmiles, type InteractiveRegion } from '../../SmilesCanvas';
+import { SmilesCanvas, resolveRenderableSmiles, type CanvasAtomClickInfo, type InteractiveRegion } from '../../SmilesCanvas';
 import {
   guessPieceReducer,
   initialGuessState,
+  resolveGuessClick,
   type GuessAction,
   type GuessState,
 } from '../../../utils/guessPieceReducer';
@@ -57,6 +58,11 @@ export interface GuessPieceStepProps {
   rdkit?: RDKitModule | null;
   /** RDKit failed to load for good: say so rather than loading forever. */
   rdkitFailed?: boolean;
+  /**
+   * Atoms of the target piece, for fair clicks on shared atoms. When omitted,
+   * computed from `rdkit` + the target SMARTS via `pieceAtomSet`.
+   */
+  targetAtoms?: number[];
   onResolved?: (outcome: 'correct' | 'revealed') => void;
   footer?: React.ReactNode;
 }
@@ -81,6 +87,7 @@ export const GuessPieceStep: React.FC<GuessPieceStepProps> = ({
   alreadyResolved = false,
   rdkit,
   rdkitFailed = false,
+  targetAtoms: targetAtomsProp,
   onResolved,
   footer,
 }) => {
@@ -100,6 +107,14 @@ export const GuessPieceStep: React.FC<GuessPieceStepProps> = ({
     [rdkit, renderSmiles, target?.smarts],
   );
   const guessable = match === 'matched';
+
+  // Target atom set for fair shared-atom clicks: an explicit prop wins,
+  // otherwise derive it the same way validation/generator do.
+  const targetAtoms = useMemo<number[]>(() => {
+    if (targetAtomsProp) return targetAtomsProp;
+    if (!rdkit || !target?.smarts) return [];
+    return pieceAtomSet(rdkit, renderSmiles, target.smarts) ?? [];
+  }, [targetAtomsProp, rdkit, renderSmiles, target?.smarts]);
 
   // Turning "Just show me" on mid-step reveals the current step.
   useEffect(() => {
@@ -128,13 +143,12 @@ export const GuessPieceStep: React.FC<GuessPieceStepProps> = ({
     [regions, targetId],
   );
 
-  const handleRegionClick = (regionId: string) => {
+  // SmilesCanvas fires onAtomClick alongside onRegionClick on every click path
+  // (direct hit, nearest atom, hotspot), so this single handler covers all of
+  // them without double-dispatching.
+  const handleAtomClick = (info: CanvasAtomClickInfo) => {
     if (!guessable || resolved) return;
-    dispatch({ type: 'click-piece', pieceId: regionId });
-  };
-  const handleScaffoldClick = () => {
-    if (!guessable || resolved) return;
-    dispatch({ type: 'click-scaffold' });
+    dispatch(resolveGuessClick(info, targetId, targetAtoms));
   };
 
   const feedback =
@@ -183,8 +197,7 @@ export const GuessPieceStep: React.FC<GuessPieceStepProps> = ({
           altText={drugName}
           interactiveRegions={interactiveRegions}
           activeRegionIds={resolved ? [targetId] : []}
-          onRegionClick={handleRegionClick}
-          onUnmatchedAtomClick={handleScaffoldClick}
+          onAtomClick={handleAtomClick}
         />
       </div>
 

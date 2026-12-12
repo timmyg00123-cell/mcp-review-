@@ -27,6 +27,13 @@ export interface InteractiveRegion {
   targetInteraction?: Pick<MoietyTargetInteraction, 'type' | 'partnerLabel' | 'ionizationState'>;
 }
 
+export interface CanvasAtomClickInfo {
+  /** `atom-N` indices on the clicked element ([] for hotspot/background clicks). */
+  atomIndices: number[];
+  /** Smallest-region id for the click (existing `onRegionClick` resolution), or null. */
+  regionId: string | null;
+}
+
 export interface GhostBondAnchor {
   regionId: string;
   x1Pct: number;
@@ -160,6 +167,8 @@ export interface SmilesCanvasProps {
   hoveredRegionId?: string | null;
   onRegionHover?: (regionId: string | null) => void;
   onRegionClick?: (regionId: string) => void;
+  /** Fires alongside `onRegionClick`/`onUnmatchedAtomClick` with the clicked atom indices. */
+  onAtomClick?: (info: CanvasAtomClickInfo) => void;
   /** Fires when a click resolves to a rendered atom that belongs to no interactive region. */
   onUnmatchedAtomClick?: () => void;
   showRegionHotspots?: boolean;
@@ -381,6 +390,15 @@ export function mapElementClassToRegionId(
   }
 
   return null;
+}
+
+/**
+ * Pure: the `atom-N` indices on a clicked SVG element (e.g.
+ * `'bond-3 atom-4 atom-7'` -> `[4, 7]`; no `atom-` token -> `[]`).
+ */
+export function resolveClickAtoms(className: string): number[] {
+  if (!className || typeof className !== 'string') return [];
+  return Array.from(className.matchAll(/\batom-(\d+)\b/g)).map((m) => Number(m[1]));
 }
 
 /**
@@ -720,6 +738,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
   hoveredRegionId = null,
   onRegionHover,
   onRegionClick,
+  onAtomClick,
   onUnmatchedAtomClick,
   showRegionHotspots = false,
   showTargetBindings = false,
@@ -1195,7 +1214,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
 
   const handleSvgClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!hasInteractiveRegions && !onUnmatchedAtomClick) return;
+      if (!hasInteractiveRegions && !onUnmatchedAtomClick && !onAtomClick) return;
       const regionAtomSets: Record<string, number[]> = {};
       Object.entries(regionMapping.regionMatches).forEach(([id, m]) => {
         regionAtomSets[id] = m.atoms;
@@ -1214,7 +1233,21 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
           const endpoints = Array.from(cls.matchAll(/\batom-(\d+)\b/g)).map((m) => Number(m[1]));
           if (endpoints.length) regionId = resolveClickedBondRegionId(endpoints, regionAtomSets) ?? regionId;
         }
+        // Atom indices for onAtomClick: the clicked element's own atom-N tokens,
+        // falling back to the nearest ancestor carrying them (e.g. a label child).
+        let atomIndices = resolveClickAtoms(cls);
+        if (atomIndices.length === 0 && e.target instanceof Element) {
+          let el: Element | null =
+            e.target.parentNode instanceof Element ? e.target.parentNode : null;
+          const container = svgWrapperRef.current;
+          while (el && el !== container) {
+            atomIndices = resolveClickAtoms(el.getAttribute("class") || "");
+            if (atomIndices.length > 0) break;
+            el = el.parentNode instanceof Element ? el.parentNode : null;
+          }
+        }
         onRegionClick?.(regionId);
+        onAtomClick?.({ atomIndices, regionId });
         return;
       }
 
@@ -1232,10 +1265,11 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
       const atom = findNearestAtomWithinRadius({ x: local.x, y: local.y }, positions, bondLength);
       if (atom === null) return;
       regionId = resolveClickedRegionId(atom, regionAtomSets);
+      onAtomClick?.({ atomIndices: [atom], regionId });
       if (regionId) onRegionClick?.(regionId);
       else onUnmatchedAtomClick?.();
     },
-    [hasInteractiveRegions, resolveRegionFromEventTarget, onRegionClick, onUnmatchedAtomClick, regionMapping]
+    [hasInteractiveRegions, resolveRegionFromEventTarget, onRegionClick, onAtomClick, onUnmatchedAtomClick, regionMapping]
   );
 
   const effectiveFallbackUrl = useMemo(() => {
@@ -1327,7 +1361,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
             aria-label={smiles ? `${altText}: ${smiles}` : altText}
             onMouseMove={hasInteractiveRegions ? handleSvgMouseMove : undefined}
             onMouseLeave={hasInteractiveRegions ? handleSvgMouseLeave : undefined}
-            onClick={hasInteractiveRegions || onUnmatchedAtomClick ? handleSvgClick : undefined}
+            onClick={hasInteractiveRegions || onUnmatchedAtomClick || onAtomClick ? handleSvgClick : undefined}
             className={`relative inline-flex items-center justify-center max-w-full max-h-full [&_svg]:block [&_svg]:max-w-full [&_svg]:max-h-full [&_svg]:w-auto [&_svg]:h-auto ${
               isHoveringRegion ? 'cursor-pointer' : ''
             }`}
@@ -1418,6 +1452,7 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
                     onClick={(e) => {
                       e.stopPropagation();
                       onRegionClick?.(region.id);
+                      onAtomClick?.({ atomIndices: [], regionId: region.id });
                     }}
                     style={{
                       left: `${leftPct}%`,

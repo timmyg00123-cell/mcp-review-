@@ -2,6 +2,7 @@ import assert from 'node:assert';
 import {
   guessPieceReducer,
   initialGuessState,
+  resolveGuessClick,
   type GuessState,
 } from '../src/utils/guessPieceReducer';
 
@@ -93,6 +94,39 @@ const asking: GuessState = { status: 'asking', misses: 0 };
   assert.strictEqual(fresh.status, 'asking');
   assert.strictEqual(fresh.misses, 0);
   assert.strictEqual(initialGuessState({ justShowMe: true, smartsMatched: true }).misses, 0);
+}
+
+// 10. resolveGuessClick: a click on any atom of the target piece counts, even
+// when that atom is shared with a smaller piece (regionId points elsewhere).
+{
+  const action = resolveGuessClick(
+    { atomIndices: [4, 7], regionId: 'piece-other' },
+    TARGET,
+    [4, 5, 6],
+  );
+  assert.deepStrictEqual(action, { type: 'click-piece', pieceId: TARGET });
+  const s = guessPieceReducer(asking, action, TARGET);
+  assert.strictEqual(s.status, 'correct', 'shared target atom must count as correct');
+}
+
+// 11. resolveGuessClick: no target atom, region set -> wrong piece for that region
+{
+  const action = resolveGuessClick(
+    { atomIndices: [9], regionId: 'other' },
+    TARGET,
+    [4, 5, 6],
+  );
+  assert.deepStrictEqual(action, { type: 'click-piece', pieceId: 'other' });
+}
+
+// 12. resolveGuessClick: no atoms, no region -> scaffold action
+{
+  const action = resolveGuessClick(
+    { atomIndices: [], regionId: null },
+    TARGET,
+    [4, 5, 6],
+  );
+  assert.deepStrictEqual(action, { type: 'click-scaffold' });
 }
 
 console.log('guessPieceReducer tests passed');

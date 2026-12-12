@@ -787,3 +787,20 @@ console.log('All guidedLearningBlocks tests passed!');
   ]);
   console.log('SmilesCanvas click helper tests passed');
 }
+
+// ---- Step 8: resolveClickAtoms ----
+{
+  const { resolveClickAtoms } = await import('../src/components/SmilesCanvas');
+  assert.deepStrictEqual(
+    resolveClickAtoms('bond-3 atom-4 atom-7'),
+    [4, 7],
+    'resolveClickAtoms returns every atom-N index on the clicked element',
+  );
+  assert.deepStrictEqual(
+    resolveClickAtoms('bond-3 some-class'),
+    [],
+    'resolveClickAtoms returns [] when there is no atom- token',
+  );
+  assert.deepStrictEqual(resolveClickAtoms(''), [], 'resolveClickAtoms of empty string is []');
+  console.log('resolveClickAtoms tests passed');
+}
