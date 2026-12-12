@@ -108,9 +108,13 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
     {
       drugKey: 'dihydrodigoxin',
       name: 'Dihydrodigoxin (gut-flora metabolite)',
+      // PubChem CID 92043458 connectivity: digoxin with the butenolide C=C reduced.
+      // Reducing that bond leaves the steroid-bearing carbon flanked by two CH2
+      // groups ('C7=CC(=O)OC7' -> 'C7CC(=O)OC7'). An earlier string put it next to
+      // the ring oxygen ('C7CCC(=O)O7'), a same-formula gamma-lactone isomer.
       smiles:
-        'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7CCC(=O)O7)CCC65O)C4)OC3C)OC2C)CC(O)C1O',
-      changedSmarts: 'C1CCC(=O)O1',
+        'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7CC(=O)OC7)CCC65O)C4)OC3C)OC2C)CC(O)C1O',
+      changedSmarts: 'C1CC(=O)OC1',
       whatChanged: 'The C17 lactone C=C has been reduced by intestinal Eggerthella lenta.',
       whatItBuys:
         'Nothing therapeutic — it is the loss-of-function experiment performed inside the patient. The ring puckers, conjugation is gone, and inotropy disappears, which is why some patients have unexpectedly low digoxin effect.',
@@ -168,8 +172,8 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
           badge: 'Very Weak (<<<<<)',
           category: 'structural',
           smiles:
-            'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7CCC(=O)O7)CCC65O)C4)OC3C)OC2C)CC(O)C1O',
-          highlightSmarts: 'C1CCC(=O)O1',
+            'CC1OC(OC2C(O)CC(OC3C(O)CC(OC4CCC5(C)C(CCC6C5CC(O)C5(C)C(C7CC(=O)OC7)CCC65O)C4)OC3C)OC2C)CC(O)C1O',
+          highlightSmarts: 'C1CC(=O)OC1',
           highlightColor: '#dc2626',
           metrics: [
             { label: 'Inotropic Potency', value: 'Very Weak (<<<<<)', tone: 'negative' },

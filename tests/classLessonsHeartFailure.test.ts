@@ -385,6 +385,281 @@ for (const [classId, reference] of Object.entries(PUBCHEM_CONNECTIVITY)) {
 }
 
 // ---------------------------------------------------------------------------
+// 7c. Every authored molecule is pinned to PubChem connectivity.
+//
+//     7a pins three prototypes only. A prototype, a relative or a transfer drug
+//     could be swapped for a same-formula isomer and nothing failed: every wrong
+//     structure found on this branch was MW-neutral. Each molecule a lesson draws
+//     is pinned here to a PubChem CID by connectivity, or is explicitly listed as
+//     unpinnable, with a flaggedClaims entry in its lesson. MW is never used.
+// ---------------------------------------------------------------------------
+/**
+ * Connectivity-only key: stereo marks removed, every '.'-separated component
+ * canonicalised, components sorted. A lesson's atom order, ring-closure numbering
+ * and salt layout therefore do not matter; only the molecular graph does.
+ */
+function connectivityKey(smiles: string): string {
+  return smiles
+    .replace(/[@\\/]/g, '')
+    .split('.')
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map(canonicalSmiles)
+    .sort()
+    .join('.');
+}
+
+type AuthoredPin = { cid: number; connectivity: string; cids?: number[] };
+
+// One entry per unique molecule a lesson draws. `connectivity` is the
+// ConnectivitySMILES PubChem PUG REST served for the CID, pasted verbatim
+// (fetched 2026-12-12). Molecular weight is never used to identify a molecule.
+const PUBCHEM: Record<string, AuthoredPin> = {
+  // CID 2724385 — Digoxin
+  digoxin: { cid: 2724385, connectivity: 'CC1C(C(CC(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CC(C7(C6(CCC7C8=CC(=O)OC8)O)C)O)C)C)C)O)O' },
+  // CID 441207 — Digitoxin
+  digitoxin: { cid: 441207, connectivity: 'CC1C(C(CC(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CCC7(C6(CCC7C8=CC(=O)OC8)O)C)C)C)C)O)O' },
+  // CID 439501 — Ouabain
+  ouabain: { cid: 439501, connectivity: 'CC1C(C(C(C(O1)OC2CC(C3(C4C(CCC3(C2)O)C5(CCC(C5(CC4O)C)C6=CC(=O)OC6)O)CO)O)O)O)O' },
+  // CID 92043458 — Dihydrodigoxin
+  dihydrodigoxin: { cid: 92043458, connectivity: 'CC1C(C(CC(O1)OC2C(OC(CC2O)OC3C(OC(CC3O)OC4CCC5(C(C4)CCC6C5CC(C7(C6(CCC7C8CC(=O)OC8)O)C)O)C)C)C)O)O' },
+  // CID 439260 — Norepinephrine
+  norepinephrine: { cid: 439260, connectivity: 'C1=CC(=C(C=C1C(CN)O)O)O' },
+  // CID 5816 — Epinephrine
+  epinephrine: { cid: 5816, connectivity: 'CNCC(C1=CC(=C(C=C1)O)O)O' },
+  // CID 3779 — Isoproterenol
+  isoproterenol: { cid: 3779, connectivity: 'CC(C)NCC(C1=CC(=C(C=C1)O)O)O' },
+  // CID 681 — Dopamine
+  dopamine: { cid: 681, connectivity: 'C1=CC(=C(C=C1CCN)O)O' },
+  // CID 36811 — Dobutamine
+  dobutamine: { cid: 36811, connectivity: 'CC(CCC1=CC=C(C=C1)O)NCCC2=CC(=C(C=C2)O)O' },
+  // CID 4946 — Propranolol
+  propranolol: { cid: 4946, connectivity: 'CC(C)NCC(COC1=CC=CC2=CC=CC=C21)O' },
+  // CID 4171 — Metoprolol
+  metoprolol: { cid: 4171, connectivity: 'CC(C)NCC(COC1=CC=C(C=C1)CCOC)O' },
+  // CID 2585 — Carvedilol
+  carvedilol: { cid: 2585, connectivity: 'COC1=CC=CC=C1OCCNCC(COC2=CC=CC3=C2C4=CC=CC=C4N3)O' },
+  // CID 2249 — Atenolol
+  atenolol: { cid: 2249, connectivity: 'CC(C)NCC(COC1=CC=C(C=C1)CC(=O)N)O' },
+  // CID 59768 — Esmolol
+  esmolol: { cid: 59768, connectivity: 'CC(C)NCC(COC1=CC=C(C=C1)CCC(=O)OC)O' },
+  // CID 44093 — Captopril
+  captopril: { cid: 44093, connectivity: 'CC(CS)C(=O)N1CCCC1C(=O)O' },
+  // CID 5388962 — Enalapril
+  enalapril: { cid: 5388962, connectivity: 'CCOC(=O)C(CCC1=CC=CC=C1)NC(C)C(=O)N2CCCC2C(=O)O' },
+  // CID 5462501 — Enalaprilat (CID 5462445 is (-)-Lycopodine, not this)
+  enalaprilat: { cid: 5462501, connectivity: 'CC(C(=O)N1CCCC1C(=O)O)NC(CCC2=CC=CC=C2)C(=O)O' },
+  // CID 5362119 — Lisinopril
+  lisinopril: { cid: 5362119, connectivity: 'C1CC(N(C1)C(=O)C(CCCCN)NC(CCC2=CC=CC=C2)C(=O)O)C(=O)O' },
+  // CID 9601226 — Fosinopril
+  fosinopril: { cid: 9601226, connectivity: 'CCC(=O)OC(C(C)C)OP(=O)(CCCCC1=CC=CC=C1)CC(=O)N2CC(CC2C(=O)O)C3CCCCC3' },
+  // CID 5362129 — Ramipril
+  ramipril: { cid: 5362129, connectivity: 'CCOC(=O)C(CCC1=CC=CC=C1)NC(C)C(=O)N2C3CCCC3CC2C(=O)O' },
+  // CID 3961 — Losartan
+  losartan: { cid: 3961, connectivity: 'CCCCC1=NC(=C(N1CC2=CC=C(C=C2)C3=CC=CC=C3C4=NNN=N4)CO)Cl' },
+  // CID 108185 — Losartan carboxylic acid (EXP3174)
+  exp3174: { cid: 108185, connectivity: 'CCCCC1=NC(=C(N1CC2=CC=C(C=C2)C3=CC=CC=C3C4=NNN=N4)C(=O)O)Cl' },
+  // CID 60846 — Valsartan
+  valsartan: { cid: 60846, connectivity: 'CCCCC(=O)N(CC1=CC=C(C=C1)C2=CC=CC=C2C3=NNN=N3)C(C(C)C)C(=O)O' },
+  // CID 2540 — Candesartan Cilexetil
+  candesartancilexetil: { cid: 2540, connectivity: 'CCOC1=NC2=CC=CC(=C2N1CC3=CC=C(C=C3)C4=CC=CC=C4C5=NNN=N5)C(=O)OC(C)OC(=O)OC6CCCCC6' },
+  // CID 3749 — Irbesartan
+  irbesartan: { cid: 3749, connectivity: 'CCCCC1=NC2(CCCC2)C(=O)N1CC3=CC=C(C=C3)C4=CC=CC=C4C5=NNN=N5' },
+  // CID 65999 — Telmisartan
+  telmisartan: { cid: 65999, connectivity: 'CCCC1=NC2=C(N1CC3=CC=C(C=C3)C4=CC=CC=C4C(=O)O)C=C(C=C2C)C5=NC6=CC=CC=C6N5C' },
+  // CID 9811834 — Sacubitril
+  sacubitril: { cid: 9811834, connectivity: 'CCOC(=O)C(C)CC(CC1=CC=C(C=C1)C2=CC=CC=C2)NC(=O)CCC(=O)O' },
+  // CID 10430040 — Sacubitrilat (LBQ657)
+  sacubitrilat: { cid: 10430040, connectivity: 'CC(CC(CC1=CC=C(C=C1)C2=CC=CC=C2)NC(=O)CCC(=O)O)C(=O)O' },
+  // No single CID: sacubitril (CID 9811834) dot-joined with valsartan (CID 60846).
+  sacubitrilvalsartan: { cid: 9811834, cids: [9811834, 60846], connectivity: 'CCOC(=O)C(C)CC(CC1=CC=C(C=C1)C2=CC=CC=C2)NC(=O)CCC(=O)O.CCCCC(=O)N(CC1=CC=C(C=C1)C2=CC=CC=C2C3=NNN=N3)C(C(C)C)C(=O)O' },
+  // CID 656629 — Omapatrilat
+  omapatrilat: { cid: 656629, connectivity: 'C1CC(N2C(C1)SCCC(C2=O)NC(=O)C(CC3=CC=CC=C3)S)C(=O)O' },
+  // CID 3132 — Thiorphan
+  thiorphan: { cid: 3132, connectivity: 'C1=CC=C(C=C1)CC(CS)C(=O)NCC(=O)O' },
+  // CID 132999 — Ivabradine
+  ivabradine: { cid: 132999, connectivity: 'CN(CCCN1CCC2=CC(=C(C=C2CC1=O)OC)OC)CC3CC4=CC(=C(C=C34)OC)OC' },
+  // CID 10389261 — N-Demethylivabradine (S-18982)
+  s18982: { cid: 10389261, connectivity: 'COC1=C(C=C2CC(=O)N(CCC2=C1)CCCNCC3CC4=CC(=C(C=C34)OC)OC)OC' },
+  // CID 65637 — Zatebradine
+  zatebradine: { cid: 65637, connectivity: 'CN(CCCN1CCC2=CC(=C(C=C2CC1=O)OC)OC)CCC3=CC(=C(C=C3)OC)OC' },
+  // CID 2520 — Verapamil
+  verapamil: { cid: 2520, connectivity: 'CC(C)C(CCCN(C)CCC1=CC(=C(C=C1)OC)OC)(C#N)C2=CC(=C(C=C2)OC)OC' },
+  // CID 4197 — Milrinone
+  milrinone: { cid: 4197, connectivity: 'CC1=C(C=C(C(=O)N1)C#N)C2=CC=NC=C2' },
+  // CID 3698 — Amrinone (inamrinone)
+  inamrinone: { cid: 3698, connectivity: 'C1=CN=CC=C1C2=CNC(=O)C(=C2)N' },
+  // CID 53708 — Enoximone
+  enoximone: { cid: 53708, connectivity: 'CC1=C(NC(=O)N1)C(=O)C2=CC=C(C=C2)SC' },
+  // CID 2754 — Cilostazol
+  cilostazol: { cid: 2754, connectivity: 'C1CCC(CC1)N2C(=NN=N2)CCCCOC3=CC4=C(C=C3)NC(=O)CC4' },
+  // CID 54674461 — Vericiguat
+  vericiguat: { cid: 54674461, connectivity: 'COC(=O)NC1=C(N=C(N=C1N)C2=NN(C3=C2C=C(C=N3)F)CC4=CC=CC=C4F)N' },
+  // CID 11304743 — Riociguat
+  riociguat: { cid: 11304743, connectivity: 'CN(C1=C(N=C(N=C1N)C2=NN(C3=C2C=CC=N3)CC4=CC=CC=C4F)N)C(=O)OC' },
+  // CID 9808022 — Cinaciguat
+  cinaciguat: { cid: 9808022, connectivity: 'C1=CC=C(C=C1)CCC2=CC=C(C=C2)COC3=CC=CC=C3CCN(CCCCC(=O)O)CC4=CC=C(C=C4)C(=O)O' },
+  // CID 4510 — Nitroglycerin
+  nitroglycerin: { cid: 4510, connectivity: 'C(C(CO[N+](=O)[O-])O[N+](=O)[O-])O[N+](=O)[O-]' },
+};
+
+// Keyed "<classId>/<prototype|relative|transfer>/<drugKey>". A combination
+// relative pins a dot-join of its components and lists every component CID.
+const AUTHORED_PUBCHEM_PINS: Record<string, AuthoredPin> = {
+  // cardiac_glycosides
+  'cardiac_glycosides/prototype/digoxin': PUBCHEM.digoxin,
+  'cardiac_glycosides/relative/digitoxin': PUBCHEM.digitoxin,
+  'cardiac_glycosides/relative/ouabain': PUBCHEM.ouabain,
+  'cardiac_glycosides/relative/dihydrodigoxin': PUBCHEM.dihydrodigoxin,
+  'cardiac_glycosides/transfer/digitoxin': PUBCHEM.digitoxin,
+  // catecholamine_inotropes
+  'catecholamine_inotropes/prototype/norepinephrine': PUBCHEM.norepinephrine,
+  'catecholamine_inotropes/relative/epinephrine': PUBCHEM.epinephrine,
+  'catecholamine_inotropes/relative/isoproterenol': PUBCHEM.isoproterenol,
+  'catecholamine_inotropes/relative/dopamine': PUBCHEM.dopamine,
+  'catecholamine_inotropes/relative/dobutamine': PUBCHEM.dobutamine,
+  'catecholamine_inotropes/transfer/dobutamine': PUBCHEM.dobutamine,
+  // beta_blockers
+  'beta_blockers/prototype/propranolol': PUBCHEM.propranolol,
+  'beta_blockers/relative/metoprolol': PUBCHEM.metoprolol,
+  'beta_blockers/relative/carvedilol': PUBCHEM.carvedilol,
+  'beta_blockers/relative/atenolol': PUBCHEM.atenolol,
+  'beta_blockers/relative/esmolol': PUBCHEM.esmolol,
+  'beta_blockers/transfer/metoprolol': PUBCHEM.metoprolol,
+  // ace_inhibitors
+  'ace_inhibitors/prototype/captopril': PUBCHEM.captopril,
+  'ace_inhibitors/relative/enalapril': PUBCHEM.enalapril,
+  'ace_inhibitors/relative/enalaprilat': PUBCHEM.enalaprilat,
+  'ace_inhibitors/relative/lisinopril': PUBCHEM.lisinopril,
+  'ace_inhibitors/relative/fosinopril': PUBCHEM.fosinopril,
+  'ace_inhibitors/relative/ramipril': PUBCHEM.ramipril,
+  'ace_inhibitors/transfer/fosinopril': PUBCHEM.fosinopril,
+  // arbs
+  'arbs/prototype/losartan': PUBCHEM.losartan,
+  'arbs/relative/exp3174': PUBCHEM.exp3174,
+  'arbs/relative/valsartan': PUBCHEM.valsartan,
+  'arbs/relative/candesartancilexetil': PUBCHEM.candesartancilexetil,
+  'arbs/relative/irbesartan': PUBCHEM.irbesartan,
+  'arbs/relative/telmisartan': PUBCHEM.telmisartan,
+  'arbs/relative/sacubitrilvalsartan': PUBCHEM.sacubitrilvalsartan,
+  'arbs/transfer/valsartan': PUBCHEM.valsartan,
+  // neprilysin_inhibitors
+  'neprilysin_inhibitors/prototype/sacubitril': PUBCHEM.sacubitril,
+  'neprilysin_inhibitors/relative/sacubitrilat': PUBCHEM.sacubitrilat,
+  'neprilysin_inhibitors/relative/sacubitrilvalsartan': PUBCHEM.sacubitrilvalsartan,
+  'neprilysin_inhibitors/relative/omapatrilat': PUBCHEM.omapatrilat,
+  'neprilysin_inhibitors/relative/thiorphan': PUBCHEM.thiorphan,
+  'neprilysin_inhibitors/transfer/sacubitrilat': PUBCHEM.sacubitrilat,
+  // if_channel_blockers
+  'if_channel_blockers/prototype/ivabradine': PUBCHEM.ivabradine,
+  'if_channel_blockers/relative/s18982': PUBCHEM.s18982,
+  'if_channel_blockers/relative/zatebradine': PUBCHEM.zatebradine,
+  'if_channel_blockers/relative/verapamil': PUBCHEM.verapamil,
+  'if_channel_blockers/transfer/s18982': PUBCHEM.s18982,
+  // pde3_inhibitors
+  'pde3_inhibitors/prototype/milrinone': PUBCHEM.milrinone,
+  'pde3_inhibitors/relative/inamrinone': PUBCHEM.inamrinone,
+  'pde3_inhibitors/relative/enoximone': PUBCHEM.enoximone,
+  'pde3_inhibitors/relative/cilostazol': PUBCHEM.cilostazol,
+  'pde3_inhibitors/transfer/inamrinone': PUBCHEM.inamrinone,
+  // sgc_stimulators
+  'sgc_stimulators/prototype/vericiguat': PUBCHEM.vericiguat,
+  'sgc_stimulators/relative/riociguat': PUBCHEM.riociguat,
+  'sgc_stimulators/relative/cinaciguat': PUBCHEM.cinaciguat,
+  'sgc_stimulators/relative/nitroglycerin': PUBCHEM.nitroglycerin,
+  'sgc_stimulators/transfer/riociguat': PUBCHEM.riociguat,
+};
+
+// Molecules with no clean PubChem record to pin against, and why. Each one needs a
+// flaggedClaims entry naming the drug, so the gap is visible to the reviewer.
+const AUTHORED_UNPINNED: Record<string, string> = {
+};
+
+{
+  type Molecule = { key: string; name: string; smiles: string; lesson: ClassLesson };
+  const molecules: Molecule[] = [];
+  for (const classId of HF_CLASS_IDS) {
+    const lesson = CLASS_LESSONS_BY_ID[classId];
+    molecules.push({
+      key: `${classId}/prototype/${lesson.prototype.drugKey}`,
+      name: lesson.prototype.name,
+      smiles: lesson.prototype.smiles,
+      lesson,
+    });
+    for (const r of lesson.relatives) {
+      if (!r.smiles?.trim()) continue;
+      molecules.push({ key: `${classId}/relative/${r.drugKey}`, name: r.name, smiles: r.smiles, lesson });
+    }
+    if (lesson.transferCheck) {
+      const tc = lesson.transferCheck;
+      molecules.push({ key: `${classId}/transfer/${tc.drugKey}`, name: tc.name, smiles: tc.smiles, lesson });
+    }
+  }
+
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  for (const m of molecules) {
+    seen.add(m.key);
+    const pin = AUTHORED_PUBCHEM_PINS[m.key];
+    const why = AUTHORED_UNPINNED[m.key];
+    if (Boolean(pin) === Boolean(why)) {
+      problems.push(`missing pin for ${m.key}: it must be in exactly one of AUTHORED_PUBCHEM_PINS and AUTHORED_UNPINNED`);
+      continue;
+    }
+    if (!pin) {
+      const drug = m.name.replace(/\s*\(.*\)\s*$/, '').trim();
+      if (!(m.lesson.flaggedClaims ?? []).some((claim) => claim.includes(drug))) {
+        problems.push(
+          `${m.key} is unpinned ("${why}") but no flaggedClaims entry of ${m.lesson.classId} mentions "${drug}"`,
+        );
+      }
+      continue;
+    }
+    const drawn = connectivityKey(m.smiles);
+    const reference = connectivityKey(pin.connectivity);
+    if (!drawn || !reference || drawn !== reference) {
+      const cids = pin.cids ? pin.cids.join(' + ') : pin.cid;
+      problems.push(`${m.key}: connectivity differs from PubChem CID ${cids} (same-MW isomer?)`);
+    }
+  }
+  for (const key of Object.keys(AUTHORED_PUBCHEM_PINS)) {
+    if (!seen.has(key)) problems.push(`orphan pin for ${key}: the lesson has no such prototype, relative or transfer drug`);
+  }
+  for (const key of Object.keys(AUTHORED_UNPINNED)) {
+    if (!seen.has(key)) problems.push(`orphan unpinned entry for ${key}: the lesson has no such prototype, relative or transfer drug`);
+  }
+  assert.ok(molecules.length >= 45, `expected at least 45 authored molecules to check, found ${molecules.length}`);
+  assert.deepStrictEqual(
+    problems,
+    [],
+    `authored molecules are not all pinned to PubChem connectivity:\n  ${problems.join('\n  ')}`,
+  );
+  console.log(
+    `  ${Object.keys(AUTHORED_PUBCHEM_PINS).length} molecule entries pinned to PubChem, ` +
+      `${Object.keys(AUTHORED_UNPINNED).length} explicitly unpinned`,
+  );
+}
+
+// The lab draws the same dihydrodigoxin as the relative above. As a lab state it
+// is only a declared edit of the prototype, which is self-consistent but says
+// nothing about the real molecule, so it is pinned to the same PubChem record.
+{
+  type Lab = Extract<GuidedChapterBlock, { type: 'perturbation-lab' }>;
+  const lesson = CLASS_LESSONS_BY_ID['cardiac_glycosides'];
+  const lab = (lesson.extraBlocks ?? []).find(
+    (b): b is Lab => b.type === 'perturbation-lab' && b.id === 'digoxin-lactone-k-lab',
+  );
+  assert.ok(lab, 'cardiac_glycosides must keep the digoxin-lactone-k-lab perturbation lab');
+  const state = lab.states.find((s) => s.id === 'digoxin-saturated-lactone');
+  assert.ok(state, 'digoxin-lactone-k-lab must keep its digoxin-saturated-lactone state');
+  assert.strictEqual(
+    connectivityKey(state.smiles),
+    connectivityKey(PUBCHEM.dihydrodigoxin.connectivity),
+    'cardiac_glycosides/digoxin-lactone-k-lab/digoxin-saturated-lactone: connectivity differs from PubChem CID 92043458 (same-MW isomer?)',
+  );
+}
+
+// ---------------------------------------------------------------------------
 // 7b. Every ported block's chemistry: SMILES parse, highlight SMARTS match,
 //     and a perturbation lab's baseline state must be the lesson's prototype.
 //     (Recovers the coverage the retired heartFailureGuidedLesson test gave.)
@@ -453,8 +728,8 @@ const PERTURBATION_STATE_EXPECTATIONS: Record<string, StateExpectation> = {
   'digoxin-lactone-k-lab/digoxin-saturated-lactone': {
     relation: 'edit-of-prototype',
     replace: 'C7=CC(=O)OC7',
-    replacement: 'C7CCC(=O)O7',
-    what: 'dihydrodigoxin - the C17 butenolide reduced to a saturated lactone',
+    replacement: 'C7CC(=O)OC7',
+    what: 'dihydrodigoxin - the C17 butenolide reduced to a saturated lactone (PubChem CID 92043458)',
   },
   'digoxin-lactone-k-lab/digoxin-unsaturated-nitrile': {
     relation: 'edit-of-prototype',
