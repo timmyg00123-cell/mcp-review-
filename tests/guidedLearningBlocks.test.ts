@@ -768,7 +768,16 @@ console.log('All guidedLearningBlocks tests passed!');
   assert.strictEqual(resolveClickedRegionId(2, sets), 'small', 'smallest region wins on overlap');
   assert.strictEqual(resolveClickedRegionId(9, sets), null);
 
-  const pos = { 0: { x: 0, y: 0 }, 1: { x: 30, y: 0 } };
+  // Bond clicks follow the same smallest-region rule as atom clicks.
+  const { resolveClickedBondRegionId } = await import('../src/components/SmilesCanvas');
+  const bondSets = { big: [0, 1, 2, 3], small: [1, 2], other: [3, 4] };
+  assert.strictEqual(resolveClickedBondRegionId([1, 2], bondSets), 'small', 'both ends in small: smallest wins');
+  assert.strictEqual(resolveClickedBondRegionId([2, 3], bondSets), 'big', 'only big holds both ends');
+  assert.strictEqual(resolveClickedBondRegionId([3, 4], bondSets), 'other');
+  assert.strictEqual(resolveClickedBondRegionId([4, 9], bondSets), 'other', 'falls back to any endpoint');
+  assert.strictEqual(resolveClickedBondRegionId([8, 9], bondSets), null);
+
+  const pos ={ 0: { x: 0, y: 0 }, 1: { x: 30, y: 0 } };
   assert.strictEqual(findNearestAtomWithinRadius({ x: 4, y: 3 }, pos, 30), 0, 'near-miss selects nearest');
   assert.strictEqual(findNearestAtomWithinRadius({ x: 20, y: 0 }, pos, 30), 1);
   assert.strictEqual(findNearestAtomWithinRadius({ x: 200, y: 200 }, pos, 30), null);

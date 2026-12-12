@@ -403,6 +403,34 @@ export function resolveClickedRegionId(
   return bestId;
 }
 
+/**
+ * Picks the region for a click on a bond. Prefers the smallest region that holds
+ * both endpoints; failing that, the smallest holding either endpoint. Same
+ * smallest-wins rule as `resolveClickedRegionId`, so bond and atom clicks agree.
+ */
+export function resolveClickedBondRegionId(
+  endpointAtoms: number[],
+  regionAtomSets: Record<string, number[]>
+): string | null {
+  if (endpointAtoms.length === 0) return null;
+  const smallest = (matches: (atoms: number[]) => boolean): string | null => {
+    let bestId: string | null = null;
+    let bestSize = Infinity;
+    for (const [id, atoms] of Object.entries(regionAtomSets)) {
+      if (!matches(atoms)) continue;
+      if (atoms.length < bestSize) {
+        bestId = id;
+        bestSize = atoms.length;
+      }
+    }
+    return bestId;
+  };
+  return (
+    smallest((atoms) => endpointAtoms.every((a) => atoms.includes(a))) ??
+    smallest((atoms) => endpointAtoms.some((a) => atoms.includes(a)))
+  );
+}
+
 /** Returns the nearest atom within `radius` of `point`, or null (no pixel-hunting). */
 export function findNearestAtomWithinRadius(
   point: { x: number; y: number },
@@ -1180,6 +1208,11 @@ export const SmilesCanvas: React.FC<SmilesCanvasProps> = ({
         if (cls && !/\bbond-\d+\b/.test(cls) && !(e.target as Element).getAttribute("data-region-id")) {
           const idx = Array.from(cls.matchAll(/\batom-(\d+)\b/g)).map((m) => Number(m[1]))[0];
           if (idx !== undefined) regionId = resolveClickedRegionId(idx, regionAtomSets) ?? regionId;
+        }
+        // A bond path carries its endpoint atoms (`bond-i atom-a atom-b`); resolve it with the same smallest-region rule.
+        if (cls && /\bbond-\d+\b/.test(cls) && !(e.target as Element).getAttribute("data-region-id")) {
+          const endpoints = Array.from(cls.matchAll(/\batom-(\d+)\b/g)).map((m) => Number(m[1]));
+          if (endpoints.length) regionId = resolveClickedBondRegionId(endpoints, regionAtomSets) ?? regionId;
         }
         onRegionClick?.(regionId);
         return;
