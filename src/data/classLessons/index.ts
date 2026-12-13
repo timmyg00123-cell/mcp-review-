@@ -26,6 +26,11 @@ import { OSMOTIC_DIURETICS_LESSON } from './diuretics/osmoticDiuretics';
 import { KATP_OPENERS_LESSON } from './renal/katpOpeners';
 import { VAPTANS_LESSON } from './renal/vaptans';
 import { NEUROHYPOPHYSEAL_PEPTIDES_LESSON } from './renal/neurohypophysealPeptides';
+import { CLASS_IA_ANTIARRHYTHMICS_LESSON } from './antiarrhythmics/classIa';
+import { CLASS_IB_ANTIARRHYTHMICS_LESSON } from './antiarrhythmics/classIb';
+import { CLASS_IC_ANTIARRHYTHMICS_LESSON } from './antiarrhythmics/classIc';
+import { CLASS_III_ANTIARRHYTHMICS_LESSON } from './antiarrhythmics/classIII';
+import { NON_DHP_CCBS_LESSON } from './antiarrhythmics/nonDhpCcbs';
 
 /** Authored class lessons keyed by classId. Classes not listed here get a generated lesson. */
 export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
@@ -56,4 +61,9 @@ export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
   [KATP_OPENERS_LESSON.classId]: KATP_OPENERS_LESSON,
   [VAPTANS_LESSON.classId]: VAPTANS_LESSON,
   [NEUROHYPOPHYSEAL_PEPTIDES_LESSON.classId]: NEUROHYPOPHYSEAL_PEPTIDES_LESSON,
+  [CLASS_IA_ANTIARRHYTHMICS_LESSON.classId]: CLASS_IA_ANTIARRHYTHMICS_LESSON,
+  [CLASS_IB_ANTIARRHYTHMICS_LESSON.classId]: CLASS_IB_ANTIARRHYTHMICS_LESSON,
+  [CLASS_IC_ANTIARRHYTHMICS_LESSON.classId]: CLASS_IC_ANTIARRHYTHMICS_LESSON,
+  [CLASS_III_ANTIARRHYTHMICS_LESSON.classId]: CLASS_III_ANTIARRHYTHMICS_LESSON,
+  [NON_DHP_CCBS_LESSON.classId]: NON_DHP_CCBS_LESSON,
 };

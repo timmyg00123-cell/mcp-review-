@@ -196,6 +196,7 @@ const MODULES_FULLY_AUTHORED = [
   'exam4_submodule_corticoids',
   'antihypertensives_1_mcp2',
   'renal_review_mcp2',
+  'antiarrhythmics_mcp2',
 ];
 
 for (const moduleId of MODULES_FULLY_AUTHORED) {
