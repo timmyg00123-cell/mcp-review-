@@ -9,6 +9,9 @@ import { IF_CHANNEL_BLOCKERS_LESSON } from './heartFailure/ifChannelBlockers';
 import { PDE3_INHIBITORS_LESSON } from './heartFailure/pde3Inhibitors';
 import { SGC_STIMULATORS_LESSON } from './heartFailure/sgcStimulators';
 import { RENIN_INHIBITORS_LESSON } from './antihypertensives/reninInhibitors';
+import { CENTRAL_ALPHA2_AGONISTS_LESSON } from './antihypertensives/centralAlpha2Agonists';
+import { ALPHA1_BLOCKERS_LESSON } from './antihypertensives/alpha1Blockers';
+import { ADRENERGIC_NEURON_BLOCKERS_LESSON } from './antihypertensives/adrenergicNeuronBlockers';
 
 /** Authored class lessons keyed by classId. Classes not listed here get a generated lesson. */
 export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
@@ -22,4 +25,7 @@ export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
   [PDE3_INHIBITORS_LESSON.classId]: PDE3_INHIBITORS_LESSON,
   [SGC_STIMULATORS_LESSON.classId]: SGC_STIMULATORS_LESSON,
   [RENIN_INHIBITORS_LESSON.classId]: RENIN_INHIBITORS_LESSON,
+  [CENTRAL_ALPHA2_AGONISTS_LESSON.classId]: CENTRAL_ALPHA2_AGONISTS_LESSON,
+  [ALPHA1_BLOCKERS_LESSON.classId]: ALPHA1_BLOCKERS_LESSON,
+  [ADRENERGIC_NEURON_BLOCKERS_LESSON.classId]: ADRENERGIC_NEURON_BLOCKERS_LESSON,
 };

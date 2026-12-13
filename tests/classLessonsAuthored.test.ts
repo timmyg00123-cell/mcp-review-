@@ -191,6 +191,7 @@ for (const [key, lesson] of entries) {
 const MODULES_FULLY_AUTHORED = [
   'heart_failure_mcp2',
   'antihypertensives_4_mcp2',
+  'antihypertensives_2_mcp2',
 ];
 
 for (const moduleId of MODULES_FULLY_AUTHORED) {
