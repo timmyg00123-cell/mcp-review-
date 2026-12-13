@@ -35,6 +35,12 @@ import { DHP_CCBS_LESSON } from './vasodilators/dhpCcbs';
 import { HYDRAZINOPHTHALAZINES_LESSON } from './vasodilators/hydrazinophthalazines';
 import { NITROVASODILATORS_LESSON } from './vasodilators/nitrovasodilators';
 import { LATE_SODIUM_CURRENT_INHIBITORS_LESSON } from './vasodilators/lateSodiumCurrentInhibitors';
+import { SALICYLATES_LESSON } from './antiplatelets/salicylates';
+import { THIENOPYRIDINES_LESSON } from './antiplatelets/thienopyridines';
+import { CYCLOPENTYLTRIAZOLOPYRIMIDINES_LESSON } from './antiplatelets/cyclopentyltriazolopyrimidines';
+import { NUCLEOTIDE_P2Y12_ANTAGONISTS_LESSON } from './antiplatelets/nucleotideP2y12Antagonists';
+import { ENDOGENOUS_P2Y12_AGONISTS_LESSON } from './antiplatelets/endogenousP2y12Agonists';
+import { GP2B3A_ANTAGONISTS_LESSON } from './antiplatelets/gp2b3aAntagonists';
 
 /** Authored class lessons keyed by classId. Classes not listed here get a generated lesson. */
 export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
@@ -74,4 +80,10 @@ export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
   [HYDRAZINOPHTHALAZINES_LESSON.classId]: HYDRAZINOPHTHALAZINES_LESSON,
   [NITROVASODILATORS_LESSON.classId]: NITROVASODILATORS_LESSON,
   [LATE_SODIUM_CURRENT_INHIBITORS_LESSON.classId]: LATE_SODIUM_CURRENT_INHIBITORS_LESSON,
+  [SALICYLATES_LESSON.classId]: SALICYLATES_LESSON,
+  [THIENOPYRIDINES_LESSON.classId]: THIENOPYRIDINES_LESSON,
+  [CYCLOPENTYLTRIAZOLOPYRIMIDINES_LESSON.classId]: CYCLOPENTYLTRIAZOLOPYRIMIDINES_LESSON,
+  [NUCLEOTIDE_P2Y12_ANTAGONISTS_LESSON.classId]: NUCLEOTIDE_P2Y12_ANTAGONISTS_LESSON,
+  [ENDOGENOUS_P2Y12_AGONISTS_LESSON.classId]: ENDOGENOUS_P2Y12_AGONISTS_LESSON,
+  [GP2B3A_ANTAGONISTS_LESSON.classId]: GP2B3A_ANTAGONISTS_LESSON,
 };
