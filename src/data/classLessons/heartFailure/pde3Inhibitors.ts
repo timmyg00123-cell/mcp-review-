@@ -127,7 +127,7 @@ export const PDE3_INHIBITORS_LESSON: ClassLesson = {
     hint: 'Look for the ring that has both an N–H and a C=O; ignore the plain pyridine and the amine.',
   },
   flaggedClaims: [
-    'The PDE3 contact partners are named generically ("the invariant glutamine", "the conserved Phe clamp"); specific residue numbers (e.g. Gln975 in PDE3A) were not verified here.',
+    'The PDE3 contact partners are named generically ("the invariant glutamine", "the conserved Phe clamp"). Gln975 in PDE3A is identity-confirmed (UniProt Q14432 position 975 is a glutamine) but the contact itself is unmeasured: no PDE3-drug co-structure exists, and the single milrinone entry in the PDB (1TLM) is milrinone bound to TRANSTHYRETIN, not to PDE3.',
     'Milrinone pyridine pKa ≈ 5.3 and cLogP ≈ 0 come from the existing curated content; RDKit/PubChem give XLogP ≈ 0.0, which is consistent.',
     'The potency gain from amino → nitrile is given as "roughly one to two orders of magnitude"; the existing curated content quoted 10–30×.',
     'Renal excretion 80–85% unchanged and t½ ≈ 2–2.5 h are the module/label figures.',

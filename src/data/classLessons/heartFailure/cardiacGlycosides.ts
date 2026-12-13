@@ -36,15 +36,17 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
       wrongClickNote:
         'That is the C17 butenolide: the flat conjugated lactone that actually inhibits the pump, and it gets its own step.',
       explanation:
-        'The butenolide (cardenolide lactone) is the business end. Conjugation of C=C with C=O makes the ring flat and puts a strong partial negative charge on the carbonyl oxygen, which accepts hydrogen bonds deep in the pump\u2019s extracellular cavity.',
+        'The butenolide (cardenolide lactone) is the business end. Conjugation of C=C with C=O makes the ring flat and puts a strong partial negative charge on the carbonyl oxygen — and whether that oxygen hydrogen-bonds depends on the pump state: in the shark ouabain structure it accepts two backbone amide hydrogen bonds (Ala330 N 2.54 Å, Ile328 N 2.68 Å, PDB 3A3Y), while in the pig E2-P structures its nearest protein atom is a carbon (3.27–3.53 Å, PDB 4HYT and 7WZ0), so no polar contact is drawn there.',
       whyItMustBeThere:
         'Saturate the C=C and inotropy collapses: gut Eggerthella lenta does exactly that in some patients, reducing digoxin to dihydrodigoxin. Replace the whole ring with an open-chain α,β-unsaturated nitrile and activity survives — so what is required is a flat conjugated H-bond acceptor, not the ring itself.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'Polar residues lining the extracellular K⁺-binding cavity of the Na⁺/K⁺-ATPase α-subunit (between TM1–TM2 and TM4–TM6).',
+        partner:
+          'The polar lining of the extracellular K⁺-binding cavity of the Na⁺/K⁺-ATPase α-subunit (between TM1–TM2 and TM4–TM6), measured with ouabain — the same butenolide end: the steroid hydroxyls carry the polar network (PDB 4HYT, quoted in human ATP1A1 numbering, which the deposition numbers at −7): 5β-OH to Glu124 2.28 Å, 1β-OH and 19-OH both to Gln118 at 2.79 and 2.78 Å, and the rhamnose reaching Arg887 2.75 Å.',
         theory:
           'The lactone carbonyl is a strong, geometrically fussy acceptor: conjugation flattens the ring so the C=O lone pairs point along the cavity axis. Because binding competes with extracellular K⁺, the clinical consequence is pharmacokinetic as much as structural — low serum K⁺ leaves the site free and toxicity rises; high K⁺ displaces digoxin and effect falls.',
-        keyNumber: 'Serum K⁺ < 3.5 mEq/L markedly raises toxicity risk; > 5.0 mEq/L blunts the effect.',
+        keyNumber:
+          'Serum K⁺ < 3.5 mEq/L markedly raises toxicity risk; > 5.0 mEq/L blunts the effect. In the ouabain structures the lactone carbonyl itself is state-dependent: backbone-amide contacts at 2.54/2.68 Å in the shark pump (PDB 3A3Y) against 3.27 Å to a carbon in the pig E2-P structures (4HYT, 7WZ0).',
         breaksIf:
           'The C=C is reduced (dihydrodigoxin, essentially inactive) or the carbonyl is removed/reduced to an alcohol.',
       },
@@ -65,7 +67,8 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
         'Without it the steroid relaxes into the flat all-trans shape of cholesterol, cortisol, aldosterone and estradiol — none of which inhibit the pump even though they share the same four rings. Geometry, not the ring count, is what the target reads.',
       bindingTheory: {
         interactionType: 'steric-mimic',
-        partner: 'The shape of the extracellular digitalis cavity of the α-subunit; the OH also H-bonds to a nearby polar residue.',
+        partner:
+          'The shape of the extracellular digitalis cavity of the α-subunit; the OH hydrogen-bonds Thr804 — measured at 2.51–2.59 Å with ouabain in three pump structures (PDB 3A3Y, 4HYT, 7WZ0; 4HYT\u2019s author number 797 is Thr804 in human ATP1A1 numbering).',
         theory:
           'This is a conformational lock rather than a contact group. The 14β-OH adds a 1,3-interaction that flips the C/D junction to cis; the resulting ~60° bend between the A/B and C/D ends is the single feature that separates cardioactive steroids from every other steroid in the body.',
         breaksIf:
@@ -133,12 +136,10 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
   },
   flaggedClaims: [
     'The logP figures quoted (digoxin 1.3, digitoxin 2.3) are PubChem XLogP3 3.0 values, the same number PubChem serves through its REST XLogP property and shows on the compound page (CID 2724385 and CID 441207, checked 2026-12-11). They are computed, not measured; other predictors and experimental logP values differ, so only the direction of the change is taught.',
-    'Digoxin, digitoxin, ouabain and the lactone variants are drawn flat (no stereocentres) for rendering, so the cis/trans/cis geometry is taught in words rather than shown.',
-    'Residue-level detail for the digitalis site on Na⁺/K⁺-ATPase is given only as "the extracellular K⁺-binding cavity between TM1–TM2 and TM4–TM6"; specific residue numbers (e.g. Thr797, Phe783, Gln111) were not confirmed here.',
+    'Digoxin, digitoxin, ouabain and the lactone variants are drawn flat (stereochemistry unspecified in the depiction) for rendering, so the cis/trans/cis geometry is taught in words rather than shown. Ouabain\u2019s depiction is verified against PubChem: identical connectivity to CID 439501, with 15 stereocentres, all left unspecified in the flat form.',
     'Digoxin Vd ≈ 450 L, t½ 36–48 h and 60–80% unchanged renal excretion are standard clinical teaching values carried over from the existing module content; they were not re-checked against a primary label.',
     'The ~60° aglycone bend is an illustrative figure for the U-shape, not a measured dihedral.',
     'Prevalence of Eggerthella lenta digoxin reduction (often quoted around 10% of patients) is not asserted here; only the mechanism is.',
-    'Ouabain SMILES is written flat (no stereocentres) for rendering; stereochemistry was not verified atom by atom.',
   ],
   extraBlocks: [
     {

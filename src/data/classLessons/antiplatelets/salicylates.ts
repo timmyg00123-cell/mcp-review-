@@ -68,9 +68,12 @@ export const SALICYLATES_LESSON: ClassLesson = {
         'It supplies the selectivity that a reactive acyl donor otherwise lacks. It is also why aspirin shares the whole acidic-NSAID profile — gastric irritation, renal effects, competition at albumin and at renal organic anion transporters, and the urate interaction that makes low-dose aspirin raise urate while high doses lower it.',
       bindingTheory: {
         interactionType: 'ionic',
-        partner: 'The arginine at the mouth of the COX-1 cyclooxygenase channel, where the carboxylate of every acidic NSAID binds.',
+        partner:
+          'Arg119 of human COX-1 — the arginine at the mouth of the cyclooxygenase channel where the carboxylate of every acidic NSAID binds. Measured with ibuprofen in the ovine COX-1 structure (PDB 1EQG): carboxylate oxygens to Arg120 NH2 2.91 Å and NE 2.83 Å, with Tyr355 OH 2.78 Å alongside.',
         theory:
           'A reactive group needs an address. Pairing an acyl donor with a recognition element that binds one specific channel converts indiscriminate chemistry into a targeted drug — the general design of covalent inhibitors, and the reason aspirin acetylates COX rather than everything in the cell.',
+        keyNumber:
+          'Ibuprofen carboxylate to Arg120 2.91/2.83 Å in ovine COX-1 (PDB 1EQG); Arg120 ovine = Arg119 in human numbering (UniProt P23219, verified from the sequences: the same −1 offset as the classic Ser530→Ser529).',
         breaksIf:
           'The acid is esterified or removed; the molecule then no longer docks in the channel and the acetyl group has nothing to hand itself to.',
       },
@@ -121,7 +124,6 @@ export const SALICYLATES_LESSON: ClassLesson = {
   flaggedClaims: [
     'Ser529 is verified as far as it can be without a structure: UniProt P23219 annotates SITE 529 with the note "Aspirin-acetylated serine", and the residue at position 529 of the canonical sequence was confirmed to be a serine. His206 (proton acceptor) and Tyr384 (required for cyclooxygenase activity) were likewise confirmed as histidine and tyrosine from the sequence.',
     'NO co-structure was measured. A PDB chemical-dictionary search for "aspirin" and for "salicyl" returns no matching component, which is consistent with aspirin leaving only an acetyl group behind rather than remaining bound. Literature numbering for this residue is often given as Ser530 in ovine COX-1; the human P23219 number is 529, and the two must not be mixed.',
-    'The arginine at the channel mouth that binds acidic NSAID carboxylates is described without a residue number, because it was not verified for human COX-1 here.',
     'Platelet lifespan of 7-10 days and recovery of about 10 per cent per day, and the 75 mg daily dose rationale, come from the existing module data and were not re-verified.',
     'That the antiplatelet effect is achieved largely presystemically in the portal circulation is standard teaching and explains the low-dose efficacy, but was not verified against primary literature.',
     'The ibuprofen-aspirin interaction is standard and follows structurally from competition for the same channel; the clinical magnitude was not verified.',
