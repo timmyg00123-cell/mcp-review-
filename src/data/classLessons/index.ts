@@ -58,6 +58,12 @@ import { METHYLXANTHINES_LESSON } from './respiratory/methylxanthines';
 import { PDE4_INHIBITORS_LESSON } from './respiratory/pde4Inhibitors';
 import { LIPOXYGENASE_INHIBITORS_LESSON } from './respiratory/lipoxygenaseInhibitors';
 import { LEUKOTRIENE_RECEPTOR_ANTAGONISTS_LESSON } from './respiratory/leukotrieneReceptorAntagonists';
+import { ESTROGENS_LESSON } from './gonadal/estrogens';
+import { ER_ANTAGONISTS_LESSON } from './gonadal/erAntagonists';
+import { PROGESTINS_LESSON } from './gonadal/progestins';
+import { ANTIPROGESTINS_LESSON } from './gonadal/antiprogestins';
+import { ANDROGENS_LESSON } from './gonadal/androgens';
+import { AR_ANTAGONISTS_LESSON } from './gonadal/arAntagonists';
 
 /** Authored class lessons keyed by classId. Classes not listed here get a generated lesson. */
 export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
@@ -120,4 +126,10 @@ export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
   [PDE4_INHIBITORS_LESSON.classId]: PDE4_INHIBITORS_LESSON,
   [LIPOXYGENASE_INHIBITORS_LESSON.classId]: LIPOXYGENASE_INHIBITORS_LESSON,
   [LEUKOTRIENE_RECEPTOR_ANTAGONISTS_LESSON.classId]: LEUKOTRIENE_RECEPTOR_ANTAGONISTS_LESSON,
+  [ESTROGENS_LESSON.classId]: ESTROGENS_LESSON,
+  [ER_ANTAGONISTS_LESSON.classId]: ER_ANTAGONISTS_LESSON,
+  [PROGESTINS_LESSON.classId]: PROGESTINS_LESSON,
+  [ANTIPROGESTINS_LESSON.classId]: ANTIPROGESTINS_LESSON,
+  [ANDROGENS_LESSON.classId]: ANDROGENS_LESSON,
+  [AR_ANTAGONISTS_LESSON.classId]: AR_ANTAGONISTS_LESSON,
 };
