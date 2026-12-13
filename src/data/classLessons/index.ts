@@ -18,6 +18,11 @@ import { INORGANIC_ANTITHYROID_AGENTS_LESSON } from './thyroid/inorganicAntithyr
 import { GLUCOCORTICOIDS_LESSON } from './corticoids/glucocorticoids';
 import { MINERALOCORTICOIDS_LESSON } from './corticoids/mineralocorticoids';
 import { MR_ANTAGONISTS_LESSON } from './corticoids/mrAntagonists';
+import { THIAZIDE_DIURETICS_LESSON } from './diuretics/thiazideDiuretics';
+import { LOOP_DIURETICS_LESSON } from './diuretics/loopDiuretics';
+import { ENAC_BLOCKERS_LESSON } from './diuretics/enacBlockers';
+import { CARBONIC_ANHYDRASE_INHIBITORS_LESSON } from './diuretics/carbonicAnhydraseInhibitors';
+import { OSMOTIC_DIURETICS_LESSON } from './diuretics/osmoticDiuretics';
 
 /** Authored class lessons keyed by classId. Classes not listed here get a generated lesson. */
 export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
@@ -40,4 +45,9 @@ export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
   [GLUCOCORTICOIDS_LESSON.classId]: GLUCOCORTICOIDS_LESSON,
   [MINERALOCORTICOIDS_LESSON.classId]: MINERALOCORTICOIDS_LESSON,
   [MR_ANTAGONISTS_LESSON.classId]: MR_ANTAGONISTS_LESSON,
+  [THIAZIDE_DIURETICS_LESSON.classId]: THIAZIDE_DIURETICS_LESSON,
+  [LOOP_DIURETICS_LESSON.classId]: LOOP_DIURETICS_LESSON,
+  [ENAC_BLOCKERS_LESSON.classId]: ENAC_BLOCKERS_LESSON,
+  [CARBONIC_ANHYDRASE_INHIBITORS_LESSON.classId]: CARBONIC_ANHYDRASE_INHIBITORS_LESSON,
+  [OSMOTIC_DIURETICS_LESSON.classId]: OSMOTIC_DIURETICS_LESSON,
 };
