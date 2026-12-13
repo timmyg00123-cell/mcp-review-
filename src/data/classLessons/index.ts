@@ -45,6 +45,13 @@ import { DIRECT_THROMBIN_INHIBITORS_LESSON } from './anticoagulants/directThromb
 import { FACTOR_XA_INHIBITORS_LESSON } from './anticoagulants/factorXaInhibitors';
 import { HEPARINS_LESSON } from './anticoagulants/heparins';
 import { VITAMIN_K_ANTAGONISTS_LESSON } from './anticoagulants/vitaminKAntagonists';
+import { STATINS_LESSON } from './lipids/statins';
+import { FIBRATES_LESSON } from './lipids/fibrates';
+import { CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON } from './lipids/cholesterolAbsorptionInhibitors';
+import { BILE_ACID_SEQUESTRANTS_LESSON } from './lipids/bileAcidSequestrants';
+import { NICOTINIC_ACID_LESSON } from './lipids/nicotinicAcid';
+import { ACL_INHIBITORS_LESSON } from './lipids/aclInhibitors';
+import { MTP_INHIBITORS_LESSON } from './lipids/mtpInhibitors';
 
 /** Authored class lessons keyed by classId. Classes not listed here get a generated lesson. */
 export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
@@ -94,4 +101,11 @@ export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
   [FACTOR_XA_INHIBITORS_LESSON.classId]: FACTOR_XA_INHIBITORS_LESSON,
   [HEPARINS_LESSON.classId]: HEPARINS_LESSON,
   [VITAMIN_K_ANTAGONISTS_LESSON.classId]: VITAMIN_K_ANTAGONISTS_LESSON,
+  [STATINS_LESSON.classId]: STATINS_LESSON,
+  [FIBRATES_LESSON.classId]: FIBRATES_LESSON,
+  [CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON.classId]: CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON,
+  [BILE_ACID_SEQUESTRANTS_LESSON.classId]: BILE_ACID_SEQUESTRANTS_LESSON,
+  [NICOTINIC_ACID_LESSON.classId]: NICOTINIC_ACID_LESSON,
+  [ACL_INHIBITORS_LESSON.classId]: ACL_INHIBITORS_LESSON,
+  [MTP_INHIBITORS_LESSON.classId]: MTP_INHIBITORS_LESSON,
 };

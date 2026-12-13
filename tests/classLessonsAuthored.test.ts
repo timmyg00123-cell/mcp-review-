@@ -199,6 +199,7 @@ const MODULES_FULLY_AUTHORED = [
   'antiarrhythmics_mcp2',
   'antihypertensives_3_mcp2',
   'antiplatelets_mcp2',
+  'antihyperlipidemics_mcp2',
 ];
 
 for (const moduleId of MODULES_FULLY_AUTHORED) {
