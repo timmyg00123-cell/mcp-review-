@@ -43,7 +43,8 @@ export const BETA2_AGONISTS_LESSON: ClassLesson = {
         'It is the invariant of adrenergic pharmacology. The same Asp113 appears in the catecholamine inotrope lesson and the β-blocker lesson, and the difference between an agonist and an antagonist at this receptor is never the amine — it is what the rest of the molecule does once the amine is anchored.',
       bindingTheory: {
         interactionType: 'ionic',
-        partner: 'Asp113 of the β2-adrenoceptor, with Asn312 nearby (PDB 6MXT, where the receptor chain is numbered with a +1000 offset).',
+        partner:
+          'Asp113 and Asn312 of the β2-adrenoceptor, TM3 and TM7 (PDB 6MXT, where the receptor chain is numbered with a +1000 offset).',
         theory:
           'Aminergic GPCRs all hold their ligand\u2019s cation on one TM3 aspartate, so the amine is a requirement rather than a design choice. What varies is the N-substituent, and that is where selectivity between receptor subtypes is found.',
         keyNumber: 'Amine N to Asp113 OD2 2.83 Å; β-hydroxyl to Asp113 OD1 2.36 Å; Asn312 to the amine 3.21 Å (PDB 6MXT, salmeterol).',
@@ -59,15 +60,16 @@ export const BETA2_AGONISTS_LESSON: ClassLesson = {
       hint: 'An –OH on a CH carbon that is bonded to the benzene ring.',
       wrongClickNote: 'That is the β-hydroxyl of the ethanolamine arm.',
       explanation:
-        'Measured at 2.36 Å from Asp113 in the salmeterol complex — the shortest contact in that structure. It is also the molecule’s stereocentre, and the (R)-enantiomer carries essentially all the activity.',
+        'Measured at 2.36 Å from Asp113 and 3.31 Å from Asn312 in the salmeterol complex; the Asp113 contact is the shortest in that structure. It is also the molecule’s stereocentre, and the (R)-enantiomer carries essentially all the activity.',
       whyItMustBeThere:
         'It is why levalbuterol exists: albuterol is a racemate, and the (S)-enantiomer is not merely inactive but may contribute to adverse effects, so the single (R)-enantiomer was marketed separately. Whether that is clinically worthwhile remains debated, but the structural basis is real and is visible in this contact.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'Asp113 of the β2-adrenoceptor, the same residue the amine binds (PDB 6MXT).',
+        partner:
+          'Asp113 and the TM7 asparagine Asn312 of the β2-adrenoceptor — the same aspartate the amine binds (PDB 6MXT).',
         theory:
           'When two groups on adjacent atoms both contact one carboxylate, their relative configuration is fixed by the geometry of that carboxylate. That is why the β-hydroxyl stereochemistry is non-negotiable across the whole adrenergic field.',
-        keyNumber: 'β-hydroxyl O to Asp113 OD1 2.36 Å (PDB 6MXT).',
+        keyNumber: 'β-hydroxyl O to Asp113 OD1 2.36 Å and Asn312 ND2 3.31 Å (PDB 6MXT).',
         breaksIf: 'The hydroxyl is removed or inverted to the (S)-configuration.',
       },
     },
@@ -81,7 +83,7 @@ export const BETA2_AGONISTS_LESSON: ClassLesson = {
       hint: 'A hydroxyl on a CH₂ that is attached to the benzene ring.',
       wrongClickNote: 'That is the hydroxymethyl group of the saligenin.',
       explanation:
-        'With the phenol it engages the TM5 serines: in the salmeterol structure the two aromatic-ring hydroxyls contact Ser203 at 2.76 and 3.09 Å and Ser207 at 3.01 Å — the same serines a catechol would use.',
+        'With the phenol it engages the TM5 serines: in the salmeterol structure the hydroxymethyl oxygen contacts Ser203 at 2.76 Å, and the phenol oxygen contacts Ser207 at 3.01 Å and Ser203 at 3.09 Å — the same serines a catechol would use.',
       whyItMustBeThere:
         'This single substitution is the drug. Catechol-O-methyltransferase requires a catechol — two hydroxyls on adjacent ring carbons — and moving one of them to a hydroxymethyl one position away abolishes the substrate relationship while keeping the hydrogen bonds. Adrenaline lasts minutes; albuterol lasts hours, and this is why.',
       bindingTheory: {
@@ -89,7 +91,7 @@ export const BETA2_AGONISTS_LESSON: ClassLesson = {
         partner: 'Ser203 and Ser207 in TM5 of the β2-adrenoceptor (PDB 6MXT numbering, +1000 offset removed).',
         theory:
           'Replacing a metabolically labile group with an isostere that keeps its hydrogen-bonding pattern but not its substrate geometry is the cleanest kind of medicinal chemistry: affinity is retained and a clearance pathway is deleted. The saligenin is the textbook example.',
-        keyNumber: 'Ring hydroxyls to Ser203 OG 2.76 and 3.09 Å, Ser207 OG 3.01 Å (PDB 6MXT).',
+        keyNumber: 'Hydroxymethyl O to Ser203 OG 2.76 Å; phenol O to Ser207 OG 3.01 Å and Ser203 OG 3.09 Å (PDB 6MXT).',
         breaksIf: 'The hydroxymethyl is moved back onto the ring as a second phenol, restoring the catechol and COMT susceptibility.',
       },
     },
@@ -107,7 +109,7 @@ export const BETA2_AGONISTS_LESSON: ClassLesson = {
         'Across the whole class this position always carries something that can donate a hydrogen bond to the TM5 serines, but it is never a plain catechol. Tracking what each drug puts here — saligenin, formamide, quinolinone — is the most economical way to learn the class.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'Ser203 of the β2-adrenoceptor (PDB 6MXT).',
+        partner: 'Ser203 and Ser207 of the β2-adrenoceptor (PDB 6MXT).',
         theory:
           'A conserved contact that several different functional groups can satisfy is a contact you can redesign around. That is the opposite of the TM3 aspartate, which only an amine satisfies — and it is why the aromatic end varies across the class while the amine end never does.',
         breaksIf: 'The phenol is methylated, losing the donor.',
@@ -174,8 +176,6 @@ export const BETA2_AGONISTS_LESSON: ClassLesson = {
   flaggedClaims: [
     'All distances are measured from PDB 6MXT, the β2-adrenoceptor with SALMETEROL (ligand K5Y) bound — not albuterol, for which no co-structure was used. The two share the saligenin head, β-hydroxyl and amine exactly, so those contacts are taken to transfer; the tail contact is salmeterol\u2019s own.',
     'IMPORTANT NUMBERING NOTE: in 6MXT the receptor chain is numbered with a +1000 offset (Asp1113, Ser1203, Ser1207, Phe1193, Asn1312). The lesson quotes the conventional β2 numbers with the offset removed, which is consistent with UniProt P07550 and with the heart failure lessons in this project — Asp113 and Ser203/Ser207 were independently verified there from P07550 annotations, and this structure confirms them.',
-    'Ligand atoms were assigned from connectivity in the deposited coordinates: the nitrogen with two carbon neighbours is the secondary amine, terminal oxygens on single carbons are the three hydroxyls, and the oxygen bridging two carbons is the tail ether. Which individual ring hydroxyl contacts which serine is NOT distinguished in the lesson, because the assignment of OAA versus OAB to phenol versus hydroxymethyl was not established.',
-    'Asn312 appears in the measured contacts; the heart failure catecholamine lesson names Asn293 for the β-hydroxyl in β2. Both are real β2 asparagines and the discrepancy was not resolved here, so this lesson names only Asn312, which is what was measured.',
     'The COMT-resistance rationale for the saligenin, and the exosite model for salmeterol\u2019s duration, are standard medicinal-chemistry accounts; the exosite was not independently verified beyond the measured Phe193 backbone contact.',
     'Durations, the levalbuterol rationale, formoterol\u2019s combined speed and duration, and indacaterol\u2019s once-daily dosing come from the existing module data and were not re-verified against labels.',
     'All four structures are drawn FLAT. Every drug in this class has at least one stereocentre at the β-carbon, and the lesson states that the (R)-configuration carries the activity — which the depiction cannot show.',

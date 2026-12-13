@@ -124,3 +124,49 @@ lesson look wrong.
 
 Flags 8, 13, 20, 27 and 35 are closed by this record and removed from
 flaggedClaims. Heart Failure flagged count: 60 -> 55.
+
+## 2026-12-13 CORRECTION (Phase 3, Task 2) — the β2/β1 asparagines were swapped
+
+The record above transcribed UniProt faithfully but assigned it to the wrong ligand
+atom. UniProt says Asn293 (β2) BINDS (R)-adrenaline — it does not say through which
+atom. Measuring the deposited coordinates settles it, agonists and antagonists, both
+subtypes (mmCIF from RCSB, ligand atoms assigned by bond distances, numbering frames
+established from struct_ref_seq plus sequence identity):
+
+  β2 + adrenaline 4LDO:  β-OH to Asp113 OD1 2.80 Å and Asn312 ND2 2.84 Å;
+                         catechol meta-OH to Asn293 ND2 3.21 Å and Ser203 OG 3.25 Å;
+                         catechol para-OH to Ser207 OG 3.53 Å; Ser204: no atom < 4 Å.
+  β2 + salmeterol 6MXT: β-OH to Asp113 OD1 2.36 Å and Asn312 ND2 3.31 Å;
+                         hydroxymethyl O to Ser203 2.76 Å; phenol O to Ser207 3.01 Å
+                         and Ser203 3.09 Å; Ser204: no atom < 4 Å.
+  β2 + carazolol 2RH1:   β-OH to Asp113 OD1 2.61 Å and Asn312 ND2 2.77 Å;
+                         carbazole NH to Ser203 OG 3.32 Å; Asn293: no polar contact.
+  β2 + timolol 3D4S:     β-OH to Asn312 ND2 2.51 Å (and Asp113 OD1 3.18 Å);
+                         morpholine ether O to Asn293 ND2 2.88 Å.
+  β1 + noradrenaline 7BU6: β-OH to Asp138 OD1 2.72 Å and Asn363 ND2 3.52 Å;
+                         catechol meta-OH to Asn344 ND2 2.99 Å and Ser228 OG 2.91 Å;
+                         para-OH to Ser232 OG 3.05 Å; Ser229: no atom < 4 Å.
+  β1 + adrenaline 7BTS:  β-OH to Asp138 2.96 Å and Asn363 ND2 3.22 Å;
+                         meta-OH to Asn344 ND2 2.77 Å, Ser228 2.91 Å;
+                         para-OH to Ser232 3.03 Å; Ser229: no atom < 4 Å.
+  β1 + carazolol 7BVQ:   β-OH to Asp138 2.54 Å and Asn363 ND2 2.95 Å (copy A)
+                         / 2.39 Å and 2.95 Å (copy B); carbazole NH to Ser228 2.84 Å.
+
+So: the β-hydroxyl's asparagine is the TM7 one — Asn312 (β2) / Asn363 (β1) — together
+with the TM3 aspartate; the TM6 asparagine, Asn293 (β2) / Asn344 (β1), is the partner
+of the catechol META-hydroxyl (or, for timolol, of a morpholine ether oxygen); and
+the middle TM5 serine, Ser204 (β2) / Ser229 (β1), contacts nothing in any of the seven
+complexes. The β1 numbering above is UniProt P08588; all four β1/β2-agonist structures
+number the receptor with a +1000 author offset (established by sequence identity, not
+assumed), while 2RH1/3D4S use the receptor's own numbers with the lysozyme at 1002+ —
+do not read "1113" in 2RH1 as Asp113.
+
+Lesson changes: catecholamineInotropes and betaBlockers now give the β-OH to
+Asn312/Asn363 and the catechol meta-OH to Asn293/Asn344, and name only the contacted
+serines (Ser203/Ser207; Ser228/Ser232); beta2Agonists states the phenol/hydroxymethyl
+assignment (settled from bond distances: the oxygen on the aromatic carbon is the
+phenol) and drops its two unresolved flags. The guard is section 11 of
+tests/classLessonsAuthored.test.ts. The 2026-12-12 claim "beta2 Asn293 -> beta1
+Asn344" was a correct alignment but of the wrong contact; the β1 equivalent of β2
+Asn312 is Asn363 (confirmed by alignment and by measurement in 7BU6/7BTS/7BVQ).
+

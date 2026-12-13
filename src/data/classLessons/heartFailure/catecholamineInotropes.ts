@@ -61,12 +61,12 @@ export const CATECHOLAMINE_INOTROPES_LESSON: ClassLesson = {
       wrongClickNote:
         'That is the benzylic β-hydroxyl, the chiral hydrogen-bond donor that locks the side-chain conformation.',
       explanation:
-        'The β-OH hydrogen bonds to an asparagine in the receptor and fixes the side-chain conformation. Only the (R)-enantiomer presents it correctly, which is why the natural transmitter is (R)-(−)-norepinephrine.',
+        'The β-OH hydrogen bonds to the TM7 asparagine beside the TM3 aspartate that holds the amine (Asn312 in β₂, Asn363 in β₁ — 2.84 Å from Asn312 with adrenaline bound, PDB 4LDO) and fixes the side-chain conformation. Only the (R)-enantiomer presents it correctly, which is why the natural transmitter is (R)-(−)-norepinephrine.',
       whyItMustBeThere:
         'Dopamine is this molecule minus the β-OH: it is a far weaker β₁ agonist and needs dopamine β-hydroxylase to become norepinephrine. The stereochemistry matters as much as the group — the (S)-enantiomer is roughly two orders of magnitude weaker.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'A conserved asparagine in TM6/TM7 of the β-receptor (Asn293 in β₂, Asn344 in β₁).',
+        partner: 'Asn312 in TM7 of the β₂-adrenoceptor (Asn363 in β₁), measured with adrenaline bound (PDB 4LDO); the TM3 aspartate takes the amine.',
         theory:
           'A single, short, directional H-bond. It is worth so much because it also acts as a conformational clamp: it locks the ethylamine chain in the extended rotamer that places the ammonium on the aspartate and the ring in the aromatic slot. Lose it and the entropy cost of finding that rotamer is paid by the ligand.',
         keyNumber: 'Removing the β-OH (dopamine) costs roughly 100-fold β₁ potency.',
@@ -84,12 +84,13 @@ export const CATECHOLAMINE_INOTROPES_LESSON: ClassLesson = {
       wrongClickNote:
         'Those are the 3,4-catechol hydroxyls: serine hydrogen-bond donors, and the COMT methylation site.',
       explanation:
-        'The meta- and para-OH donate hydrogen bonds to two serines on TM5. That pair is what converts simple binding into full receptor activation, so partial loss of either OH gives a weaker agonist.',
+        'The meta- and para-OH donate hydrogen bonds to two serines on TM5, and the meta-OH also reaches the TM6 asparagine (Asn293 in β₂, Asn344 in β₁) at 3.21 Å with adrenaline bound (PDB 4LDO). That pair is what converts simple binding into full receptor activation, so partial loss of either OH gives a weaker agonist.',
       whyItMustBeThere:
         'The catechol is also the COMT substrate: 3-O-methylation inactivates the drug within minutes, which is exactly why catecholamines are IV infusions with 1–2 minute half-lives. Move the hydroxyls to the 3,5-positions (resorcinol, as in terbutaline) and COMT no longer recognizes them — that is how oral β-agonists were made.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'The conserved TM5 serine cluster of the β-adrenoceptor (Ser203/Ser204/Ser207 in β₂, Ser228/Ser229/Ser232 in β₁).',
+        partner:
+          'Ser203 and Ser207 in TM5 of the β₂-adrenoceptor (Ser228 and Ser232 in β₁) — the two serines the catechol actually reaches. The third member of the conserved cluster, Ser204 (β₂) / Ser229 (β₁), makes no ligand contact in any measured complex (4LDO, 6MXT, 2RH1, 3D4S, 7BU6, 7BTS, 7BVQ).',
         theory:
           'Two moderate H-bonds, donated not accepted: phenol pKa ≈ 9.5–10, so both are neutral at pH 7.4 and act as donors. They are strong enough to shift the receptor toward the active state, which is why full agonists keep both and antagonists discard them.',
         keyNumber: 'Phenol pKa ≈ 9.5–10 → essentially 100% un-ionized (donor-capable) at pH 7.4.',

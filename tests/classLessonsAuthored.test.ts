@@ -216,6 +216,119 @@ for (const moduleId of MODULES_FULLY_AUTHORED) {
   assert.deepStrictEqual(generated, [], `${moduleId}: still has auto-generated class chapters`);
 }
 
+// ---------------------------------------------------------------------------
+// 11. A contact measured in more than one lesson keeps one residue set everywhere.
+//
+// The adrenergic β-hydroxyl contact was measured on 2026-12-13 from deposited
+// coordinates, agonists and antagonists, both subtypes (phase3 report, Task 2):
+//   β2 + adrenaline 4LDO: β-OH to Asp113 OD1 2.80 Å and Asn312 ND2 2.84 Å
+//   β2 + salmeterol 6MXT: β-OH to Asp113 OD1 2.36 Å and Asn312 ND2 3.31 Å
+//   β2 + carazolol 2RH1:  β-OH to Asp113 OD1 2.61 Å and Asn312 ND2 2.77 Å
+//   β2 + timolol 3D4S:   β-OH to Asn312 ND2 2.51 Å and Asp113 OD1 3.18 Å
+//   β1 + noradrenaline 7BU6 / adrenaline 7BTS / carazolol 7BVQ:
+//     β-OH to Asp138 and Asn363 (ND2 3.52 / 3.22 / 3.53 Å respectively)
+// The TM6 asparagine (Asn293 in β2, Asn344 in β1) is the CATECHOL meta-OH partner
+// (4LDO 3.21 Å, 7BU6 2.99 Å, 7BTS 2.77 Å), and the middle TM5 serine
+// (Ser204 in β2, Ser229 in β1) makes no ligand contact in any of the seven
+// complexes. Two lessons once gave the TM6 asparagine for the β-OH; this section
+// keeps that from coming back.
+// ---------------------------------------------------------------------------
+const ADRENERGIC_IDS = ['beta_blockers', 'catecholamine_inotropes', 'beta2_agonists'];
+const MEASURED_BETA_OH_ASNS = ['Asn312', 'Asn363'];
+const MEASURED_CATECHOL_SERINES = ['Ser203', 'Ser207', 'Ser228', 'Ser232'];
+
+/** Every string a lesson carries, including partner/keyNumber and flaggedClaims. */
+function allLessonStrings(lesson: ClassLesson): string[] {
+  const out: string[] = [];
+  const walk = (node: unknown) => {
+    if (typeof node === 'string') { out.push(node); return; }
+    if (Array.isArray(node)) { node.forEach(walk); return; }
+    if (node && typeof node === 'object') {
+      for (const [k, v] of Object.entries(node)) {
+        if (['smiles', 'smarts', 'changedSmarts', 'answerSmarts'].includes(k)) continue;
+        walk(v);
+      }
+    }
+  };
+  walk(lesson);
+  return out;
+}
+
+const asnsIn = (text: string) => [...new Set(text.match(/\bAsn\d{3}\b/g) ?? [])];
+const sersIn = (text: string) => [...new Set(text.match(/\bSer\d{3}\b/g) ?? [])];
+const betaOhPieces = (lesson: ClassLesson) =>
+  lesson.pieces.filter((p) => /beta[-_ ]oh|β-hydroxyl|β-oh|ethanolamine/i.test(`${p.id} ${p.label}`));
+const catecholPieces = (lesson: ClassLesson) =>
+  lesson.pieces.filter((p) => /catechol|saligenin|hydroxymethyl|phenol|ring hydroxyl/i.test(`${p.id} ${p.label}`));
+
+const betaOhSets: Record<string, string[]> = {};
+for (const id of ADRENERGIC_IDS) {
+  const lesson = CLASS_LESSONS_BY_ID[id];
+  assert.ok(lesson, `${id} must stay registered - this section is meaningless without it`);
+  const pieces = betaOhPieces(lesson);
+  assert.ok(pieces.length > 0, `${id}: no piece found for the β-hydroxyl contact`);
+  const text = pieces.map((p) => [p.label, p.explanation, p.bindingTheory?.partner, p.bindingTheory?.keyNumber, p.bindingTheory?.theory].join(' ')).join(' ');
+  betaOhSets[id] = asnsIn(text);
+  // The β-OH piece must name the measured TM7 asparagine(s) and never the TM6 one.
+  for (const wrong of ['Asn293', 'Asn344']) {
+    assert.ok(
+      !betaOhSets[id].includes(wrong),
+      `${id}: names ${wrong} for the β-hydroxyl. Measured in 4LDO/6MXT/2RH1/3D4S (β2) and 7BU6/7BTS/7BVQ (β1), the β-OH goes to Asn312 (β2) / Asn363 (β1); ${wrong} is the catechol meta-OH partner`,
+    );
+  }
+  assert.ok(
+    betaOhSets[id].every((a) => MEASURED_BETA_OH_ASNS.includes(a)),
+    `${id}: β-hydroxyl piece names ${betaOhSets[id].join(', ') || 'no asparagine'} - only ${MEASURED_BETA_OH_ASNS.join(' / ')} are measured partners`,
+  );
+}
+{
+  // Cross-lesson consistency: a lesson may name one subtype only (the β2 lesson has
+  // no β1 business), so the sets need not be equal — but each must sit inside the
+  // measured pair, and together the lessons must cover both measured partners.
+  const union = new Set(Object.values(betaOhSets).flat());
+  for (const right of MEASURED_BETA_OH_ASNS) {
+    assert.ok(union.has(right), `no adrenergic lesson names the measured β-OH partner ${right}`);
+  }
+  for (const wrong of ['Asn293', 'Asn344']) {
+    assert.ok(!union.has(wrong), `an adrenergic lesson names ${wrong} for the β-hydroxyl - it is the catechol meta-OH partner (Asn312 in β2 / Asn363 in β1 take the β-OH)`);
+  }
+}
+
+for (const id of ADRENERGIC_IDS) {
+  const lesson = CLASS_LESSONS_BY_ID[id];
+  for (const p of catecholPieces(lesson)) {
+    const text = `${p.explanation} ${p.bindingTheory?.partner ?? ''} ${p.bindingTheory?.keyNumber ?? ''}`;
+    const sers = sersIn(text);
+    // A sentence MAY name Ser204/Ser229 — but only to say it makes no contact.
+    for (const s of text.split(/(?<=[.;])\s+/)) {
+      if (!/\bSer(204|229)\b/.test(s)) continue;
+      assert.ok(
+        /\b(?:no|not|never)\b[^.]{0,80}\bcontact|contact[^.]{0,30}\b(?:no|not|never)\b/i.test(s),
+        `${id}/${p.id}: pairs the middle TM5 serine with the catechol as a contact ("${s.slice(0, 140).trim()}…"). Ser204 (β2) / Ser229 (β1) makes no ligand contact in 4LDO, 6MXT, 2RH1, 3D4S, 7BU6, 7BTS or 7BVQ; the contacted serines are Ser203/Ser207 (β2) and Ser228/Ser232 (β1)`,
+      );
+    }
+    assert.ok(
+      sers.every((s) => MEASURED_CATECHOL_SERINES.includes(s) || s === 'Ser204' || s === 'Ser229'),
+      `${id}/${p.id}: catechol piece names ${sers.join(', ')} - only ${MEASURED_CATECHOL_SERINES.join(' / ')} are measured contacts (Ser204/Ser229 may be named only as non-contacting)`,
+    );
+  }
+}
+
+// Any lesson pairing the TM6 asparagines with the β-OH anywhere (including
+// flaggedClaims prose) contradicts the measurements above.
+for (const [key, lesson] of entries) {
+  const strings = allLessonStrings(lesson);
+  for (const text of strings) {
+    const sentence = text.split(/(?<=[.;])\s+/);
+    for (const s of sentence) {
+      assert.ok(
+        !(/Asn(293|344)\b[^.]{0,120}\bfor the β-?OH\b/i.test(s) || /\bβ-(?:OH|hydroxyl)\b[^.]{0,120}\bAsn(293|344)\b/i.test(s)),
+        `${key}: pairs Asn293/Asn344 with the β-hydroxyl ("${s.slice(0, 160)}…"). The measured β-OH partner is Asn312 (β2) / Asn363 (β1); Asn293/Asn344 hold the catechol meta-OH`,
+      );
+    }
+  }
+}
+
 const authoredIds = entries.map(([k]) => k).sort();
 console.log(
   `Authoring contract passed: ${authoredIds.length} authored classes, ` +
