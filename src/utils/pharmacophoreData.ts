@@ -701,7 +701,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       id: 'lisi_proline',
       name: 'Proline Carboxylate Ring (S2\' Pocket Salt Bridge)',
       purpose:
-        'Mimics the C-terminal proline of angiotensin I; forms an electrostatic salt bridge with Arg522 in the S2\' pocket of ACE.',
+        'Mimics the C-terminal proline of angiotensin I; its carboxylate is held in the S2\' pocket of ACE by Lys511 and Tyr520, with Tyr523 alongside.',
       category: 'binding',
       smarts: 'N1CCCC1C(=O)O',
       region: { x: 60, y: 52, width: 36, height: 38, isRing: true, label: 'Proline Carboxylate Ring (S2\' Pocket Salt Bridge)' },

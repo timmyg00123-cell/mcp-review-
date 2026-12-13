@@ -43,7 +43,7 @@ export const BETA_BLOCKERS_LESSON: ClassLesson = {
         'This is the minimum recognition element of the entire class: no β-blocker on the market lacks a β-hydroxyl plus a basic nitrogen. The (S)-enantiomer carries essentially all the β-blocking activity; the (R)-enantiomer is a spectator (in propranolol it also blocks thyroxine deiodination).',
       bindingTheory: {
         interactionType: 'ionic',
-        partner: 'The conserved TM3 aspartate (Asp113 in β₂ numbering) for the ammonium; the TM6/TM7 asparagine (Asn293 in β₂) for the β-OH.',
+        partner: 'The conserved TM3 aspartate (Asp113 in β₂, Asp138 in β₁) for the ammonium; the TM6/TM7 asparagine (Asn293 in β₂, Asn344 in β₁) for the β-OH.',
         theory:
           'A salt bridge plus one short H-bond. With an amine pKa ≈ 9.5 the ammonium is ~99% populated at pH 7.4, so nearly every molecule arrives in the binding-competent form; the receptor pays the desolvation cost in exchange for the charge pairing. Only antagonism results because the catechol-to-TM5-serine hydrogen bonds that drive activation are absent.',
         keyNumber: 'Amine pKa ≈ 9.5 → ~99% protonated at pH 7.4.',
@@ -156,7 +156,6 @@ export const BETA_BLOCKERS_LESSON: ClassLesson = {
   },
   alsoSee: ['alpha1_blockers'],
   flaggedClaims: [
-    'Residue numbering is β₂ (Asp113, Asn293) and labelled as such; β₁-specific numbering was not confirmed.',
     'The claim that propranolol\u2019s (R)-enantiomer inhibits thyroxine deiodination is literature-reported and not verified here.',
     'Propranolol amine pKa ≈ 9.5 is the conventional value (reported ~9.4–9.5); the 99% protonated figure follows from it.',
     'XLogP values (propranolol 3.0, metoprolol 1.9, atenolol 0.2, esmolol 1.9, carvedilol 4.2) are PubChem computed values, not measured logP.',

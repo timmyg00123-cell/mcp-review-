@@ -163,7 +163,6 @@ export const NEPRILYSIN_INHIBITORS_LESSON: ClassLesson = {
   },
   alsoSee: ['arbs'],
   flaggedClaims: [
-    'Neprilysin residue numbers (Arg102, Asn542, Arg717) are taken from general NEP literature and labelled as such; they were not verified against a structure here.',
     'Sacubitrilat t½ ≈ 11.5 h and the 36-hour ACE-inhibitor washout come from the existing curated content/label and were not independently re-checked.',
     'The 6 : 6 : 18 sacubitril : valsartan : Na⁺ co-crystal stoichiometry is as stated in the existing module content.',
     'Buried-surface estimate for the biphenyl (~150–200 Å²) is an illustrative figure, not computed.',

@@ -47,7 +47,7 @@ export const ARBS_LESSON: ClassLesson = {
         'It is the anchor that makes the blockade tight. Remove or esterify it and affinity collapses; candesartan cilexetil does exactly that on purpose, as a prodrug. Choosing tetrazole over carboxylate is also why ARBs are orally usable at low doses.',
       bindingTheory: {
         interactionType: 'ionic',
-        partner: 'The cationic AT₁ pocket that normally holds the angiotensin II C-terminal carboxylate (the Lys199/His256/Arg167 region in AT₁ numbering).',
+        partner: 'The cationic AT₁ pocket that normally holds the angiotensin II C-terminal carboxylate (the Arg167/Lys199 region in AT₁ numbering).',
         theory:
           'A salt bridge with delocalized charge: at tetrazole pKa ≈ 4.9 the ring is ~99.7% anionic at pH 7.4, and the negative charge is spread over four nitrogens, which lowers the desolvation penalty compared with a point-charge carboxylate. That is the reason the bioisostere actually binds better, not just differently.',
         keyNumber: 'Tetrazole pKa ≈ 4.9 → ~99.7% ionized at pH 7.4; ~10× more lipophilic than the matching COOH.',
@@ -208,7 +208,6 @@ export const ARBS_LESSON: ClassLesson = {
   },
   alsoSee: ['neprilysin_inhibitors'],
   flaggedClaims: [
-    'AT₁ residue numbers (Lys199, His256, Arg167) come from general ARB literature and were not verified against a structure here.',
     'Tetrazole pKa ≈ 4.9 and "~10× more lipophilic than COOH" are standard bioisostere teaching values, not measured here.',
     'The EXP3174 potency figure (10–40×) and half-lives (losartan ~2 h, EXP3174 6–9 h) are carried from the existing module/curated content.',
     'Irbesartan oral bioavailability ~60–80% and t½ 11–15 h, telmisartan t½ ~24 h: label-derived figures, not re-checked.',

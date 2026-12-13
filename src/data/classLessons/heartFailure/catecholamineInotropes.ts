@@ -43,7 +43,7 @@ export const CATECHOLAMINE_INOTROPES_LESSON: ClassLesson = {
         'Acylate the nitrogen (an amide, pKa crushed) and binding is gone, because the charge is gone. The same nitrogen is also the MAO handle: a primary or secondary amine is oxidatively deaminated, which is one reason these drugs are given by infusion and not by mouth.',
       bindingTheory: {
         interactionType: 'ionic',
-        partner: 'The conserved TM3 aspartate of the β-adrenoceptor (Asp113 in β₂ numbering; the equivalent Asp in β₁).',
+        partner: 'The conserved TM3 aspartate of the β-adrenoceptor (Asp113 in β₂, Asp138 in β₁).',
         theory:
           'A charge-reinforced salt bridge, the strongest single interaction in the complex, and almost fully populated: at amine pKa ≈ 8.6 the Henderson–Hasselbalch ratio at pH 7.4 is about 16:1 protonated. Burying a charge costs desolvation energy, so the receptor pays for it with the aspartate plus an aromatic cage.',
         keyNumber: 'pKa ≈ 8.6 → ~94% protonated at pH 7.4.',
@@ -66,7 +66,7 @@ export const CATECHOLAMINE_INOTROPES_LESSON: ClassLesson = {
         'Dopamine is this molecule minus the β-OH: it is a far weaker β₁ agonist and needs dopamine β-hydroxylase to become norepinephrine. The stereochemistry matters as much as the group — the (S)-enantiomer is roughly two orders of magnitude weaker.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'A conserved asparagine in TM6/TM7 of the β-receptor (Asn293 in β₂ numbering).',
+        partner: 'A conserved asparagine in TM6/TM7 of the β-receptor (Asn293 in β₂, Asn344 in β₁).',
         theory:
           'A single, short, directional H-bond. It is worth so much because it also acts as a conformational clamp: it locks the ethylamine chain in the extended rotamer that places the ammonium on the aspartate and the ring in the aromatic slot. Lose it and the entropy cost of finding that rotamer is paid by the ligand.',
         keyNumber: 'Removing the β-OH (dopamine) costs roughly 100-fold β₁ potency.',
@@ -89,7 +89,7 @@ export const CATECHOLAMINE_INOTROPES_LESSON: ClassLesson = {
         'The catechol is also the COMT substrate: 3-O-methylation inactivates the drug within minutes, which is exactly why catecholamines are IV infusions with 1–2 minute half-lives. Move the hydroxyls to the 3,5-positions (resorcinol, as in terbutaline) and COMT no longer recognizes them — that is how oral β-agonists were made.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'The conserved TM5 serine pair of the β-adrenoceptor (Ser204/Ser207 in β₂ numbering).',
+        partner: 'The conserved TM5 serine cluster of the β-adrenoceptor (Ser203/Ser204/Ser207 in β₂, Ser228/Ser229/Ser232 in β₁).',
         theory:
           'Two moderate H-bonds, donated not accepted: phenol pKa ≈ 9.5–10, so both are neutral at pH 7.4 and act as donors. They are strong enough to shift the receptor toward the active state, which is why full agonists keep both and antagonists discard them.',
         keyNumber: 'Phenol pKa ≈ 9.5–10 → essentially 100% un-ionized (donor-capable) at pH 7.4.',
@@ -168,7 +168,6 @@ export const CATECHOLAMINE_INOTROPES_LESSON: ClassLesson = {
     hint: 'Dobutamine has two aromatic rings. Only one bears two neighbouring hydroxyls.',
   },
   flaggedClaims: [
-    'Receptor residue numbers are given in β₂ numbering (Asp113, Ser204/Ser207, Asn293) because β₁ numbering is not confirmed here; the text says so explicitly.',
     'Norepinephrine amine pKa ≈ 8.6 and catechol phenol pKa ≈ 9.5–10 are literature-typical values, not re-measured; the ~94% protonated figure follows from the 8.6 value.',
     'The "roughly 100-fold" cost of deleting the β-OH and the "~2 orders of magnitude" (S)-enantiomer penalty are order-of-magnitude teaching figures.',
     'Dobutamine isomer pharmacology ((+) β₁ agonist/α₁ antagonist, (−) α₁ agonist) is carried over from the module structure notes.',

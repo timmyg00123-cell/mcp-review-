@@ -111,7 +111,7 @@ export const ACE_INHIBITORS_LESSON: ClassLesson = {
         'Mask it as an ester and affinity collapses — which is precisely the prodrug trick: enalapril is the inactive ethyl ester, and esterases unmask the acid to give enalaprilat. The acid also explains the class pharmacokinetics: polar anions, mostly renally cleared, needing dose reduction in CKD.',
       bindingTheory: {
         interactionType: 'ionic',
-        partner: 'The positively charged C-terminal recognition pocket of ACE (the Lys511/Arg522/Tyr520 cluster in human ACE numbering).',
+        partner: 'The C-terminal recognition pocket of ACE (the Lys511/Tyr520/Tyr523 cluster, tACE numbering, with His513 close by).',
         theory:
           'A doubly ionic, solvent-exposed interaction: at pH 7.4 the group is >99.9% ionized (pKa ≈ 3.7), so the cost of ionization is zero and only desolvation is paid. Because it is near the surface, this contact drives orientation more than raw affinity.',
         keyNumber: 'pKa ≈ 3.7 → essentially 100% anionic at pH 7.4.',
@@ -197,7 +197,6 @@ export const ACE_INHIBITORS_LESSON: ClassLesson = {
   flaggedClaims: [
     'Lisinopril lipophilicity is given as a range ("around −1 to −3 depending on method") because computed logP values for it disagree between predictors. PubChem reports XLogP3 −2.9 for CID 5362119 — the same number through its REST XLogP property and on its compound page (checked 2026-12-11) — while other predictors give less negative values. No single source is adopted.',
     'Captopril potency is described as "low-nanomolar"; reported values vary (roughly 2–25 nM depending on assay).',
-    'ACE residue numbers (His513, Tyr520, Lys511, Arg522) are given as "in human ACE numbering" from general literature and were not verified against a structure here.',
     'Captopril pKa values (thiol ≈ 9.8, carboxyl ≈ 3.7) are literature-typical; the ionization percentages follow from them.',
     'The "~100-fold weaker (R)-epimer" and "orders of magnitude weaker without the thiol" figures are order-of-magnitude teaching values.',
     'Fosinopril ~50:50 hepatic/renal elimination is taken from the existing module content (sarNotes) rather than a primary label.',
