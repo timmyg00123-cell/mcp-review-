@@ -23,6 +23,9 @@ import { LOOP_DIURETICS_LESSON } from './diuretics/loopDiuretics';
 import { ENAC_BLOCKERS_LESSON } from './diuretics/enacBlockers';
 import { CARBONIC_ANHYDRASE_INHIBITORS_LESSON } from './diuretics/carbonicAnhydraseInhibitors';
 import { OSMOTIC_DIURETICS_LESSON } from './diuretics/osmoticDiuretics';
+import { KATP_OPENERS_LESSON } from './renal/katpOpeners';
+import { VAPTANS_LESSON } from './renal/vaptans';
+import { NEUROHYPOPHYSEAL_PEPTIDES_LESSON } from './renal/neurohypophysealPeptides';
 
 /** Authored class lessons keyed by classId. Classes not listed here get a generated lesson. */
 export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
@@ -50,4 +53,7 @@ export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
   [ENAC_BLOCKERS_LESSON.classId]: ENAC_BLOCKERS_LESSON,
   [CARBONIC_ANHYDRASE_INHIBITORS_LESSON.classId]: CARBONIC_ANHYDRASE_INHIBITORS_LESSON,
   [OSMOTIC_DIURETICS_LESSON.classId]: OSMOTIC_DIURETICS_LESSON,
+  [KATP_OPENERS_LESSON.classId]: KATP_OPENERS_LESSON,
+  [VAPTANS_LESSON.classId]: VAPTANS_LESSON,
+  [NEUROHYPOPHYSEAL_PEPTIDES_LESSON.classId]: NEUROHYPOPHYSEAL_PEPTIDES_LESSON,
 };
