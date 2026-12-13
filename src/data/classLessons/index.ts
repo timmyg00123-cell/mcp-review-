@@ -12,6 +12,9 @@ import { RENIN_INHIBITORS_LESSON } from './antihypertensives/reninInhibitors';
 import { CENTRAL_ALPHA2_AGONISTS_LESSON } from './antihypertensives/centralAlpha2Agonists';
 import { ALPHA1_BLOCKERS_LESSON } from './antihypertensives/alpha1Blockers';
 import { ADRENERGIC_NEURON_BLOCKERS_LESSON } from './antihypertensives/adrenergicNeuronBlockers';
+import { THYROID_HORMONES_LESSON } from './thyroid/thyroidHormones';
+import { THIONAMIDES_LESSON } from './thyroid/thionamides';
+import { INORGANIC_ANTITHYROID_AGENTS_LESSON } from './thyroid/inorganicAntithyroidAgents';
 
 /** Authored class lessons keyed by classId. Classes not listed here get a generated lesson. */
 export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
@@ -28,4 +31,7 @@ export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
   [CENTRAL_ALPHA2_AGONISTS_LESSON.classId]: CENTRAL_ALPHA2_AGONISTS_LESSON,
   [ALPHA1_BLOCKERS_LESSON.classId]: ALPHA1_BLOCKERS_LESSON,
   [ADRENERGIC_NEURON_BLOCKERS_LESSON.classId]: ADRENERGIC_NEURON_BLOCKERS_LESSON,
+  [THYROID_HORMONES_LESSON.classId]: THYROID_HORMONES_LESSON,
+  [THIONAMIDES_LESSON.classId]: THIONAMIDES_LESSON,
+  [INORGANIC_ANTITHYROID_AGENTS_LESSON.classId]: INORGANIC_ANTITHYROID_AGENTS_LESSON,
 };
