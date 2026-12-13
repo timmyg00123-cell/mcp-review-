@@ -193,6 +193,7 @@ const MODULES_FULLY_AUTHORED = [
   'antihypertensives_4_mcp2',
   'antihypertensives_2_mcp2',
   'exam4_submodule_thyroid',
+  'exam4_submodule_corticoids',
 ];
 
 for (const moduleId of MODULES_FULLY_AUTHORED) {

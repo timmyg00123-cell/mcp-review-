@@ -15,6 +15,9 @@ import { ADRENERGIC_NEURON_BLOCKERS_LESSON } from './antihypertensives/adrenergi
 import { THYROID_HORMONES_LESSON } from './thyroid/thyroidHormones';
 import { THIONAMIDES_LESSON } from './thyroid/thionamides';
 import { INORGANIC_ANTITHYROID_AGENTS_LESSON } from './thyroid/inorganicAntithyroidAgents';
+import { GLUCOCORTICOIDS_LESSON } from './corticoids/glucocorticoids';
+import { MINERALOCORTICOIDS_LESSON } from './corticoids/mineralocorticoids';
+import { MR_ANTAGONISTS_LESSON } from './corticoids/mrAntagonists';
 
 /** Authored class lessons keyed by classId. Classes not listed here get a generated lesson. */
 export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
@@ -34,4 +37,7 @@ export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
   [THYROID_HORMONES_LESSON.classId]: THYROID_HORMONES_LESSON,
   [THIONAMIDES_LESSON.classId]: THIONAMIDES_LESSON,
   [INORGANIC_ANTITHYROID_AGENTS_LESSON.classId]: INORGANIC_ANTITHYROID_AGENTS_LESSON,
+  [GLUCOCORTICOIDS_LESSON.classId]: GLUCOCORTICOIDS_LESSON,
+  [MINERALOCORTICOIDS_LESSON.classId]: MINERALOCORTICOIDS_LESSON,
+  [MR_ANTAGONISTS_LESSON.classId]: MR_ANTAGONISTS_LESSON,
 };
