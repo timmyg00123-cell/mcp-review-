@@ -44,7 +44,7 @@ export const FIVE_ALPHA_REDUCTASE_INHIBITORS_LESSON: ClassLesson = {
       bindingTheory: {
         interactionType: 'covalent',
         partner:
-          'SRD5A2 and its NADPH cofactor, forming a covalent adduct with NADP⁺. No residue is named: the human SRD5A2 structure located (PDB 7BW1) contains NADPH only, with no finasteride.',
+          'SRD5A2 and its NADPH cofactor, forming a covalent adduct with NADP⁺ — and the structure proves it: PDB 7BW1 is human SRD5A2 solved with that very adduct in the active site (finasteride covalently attached to NADP, component NDX). Measured from it, the adduct is held by Arg227 NH2 at 2.52 Å, His231 NE2 at 2.77 Å, Tyr178 OH at 2.80 Å and Glu57 OE1 at 2.87 Å, in SRD5A2 numbering, which the deposition follows directly (UniProt P31213).',
         theory:
           'A mechanism-based inhibitor of a reductase works by being reducible into something that cannot leave. Here the drug is reduced and then captures the oxidised cofactor, so a single catalytic event permanently consumes both enzyme turnover and cofactor — which is why the inhibition behaves as irreversible and why the effect takes months to reverse.',
         breaksIf:
@@ -131,8 +131,8 @@ export const FIVE_ALPHA_REDUCTASE_INHIBITORS_LESSON: ClassLesson = {
     hint: 'An –OH on a CH of the five-membered D ring.',
   },
   flaggedClaims: [
-    'NO residue is named and NO finasteride co-structure was used. A PDB chemical-dictionary search for finasteride returns nothing. The human SRD5A2 structure located (PDB 7BW1) contains NADPH and a lipid but no inhibitor, so it could not be measured against.',
-    'The mechanism-based inhibition account — reduction of the azasteroid followed by formation of a covalent NADP+-dihydrofinasteride adduct — is the standard published mechanism and was not verified here.',
+    'CORRECTED 2026-12-13: a finasteride co-structure DOES exist — PDB 7BW1 is human SRD5A2 with the covalent NADP–finasteride adduct (component NDX) bound in the active site, and the piece-1 contacts are measured from it. An earlier version of this flag wrongly said the entry contained bare NADPH and no inhibitor; a chemical-dictionary search for the free drug misses the deposit because it contains the adduct, not free finasteride.',
+    'The mechanism-based inhibition account is the standard published mechanism; the adduct itself, however, is a structural fact — PDB 7BW1 is solved with the NADP+-dihydrofinasteride adduct in the SRD5A2 active site. The mechanistic sequence (hydride transfer, enolate capture) remains literature, which a static structure cannot show.',
     'The androgen receptor contacts quoted for comparison (Asn705 2.66 Å, Thr877 2.82 Å) ARE measured, from PDB 2AM9 with testosterone, in the androgens lesson of this project. The inference that a tert-butyl amide cannot make them is structural reasoning, not an observation.',
     'The claim that SRD5A2 reads the A ring closely and the D ring loosely is inferred from the tolerance of the bulky C17 amide, not from a structure.',
     'The tissue division between DHT and testosterone, and the resulting selectivity of this class, is standard endocrinology stated without cited figures.',
