@@ -31,6 +31,10 @@ import { CLASS_IB_ANTIARRHYTHMICS_LESSON } from './antiarrhythmics/classIb';
 import { CLASS_IC_ANTIARRHYTHMICS_LESSON } from './antiarrhythmics/classIc';
 import { CLASS_III_ANTIARRHYTHMICS_LESSON } from './antiarrhythmics/classIII';
 import { NON_DHP_CCBS_LESSON } from './antiarrhythmics/nonDhpCcbs';
+import { DHP_CCBS_LESSON } from './vasodilators/dhpCcbs';
+import { HYDRAZINOPHTHALAZINES_LESSON } from './vasodilators/hydrazinophthalazines';
+import { NITROVASODILATORS_LESSON } from './vasodilators/nitrovasodilators';
+import { LATE_SODIUM_CURRENT_INHIBITORS_LESSON } from './vasodilators/lateSodiumCurrentInhibitors';
 
 /** Authored class lessons keyed by classId. Classes not listed here get a generated lesson. */
 export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
@@ -66,4 +70,8 @@ export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
   [CLASS_IC_ANTIARRHYTHMICS_LESSON.classId]: CLASS_IC_ANTIARRHYTHMICS_LESSON,
   [CLASS_III_ANTIARRHYTHMICS_LESSON.classId]: CLASS_III_ANTIARRHYTHMICS_LESSON,
   [NON_DHP_CCBS_LESSON.classId]: NON_DHP_CCBS_LESSON,
+  [DHP_CCBS_LESSON.classId]: DHP_CCBS_LESSON,
+  [HYDRAZINOPHTHALAZINES_LESSON.classId]: HYDRAZINOPHTHALAZINES_LESSON,
+  [NITROVASODILATORS_LESSON.classId]: NITROVASODILATORS_LESSON,
+  [LATE_SODIUM_CURRENT_INHIBITORS_LESSON.classId]: LATE_SODIUM_CURRENT_INHIBITORS_LESSON,
 };
