@@ -41,6 +41,10 @@ import { CYCLOPENTYLTRIAZOLOPYRIMIDINES_LESSON } from './antiplatelets/cyclopent
 import { NUCLEOTIDE_P2Y12_ANTAGONISTS_LESSON } from './antiplatelets/nucleotideP2y12Antagonists';
 import { ENDOGENOUS_P2Y12_AGONISTS_LESSON } from './antiplatelets/endogenousP2y12Agonists';
 import { GP2B3A_ANTAGONISTS_LESSON } from './antiplatelets/gp2b3aAntagonists';
+import { DIRECT_THROMBIN_INHIBITORS_LESSON } from './anticoagulants/directThrombinInhibitors';
+import { FACTOR_XA_INHIBITORS_LESSON } from './anticoagulants/factorXaInhibitors';
+import { HEPARINS_LESSON } from './anticoagulants/heparins';
+import { VITAMIN_K_ANTAGONISTS_LESSON } from './anticoagulants/vitaminKAntagonists';
 
 /** Authored class lessons keyed by classId. Classes not listed here get a generated lesson. */
 export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
@@ -86,4 +90,8 @@ export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
   [NUCLEOTIDE_P2Y12_ANTAGONISTS_LESSON.classId]: NUCLEOTIDE_P2Y12_ANTAGONISTS_LESSON,
   [ENDOGENOUS_P2Y12_AGONISTS_LESSON.classId]: ENDOGENOUS_P2Y12_AGONISTS_LESSON,
   [GP2B3A_ANTAGONISTS_LESSON.classId]: GP2B3A_ANTAGONISTS_LESSON,
+  [DIRECT_THROMBIN_INHIBITORS_LESSON.classId]: DIRECT_THROMBIN_INHIBITORS_LESSON,
+  [FACTOR_XA_INHIBITORS_LESSON.classId]: FACTOR_XA_INHIBITORS_LESSON,
+  [HEPARINS_LESSON.classId]: HEPARINS_LESSON,
+  [VITAMIN_K_ANTAGONISTS_LESSON.classId]: VITAMIN_K_ANTAGONISTS_LESSON,
 };
