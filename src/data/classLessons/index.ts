@@ -64,6 +64,12 @@ import { PROGESTINS_LESSON } from './gonadal/progestins';
 import { ANTIPROGESTINS_LESSON } from './gonadal/antiprogestins';
 import { ANDROGENS_LESSON } from './gonadal/androgens';
 import { AR_ANTAGONISTS_LESSON } from './gonadal/arAntagonists';
+import { AROMATASE_INHIBITORS_LESSON } from './gonadal/aromataseInhibitors';
+import { STEROIDOGENESIS_INHIBITORS_LESSON } from './gonadal/steroidogenesisInhibitors';
+import { FIVE_ALPHA_REDUCTASE_INHIBITORS_LESSON } from './gonadal/fiveAlphaReductaseInhibitors';
+import { GNRH_PEPTIDE_ANALOGS_LESSON } from './gonadal/gnrhPeptideAnalogs';
+import { NONPEPTIDE_GNRH_ANTAGONISTS_LESSON } from './gonadal/nonpeptideGnrhAntagonists';
+import { NK3_ANTAGONISTS_LESSON } from './gonadal/nk3Antagonists';
 
 /** Authored class lessons keyed by classId. Classes not listed here get a generated lesson. */
 export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
@@ -132,4 +138,10 @@ export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
   [ANTIPROGESTINS_LESSON.classId]: ANTIPROGESTINS_LESSON,
   [ANDROGENS_LESSON.classId]: ANDROGENS_LESSON,
   [AR_ANTAGONISTS_LESSON.classId]: AR_ANTAGONISTS_LESSON,
+  [AROMATASE_INHIBITORS_LESSON.classId]: AROMATASE_INHIBITORS_LESSON,
+  [STEROIDOGENESIS_INHIBITORS_LESSON.classId]: STEROIDOGENESIS_INHIBITORS_LESSON,
+  [FIVE_ALPHA_REDUCTASE_INHIBITORS_LESSON.classId]: FIVE_ALPHA_REDUCTASE_INHIBITORS_LESSON,
+  [GNRH_PEPTIDE_ANALOGS_LESSON.classId]: GNRH_PEPTIDE_ANALOGS_LESSON,
+  [NONPEPTIDE_GNRH_ANTAGONISTS_LESSON.classId]: NONPEPTIDE_GNRH_ANTAGONISTS_LESSON,
+  [NK3_ANTAGONISTS_LESSON.classId]: NK3_ANTAGONISTS_LESSON,
 };

@@ -201,6 +201,8 @@ const MODULES_FULLY_AUTHORED = [
   'antiplatelets_mcp2',
   'antihyperlipidemics_mcp2',
   'respiratory_review_mcp2',
+  'exam4_submodule_hpg_gonadal',
+  'exam4_master_review',
 ];
 
 for (const moduleId of MODULES_FULLY_AUTHORED) {
