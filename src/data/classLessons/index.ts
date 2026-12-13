@@ -52,6 +52,12 @@ import { BILE_ACID_SEQUESTRANTS_LESSON } from './lipids/bileAcidSequestrants';
 import { NICOTINIC_ACID_LESSON } from './lipids/nicotinicAcid';
 import { ACL_INHIBITORS_LESSON } from './lipids/aclInhibitors';
 import { MTP_INHIBITORS_LESSON } from './lipids/mtpInhibitors';
+import { BETA2_AGONISTS_LESSON } from './respiratory/beta2Agonists';
+import { MUSCARINIC_ANTAGONISTS_LESSON } from './respiratory/muscarinicAntagonists';
+import { METHYLXANTHINES_LESSON } from './respiratory/methylxanthines';
+import { PDE4_INHIBITORS_LESSON } from './respiratory/pde4Inhibitors';
+import { LIPOXYGENASE_INHIBITORS_LESSON } from './respiratory/lipoxygenaseInhibitors';
+import { LEUKOTRIENE_RECEPTOR_ANTAGONISTS_LESSON } from './respiratory/leukotrieneReceptorAntagonists';
 
 /** Authored class lessons keyed by classId. Classes not listed here get a generated lesson. */
 export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
@@ -108,4 +114,10 @@ export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
   [NICOTINIC_ACID_LESSON.classId]: NICOTINIC_ACID_LESSON,
   [ACL_INHIBITORS_LESSON.classId]: ACL_INHIBITORS_LESSON,
   [MTP_INHIBITORS_LESSON.classId]: MTP_INHIBITORS_LESSON,
+  [BETA2_AGONISTS_LESSON.classId]: BETA2_AGONISTS_LESSON,
+  [MUSCARINIC_ANTAGONISTS_LESSON.classId]: MUSCARINIC_ANTAGONISTS_LESSON,
+  [METHYLXANTHINES_LESSON.classId]: METHYLXANTHINES_LESSON,
+  [PDE4_INHIBITORS_LESSON.classId]: PDE4_INHIBITORS_LESSON,
+  [LIPOXYGENASE_INHIBITORS_LESSON.classId]: LIPOXYGENASE_INHIBITORS_LESSON,
+  [LEUKOTRIENE_RECEPTOR_ANTAGONISTS_LESSON.classId]: LEUKOTRIENE_RECEPTOR_ANTAGONISTS_LESSON,
 };
