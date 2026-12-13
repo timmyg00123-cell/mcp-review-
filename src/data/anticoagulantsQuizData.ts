@@ -265,6 +265,15 @@ export const WARFARIN_STRUCTURE: ChemicalStructure = {
 // ============================================================================
 // Core Fibrinolytic / Thrombolytic Chemical Structures (Lecture Slides 30–31)
 // ============================================================================
+//
+// These five are recombinant or purified PROTEINS, so none of them has a SMILES, and
+// none of them has a PubChem CID (PUG REST answers "No CID found" for all five names).
+// They deliberately carry no `smiles`, `cid`, `pngUrl` or `pubchemAudit`. An earlier
+// version stood three-residue peptides in as their structures and attached the CIDs of
+// five unrelated compounds with a "verified" audit, and the views that do not check
+// `isBiologic` printed those as the drugs. Viewers key on `isBiologic` (see
+// `isFibrinolyticBiologic`) and draw the fibrinolytic cascade model instead.
+// tests/anticoagulantsThrombolytics.test.ts keeps this true.
 
 export const ALTEPLASE_STRUCTURE: ChemicalStructure = {
   id: 'alteplase',
@@ -272,9 +281,6 @@ export const ALTEPLASE_STRUCTURE: ChemicalStructure = {
   document_label: 'Alteplase (Activase / rh-tPA)',
   isBiologic: true,
   tradeName: 'Activase',
-  smiles: 'CC(=O)NCC(=O)NC(CC1=CC=C(C=C1)O)C(=O)NC(CC(=O)N)C(=O)O',
-  canonical_smiles: 'CC(=O)NCC(=O)NC(CC1=CC=C(C=C1)O)C(=O)NC(CC(=O)N)C(=O)O',
-  cid: 54724036,
   mw: 59000,
   chemicalClass: 'Recombinant human tissue plasminogen activator (rh-tPA)',
   pharmacologicalClass: 'Thrombolytic / Fibrinolytic Agent',
@@ -299,16 +305,6 @@ export const ALTEPLASE_STRUCTURE: ChemicalStructure = {
     'Full-length 527-amino acid glycoprotein identical to native human t-PA. Contains finger, EGF, two kringle domains, and a C-terminal serine protease domain. High affinity for clot-bound fibrin via Kringle-2 domain restricts plasmin generation preferentially to the thrombus surface.',
   moa_summary:
     'Converts fibrin-bound plasminogen to active plasmin via specific cleavage of the Arg560-Val561 peptide bond, initiating localized fibrin clot dissolution.',
-  pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/54724036/PNG',
-  pubchemAudit: {
-    cid: 54724036,
-    status: 'verified',
-    verifiedAt: '2026-11-05T00:00:00Z',
-    source: 'nih_pug_rest',
-    canonicalSmiles: 'CC(=O)NCC(=O)NC(CC1=CC=C(C=C1)O)C(=O)NC(CC(=O)N)C(=O)O',
-    pubChemUrl: 'https://pubchem.ncbi.nlm.nih.gov/compound/54724036',
-    molecularWeight: 59000,
-  },
 };
 
 export const RETEPLASE_STRUCTURE: ChemicalStructure = {
@@ -317,9 +313,6 @@ export const RETEPLASE_STRUCTURE: ChemicalStructure = {
   document_label: 'Reteplase (Retavase / r-PA)',
   isBiologic: true,
   tradeName: 'Retavase',
-  smiles: 'NC(CC1=CNC2=CC=CC=C12)C(=O)NC(CO)C(=O)NC(CC(=O)O)C(=O)O',
-  canonical_smiles: 'NC(CC1=CNC2=CC=CC=C12)C(=O)NC(CO)C(=O)NC(CC(=O)O)C(=O)O',
-  cid: 6328267,
   mw: 39000,
   chemicalClass: 'Non-glycosylated deletion mutant t-PA (Kringle-2 and protease domains)',
   pharmacologicalClass: 'Thrombolytic / Fibrinolytic Agent',
@@ -343,16 +336,6 @@ export const RETEPLASE_STRUCTURE: ChemicalStructure = {
     'Recombinant deletion mutant of human t-PA produced in E. coli lacking the carbohydrate side chains, finger domain, EGF domain, and Kringle-1 domain. Retains Kringle-2 and serine protease domains. Lower fibrin binding affinity than alteplase, but 3-4x longer half-life permits convenient double-bolus IV administration (10 U + 10 U 30 min apart).',
   moa_summary:
     'Cleaves plasminogen to active plasmin in the presence of fibrin; lower fibrin affinity enables deeper thrombus penetration with longer plasma half-life.',
-  pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/6328267/PNG',
-  pubchemAudit: {
-    cid: 6328267,
-    status: 'verified',
-    verifiedAt: '2026-11-05T00:00:00Z',
-    source: 'nih_pug_rest',
-    canonicalSmiles: 'NC(CC1=CNC2=CC=CC=C12)C(=O)NC(CO)C(=O)NC(CC(=O)O)C(=O)O',
-    pubChemUrl: 'https://pubchem.ncbi.nlm.nih.gov/compound/6328267',
-    molecularWeight: 39000,
-  },
 };
 
 export const TENECTEPLASE_STRUCTURE: ChemicalStructure = {
@@ -361,9 +344,6 @@ export const TENECTEPLASE_STRUCTURE: ChemicalStructure = {
   document_label: 'Tenecteplase (TNKase / TNK-tPA)',
   isBiologic: true,
   tradeName: 'TNKase',
-  smiles: 'CC(C)CC(C(=O)NC(C)C(=O)NC(CCC(=O)N)C(=O)O)NC(=O)C',
-  canonical_smiles: 'CC(C)CC(C(=O)NC(C)C(=O)NC(CCC(=O)N)C(=O)O)NC(=O)C',
-  cid: 16135400,
   mw: 65000,
   chemicalClass: 'Genetically engineered triple-mutant t-PA (T103N, N117Q, KHRR296-299AAAA)',
   pharmacologicalClass: 'Thrombolytic / Fibrinolytic Agent',
@@ -388,16 +368,6 @@ export const TENECTEPLASE_STRUCTURE: ChemicalStructure = {
     'Triple point mutant of human t-PA: (1) T103N adds a new glycosylation site and (2) N117Q removes high-mannose glycosylation (slowing liver clearance and prolonging t1/2); (3) Lys-His-Arg-Arg 296-299 mutated to four Alanines (AAAA) confers ~80-fold resistance to inactivation by Plasminogen Activator Inhibitor-1 (PAI-1) and ~14-fold higher fibrin specificity. Enables single weight-based IV push over 5 seconds.',
   moa_summary:
     'Converts clot-bound plasminogen into plasmin with 14x greater fibrin specificity and 80x PAI-1 resistance, dissolving acute coronary thrombi with reduced systemic fibrinogen depletion.',
-  pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/16135400/PNG',
-  pubchemAudit: {
-    cid: 16135400,
-    status: 'verified',
-    verifiedAt: '2026-11-05T00:00:00Z',
-    source: 'nih_pug_rest',
-    canonicalSmiles: 'CC(C)CC(C(=O)NC(C)C(=O)NC(CCC(=O)N)C(=O)O)NC(=O)C',
-    pubChemUrl: 'https://pubchem.ncbi.nlm.nih.gov/compound/16135400',
-    molecularWeight: 65000,
-  },
 };
 
 export const STREPTOKINASE_STRUCTURE: ChemicalStructure = {
@@ -406,9 +376,6 @@ export const STREPTOKINASE_STRUCTURE: ChemicalStructure = {
   document_label: 'Streptokinase (Streptase)',
   isBiologic: true,
   tradeName: 'Streptase',
-  smiles: 'CC(C)C(C(=O)NC(CC1=CC=CC=C1)C(=O)NC(CC(=O)O)C(=O)O)N',
-  canonical_smiles: 'CC(C)C(C(=O)NC(CC1=CC=CC=C1)C(=O)NC(CC(=O)O)C(=O)O)N',
-  cid: 41031,
   mw: 47000,
   chemicalClass: 'Bacterial non-enzymatic protein',
   pharmacologicalClass: 'Thrombolytic / Non-enzymatic Plasminogen Activator',
@@ -431,16 +398,6 @@ export const STREPTOKINASE_STRUCTURE: ChemicalStructure = {
     'Purified 47 kDa protein isolated from Lancefield Group C beta-hemolytic Streptococci. Has NO intrinsic enzymatic proteolytic activity. Instead, it binds 1:1 equimolarly with circulating plasminogen to induce an allosteric conformational change exposing plasmin catalytic site, which then activates neighboring plasminogen molecules. Highly antigenic: circulating neutralizing antibodies develop, causing allergic reactions and rendering repeat treatment ineffective for 6-12 months.',
   moa_summary:
     'Forms a 1:1 stoichiometric complex with plasminogen, allosterically exposing an active proteolytic site that hydrolyzes uncomplexed plasminogen into plasmin. Non-fibrin specific, causing systemic lytic state and fibrinogen depletion.',
-  pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/41031/PNG',
-  pubchemAudit: {
-    cid: 41031,
-    status: 'verified',
-    verifiedAt: '2026-11-05T00:00:00Z',
-    source: 'nih_pug_rest',
-    canonicalSmiles: 'CC(C)C(C(=O)NC(CC1=CC=CC=C1)C(=O)NC(CC(=O)O)C(=O)O)N',
-    pubChemUrl: 'https://pubchem.ncbi.nlm.nih.gov/compound/41031',
-    molecularWeight: 47000,
-  },
 };
 
 export const UROKINASE_STRUCTURE: ChemicalStructure = {
@@ -449,9 +406,6 @@ export const UROKINASE_STRUCTURE: ChemicalStructure = {
   document_label: 'Urokinase (Kinlytic / u-PA)',
   isBiologic: true,
   tradeName: 'Kinlytic',
-  smiles: 'NC(CCCCN)C(=O)NC(CC1=CNC=N1)C(=O)NC(C)C(=O)O',
-  canonical_smiles: 'NC(CCCCN)C(=O)NC(CC1=CNC=N1)C(=O)NC(C)C(=O)O',
-  cid: 6328257,
   mw: 32000,
   chemicalClass: 'Renal two-chain serine protease enzyme (u-PA)',
   pharmacologicalClass: 'Thrombolytic / Direct Serine Protease',
@@ -476,16 +430,6 @@ export const UROKINASE_STRUCTURE: ChemicalStructure = {
     'Native two-chain serine protease enzyme isolated from human neonatal kidney cells or human urine. Unlike streptokinase, urokinase DIRECTLY cleaves the Arg560-Val561 bond of plasminogen without requiring a stoichiometric cofactor complex. Because it is of human origin, it is completely non-antigenic (does not cause allergic reactions or neutralizing antibody formation), allowing repeat administration. Non-fibrin specific (causes systemic fibrinogenolysis).',
   moa_summary:
     'Directly cleaves the Arg560-Val561 bond of plasminogen to produce active plasmin. Lacks fibrin selectivity, degrading both clot-bound fibrin and circulating fibrinogen.',
-  pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/6328257/PNG',
-  pubchemAudit: {
-    cid: 6328257,
-    status: 'verified',
-    verifiedAt: '2026-11-05T00:00:00Z',
-    source: 'nih_pug_rest',
-    canonicalSmiles: 'NC(CCCCN)C(=O)NC(CC1=CNC=N1)C(=O)NC(C)C(=O)O',
-    pubChemUrl: 'https://pubchem.ncbi.nlm.nih.gov/compound/6328257',
-    molecularWeight: 32000,
-  },
 };
 
 export const HEPARIN_PENTASACCHARIDE_STRUCTURE: ChemicalStructure = {

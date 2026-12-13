@@ -25,11 +25,21 @@ assert(
   `Expected Dabigatran etexilate CID (9571074 or 9578572) in chemicalStructures`
 );
 
-// Verify all chemical structures have verified pubchemAudit
+// Verify every small-molecule structure has a verified pubchemAudit.
+// The five thrombolytics are proteins: they carry no audit at all. Their old one
+// "verified" a peptide stand-in under the CID of an unrelated compound.
+// tests/anticoagulantsThrombolytics.test.ts holds them to that.
+let auditedSmallMolecules = 0;
 for (const s of mod.chemicalStructures || []) {
+  if (s.isBiologic) {
+    assert(!s.pubchemAudit, `Biologic ${s.name} must not carry a small-molecule pubchemAudit`);
+    continue;
+  }
   assert(s.pubchemAudit, `Structure ${s.name} must have pubchemAudit`);
   assert.strictEqual(s.pubchemAudit.status, 'verified', `Structure ${s.name} pubchemAudit must be verified`);
+  auditedSmallMolecules += 1;
 }
+assert(auditedSmallMolecules > 0, 'the audit check must actually cover small molecules');
 
 // Test cache migration logic in moduleStorage
 import { loadAllReviewModules, resetBuiltInModule } from '../src/utils/moduleStorage';
