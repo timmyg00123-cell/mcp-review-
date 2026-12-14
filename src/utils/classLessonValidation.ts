@@ -111,7 +111,8 @@ export function validateClassLesson(
   for (const k of ['target', 'intendedEffect', 'problemSolved'] as const) {
     if (blank(goal[k])) problems.push(`${id}: empty goal.${k}`);
   }
-  if (blank(lesson.prototype?.smiles)) problems.push(`${id}: empty prototype.smiles`);
+  // Structure-free lessons (protein targets) have no prototype SMILES by design.
+  if (!lesson.structureFree && blank(lesson.prototype?.smiles)) problems.push(`${id}: empty prototype.smiles`);
   if (blank(lesson.prototype?.pharmacophoreSummary)) problems.push(`${id}: empty pharmacophoreSummary`);
 
   // Every drugKey must already be in normalizeDrugKey form. Consumers compare a
@@ -169,7 +170,7 @@ export function validateClassLesson(
   }
 
   const tc = lesson.transferCheck;
-  if (tc) {
+  if (tc && !lesson.structureFree) {
     const atoms = pieceAtomSet(rdkit, tc.smiles, tc.answerSmarts);
     if (atoms === null) problems.push(`${id}: transfer answerSmarts or SMILES does not parse`);
     else if (atoms.length === 0) problems.push(`${id}: transfer answerSmarts does not match ${tc.drugKey}`);

@@ -11,6 +11,8 @@ export interface TransferCheckStepProps {
   rdkitFailed?: boolean;
   /** Start resolved (the transfer was already done on an earlier visit). */
   alreadyResolved?: boolean;
+  /** Structure-free lesson (protein target): no canvas, reveal-only flow. */
+  structureFree?: boolean;
   onProgress?: () => void;
 }
 
@@ -23,6 +25,7 @@ export const TransferCheckStep: React.FC<TransferCheckStepProps> = ({
   rdkit,
   rdkitFailed = false,
   alreadyResolved = false,
+  structureFree = false,
   onProgress,
 }) => {
   const regions = [{ id: ANSWER_ID, label: check.name, smarts: check.answerSmarts }];
@@ -39,6 +42,7 @@ export const TransferCheckStep: React.FC<TransferCheckStepProps> = ({
         hint={check.hint}
         rdkit={rdkit}
         rdkitFailed={rdkitFailed}
+        noStructure={structureFree}
         alreadyResolved={alreadyResolved}
         onResolved={() => {
           markTransferDone(classId);

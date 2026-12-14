@@ -64,9 +64,11 @@ for (const [key, lesson] of entries) {
 //
 // The canvas awards a click on a shared atom to the smallest region, so a piece
 // whose atoms are all claimed by smaller pieces can never be answered - the
-// student is asked a question with no winning click.
+// student is asked a question with no winning click. Structure-free lessons
+// (protein targets) have no structure and are exempt.
 // ---------------------------------------------------------------------------
 for (const [key, lesson] of entries) {
+  if (lesson.structureFree) continue;
   assert.deepStrictEqual(
     unclickablePieceIds(rdkit, lesson.prototype.smiles, lesson.pieces),
     [],
@@ -96,11 +98,16 @@ for (const [key, lesson] of entries) {
 
 // ---------------------------------------------------------------------------
 // 6. Every PD piece explains its binding.
+//
+// Structure-free lessons (protein targets) are exempt: their pieces describe
+// domain architecture and enzyme catalysis, not a ligand-pocket interaction,
+// so a bindingTheory block would be forced prose rather than a measured claim.
 // ---------------------------------------------------------------------------
 for (const [key, lesson] of entries) {
   for (const piece of lesson.pieces) {
     if (piece.roleType !== 'PD') continue;
     const bt = piece.bindingTheory;
+    if (lesson.structureFree && !bt) continue;
     assert.ok(bt, `${key}/${piece.id}: PD piece needs bindingTheory`);
     assert.ok(bt!.partner.trim(), `${key}/${piece.id}: bindingTheory.partner empty`);
     assert.ok(bt!.theory.trim(), `${key}/${piece.id}: bindingTheory.theory empty`);
@@ -190,6 +197,7 @@ for (const [key, lesson] of entries) {
 // ---------------------------------------------------------------------------
 const MODULES_FULLY_AUTHORED = [
   'heart_failure_mcp2',
+  'anticoagulants_mcp2',
   'antihypertensives_4_mcp2',
   'antihypertensives_2_mcp2',
   'exam4_submodule_thyroid',

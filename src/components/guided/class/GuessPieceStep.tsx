@@ -59,6 +59,11 @@ export interface GuessPieceStepProps {
   /** RDKit failed to load for good: say so rather than loading forever. */
   rdkitFailed?: boolean;
   /**
+   * Structure-free lesson (protein target): there is no structure to click. The step
+   * keeps the guess-first pedagogy - question, commit mentally, reveal - without a canvas.
+   */
+  noStructure?: boolean;
+  /**
    * Atoms of the target piece, for fair clicks on shared atoms. When omitted,
    * computed from `rdkit` + the target SMARTS via `pieceAtomSet`.
    */
@@ -87,6 +92,7 @@ export const GuessPieceStep: React.FC<GuessPieceStepProps> = ({
   alreadyResolved = false,
   rdkit,
   rdkitFailed = false,
+  noStructure = false,
   targetAtoms: targetAtomsProp,
   onResolved,
   footer,
@@ -186,20 +192,23 @@ export const GuessPieceStep: React.FC<GuessPieceStepProps> = ({
         <span>
           {question}
           {!resolved && guessable && <span className="text-indigo-700/80 dark:text-indigo-300/80"> (click the structure)</span>}
+          {!resolved && noStructure && <span className="text-indigo-700/80 dark:text-indigo-300/80"> — answer it in your head, then reveal</span>}
         </span>
       </p>
 
-      <div className="flex justify-center overflow-x-auto rounded-xl border border-slate-100 bg-white p-2 dark:border-slate-800 dark:bg-slate-950">
-        <SmilesCanvas
-          smiles={smiles}
-          width={340}
-          height={220}
-          altText={drugName}
-          interactiveRegions={interactiveRegions}
-          activeRegionIds={resolved ? [targetId] : []}
-          onAtomClick={handleAtomClick}
-        />
-      </div>
+      {!noStructure && (
+        <div className="flex justify-center overflow-x-auto rounded-xl border border-slate-100 bg-white p-2 dark:border-slate-800 dark:bg-slate-950">
+          <SmilesCanvas
+            smiles={smiles}
+            width={340}
+            height={220}
+            altText={drugName}
+            interactiveRegions={interactiveRegions}
+            activeRegionIds={resolved ? [targetId] : []}
+            onAtomClick={handleAtomClick}
+          />
+        </div>
+      )}
 
       {feedback && (
         <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
@@ -211,7 +220,9 @@ export const GuessPieceStep: React.FC<GuessPieceStepProps> = ({
       {!resolved && !guessable && (
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
           <span>
-            {match === 'pending' && !rdkitFailed
+            {noStructure
+              ? 'There is no structure to click for this class — its target and its drug are proteins, so commit to an answer and reveal it.'
+              : match === 'pending' && !rdkitFailed
               ? 'Loading the structure so you can click it…'
               : match === 'pending'
                 ? "The structure viewer couldn't load — use Reveal to read this piece"

@@ -45,6 +45,7 @@ import { DIRECT_THROMBIN_INHIBITORS_LESSON } from './anticoagulants/directThromb
 import { FACTOR_XA_INHIBITORS_LESSON } from './anticoagulants/factorXaInhibitors';
 import { HEPARINS_LESSON } from './anticoagulants/heparins';
 import { VITAMIN_K_ANTAGONISTS_LESSON } from './anticoagulants/vitaminKAntagonists';
+import { THROMBOLYTICS_LESSON } from './anticoagulants/thrombolytics';
 import { STATINS_LESSON } from './lipids/statins';
 import { FIBRATES_LESSON } from './lipids/fibrates';
 import { CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON } from './lipids/cholesterolAbsorptionInhibitors';
@@ -119,6 +120,7 @@ export const CLASS_LESSONS_BY_ID: Record<string, ClassLesson> = {
   [FACTOR_XA_INHIBITORS_LESSON.classId]: FACTOR_XA_INHIBITORS_LESSON,
   [HEPARINS_LESSON.classId]: HEPARINS_LESSON,
   [VITAMIN_K_ANTAGONISTS_LESSON.classId]: VITAMIN_K_ANTAGONISTS_LESSON,
+  [THROMBOLYTICS_LESSON.classId]: THROMBOLYTICS_LESSON,
   [STATINS_LESSON.classId]: STATINS_LESSON,
   [FIBRATES_LESSON.classId]: FIBRATES_LESSON,
   [CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON.classId]: CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON,

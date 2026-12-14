@@ -168,6 +168,7 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
             alreadyResolved={resolvedIds.includes(piece.id)}
             rdkit={rdkit}
             rdkitFailed={rdkitFailed}
+            noStructure={lesson.structureFree}
             onResolved={() => handlePieceResolved(piece.id)}
             answer={
               <div className="space-y-1.5">
@@ -228,6 +229,7 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
             rdkit={rdkit}
             rdkitFailed={rdkitFailed}
             alreadyResolved={transferResolved}
+            structureFree={lesson.structureFree}
             onProgress={onProgress}
           />
         </Section>

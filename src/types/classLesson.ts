@@ -34,6 +34,13 @@ export interface ClassLesson {
   title: string;
   status: 'authored' | 'generated';
   reviewStatus?: 'draft' | 'user-verified';
+  /**
+   * The target and prototype are macromolecules (recombinant proteins): there is no
+   * structure to draw or click. Pieces are taught as reveal-only steps over the
+   * domain architecture; `prototype.smiles` and piece SMARTS are empty by design;
+   * bindingTheory and the transfer `answerSmarts` are optional for such lessons.
+   */
+  structureFree?: boolean;
   goal: { target: string; intendedEffect: string; problemSolved: string };
   prototype: { drugKey: string; name: string; smiles: string; cid?: number; pharmacophoreSummary: string };
   pieces: PharmacophorePiece[]; // ordered PD -> PK -> TOX/PRODRUG

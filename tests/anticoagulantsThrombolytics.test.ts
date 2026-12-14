@@ -142,18 +142,21 @@ for (const card of harvestCurriculumStructures(builtInModules)) {
   for (const claim of smallMoleculeClaims(card.structure)) problems.push(`flashcard ${card.drugName}: ${claim}`);
 }
 
-// Guided Learn: the generated chapter must not claim a structure or a PubChem entry either.
+// Guided Learn: the class is now AUTHORED as a structure-free lesson (user decision,
+// 2026-12-13). It must still claim no structure and no PubChem entry anywhere.
 for (const m of builtInModules) {
   const chapters = assembleModuleLesson(m, undefined, undefined, undefined, undefined).items.flatMap((i) =>
     i.kind === 'class' ? [i.chapter] : [],
   );
   for (const { lesson } of chapters.filter((c) => c.lesson.classId === 'thrombolytics')) {
-    const { prototype, pieces, relatives, transferCheck } = lesson;
+    const { prototype, relatives, transferCheck, structureFree } = lesson;
+    assert.ok(structureFree, 'guided lesson: the thrombolytics lesson must be structure-free');
     if (prototype.smiles.trim()) problems.push(`guided lesson: prototype.smiles "${prototype.smiles}"`);
     if (prototype.cid !== undefined) problems.push(`guided lesson: prototype.cid ${prototype.cid}`);
-    if (pieces.length) problems.push(`guided lesson: ${pieces.length} clickable pieces on a protein`);
+    for (const p of lesson.pieces) if (p.smarts.trim()) problems.push(`guided lesson: piece ${p.id} has SMARTS`);
     for (const r of relatives) if (r.smiles.trim()) problems.push(`guided lesson: relative ${r.name} has SMILES`);
-    if (transferCheck) problems.push('guided lesson: a transfer check on a protein');
+    if (transferCheck && transferCheck.answerSmarts.trim()) problems.push('guided lesson: the transfer check carries answerSmarts');
+    if (transferCheck && transferCheck.smiles.trim()) problems.push('guided lesson: the transfer check carries a SMILES');
   }
 }
 

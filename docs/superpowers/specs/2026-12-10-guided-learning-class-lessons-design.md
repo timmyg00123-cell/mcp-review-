@@ -234,6 +234,33 @@ The Phase 3 plan inherits these. They were found in the whole-branch review of P
 3. **Before authoring starts, run the validator and the clickability guard over generated chapters**, not just authored ones.
 4. **Every authored lesson needs PubChem-pinned structures** for its prototype, relatives and transfer drug (the Phase 1–2 fix wave added this for Heart Failure). Eight structures in Phases 1–2 were wrong, none detectable by molecular weight.
 
+### 8.2 Amendment for Phase 3 (2026-12-13): structure-free lessons
+
+The thrombolytics forced a decision the original spec did not cover: five drugs that
+are recombinant or purified proteins. The fix wave removed the stand-in tripeptide
+SMILES that had masqueraded as them; the user chose to author the class anyway, in a
+deliberately structure-free format rather than leave it to the generator.
+
+- `ClassLesson.structureFree: true` marks a lesson whose target and prototype are
+  macromolecules. `prototype.smiles` is empty **by design**; pieces carry no SMARTS;
+  a piece's `bindingTheory` is optional (its pieces describe domain architecture and
+  catalysis, not a ligand-pocket interaction a bindingTheory block would have to
+  fake); the transfer `answerSmarts` is empty for the same reason.
+- The chapter keeps the guess-first pedagogy without a canvas: each piece shows its
+  question with "answer it in your head, then reveal", a Reveal button, then the
+  answer — so "no structure to click" is stated as fact, never papered over.
+- The validator exempts structure-free lessons from the SMARTS/piece/transfer match
+  rules but keeps everything else: prose completeness, role order (PD → PK →
+  TOXICITY/PRODRUG → CORE), drugKey normalisation, alsoSee integrity.
+- The authoring contract's clickability rule and its "every PD piece needs
+  bindingTheory" rule skip structure-free lessons; the "at least one PD piece, at
+  least one relative, a transferCheck, non-empty prose on every piece" rules still
+  apply.
+- **Nothing may ever be depicted as a small-molecule structure of a protein drug.**
+  If a depiction is ever added, it must be an honestly labelled fragment or model,
+  named as such wherever it appears (the heparins and bile-acid-sequestrant
+  lessons' honest-substitution pattern, in all three places).
+
 ## 9. Calls Made by the Author (user should check)
 - PD → PK → TOX piece order.
 - Reveal after the 2nd miss; "Just show me" toggle exists, guessing on by default.
