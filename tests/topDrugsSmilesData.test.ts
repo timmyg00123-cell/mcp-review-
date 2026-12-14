@@ -1,4 +1,5 @@
 import assert from 'node:assert';
+import { createRequire } from 'node:module';
 import { TOP_DRUGS_TAXONOMY } from '../src/data/topDrugsTaxonomyData.js';
 import {
   resolveTopDrugStructureRecord,
@@ -19,21 +20,14 @@ assert.strictEqual(
   'TOP_DRUGS_TAXONOMY must contain exactly 250 drugs'
 );
 
-// 2. Test all 250 drugs for zero fallback benzene rings and valid records
+// 2. Test all 250 drugs for zero fallback benzene rings and valid records.
+// A structure-less biologic (protein drug) honestly resolves to '' - it must
+// not be pushed into a dictionary or benzene fallback. Every other record
+// still needs a non-empty SMILES.
 let benzeneFallbackCount = 0;
 let missingRecordCount = 0;
 
 for (const entry of TOP_DRUGS_TAXONOMY) {
-  const smiles = resolveSmilesForEntry(entry);
-  assert.ok(
-    typeof smiles === 'string' && smiles.trim().length > 0,
-    `Drug "${entry.genericName}" must have a non-empty SMILES string`
-  );
-
-  if (smiles === 'c1ccccc1') {
-    benzeneFallbackCount++;
-  }
-
   const record: TopDrugStructureRecord = resolveTopDrugStructureRecord(entry);
   if (!record) {
     missingRecordCount++;
@@ -48,6 +42,26 @@ for (const entry of TOP_DRUGS_TAXONOMY) {
     ['single-molecule', 'multi-component', 'biologic'].includes(record.structureType),
     `Drug "${entry.genericName}" must have valid structureType (got "${record.structureType}")`
   );
+
+  const smiles = resolveSmilesForEntry(entry);
+  if (record.structureType === 'biologic' && !record.smiles.trim()) {
+    assert.strictEqual(
+      smiles.trim(),
+      '',
+      `Biologic "${entry.genericName}" has no structure and must resolve to an empty SMILES, never a fallback (got "${smiles}")`
+    );
+    continue;
+  }
+
+  assert.ok(
+    typeof smiles === 'string' && smiles.trim().length > 0,
+    `Drug "${entry.genericName}" must have a non-empty SMILES string`
+  );
+
+  if (smiles === 'c1ccccc1') {
+    benzeneFallbackCount++;
+  }
+
   assert.ok(
     typeof record.smiles === 'string' && record.smiles.length > 0,
     `Drug "${entry.genericName}" record must have non-empty smiles`
@@ -122,17 +136,20 @@ for (const comboName of EXPECTED_COMBINATIONS) {
   }
 }
 
-// 4. Biologics & macromolecules assertions (9 catalog biologics)
+// 4. Biologics & macromolecules assertions (12 catalog biologics)
 const EXPECTED_BIOLOGICS = [
   'Insulin Lispro',
   'Insulin Aspart',
   'Regular Human Insulin',
   'Insulin Glargine',
   'Insulin Degludec',
+  'Dulaglutide',
+  'Evolocumab',
   'Epoetin Alfa',
   'Etanercept',
   'Adalimumab',
   'Denosumab',
+  'Omalizumab',
 ];
 
 for (const biologicName of EXPECTED_BIOLOGICS) {
@@ -150,6 +167,62 @@ for (const biologicName of EXPECTED_BIOLOGICS) {
       record.biologicDescription.trim().length > 0,
     `"${biologicName}" must have non-empty biologicDescription`
   );
+}
+
+// 4b. A biologic carries a real macromolecule or nothing - never a stand-in.
+//
+// Seven antibody/protein records once carried one shared Gly-Trp-Phe
+// tripeptide (29 heavy atoms) as their "structure" and one shared CID,
+// 135314755, which PubChem resolves to an unrelated small molecule
+// (C26H28F3N5O3, MW 515.5 - fetched 2026-12-13). The insulins carry real
+// full-length structures: insulin lispro verified against PubChem CID
+// 16132438 - identical InChI connectivity, 405 heavy atoms. So the rule is
+// a macromolecule or nothing, the known-wrong CID must never return, and
+// resolving a structure-less biologic must yield '' - never a benzene
+// fallback.
+{
+  const require = createRequire(import.meta.url);
+  const initRDKit = require('@rdkit/rdkit');
+  const rdkit = await initRDKit();
+  const heavyAtoms = (smi: string): number | null => {
+    const mol = rdkit.get_mol(smi);
+    try {
+      if (!mol || !mol.is_valid()) return null;
+      return JSON.parse(mol.get_descriptors()).NumHeavyAtoms as number;
+    } finally {
+      mol?.delete();
+    }
+  };
+
+  const biologics = Object.entries(TOP_DRUGS_SMILES_CATALOG).filter(
+    ([, rec]) => rec.structureType === 'biologic'
+  );
+  assert.strictEqual(biologics.length, 12, `expected 12 catalog biologics, got ${biologics.length}`);
+  for (const [key, rec] of biologics) {
+    assert.notStrictEqual(
+      rec.cid,
+      135314755,
+      `${key}: carries the stand-in CID 135314755 (PubChem: an unrelated small molecule, checked 2026-12-13)`
+    );
+    const smi = rec.smiles.trim();
+    if (!smi) continue;
+    const n = heavyAtoms(smi);
+    assert.ok(
+      n !== null && n >= 60,
+      `${key}: biologic SMILES is ${n ?? 'unparseable'} heavy atoms - a macromolecule or nothing, never a stand-in`
+    );
+  }
+
+  for (const biologicName of ['Adalimumab', 'Insulin Glargine']) {
+    const entry = TOP_DRUGS_TAXONOMY.find((e) => e.genericName === biologicName)!;
+    const record = resolveTopDrugStructureRecord(entry);
+    const resolved = resolveSmilesForEntry(entry).trim();
+    if (record.smiles.trim()) {
+      assert.strictEqual(resolved, record.smiles.trim(), `${biologicName}: a real biologic structure must resolve as itself`);
+    } else {
+      assert.strictEqual(resolved, '', `${biologicName}: a structure-less biologic must resolve to an empty SMILES, never a fallback`);
+    }
+  }
 }
 
 // 5. Flashcard item enrichment check

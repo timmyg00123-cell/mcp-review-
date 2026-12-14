@@ -352,11 +352,15 @@ export function resolveTopDrugStructureRecord(entry: TopDrugEntry): TopDrugStruc
 /**
  * Resolves or synthesizes a valid Daylight SMILES string for a Top Drug.
  * Always resolves through TOP_DRUGS_SMILES_CATALOG first, guaranteeing zero fallback benzene rings.
+ * A structure-less biologic resolves to '' — never a dictionary or benzene fallback.
  */
 export function resolveSmilesForEntry(entry: TopDrugEntry): string {
   const record = resolveTopDrugStructureRecord(entry);
   if (record && record.smiles) {
     return record.smiles;
+  }
+  if (record.structureType === 'biologic') {
+    return '';
   }
 
   const cleanName = normalizeForTaxonomyMatch(entry.genericName);

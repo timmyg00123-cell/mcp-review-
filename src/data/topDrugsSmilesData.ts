@@ -18,7 +18,7 @@ export interface TopDrugStructureRecord {
   structureType: TopDrugStructureType;
   smiles: string; // Canonical SMILES for single molecules, or primary / dot-separated SMILES for combinations
   components?: MultiComponentPart[]; // Present for multi-component combination drugs (16 catalog combinations)
-  biologicDescription?: string; // Present for biologics / macromolecules (9 catalog biologics)
+  biologicDescription?: string; // Present for biologics / macromolecules (12 catalog biologics)
   cid?: number;
   molecularWeight?: number;
 }
@@ -571,8 +571,7 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "dulaglutide": {
     "genericName": "Dulaglutide",
     "structureType": "biologic",
-    "smiles": "NCC(=O)NC(CC1=CNC2=CC=CC=C12)C(=O)NC(CC3=CC=CC=C3)C(=O)O",
-    "cid": 135314755,
+    "smiles": "",
     "molecularWeight": 59700,
     "biologicDescription": "Recombinant GLP-1 receptor agonist consisting of two identical disulfide-linked chains, each containing an N-terminal modified human GLP-1 (7-37) covalently bound to a human IgG4-Fc heavy chain fragment via a small peptide linker."
   },
@@ -759,8 +758,7 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "evolocumab": {
     "genericName": "Evolocumab",
     "structureType": "biologic",
-    "smiles": "NCC(=O)NC(CC1=CNC2=CC=CC=C12)C(=O)NC(CC3=CC=CC=C3)C(=O)O",
-    "cid": 135314755,
+    "smiles": "",
     "molecularWeight": 144000,
     "biologicDescription": "Fully human IgG2 monoclonal antibody directed against proprotein convertase subtilisin/kexin type 9 (PCSK9), preventing LDLR degradation and lowering circulating LDL-C."
   },
@@ -1036,8 +1034,7 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "epoetinalfa": {
     "genericName": "Epoetin Alfa",
     "structureType": "biologic",
-    "smiles": "NCC(=O)NC(CC1=CNC2=CC=CC=C12)C(=O)NC(CC3=CC=CC=C3)C(=O)O",
-    "cid": 135314755,
+    "smiles": "",
     "molecularWeight": 30400,
     "biologicDescription": "165-amino acid recombinant human erythropoietin glycoprotein (30.4 kDa) stimulating erythroid progenitor proliferation via erythropoietin receptor homodimerization."
   },
@@ -1514,8 +1511,7 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "etanercept": {
     "genericName": "Etanercept",
     "structureType": "biologic",
-    "smiles": "NCC(=O)NC(CC1=CNC2=CC=CC=C12)C(=O)NC(CC3=CC=CC=C3)C(=O)O",
-    "cid": 135314755,
+    "smiles": "",
     "molecularWeight": 150000,
     "biologicDescription": "Dimeric fusion protein consisting of the extracellular ligand-binding domain of human 75 kDa (p75) TNF receptor linked to the Fc portion of human IgG1, neutralizing soluble and transmembrane TNF-alpha."
   },
@@ -1536,16 +1532,14 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "adalimumab": {
     "genericName": "Adalimumab",
     "structureType": "biologic",
-    "smiles": "NCC(=O)NC(CC1=CNC2=CC=CC=C12)C(=O)NC(CC3=CC=CC=C3)C(=O)O",
-    "cid": 135314755,
+    "smiles": "",
     "molecularWeight": 148000,
     "biologicDescription": "Fully human IgG1 monoclonal antibody targeting human tumor necrosis factor-alpha (TNF-alpha), blocking binding to p55 and p75 cell surface TNF receptors."
   },
   "denosumab": {
     "genericName": "Denosumab",
     "structureType": "biologic",
-    "smiles": "NCC(=O)NC(CC1=CNC2=CC=CC=C12)C(=O)NC(CC3=CC=CC=C3)C(=O)O",
-    "cid": 135314755,
+    "smiles": "",
     "molecularWeight": 147000,
     "biologicDescription": "Fully human IgG2 monoclonal antibody that binds with high affinity to receptor activator of nuclear factor-kappa B ligand (RANKL), inhibiting osteoclastogenesis and bone resorption."
   },
@@ -1875,8 +1869,7 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "omalizumab": {
     "genericName": "Omalizumab",
     "structureType": "biologic",
-    "smiles": "NCC(=O)NC(CC1=CNC2=CC=CC=C12)C(=O)NC(CC3=CC=CC=C3)C(=O)O",
-    "cid": 135314755,
+    "smiles": "",
     "molecularWeight": 149000,
     "biologicDescription": "Recombinant DNA-derived humanized IgG1k monoclonal antibody selectively binding to the Fc epsilon RI binding site of free circulating human immunoglobulin E (IgE)."
   },

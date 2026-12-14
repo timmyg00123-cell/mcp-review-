@@ -393,9 +393,12 @@ const presentClasses = new Set<number>();
 top200Cards.forEach((c) => {
   assert.ok(c.drugName && c.drugName.trim().length > 0, `Card ${c.structureId} must have drugName`);
   assert.ok(c.structure && c.structure.id, `Card ${c.structureId} must have chemical structure`);
+  // A structure-less biologic (protein drug) honestly carries no SMILES;
+  // every other card still must.
   assert.ok(
-    c.structure.canonicalSmiles || c.structure.canonical_smiles || c.structure.smiles,
-    `Card ${c.structureId} (${c.drugName}) must have valid SMILES`
+    c.structure.canonicalSmiles || c.structure.canonical_smiles || c.structure.smiles ||
+      c.structure.structureRecord?.structureType === 'biologic',
+    `Card ${c.structureId} (${c.drugName}) must have valid SMILES or be an honestly structure-free biologic`
   );
   assert.strictEqual(c.state, 'new', `Top 200 card ${c.structureId} must start in "new" state`);
   assert.strictEqual(c.intervalMinutes, 0, `Top 200 card ${c.structureId} must have intervalMinutes 0`);

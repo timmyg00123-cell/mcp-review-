@@ -61,7 +61,15 @@ const cefCard = topCards.find((c) => c.drugName.toLowerCase().includes('cephalex
 assert.ok(cefCard, 'Must have Cephalexin card in topCards');
 assert.ok(cefCard.structureId.includes('cephalexin'), 'Structure ID must be based on normalized name');
 
-// 7. Verify Fallback SMILES is valid on all cards
-assert.ok(topCards.every((c) => typeof c.structure.smiles === 'string' && c.structure.smiles.length > 0), 'Every top card must have a non-empty SMILES string');
+// 7. Verify Fallback SMILES is valid on all cards - a structure-less biologic
+// honestly carries '' rather than a stand-in or a benzene fallback.
+assert.ok(
+  topCards.every((c) => {
+    const rec = c.structure.structureRecord;
+    if (rec?.structureType === 'biologic' && !rec.smiles.trim()) return true;
+    return typeof c.structure.smiles === 'string' && c.structure.smiles.length > 0;
+  }),
+  'Every top card has a real SMILES or is an honestly structure-free biologic'
+);
 
 console.log('✓ Top Drugs taxonomy matching & enrichment tests passed');
