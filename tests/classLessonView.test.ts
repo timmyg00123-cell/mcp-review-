@@ -294,6 +294,20 @@ const render = (chapter: AssembledClassChapter) =>
     !html.includes('basic auto-generated lesson'),
     'Authored chapters must not show the auto-generated badge',
   );
+  // The focus-layer worked example: beta_blockers carries an HFrEF banner in this module.
+  {
+    const beta = assembled.items.flatMap((i) => (i.kind === 'class' ? [i.chapter] : [])).find(
+      (c) => c.lesson.classId === 'beta_blockers',
+    );
+    assert.ok(beta && beta.focus, 'heart_failure_mcp2 must apply its focus layer to beta_blockers');
+    const betaHtml = decodeHtml(
+      renderToStaticMarkup(React.createElement(ClassLessonChapter, { chapter: beta, moduleId: 'heart_failure_mcp2' })),
+    );
+    assert.ok(
+      betaHtml.includes('In this module:') && betaHtml.includes('HFrEF mortality evidence'),
+      'the beta_blockers focus banner (heart failure angle) renders in this module',
+    );
+  }
 }
 
 // 9. RDKit that never loads: the guess step says so honestly and keeps Reveal,

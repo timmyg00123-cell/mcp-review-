@@ -72,12 +72,30 @@ const iodinePiece = piece('iodine', 'TOXICITY', 'cI');
 
 const fixtureRegistry: Record<string, ClassLesson> = { beta_blockers: betaFixture, [amioClass]: amioFixture };
 
-// Default registries: the authored Heart Failure classes are in place; no focus layers yet.
+// Default registries: the authored Heart Failure classes are in place; the focus layer
+// carries exactly the beta_blockers worked example (user decision, 2026-12-13).
 for (const id of ['cardiac_glycosides', 'beta_blockers', 'ace_inhibitors', 'sgc_stimulators']) {
   assert.strictEqual(CLASS_LESSONS_BY_ID[id]?.status, 'authored', ` should be authored`);
 }
 assert.ok(MODULE_INTROS['heart_failure_mcp2'], 'HF module intro should exist');
-assert.deepStrictEqual(MODULE_CLASS_FOCUS, {});
+{
+  const focusModules = Object.keys(MODULE_CLASS_FOCUS).sort();
+  assert.deepStrictEqual(focusModules, ['antiarrhythmics_mcp2', 'antihypertensives_2_mcp2', 'heart_failure_mcp2']);
+  for (const [mid, classes] of Object.entries(MODULE_CLASS_FOCUS)) {
+    assert.deepStrictEqual(Object.keys(classes), ['beta_blockers'], `${mid} should focus only beta_blockers`);
+    const focus = classes.beta_blockers;
+    assert.ok(focus.focusNote.trim().length > 80, `${mid}: focusNote must say something`);
+    // The worked example uses the banner only; the reordering layers stay unused.
+    assert.strictEqual(focus.pieceOrder, undefined);
+    assert.strictEqual(focus.pieceOverrides, undefined);
+    assert.strictEqual(focus.extraPieces, undefined);
+    assert.strictEqual(focus.transferCheckOverride, undefined);
+  }
+  assert.ok(
+    MODULE_CLASS_FOCUS.heart_failure_mcp2.beta_blockers.focusNote.includes('HFrEF'),
+    'the HF focus note should name the HFrEF angle',
+  );
+}
 
 // a) HF module with empty registry -> every chapter generated, <= 9 class chapters, no duplicate classIds
 {
