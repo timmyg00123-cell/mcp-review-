@@ -3,7 +3,7 @@ import { getDefaultAnticoagulantsModule } from '../src/data/anticoagulantsQuizDa
 
 const mod = getDefaultAnticoagulantsModule();
 assert.strictEqual(mod.id, 'anticoagulants_mcp2');
-assert.strictEqual(mod.version, '2.3.0', 'Expected module version 2.3.0');
+assert.strictEqual(mod.version, '2.4.0', 'Expected module version 2.4.0');
 assert.strictEqual(mod.pages.length, 8, 'Anticoagulants module must contain all 8 lecture pages');
 
 let totalQuestions = 0;
@@ -54,12 +54,14 @@ const mockStore: Record<string, string> = {};
   key: (i: number) => Object.keys(mockStore)[i] || null,
 };
 
-// Seed localStorage with a stale 1-page override with version 1.0.0
+// Seed localStorage with a stale 2.3.0 override — the version at which the thrombolytic
+// records still carried stand-in structures. Bumping to 2.4.0 makes moduleStorage
+// discard the persisted copy and re-serve the corrected default.
 mockStore['medchem_builtin_overrides_v2'] = JSON.stringify({
   anticoagulants_mcp2: {
     id: 'anticoagulants_mcp2',
-    title: 'Stale 1-Page Module',
-    version: '1.0.0',
+    title: 'Stale 2.3.0 Module',
+    version: '2.3.0',
     pages: [{ pageNumber: 1, title: 'Page 1 only', sections: [] }],
   },
 });
@@ -68,7 +70,7 @@ resetBuiltInModule('nonexistent'); // Reset inMemoryModules cache
 const loaded = loadAllReviewModules();
 const anticoag = loaded.find(m => m.id === 'anticoagulants_mcp2');
 assert(anticoag, 'Anticoagulants module must be loaded');
-assert.strictEqual(anticoag.version, '2.3.0', 'Stale override must be migrated to 2.3.0');
+assert.strictEqual(anticoag.version, '2.4.0', 'Stale override must be migrated to 2.4.0');
 assert.strictEqual(anticoag.pages.length, 8, 'Migrated module must have all 8 pages');
 
 console.log('Task 4 anticoagulantsModule tests passed!');
