@@ -457,7 +457,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           drugSearchCatalog &&
           drugSearchCatalog.length > 0 &&
           onQuickJumpDrug && (
-            <div className="flex-1 max-w-xs sm:max-w-sm md:max-w-md mx-2">
+            <div className="flex-1 min-w-0 max-w-xs sm:max-w-sm md:max-w-md mx-2">
               <DrugDeckSearchBar
                 catalog={drugSearchCatalog}
                 getStatus={() => 'other-deck'}
@@ -494,7 +494,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             ) : (
               <Eye className="w-3.5 h-3.5 text-slate-500" />
             )}
-            <span>
+            <span className="hidden xl:inline">
               {hideDrugNames || examStatus === 'active' ? 'Names Hidden' : 'Hide Names'}
             </span>
             <span
@@ -531,7 +531,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 title="Start Timed Exam Simulation Mode without hints"
               >
                 <Timer className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                <span>Exam Mode</span>
+                <span className="hidden xl:inline">Exam Mode</span>
               </button>
             )}
 
@@ -598,7 +598,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               <Sparkles className={`w-3.5 h-3.5 ${showTutor ? 'text-purple-600 dark:text-purple-400' : 'text-slate-500'}`} />
-              <span>AI Tutor</span>
+              <span className="hidden xl:inline">AI Tutor</span>
               <span
                 className={`w-2 h-2 rounded-full inline-block transition-colors ${
                   showTutor ? 'bg-purple-500 shadow-xs animate-pulse' : 'bg-slate-300 dark:bg-slate-600'
@@ -615,7 +615,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             title="Open NIH PubChem Structure Inspector"
           >
             <ExternalLink className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>PubChem</span>
+            <span className="hidden xl:inline">PubChem</span>
           </button>
 
           {/* Color Preferences Shortcut */}
@@ -626,7 +626,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             title="Color Settings & Preferences"
           >
             <Sun className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
-            <span>Colors</span>
+            <span className="hidden xl:inline">Colors</span>
           </button>
 
           {/* Settings & Preferences */}
@@ -647,6 +647,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* ==================================================== */}
       <div className="w-full px-4 sm:px-6 h-10 bg-slate-50/90 dark:bg-slate-900/70 flex items-center justify-between gap-3">
         {/* Navigation Tabs (All 7 fully visible without scrolling) */}
+        <div className="min-w-0 overflow-x-auto whitespace-nowrap">
         <nav className="flex items-center gap-1 sm:gap-1.5">
           {/* 1. Dashboard */}
           <button
@@ -762,6 +763,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span>3D Lab</span>
           </button>
         </nav>
+        </div>
 
         {/* Right Actions on Tier 2: Lecture Review Studio & Deck Overview */}
         <div className="flex items-center gap-2 text-xs">
@@ -773,7 +775,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             title="Open Lecture Review & Document Studio"
           >
             <FileText className="w-3.5 h-3.5 text-indigo-500" />
-            <span>Lecture Review Studio</span>
+            <span className="hidden xl:inline">Lecture Review Studio</span>
           </button>
 
           {!isStudentMode() && (
@@ -784,12 +786,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               title="Edit Active Module and Questions"
             >
               <Edit3 className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Edit Module</span>
+              <span className="hidden xl:inline">Edit Module</span>
             </button>
           )}
 
           {/* Deck Stats Badge */}
-          <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500 pl-2 border-l border-slate-200 dark:border-slate-800 hidden sm:inline-block">
+          <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500 pl-2 border-l border-slate-200 dark:border-slate-800 hidden xl:inline-block">
             {allQuestionsCount} Questions
           </span>
         </div>
