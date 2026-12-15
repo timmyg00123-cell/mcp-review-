@@ -121,10 +121,10 @@ export const THROMBOLYTICS_LESSON: ClassLesson = {
     name: 'Streptokinase vs urokinase — readministration',
     smiles: '',
     prompt:
-      'Streptokinase cannot be readministered within 6-12 months of a previous course; urokinase can be given again any time. Explain why, in terms of what each protein is. Commit to your answer, then reveal.',
+      'Streptokinase should not be readministered after a previous course, because antibodies appear within days and persist for years; urokinase can be given again. Explain why, in terms of what each protein is. Commit to your answer, then reveal.',
     answerSmarts: '',
     explanation:
-      'Because streptokinase is bacterial and urokinase is human. A group C streptococcal protein is a foreign antigen: the first course raises neutralising antibodies that blunt its effect and carry allergic risk, which is why repeat courses within 6-12 months are contraindicated. Urokinase is a human enzyme — the immune system has no reason to respond to it, so repeat dosing is safe. The lesson is that with protein drugs, the origin of the sequence is a pharmacokinetic property.',
+      'Because streptokinase is bacterial and urokinase is human. A group C streptococcal protein is a foreign antigen: the first course raises neutralising antibodies, from about four days onward and persisting for years in many patients, that can blunt its effect and carry allergic risk, so repeat courses are not recommended. Urokinase is a human enzyme — the immune system has no reason to respond to it, so repeat dosing is safe. The lesson is that with protein drugs, the origin of the sequence is a pharmacokinetic property.',
     hint: 'One of these proteins your immune system has never seen before.',
   },
   flaggedClaims: [
@@ -132,7 +132,7 @@ export const THROMBOLYTICS_LESSON: ClassLesson = {
     'The plasminogen cleavage is verified from UniProt P00747 (SITE 580..581, "cleavage; by plasminogen activators PLAU and PLAT"), quoted in mature-plasminogen numbering with the precursor number stated; the older Arg560-Val561 convention seen in some course material is one lower and is not used here.',
     'Checked 2026-12-15 against Clin Pharmacokinet 2002;41:1229 (PMID 12452736): tenecteplase half-life 22 min versus 3.5 min for alteplase (initial disposition phase), ~80-fold PAI-1 resistance, ~15-fold fibrin specificity. The current TNKase label gives a biphasic profile with a terminal half-life of 90-130 min, so the lesson\u2019s half-lives are initial-phase values. Reteplase 14-18 min, the dosing regimens and the single-bolus rationale are carried over from the existing module content and were not re-checked against labels or publications.',
     'The hepatic clearance account — mannose/galactose-type receptors reading the EGF-like domain and the glycans — is the standard mechanism description from the module content; the receptor identities were not independently verified.',
-    'Streptokinase antigenicity, the 6-12 month readministration window and the allergic risk are carried over from the existing module content; the immunology was not independently verified.',
+    'Checked 2026-12-15: antistreptokinase antibodies rise from about 4 days after a first dose and persist for at least 4 years in up to 50% of patients, and readministration is not recommended from 4 days after a first dose (Drug Saf 1995;13:76, PMID 7576266). The lesson therefore no longer quotes a 6-12 month window. That urokinase can be repeated freely was not checked.',
     'This lesson teaches no structure on purpose (structureFree): every member is a protein. Should a future worker add a depiction, it must be an honestly labelled fragment or model, never a small molecule presented as the drug — the stand-in tripeptides removed in c73f631 were exactly that.',
   ],
   alsoSee: ['direct_thrombin_inhibitors', 'factor_xa_inhibitors'],

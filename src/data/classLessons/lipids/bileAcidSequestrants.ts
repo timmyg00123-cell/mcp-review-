@@ -18,7 +18,7 @@ export const BILE_ACID_SEQUESTRANTS_LESSON: ClassLesson = {
     target:
       'Bile acids themselves, in the lumen of the gut. There is no protein target and no receptor: these are insoluble polymers that exchange their counter-ion for the carboxylate or sulfonate of a bile acid and carry it out in the faeces.',
     intendedEffect:
-      'Interrupt enterohepatic circulation. Normally 95 per cent of bile acids are reabsorbed in the terminal ileum; binding them forces the liver to make more from cholesterol, which depletes hepatic sterol, up-regulates the LDL receptor and lowers plasma LDL by 15 to 30 per cent.',
+      'Interrupt enterohepatic circulation. Normally a major portion of bile acids is reabsorbed and returned to the liver; binding them forces the liver to make more from cholesterol, which depletes hepatic sterol, up-regulates the LDL receptor and lowers plasma LDL by roughly 10 to 20 per cent.',
     problemSolved:
       'LDL reduction without any systemic exposure — so these are the lipid drugs of choice in pregnancy and in children, and an option when statins cannot be tolerated at all. They also relieve the pruritus of cholestasis by removing the bile acids causing it, and colesevelam happens to lower HbA1c. The costs are constipation, raised triglycerides, and interference with the absorption of everything else.',
   },
@@ -126,7 +126,7 @@ export const BILE_ACID_SEQUESTRANTS_LESSON: ClassLesson = {
     'THE DEPICTED STRUCTURE IS A REPEAT UNIT, NOT THE DRUG. Cholestyramine is a styrene-divinylbenzene copolymer bearing benzyltrimethylammonium groups, with no single molecular structure or molecular weight; the SMILES shown is the functional monomer as the module stores it. The lesson states this in the pharmacophore summary, in a piece and in the transfer check rather than letting the figure imply a defined molecule. No CID is given, because the polymer has no single PubChem record and the monomer record would misidentify it.',
     'COLESEVELAM IS NOT COVERED as a relative despite being in the module drug list, because no SMILES exists for it either and inventing one would repeat the problem. It differs by having a longer alkylated side chain giving higher bile-acid affinity, fewer gastrointestinal effects and fewer drug interactions, and it is the member that lowers HbA1c.',
     'No protein target and no residue is asserted anywhere, because the mechanism genuinely has none.',
-    'The figure that about 95 per cent of bile acids are normally reabsorbed in the terminal ileum, the 15-30 per cent LDL reduction, and the 4-24 g daily dose range come from the existing module data and standard references.',
+    'Checked 2026-12-15 against FDA labels: cholestyramine is started at 4 g and capped at 24 g of resin a day; a major portion of bile acids is normally reabsorbed (the label gives no percentage, so none is quoted); LDL-C fell 10.4% beyond placebo with cholestyramine in LRC-CPPT and 15-18% with colesevelam monotherapy, so the lesson says roughly 10 to 20 per cent.',
     'Hyperchloraemic metabolic acidosis from the chloride load is standard teaching; no dose threshold is quoted because none was verified.',
     'The raised triglycerides, impaired fat-soluble vitamin absorption, and the one-hour-before or four-hours-after dosing rule are from the module data.',
     'Colesevelam\u2019s glycaemic effect is noted without a proposed mechanism, which is honest: it is not well explained.',

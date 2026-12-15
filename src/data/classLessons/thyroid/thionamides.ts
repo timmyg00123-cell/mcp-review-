@@ -15,7 +15,7 @@ export const THIONAMIDES_LESSON: ClassLesson = {
     target:
       'Thyroid peroxidase (TPO, UniProt P07202), the heme enzyme at the apical membrane of the follicular cell that oxidises iodide and attaches it to tyrosine residues of thyroglobulin. No experimental structure of human TPO exists, so this lesson names no residues — the mechanism here is chemistry, not a binding-site map.',
     intendedEffect:
-      'Starve the gland of the oxidised iodine it needs. TPO cannot iodinate tyrosine with iodide as it stands; it must first oxidise it. A thionamide is oxidised preferentially in iodide’s place, which consumes the enzyme’s oxidising equivalents and, after repeated turnovers, inactivates the enzyme itself. Organification stops, then coupling, and hormone synthesis falls.',
+      'Starve the gland of the oxidised iodine it needs. TPO cannot iodinate tyrosine with iodide as it stands; it must first oxidise it. A thionamide is oxidised preferentially in iodide’s place, which consumes the enzyme’s oxidising equivalents. Organification stops, then coupling, and hormone synthesis falls. Whether the enzyme is also permanently inactivated is contested: purified TPO is inactivated in vitro, but in rat thyroid the inhibition fits reversible competition.',
     problemSolved:
       'Hyperthyroidism, above all Graves’ disease. The crucial point for a prescriber is what these drugs do NOT do: they block synthesis, not release, so the gland’s existing store of hormone — several weeks’ worth — must be exhausted before the patient improves. Nothing about the dose changes that lag, which is why a β-blocker covers the interval.',
   },
@@ -39,9 +39,9 @@ export const THIONAMIDES_LESSON: ClassLesson = {
       wrongClickNote:
         'That is the thione sulfur, the atom thyroid peroxidase oxidises in iodide’s place.',
       explanation:
-        'Sulfur in a thiourea is easily oxidised — far more easily than iodide. TPO’s activated heme takes the drug rather than the halide, and the sulfur is carried up through sulfenic and sulfinic oxidation states. The products no longer inhibit; the enzyme has been kept busy and, over repeated cycles, is irreversibly damaged.',
+        'Sulfur in a thiourea is easily oxidised — far more easily than iodide. TPO’s activated heme takes the drug rather than the halide, and the sulfur is carried up through sulfenic and sulfinic oxidation states. The oxidised products no longer inhibit; the enzyme has been kept busy and, in purified-enzyme experiments, can be irreversibly damaged.',
       whyItMustBeThere:
-        'The whole class is this sulfur and a scaffold to carry it. Oxidation is the mechanism, so the drug is consumed doing its job — which is why thionamides behave as though they inactivate the enzyme rather than simply competing with iodide, and why the effect does not track plasma concentration closely. Methimazole’s half-life is short, yet once-daily dosing works.',
+        'The whole class is this sulfur and a scaffold to carry it. Oxidation is the mechanism, so the drug is consumed doing its job — which is why the effect does not track plasma concentration closely. Methimazole’s half-life is short, yet once-daily dosing works.',
       bindingTheory: {
         interactionType: 'covalent',
         partner:
@@ -139,7 +139,7 @@ export const THIONAMIDES_LESSON: ClassLesson = {
   },
   flaggedClaims: [
     'No residue-level claim is made anywhere in this lesson, deliberately. Human thyroid peroxidase (UniProt P07202) has no experimental structure: PDBe’s SIFTS mapping returns none, and a PDB text search for "thyroid peroxidase" returns other peroxidases and dual oxidases (6WXU, for example, is DUOX1) rather than TPO itself. Any residue numbers quoted for TPO elsewhere should be treated with suspicion.',
-    'The mechanism — preferential oxidation of the thione sulfur by activated TPO, progressing through sulfenic and sulfinic states, with eventual irreversible enzyme inactivation — is the standard account and is supported by the presence of methimazole sulfinic acid among the class’s listed drugs, but no primary mechanistic study was checked here.',
+    'Checked 2026-12-15: Taurog and Dorris (Endocrinology 1989;124:3038, PMID 2656250) withdrew their earlier proposal that propylthiouracil inactivates TPO in rat thyroid and concluded that inhibition there is more likely reversible competition for oxidised iodine, while inactivation of purified TPO under certain in vitro conditions had been shown earlier. The lesson now presents inactivation as contested. The sulfenic/sulfinic oxidation sequence for methimazole is still the standard account; its listing of methimazole sulfinic acid in the module is not a mechanistic study.',
     'The thione-thiol tautomer being what makes the sulfur readily oxidisable is standard thiourea chemistry; the claim that capping the N-H is why carbimazole is inactive is inference from that chemistry, not a measured result.',
     'The roughly tenfold potency advantage of methimazole over PTU, the 10 mg carbimazole to about 6 mg methimazole conversion, and the dosing frequencies are taken from the existing module data and were not re-verified against the labels.',
     'PTU’s inhibition of type 1 deiodinase, and that this is why it is chosen in thyroid storm, is standard teaching and was not verified against a primary source.',
