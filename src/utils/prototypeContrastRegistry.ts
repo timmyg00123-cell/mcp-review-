@@ -1602,7 +1602,7 @@ export const PROTOTYPE_CONTRASTS: PrototypeContrastEntry[] = [
     prototypeName: 'Spironolactone',
     prototypeSmiles: SPIRONOLACTONE_SMILES,
     prototypeHighlightSmarts: 'CC(=O)S',
-    derivativeHighlightSmarts: 'COC(=O)[C@H]1CC2=CC(=O)CC[C@]2(C)[C@H]3[C@H]1[C@@H]4[C@H]([C@]35CCC(=O)O5)[C@]6([C@@H]4O6)C',
+    derivativeHighlightSmarts: 'C[C@]12CCC(=O)C=C1C[C@H]([C@@H]3[C@]24[C@H](O4)C[C@]5([C@H]3CC[C@@]56CCC(=O)O6)C)C(=O)OC',
     summaryDifference:
       'Replaces spironolactone’s 7alpha-acetylthio group with a 7alpha-methoxycarbonyl ester and adds a 9,11alpha-epoxy bridge, eliminating off-target androgen/progesterone receptor cross-reactivity (gynecomastia).',
     rationalePrototype:

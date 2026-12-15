@@ -330,6 +330,10 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'ethanolamine': 'NCCO',
   'diethanolamine': 'N(CCO)CCO',
   'aminoethoxy': 'OCCN',
+  'aminopropoxy': 'OCCCN',
+  '1,2,4-thiadiazole': 'c1ncsn1',
+  'triazolo[4,3-a]pyrazine': 'c1nnc2n1CCNC2',
+  '4-fluorobenzoyl': 'O=C(N)c1ccc(F)cc1',
 
   // Other Nitrogen Motifs
   'nitro': '[$([N+](=O)[O-]),$([N+](=O)[O])]',
@@ -509,6 +513,7 @@ export const SMARTS_OVERRIDE_DICT: Record<string, string> = {
   'secondary alcohol': '[CX4H1]([#6])[OX2H]',
   'tertiary alcohol': '[CX4H0]([#6])([#6])[OX2H]',
   'central tertiary alcohol': '[CX4H0]([#6])([#6])([#6])[OX2H]',
+  'central secondary alcohol': '[CX4H1]([CH2])([CH2])[OX2H]',
   'diol': '[OX2H][CX4][CX4][OX2H]',
   'polyol': 'OCC(O)C(O)C(O)C(O)CO',
   'hexitol': 'OCC(O)C(O)C(O)C(O)CO',

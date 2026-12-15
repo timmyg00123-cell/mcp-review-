@@ -265,7 +265,7 @@ export const ESMOLOL_STRUCTURE: ChemicalStructure = {
   tradeName: 'Brevibloc',
   smiles: 'COC(=O)CCc1ccc(OCC(O)CNC(C)C)cc1',
   canonical_smiles: 'COC(=O)CCc1ccc(OCC(O)CNC(C)C)cc1',
-  cid: 3305,
+  cid: 59768,
   mw: 295.37,
   chemicalClass: 'Aryloxypropanolamine (Ester-containing phenoxy propanolamine)',
   pharmacologicalClass: 'Class II Antiarrhythmic / Ultrashort-Acting Beta-1 Selective Blocker',
@@ -286,7 +286,7 @@ export const ESMOLOL_STRUCTURE: ChemicalStructure = {
     'Rationally engineered soft drug containing an aliphatic methyl ester linkage. Rapid hydrolysis by ubiquitous erythrocyte esterases to an inactive carboxylic acid yields an ultrashort 9-minute half-life ideal for acute cardiac emergencies.',
   moa_summary:
     'Provides rapid, titration-controlled reduction of ventricular rate in supraventricular tachycardia, atrial fibrillation, or perioperative hypertension.',
-  pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/3305/PNG',
+  pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/59768/PNG',
 };
 
 export const SOTALOL_STRUCTURE: ChemicalStructure = {
@@ -325,8 +325,8 @@ export const AMIODARONE_STRUCTURE: ChemicalStructure = {
   name: 'Amiodarone',
   document_label: 'Amiodarone (Cordarone) - Class III',
   tradeName: 'Cordarone',
-  smiles: 'CCCCC1=C(C2=C(O1)C=CC(=C2)C(=O)C3=C(C(=CC(=C3)I)OCCN(CC)CC)I)CC',
-  canonical_smiles: 'CCCCC1=C(C2=C(O1)C=CC(=C2)C(=O)C3=C(C(=CC(=C3)I)OCCN(CC)CC)I)CC',
+  smiles: 'CCCCC1=C(C2=CC=CC=C2O1)C(=O)C3=CC(=C(C(=C3)I)OCCN(CC)CC)I',
+  canonical_smiles: 'CCCCC1=C(C2=CC=CC=C2O1)C(=O)C3=CC(=C(C(=C3)I)OCCN(CC)CC)I',
   cid: 2157,
   mw: 645.3,
   chemicalClass: '2-Butylbenzofuran Diiodo-Phenolic Derivative',
@@ -356,9 +356,9 @@ export const DRONEDARONE_STRUCTURE: ChemicalStructure = {
   name: 'Dronedarone',
   document_label: 'Dronedarone (Multaq) - Class III',
   tradeName: 'Multaq',
-  smiles: 'CCCCc1oc2cc(NS(=O)(=O)C)ccc2c1C(=O)c3ccc(OCCN(CCCC)CCCC)cc3',
-  canonical_smiles: 'CCCCc1oc2cc(NS(=O)(=O)C)ccc2c1C(=O)c3ccc(OCCN(CCCC)CCCC)cc3',
-  cid: 60145,
+  smiles: 'CCCCC1=C(C2=C(O1)C=CC(=C2)NS(=O)(=O)C)C(=O)C3=CC=C(C=C3)OCCCN(CCCC)CCCC',
+  canonical_smiles: 'CCCCC1=C(C2=C(O1)C=CC(=C2)NS(=O)(=O)C)C(=O)C3=CC=C(C=C3)OCCCN(CCCC)CCCC',
+  cid: 208898,
   mw: 556.76,
   chemicalClass: '2-Butylbenzofuran Methanesulfonamide Derivative',
   pharmacologicalClass: 'Class III Antiarrhythmic (Non-iodinated Amiodarone Analogue)',
@@ -367,7 +367,7 @@ export const DRONEDARONE_STRUCTURE: ChemicalStructure = {
   reversibility: 'Reversible',
   drug_state: 'Active drug',
   route: 'Oral with meals',
-  keyFunctionalGroups: ['Methanesulfonamido group at C5', '2-Butylbenzofuran', 'Dibutylaminoethoxy chain'],
+  keyFunctionalGroups: ['Methanesulfonamido group at C5', '2-Butylbenzofuran', 'Dibutylaminopropoxy chain'],
   pkPdHighlights: {
     onset: '2-4 hours',
     duration: '24-48 hours',
@@ -379,7 +379,7 @@ export const DRONEDARONE_STRUCTURE: ChemicalStructure = {
     'Removal of iodine atoms eliminates thyroid toxicity and pulmonary fibrosis. Adding a methylsulfonamide group reduces logP from 7.5 to ~4.0 and half-life from 58 days to 24 hours. Contraindicated in symptomatic heart failure (ANDROMEDA trial).',
   moa_summary:
     'Maintains electrophysiological multi-channel blockade similar to amiodarone with significantly reduced tissue accumulation and eliminated iodine toxicity.',
-  pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/60145/PNG',
+  pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/208898/PNG',
 };
 
 export const VERAPAMIL_STRUCTURE: ChemicalStructure = {
@@ -449,8 +449,8 @@ export const QUINIDINE_STRUCTURE: ChemicalStructure = {
   name: 'Quinidine',
   document_label: 'Quinidine - Class IA',
   tradeName: 'Quinaglute',
-  smiles: 'COc1ccc2c(c1)c(c(cn2)[C@H]([C@@H]3C[C@@H]4CCN3C[C@@H]4C=C)O)C',
-  canonical_smiles: 'COc1ccc2c(c1)c(c(cn2)[C@H]([C@@H]3C[C@@H]4CCN3C[C@@H]4C=C)O)C',
+  smiles: 'COC1=CC2=C(C=CN=C2C=C1)[C@@H]([C@H]3C[C@@H]4CCN3C[C@@H]4C=C)O',
+  canonical_smiles: 'COC1=CC2=C(C=CN=C2C=C1)[C@@H]([C@H]3C[C@@H]4CCN3C[C@@H]4C=C)O',
   cid: 441074,
   mw: 324.42,
   chemicalClass: 'Quinoline Alkaloid (Cinchona alkaloid diastereomer)',
@@ -1350,7 +1350,7 @@ export function getDefaultAntiarrhythmicModule(): ReviewModule {
     examId: 'exam_3',
     examTitle: 'Exam 3: Blood, Heart Failure & Antiarrhythmics',
     isBuiltIn: true,
-    version: '2.3.0',
+    version: '2.3.1',
     createdAt: '2026-11-05',
     pages: getAntiarrhythmicReviewPages(),
   };

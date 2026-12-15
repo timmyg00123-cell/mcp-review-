@@ -63,7 +63,7 @@ assert.equal(mod.code, 'Exam 1', 'Code must be Exam 1');
 assert.equal(mod.examId, 'exam_1', 'Exam ID must be exam_1');
 assert.equal(mod.examTitle, 'Exam 1: Renal & Respiratory Medicinal Chemistry');
 assert.equal(mod.isBuiltIn, true, 'isBuiltIn must be true');
-assert.equal(mod.version, '2.3.0', 'Module version must be 2.3.0');
+assert.equal(mod.version, '2.3.1', 'Module version must be 2.3.1');
 
 // 2. Pages structure
 const pages = getRespiratoryReviewPages();
@@ -149,10 +149,10 @@ assert.equal(INDACATEROL_STRUCTURE.cid, 6918554);
 assert.equal(OLODATEROL_STRUCTURE.cid, 11504295);
 assert.equal(VILANTEROL_STRUCTURE.cid, 10184665);
 assert.equal(IPRATROPIUM_STRUCTURE.cid, 25897919);
-assert.equal(TIOTROPIUM_STRUCTURE.cid, 5487427);
+assert.equal(TIOTROPIUM_STRUCTURE.cid, 5487426);
 assert.equal(ACLIDINIUM_STRUCTURE.cid, 11434515);
-assert.equal(UMECLIDINIUM_STRUCTURE.cid, 11519070);
-assert.equal(GLYCOPYRROLATE_STRUCTURE.cid, 3494);
+assert.equal(UMECLIDINIUM_STRUCTURE.cid, 11519069);
+assert.equal(GLYCOPYRROLATE_STRUCTURE.cid, 11693);
 assert.equal(DARIFENACIN_STRUCTURE.cid, 444031);
 assert.equal(TRIHEXYPHENIDYL_STRUCTURE.cid, 5572);
 assert.equal(HYDROCORTISONE_STRUCTURE.cid, 5754);

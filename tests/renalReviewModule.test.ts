@@ -86,7 +86,7 @@ assert.ok(
     !DESMOPRESSIN_STRUCTURE.smiles.startsWith('O=C1'),
   'Desmopressin SMILES must not have unclosed ring tag O=C1'
 );
-assert.equal(TERLIPRESSIN_STRUCTURE.cid, 23624298, 'Terlipressin PubChem CID must be 23624298');
+assert.equal(TERLIPRESSIN_STRUCTURE.cid, 72081, 'Terlipressin PubChem CID must be 72081');
 
 // 4. Page 1 (Slide 1): Q1 - Q14
 const page1 = pages[0]!;

@@ -133,7 +133,7 @@ export function getDefaultAntiplateletModule(): ReviewModule {
     examId: 'exam_3',
     examTitle: 'Exam 3: Blood, Heart Failure & Antiarrhythmics',
     isBuiltIn: true,
-    version: '2.3.0',
+    version: '2.3.1',
     createdAt: '2026-10-14',
     pages: pdfPages as any,
   };

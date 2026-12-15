@@ -23,7 +23,7 @@ export const MUSCARINIC_ANTAGONISTS_LESSON: ClassLesson = {
     drugKey: 'tiotropium',
     name: 'Tiotropium',
     smiles: TIOTROPIUM,
-    cid: 5487427,
+    cid: 5487426,
     pharmacophoreSummary:
       'A quaternary ammonium built into a rigid tropane-like cage bearing an epoxide, esterified to a dithienylglycolic acid. Three features define the class: a permanent positive charge, a bulky ester, and a tertiary hydroxyl on the acid carbon.',
   },

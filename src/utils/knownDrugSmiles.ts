@@ -21,9 +21,9 @@ export const KNOWN_DRUG_SMILES: Record<string, string> = {
   prasugrel: 'CC(=O)OC1=CC2=C(S1)CCN(C2)C(C(=O)C3CC3)C4=CC=CC=C4F',
   ticagrelor: 'CCCSC1=NC(=C2C(=N1)N(N=N2)[C@@H]3C[C@@H]([C@H]([C@H]3O)O)OCCO)N[C@@H]4C[C@H]4C5=CC(=C(C=C5)F)F',
   cangrelor: 'CSCCNC1=C2C(=NC(=N1)SCCC(F)(F)F)N(C=N2)[C@H]3[C@@H]([C@@H]([C@H](O3)COP(=O)(O)OP(=O)(O)C(P(=O)(O)O)(Cl)Cl)O)O',
-  tirofiban: 'CCCCCS(=O)(=O)NC(CC1=CC=C(C=C1)OCCCC2CCNCC2)C(=O)O',
-  eptifibatide: 'CC1C(=O)NC(C(=O)NC(C(=O)NC(C(=O)NC(CSSCCC(=O)N1)C(=O)NC(CC2=CNC3=CC=CC=C32)C(=O)N)CCCCN=C(N)N)CC(=O)O)C',
-  vorapaxar: 'CCOC(=O)NC1CC2C(C1)C(C3=C2C=CC(=C3)C4=CN=CC=C4)(C)C5=CC=C(C=C5)F',
+  tirofiban: 'CCCCS(=O)(=O)NC(CC1=CC=C(C=C1)OCCCCC2CCNCC2)C(=O)O',
+  eptifibatide: 'C1CC2C(=O)NC(CSSCCC(=O)NC(C(=O)NCC(=O)NC(C(=O)NC(C(=O)N2C1)CC3=CNC4=CC=CC=C43)CC(=O)O)CCCCN=C(N)N)C(=O)N',
+  vorapaxar: 'CCOC(=O)NC1CCC2C(C1)CC3C(C2C=CC4=NC=C(C=C4)C5=CC(=CC=C5)F)C(OC3=O)C',
   dipyridamole: 'C1CCN(CC1)C2=NC(=NC3=C2N=C(N=C3N4CCCCC4)N(CCO)CCO)N(CCO)CCO',
   cilostazol: 'C1CCC(CC1)N2C(=NN=N2)CCCCCOC3=CC4=C(C=C3)CCC(=O)N4',
 
@@ -44,7 +44,7 @@ export const KNOWN_DRUG_SMILES: Record<string, string> = {
   fenofibric_acid: 'CC(C)(C(=O)O)OC1=CC=C(C=C1)C(=O)C2=CC=C(C=C2)Cl',
   gemfibrozil: 'CC1=CC(=C(C=C1)C)OCCCC(C)(C)C(=O)O',
   icosapent_ethyl: 'CCCCC/C=C\\C/C=C\\C/C=C\\C/C=C\\C/C=C\\CCCC(=O)OCC',
-  bempedoic_acid: 'CCCCC(CCCC(C)(C)C(=O)O)(CCCC(C)(C)C(=O)O)O',
+  bempedoic_acid: 'CC(C)(CCCCCC(CCCCCC(C)(C)C(=O)O)O)C(=O)O',
 
   // Active Metabolites
   clopidogrel_active_metabolite: 'COC(=O)[C@H](C1=CC=CC=C1Cl)N2CCC(C(=CC(=O)O)C2)S',
@@ -67,7 +67,7 @@ export const KNOWN_DRUG_SMILES: Record<string, string> = {
   hydrochlorothiazide: 'NS(=O)(=O)C1=CC2=C(NCNS2(=O)=O)C=C1Cl',
 
   // Endocrine & Reproductive Prototypes (Exam 4)
-  spironolactone: 'CC(=O)S[C@H]1CC2=CC(=O)CC[C@]2(C)[C@H]3CC[C@]4(CCC(=O)O4)[C@@]3(C)CC1',
+  spironolactone: 'CC(=O)S[C@@H]1CC2=CC(=O)CC[C@@]2([C@@H]3[C@@H]1[C@@H]4CC[C@]5([C@]4(CC3)C)CCC(=O)O5)C',
   estradiol: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=C3C=CC(=C4)O',
   testosterone: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C',
   levothyroxine: 'N[C@@H](CC1=CC(=C(C(=C1)I)OC2=CC(=C(C(=C2)I)O)I)I)C(=O)O',

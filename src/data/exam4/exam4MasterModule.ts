@@ -1237,7 +1237,7 @@ export const exam4MasterReviewModule: ReviewModule = {
   examTitle: 'Exam 4: Endocrine Medicinal Chemistry',
   isBuiltIn: true,
   createdAt: '2026-11-25',
-  version: '1.0.0',
+  version: '1.0.1',
   sarSummaryCard: {
     title: 'High-Yield Endocrine SAR & Mechanism Pearls',
     subtitle: 'Core structural tenets across Lectures 12, 13, and 14 for Exam 4',

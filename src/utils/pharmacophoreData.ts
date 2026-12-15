@@ -1605,7 +1605,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
     },
   ],
 
-  // Tiotropium bromide (CID 5487427)
+  // Tiotropium bromide (CID 5487426)
   tiotropium: [
     {
       id: 'tio_scopine',
@@ -1685,7 +1685,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
     },
   ],
 
-  // Umeclidinium bromide (CID 11519070)
+  // Umeclidinium bromide (CID 11519069)
   umeclidinium: [
     {
       id: 'ume_quinuclidine',
@@ -1711,7 +1711,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       purpose:
         'Lipophilic N-substituent occupying the M3 receptor auxiliary pocket to slow receptor dissociation.',
       category: 'binding',
-      smarts: '[N+1][C;R]CCOCc1ccccc1',
+      smarts: '[N+1]CCOCc1ccccc1',
       region: { x: 4, y: 24, width: 28, height: 48, isRing: true, label: '2-(Benzyloxy)ethyl Substituent (M3 Auxiliary Pocket)' },
     },
     {
@@ -1725,7 +1725,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
     },
   ],
 
-  // Glycopyrrolate / Glycopyrronium (CID 3494)
+  // Glycopyrrolate / Glycopyrronium (CID 11693)
   glycopyrrolate: [
     {
       id: 'glyco_pyrrolidinium',
@@ -2035,7 +2035,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       purpose:
         'Methyl substitution sterically hinders metabolic reduction and virtually abolishes mineralocorticoid salt retention (5x GR potency, 0x MR).',
       category: 'pk',
-      smarts: '[CH3][CH;R][C;R](O)C(=O)CO',
+      smarts: '[CH3][CH;R][C;R]=[CH]',
       region: { x: 26, y: 66, width: 24, height: 24, isRing: false, label: '6alpha-Methyl Group (Zero Salt Retention)' },
     },
     {
@@ -2431,7 +2431,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       purpose:
         'Essential steroid hydroxyl donating a hydrogen bond to the GR ligand-binding domain.',
       category: 'binding',
-      smarts: '[OX2H][C;R]([CH;R][CH3])[C;R]([CH3])',
+      smarts: '[OX2H][CH;R][CH2;R][C;R]([CH3])',
       region: { x: 38, y: 16, width: 24, height: 28, isRing: false, label: '11beta-Hydroxyl Group (GR Binding Donor)' },
     },
   ],
@@ -3333,12 +3333,12 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       region: { x: 15, y: 55, width: 35, height: 35, isRing: true, label: '4-amino-Phe modifications' },
     },
     {
-      id: 'deg_thp',
-      name: 'Tetrahydropyran-4-carboxamide',
-      purpose: 'Polar tetrahydropyran carboxamide cap reducing mast-cell degranulation.',
+      id: 'deg_hor',
+      name: 'L-Hydroorotyl cap on 4-amino-Phe',
+      purpose: 'L-Hydroorotyl amide on the position-5 4-aminophenylalanine; a polar, hydrogen-bonding cap.',
       category: 'pk',
-      smarts: 'C1(C(=O)N)CCOCC1',
-      region: { x: 55, y: 55, width: 35, height: 35, isRing: true, label: 'Tetrahydropyran-4-carboxamide' },
+      smarts: 'O=C1CC(C(=O)N)NC(=O)N1',
+      region: { x: 55, y: 55, width: 35, height: 35, isRing: true, label: 'L-Hydroorotyl cap' },
     },
   ],
 
@@ -3364,7 +3364,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       name: 'Butyric acid pharmacophore tail',
       purpose: 'Zwitterionic-compatible carboxylate tail conferring oral nonpeptide GnRH antagonism.',
       category: 'binding',
-      smarts: 'NC(=O)CCC(=O)O',
+      smarts: '[NX3;H1]CCCC(=O)[OX2H1]',
       region: { x: 65, y: 30, width: 30, height: 40, isRing: false, label: 'Butyric acid pharmacophore tail' },
     },
   ],
@@ -3379,20 +3379,20 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       region: { x: 35, y: 25, width: 30, height: 40, isRing: true, label: 'Uracil/pyrimidine-dione scaffold' },
     },
     {
-      id: 'rel_methoxyphenethyl',
-      name: 'Methoxyphenylethyl substituent',
-      purpose: 'Dimethoxyphenylethyl arm engaging the GnRH receptor pocket.',
+      id: 'rel_difluorobenzyl',
+      name: '2,6-Difluorobenzyl substituent',
+      purpose: '2,6-Difluorobenzyl group on N1 of the thienopyrimidine-dione, a lipophilic aromatic arm.',
       category: 'binding',
-      smarts: 'COc1ccc(CC[#7])cc1OC',
-      region: { x: 5, y: 30, width: 30, height: 40, isRing: true, label: 'Methoxyphenylethyl substituent' },
+      smarts: 'Fc1cccc(F)c1C',
+      region: { x: 5, y: 30, width: 30, height: 40, isRing: true, label: '2,6-Difluorobenzyl substituent' },
     },
     {
       id: 'rel_carbamate',
-      name: 'Pyridyl urea moiety',
-      purpose: 'Aryl carbamate/urea hydrogen-bonding motif optimizing oral PK and 25 h half-life.',
+      name: 'N-Methoxyurea on the pendant phenyl',
+      purpose: 'Aryl methoxyurea; a hydrogen-bonding group on the 6-phenyl ring.',
       category: 'binding',
-      smarts: 'c1ccc(NC(=O)OC)cc1',
-      region: { x: 65, y: 30, width: 30, height: 40, isRing: true, label: 'Pyridyl urea moiety' },
+      smarts: 'NC(=O)NOC',
+      region: { x: 65, y: 30, width: 30, height: 40, isRing: true, label: 'N-Methoxyurea' },
     },
   ],
 
@@ -3429,7 +3429,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       name: 'Benzazepine bicyclic core',
       purpose: 'Fused bicyclic amine core anchoring dual V1a/V2 vasopressin receptor antagonism.',
       category: 'binding',
-      smarts: 'N1CCc2ccccc12',
+      smarts: '[NX3]1CCc2[nH]cnc2-c2ccccc21',
       region: { x: 62, y: 25, width: 30, height: 45, isRing: true, label: 'Benzazepine bicyclic core' },
     },
     {
@@ -3442,11 +3442,11 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
     },
     {
       id: 'con_imidazole',
-      name: 'Imidazopyridine / imidazole moiety',
-      purpose: 'Heteroaromatic benzimidazole/imidazopyridine cap providing H-bonding and potency.',
+      name: '2-Methylimidazole fused ring',
+      purpose: '2-Methylimidazole fused to the benzazepine; a heteroaromatic hydrogen-bonding group.',
       category: 'binding',
-      smarts: 'c1nc2ccccc2[nH]1',
-      region: { x: 5, y: 25, width: 25, height: 40, isRing: true, label: 'Imidazopyridine / imidazole moiety' },
+      smarts: '[CH3]c1ncc[nH]1',
+      region: { x: 5, y: 25, width: 25, height: 40, isRing: true, label: '2-Methylimidazole' },
     },
   ],
 
@@ -3564,7 +3564,7 @@ const CURATED_PHARMACOPHORES: Record<string, PharmacophoreGroup[]> = {
       name: 'Δ4-3-ketone',
       purpose: 'Essential steroid A-ring enone for PR/MR binding.',
       category: 'binding',
-      smarts: 'O=C1CC[CH]C=C1',
+      smarts: 'O=C1C=CCCC1',
       region: { x: 8, y: 35, width: 28, height: 40, isRing: true, label: 'Δ4-3-ketone' },
     },
     {
@@ -4633,10 +4633,10 @@ export const normalizeDrugKey = (structure: ChemicalStructure): string => {
   if (id.includes('olodaterol') || name.includes('olodaterol') || structure.cid === 11504295) return 'olodaterol';
   if (id.includes('vilanterol') || name.includes('vilanterol') || structure.cid === 10184665) return 'vilanterol';
   if (id.includes('ipratropium') || name.includes('ipratropium') || structure.cid === 25897919) return 'ipratropium';
-  if (id.includes('tiotropium') || name.includes('tiotropium') || structure.cid === 5487427) return 'tiotropium';
+  if (id.includes('tiotropium') || name.includes('tiotropium') || structure.cid === 5487426) return 'tiotropium';
   if (id.includes('aclidinium') || name.includes('aclidinium') || structure.cid === 11434515) return 'aclidinium';
-  if (id.includes('umeclidinium') || name.includes('umeclidinium') || structure.cid === 11519070) return 'umeclidinium';
-  if (id.includes('glycopyrrolate') || name.includes('glycopyrrolate') || name.includes('glycopyrronium') || structure.cid === 3494) return 'glycopyrrolate';
+  if (id.includes('umeclidinium') || name.includes('umeclidinium') || structure.cid === 11519069) return 'umeclidinium';
+  if (id.includes('glycopyrrolate') || name.includes('glycopyrrolate') || name.includes('glycopyrronium') || structure.cid === 11693) return 'glycopyrrolate';
   if (id.includes('darifenacin') || name.includes('darifenacin') || structure.cid === 444031) return 'darifenacin';
   if (id.includes('trihexyphenidyl') || name.includes('trihexyphenidyl') || structure.cid === 5572) return 'trihexyphenidyl';
   if (id.includes('atropine') || name.includes('atropine')) return 'atropine';

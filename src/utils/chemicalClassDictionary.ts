@@ -210,7 +210,7 @@ export const AUTHORITATIVE_CHEMICAL_CLASSES: Record<string, string> = {
   mifepristone: '11β-Aryl-substituted 19-norsteroid',
   ulipristalacetate: 'Selective Progesterone Receptor Modulator (SPRM)',
   ulipristal: 'Selective Progesterone Receptor Modulator (SPRM)',
-  fezolinetant: 'Non-hormonal phenyl-triazolopyridazine derivative',
+  fezolinetant: 'Non-hormonal triazolopyrazine derivative',
   dhea: 'Endogenous C19 adrenal androgen precursor steroid',
   ketoconazole: 'Imidazole derivative',
   aldosterone: 'Endogenous C21 mineralocorticoid steroid (hemiacetal)',
@@ -280,7 +280,7 @@ export const CID_CHEMICAL_CLASS_MAP: Record<number, string> = {
   60846: 'Non-heterocyclic biphenyl tetrazole acylvaline ARB', // Valsartan
   9811834: 'Biphenyl ethyl ester prodrug (neprilysin inhibitor)', // Sacubitril
   5833: 'Steroidal 17-spirolactone mineralocorticoid receptor antagonist (MRA)', // Spironolactone
-  115256: 'Steroidal 9,11-epoxy-17-spirolactone selective MRA', // Eplerenone
+  443872: 'Steroidal 9,11-epoxy-17-spirolactone selective MRA', // Eplerenone
   3440: 'Anthranilic acid sulfonamide loop diuretic (furan-2-ylmethylamino)', // Furosemide
   132999: 'Benzazepine derivative (hyperpolarization-activated cyclic nucleotide-gated channel blocker)', // Ivabradine (CID 215996 is an unrelated dithienylpiperidinium salt)
   4197: 'Bipyridine carbonitrile inodilator (PDE3 inhibitor)', // Milrinone
@@ -308,27 +308,27 @@ export const CID_CHEMICAL_CLASS_MAP: Record<number, string> = {
   // Exam 4: Endocrine
   5311128: 'Synthetic GnRH decapeptide analog', // Goserelin
   657181: 'Synthetic GnRH nonapeptide ethylamide analog', // Leuprolide
-  16131215: 'Synthetic GnRH decapeptide antagonist', // Degarelix
-  24855523: 'Nonpeptide uracil phenethylamine GnRH antagonist', // Elagolix
-  25141258: 'Nonpeptide tetrahydro-dioxopyrimidine GnRH antagonist', // Relugolix
+  16136245: 'Synthetic GnRH decapeptide antagonist', // Degarelix
+  11250647: 'Nonpeptide uracil phenethylamine GnRH antagonist', // Elagolix
+  10348973: 'Nonpeptide tetrahydro-dioxopyrimidine GnRH antagonist', // Relugolix
   439302: 'Neurohypophyseal cyclic nonapeptide', // Oxytocin
-  50599: 'Neurohypophyseal cyclic nonapeptide', // Arginine Vasopressin
-  27993: 'Modified synthetic nonapeptide V2 selective agonist', // Desmopressin
-  216249: 'Benzazepine nonpeptide vaptan', // Tolvaptan
-  119574: 'Benzazepine imidazole carboxamide', // Conivaptan
+  644077: 'Neurohypophyseal cyclic nonapeptide', // Arginine Vasopressin
+  5311065: 'Modified synthetic nonapeptide V2 selective agonist', // Desmopressin
+  216237: 'Benzazepine nonpeptide vaptan', // Tolvaptan
+  151171: 'Benzazepine imidazole carboxamide', // Conivaptan
   5757: 'Endogenous C18 phenolic steroid', // Estradiol
   5870: 'C18 17-keto phenolic steroid', // Estrone
   5756: 'C18 16α,17β-dihydroxy phenolic steroid', // Estriol
-  2761314: 'Sulfated steroid conjugate', // Estradiol-3-sulfate
+  66416: 'Sulfated steroid conjugate', // Estradiol-3-sulfate
   5991: '17α-Ethinyl C18 phenolic steroid', // Ethinyl Estradiol
-  6828: '3-Methyl ether prodrug of ethinyl estradiol', // Mestranol
-  6232: '17β-Cyclopentylpropionate ester prodrug', // Estradiol Cypionate
-  22176: 'Piperazine stabilized steroid sulfate salt', // Estropipate
+  6291: '3-Methyl ether prodrug of ethinyl estradiol', // Mestranol
+  9403: '17β-Cyclopentylpropionate ester prodrug', // Estradiol Cypionate
+  5284555: 'Piperazine stabilized steroid sulfate salt', // Estropipate
   448537: 'Synthetic nonsteroidal trans-stilbene estrogen', // Diethylstilbestrol
-  23412: '3-Cyclopentyl ether 17α-ethinyl estradiol', // Quinestrol
+  9046: '3-Cyclopentyl ether 17α-ethinyl estradiol', // Quinestrol
   5994: 'Endogenous C21 pregnane steroid', // Progesterone
   6279: '1st Generation C21 Pregnane derivative', // Medroxyprogesterone Acetate
-  12040: '1st Generation C21 Pregnane derivative (Δ6-diene)', // Megestrol Acetate
+  11683: '1st Generation C21 Pregnane derivative (Δ6-diene)', // Megestrol Acetate
   6230: '1st Generation 19-Norandrostane progestin', // Norethindrone
   13109: '2nd Generation 13-Ethyl gonane progestin', // Levonorgestrel
   40973: '3rd Generation 13-Ethyl gonane prodrug', // Desogestrel
@@ -337,34 +337,34 @@ export const CID_CHEMICAL_CLASS_MAP: Record<number, string> = {
   6013: 'Endogenous C19 17β-hydroxyandrost-4-en-3-one steroid', // Testosterone
   10635: '5α-Reduced C19 androstane steroid', // Dihydrotestosterone
   6128: 'C19 3,17-diketo androst-4-ene steroid', // Androstenedione
-  23725: '17α-(1-Propynyl)-6α-methyltestosterone', // Dimethisterone
+  6607: '17α-(1-Propynyl)-6α-methyltestosterone', // Dimethisterone
   104741: '7α-Alkylsulfinyl steroidal SERD', // Fulvestrant
-  154117: '3rd Generation Indole-based SERM', // Bazedoxifene
+  154257: '3rd Generation Indole-based SERM', // Bazedoxifene
   60198: 'Steroidal Type I irreversible aromatase inactivator', // Exemestane
   3902: 'Type II nonsteroidal bis-cyanophenyl triazole derivative', // Letrozole
   9821849: 'Steroidal 3-pyridyl CYP17A1 inhibitor prodrug', // Abiraterone Acetate
   57363: '4-Azasteroid derivative', // Finasteride
-  2377: 'Nonsteroidal toluidide / propionanilide derivative', // Bicalutamide
+  2375: 'Nonsteroidal toluidide / propionanilide derivative', // Bicalutamide
   15951529: '2nd Generation thiohydantoin nonsteroidal antiandrogen', // Enzalutamide
   55245: '11β-Aryl-substituted 19-norsteroid', // Mifepristone
   130904: 'Selective Progesterone Receptor Modulator (SPRM)', // Ulipristal Acetate
-  72081498: 'Non-hormonal phenyl-triazolopyridazine derivative', // Fezolinetant
+  117604931: 'Non-hormonal triazolopyrazine derivative', // Fezolinetant
   3823: 'Imidazole derivative', // Ketoconazole
   5839: 'Endogenous C21 mineralocorticoid steroid (hemiacetal)', // Aldosterone
-  5838: '9α-Fluorinated C21 corticosteroid', // Fludrocortisone
-  5780: 'C21 corticosteroid lacking 11β-hydroxyl', // Deoxycorticosterone
+  31378: '9α-Fluorinated C21 corticosteroid', // Fludrocortisone
+  6166: 'C21 corticosteroid lacking 11β-hydroxyl', // Deoxycorticosterone
   5754: 'Endogenous C21 glucocorticoid steroid', // Cortisol
-  23415: 'Steroidal 17-spirolactone Δ6,7-diene derivative', // Canrenone
+  13789: 'Steroidal 17-spirolactone Δ6,7-diene derivative', // Canrenone
   6057: 'Proteinogenic aromatic amino acid', // L-Tyrosine
   5819: 'Iodinated thyronine amino acid derivative', // Levothyroxine
   5920: 'Iodinated thyronine amino acid derivative', // Liothyronine
-  441029: 'Iodinated thyronine amino acid derivative', // Reverse T3
-  123862: 'Alkyl-substituted iodothyronine synthetic derivative', // 3'-iPr-T2
-  4111: 'Thionamide / 2-Mercaptoimidazole derivative', // Methimazole
+  644280: 'Iodinated thyronine amino acid derivative', // Reverse T3
+  151510: 'Alkyl-substituted iodothyronine synthetic derivative', // 3'-iPr-T2
+  1349907: 'Thionamide / 2-Mercaptoimidazole derivative', // Methimazole
   657298: 'Thionamide / 2-Thiouracil pyrimidine derivative', // Propylthiouracil
-  2584: 'Ethoxycarbonyl thionamide prodrug', // Carbimazole
+  31072: 'Ethoxycarbonyl thionamide prodrug', // Carbimazole
   4875: 'Inorganic halide salt', // Potassium Iodide
-  23663484: 'Inorganic monovalent oxyanion salt', // Potassium Perchlorate
+  516900: 'Inorganic monovalent oxyanion salt', // Potassium Perchlorate
 };
 
 /**

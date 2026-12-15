@@ -3,7 +3,7 @@ import { getDefaultAnticoagulantsModule } from '../src/data/anticoagulantsQuizDa
 
 const mod = getDefaultAnticoagulantsModule();
 assert.strictEqual(mod.id, 'anticoagulants_mcp2');
-assert.strictEqual(mod.version, '2.4.0', 'Expected module version 2.4.0');
+assert.strictEqual(mod.version, '2.4.1', 'Expected module version 2.4.1');
 assert.strictEqual(mod.pages.length, 8, 'Anticoagulants module must contain all 8 lecture pages');
 
 let totalQuestions = 0;
@@ -21,8 +21,8 @@ expectedCids.forEach(cid => {
   assert(foundCids.includes(cid), `Missing expected PubChem CID ${cid} in chemicalStructures`);
 });
 assert(
-  foundCids.includes(9571074) || foundCids.includes(9578572),
-  `Expected Dabigatran etexilate CID (9571074 or 9578572) in chemicalStructures`
+  foundCids.includes(135565674),
+  `Expected Dabigatran etexilate CID 135565674 in chemicalStructures`
 );
 
 // Verify every small-molecule structure has a verified pubchemAudit.
@@ -70,7 +70,7 @@ resetBuiltInModule('nonexistent'); // Reset inMemoryModules cache
 const loaded = loadAllReviewModules();
 const anticoag = loaded.find(m => m.id === 'anticoagulants_mcp2');
 assert(anticoag, 'Anticoagulants module must be loaded');
-assert.strictEqual(anticoag.version, '2.4.0', 'Stale override must be migrated to 2.4.0');
+assert.strictEqual(anticoag.version, '2.4.1', 'Stale override must be migrated to 2.4.1');
 assert.strictEqual(anticoag.pages.length, 8, 'Migrated module must have all 8 pages');
 
 console.log('Task 4 anticoagulantsModule tests passed!');

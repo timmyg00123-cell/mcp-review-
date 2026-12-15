@@ -250,7 +250,7 @@ export const TOLVAPTAN_STRUCTURE: ChemicalStructure = {
   canonicalSmiles: 'CC1=CC=CC=C1C(=O)NC2=CC(=C(C=C2)C(=O)N3CCCC(C4=C3C=CC(=C4)Cl)O)C',
   cid: 216237,
   mw: 448.94,
-  logP: 3.4,
+  logP: 4.8,
   chemicalClass: 'Benzamide-benzazepine derivative (Non-peptide small molecule)',
   pharmacologicalClass: 'Selective V2 Vasopressin Receptor Antagonist (Aquaretic)',
   target: 'Vasopressin V2 Receptor (Gs-coupled GPCR)',
@@ -289,7 +289,7 @@ export const VASOPRESSIN_STRUCTURE: ChemicalStructure = {
   canonicalSmiles: 'C1CC(N(C1)C(=O)C2CSSCC(C(=O)NC(C(=O)NC(C(=O)NC(C(=O)NC(C(=O)N2)CC(=O)N)CCC(=O)N)CC3=CC=CC=C3)CC4=CC=C(C=C4)O)N)C(=O)NC(CCCN=C(N)N)C(=O)NCC(=O)N',
   cid: 644077,
   mw: 1084.23,
-  logP: -3.5,
+  logP: -4.8,
   chemicalClass: 'Nonapeptide neurohypophyseal hormone',
   pharmacologicalClass: 'Endogenous Antidiuretic Hormone (Non-Diuretic / V1a/V2 Agonist)',
   target: 'Vasopressin Receptors (V1a, V1b, V2)',
@@ -328,7 +328,7 @@ export const DESMOPRESSIN_STRUCTURE: ChemicalStructure = {
   canonicalSmiles: 'C1CC(N(C1)C(=O)C2CSSCCC(=O)NC(C(=O)NC(C(=O)NC(C(=O)NC(C(=O)N2)CC(=O)N)CCC(=O)N)CC3=CC=CC=C3)CC4=CC=C(C=C4)O)C(=O)NC(CCCN=C(N)N)C(=O)NCC(=O)N',
   cid: 5311065,
   mw: 1069.22,
-  logP: -3.8,
+  logP: -4,
   chemicalClass: 'Synthetic modified nonapeptide (1-Deamino-8-D-arginine vasopressin)',
   pharmacologicalClass: 'Selective V2 Receptor Agonist / Antidiuretic Agent',
   target: 'Vasopressin V2 Receptor (Gs)',
@@ -365,7 +365,7 @@ export const TERLIPRESSIN_STRUCTURE: ChemicalStructure = {
   smiles: 'C1CC(N(C1)C(=O)C2CSSCC(C(=O)NC(C(=O)NC(C(=O)NC(C(=O)NC(C(=O)N2)CC(=O)N)CCC(=O)N)CC3=CC=CC=C3)CC4=CC=C(C=C4)O)NC(=O)CNC(=O)CNC(=O)CN)C(=O)NC(CCCCN)C(=O)NCC(=O)N',
   canonical_smiles: 'C1CC(N(C1)C(=O)C2CSSCC(C(=O)NC(C(=O)NC(C(=O)NC(C(=O)NC(C(=O)N2)CC(=O)N)CCC(=O)N)CC3=CC=CC=C3)CC4=CC=C(C=C4)O)NC(=O)CNC(=O)CNC(=O)CN)C(=O)NC(CCCCN)C(=O)NCC(=O)N',
   canonicalSmiles: 'C1CC(N(C1)C(=O)C2CSSCC(C(=O)NC(C(=O)NC(C(=O)NC(C(=O)NC(C(=O)N2)CC(=O)N)CCC(=O)N)CC3=CC=CC=C3)CC4=CC=C(C=C4)O)NC(=O)CNC(=O)CNC(=O)CN)C(=O)NC(CCCCN)C(=O)NCC(=O)N',
-  cid: 23624298,
+  cid: 72081,
   mw: 1227.4,
   logP: -4.1,
   chemicalClass: 'Synthetic prodrug dodecapeptide (N-α-triglycyl-8-lysine vasopressin)',
@@ -392,8 +392,8 @@ export const TERLIPRESSIN_STRUCTURE: ChemicalStructure = {
     'N-terminal triglycyl prodrug extension of [Lys8]-vasopressin. In vivo, tissue endopeptidases slowly cleave the three glycyl residues, acting as a slow-release depot for active lysine-vasopressin. This sustained release stimulates splanchnic V1a receptors to induce splanchnic vasoconstriction, reduce portal venous pressure, and improve renal perfusion in hepatorenal syndrome (HRS) with significantly fewer systemic ischemic spikes than continuous AVP infusion.',
   moa_summary:
     'Prodrug that is cleaved in vivo to active [Lys8]-vasopressin, preferentially stimulating splanchnic vascular V1a receptors (Gq) to induce splanchnic vasoconstriction, reducing portal venous pressure and reversing renal failure in hepatorenal syndrome.',
-  pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/23624298/PNG',
-  pubchemUrl: 'https://pubchem.ncbi.nlm.nih.gov/compound/23624298',
+  pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/72081/PNG',
+  pubchemUrl: 'https://pubchem.ncbi.nlm.nih.gov/compound/72081',
 };
 
 export const OXYTOCIN_STRUCTURE: ChemicalStructure = {
@@ -1509,7 +1509,7 @@ export function getDefaultRenalReviewModule(): ReviewModule {
     examTitle: 'Exam 1: Renal & Respiratory Medicinal Chemistry',
     isBuiltIn: true,
     createdAt: '2026-11-06',
-    version: '2.3.0',
+    version: '2.3.1',
     chemicalStructures: [
       AMILORIDE_STRUCTURE,
       FUROSEMIDE_STRUCTURE,

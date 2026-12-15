@@ -1849,8 +1849,8 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
     "genericName": "Tiotropium",
     "structureType": "single-molecule",
     "smiles": "C[N+]1([C@@H]2CC(C[C@H]1[C@H]3[C@@H]2O3)OC(=O)C(C4=CC=CS4)(C5=CC=CS5)O)C",
-    "cid": 5487427,
-    "molecularWeight": 392.5
+    "cid": 5487426,
+    "molecularWeight": 472.4
   },
   "montelukast": {
     "genericName": "Montelukast",

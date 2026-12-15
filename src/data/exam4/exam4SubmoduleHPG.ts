@@ -592,7 +592,7 @@ export const exam4SubmoduleHPG: ReviewModule = {
   examTitle: 'Exam 4: Endocrine Medicinal Chemistry',
   isBuiltIn: true,
   createdAt: '2026-11-25',
-  version: '1.0.0',
+  version: '1.0.1',
   sarSummaryCard: {
     title: 'HPG Axis & Gonadal Medicinal Chemistry Core Pearls',
     subtitle: 'High-yield structural rules, enzyme targets, and mechanism pearls from Lecture 12',

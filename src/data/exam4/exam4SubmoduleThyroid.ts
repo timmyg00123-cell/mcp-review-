@@ -486,7 +486,7 @@ export const exam4SubmoduleThyroid: ReviewModule = {
   examTitle: 'Exam 4: Endocrine Medicinal Chemistry',
   isBuiltIn: true,
   createdAt: '2026-11-25',
-  version: '1.0.0',
+  version: '1.0.1',
   sarSummaryCard: {
     title: 'Thyroid & Antithyroid Agents Core Pearls',
     subtitle: 'High-yield structural rules, enzyme targets, and mechanism pearls from Lecture 14',
