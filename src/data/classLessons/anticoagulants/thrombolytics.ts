@@ -95,7 +95,7 @@ export const THROMBOLYTICS_LESSON: ClassLesson = {
       whatChanged:
         'Alteplase with three engineered changes: T103N adds a glycosylation site, N117Q removes a high-mannose one, and the Lys-His-Arg-Arg 296-299 patch becomes four alanines.',
       whatItBuys:
-        'A 20-24 minute half-life, roughly 80-fold resistance to PAI-1 and about 14-fold higher fibrin specificity — enough for a single weight-based IV bolus over about five seconds, with less systemic fibrinogen depletion.',
+        'A 20-24 minute initial-phase half-life, roughly 80-fold resistance to PAI-1 and about 15-fold higher fibrin specificity — enough for a single weight-based IV bolus over about five seconds, with less systemic fibrinogen depletion.',
     },
     {
       drugKey: 'streptokinase',
@@ -130,7 +130,7 @@ export const THROMBOLYTICS_LESSON: ClassLesson = {
   flaggedClaims: [
     'Domain architecture and the 527-residue mature chain: the chain length is verified from UniProt P00750 (chain 36-562); the finger-EGF-kringle-kringle-protease composition and each domain\u2019s assigned job are carried from the existing module content and standard t-PA descriptions, not independently re-derived.',
     'The plasminogen cleavage is verified from UniProt P00747 (SITE 580..581, "cleavage; by plasminogen activators PLAU and PLAT"), quoted in mature-plasminogen numbering with the precursor number stated; the older Arg560-Val561 convention seen in some course material is one lower and is not used here.',
-    'Half-lives (alteplase initial ~3-5 min, reteplase 14-18 min, tenecteplase 20-24 min), the ~80-fold PAI-1 resistance, the ~14-fold fibrin specificity, dosing regimens and the single-bolus rationale are carried over from the existing module content and were not re-checked against labels or publications.',
+    'Checked 2026-12-15 against Clin Pharmacokinet 2002;41:1229 (PMID 12452736): tenecteplase half-life 22 min versus 3.5 min for alteplase (initial disposition phase), ~80-fold PAI-1 resistance, ~15-fold fibrin specificity. The current TNKase label gives a biphasic profile with a terminal half-life of 90-130 min, so the lesson\u2019s half-lives are initial-phase values. Reteplase 14-18 min, the dosing regimens and the single-bolus rationale are carried over from the existing module content and were not re-checked against labels or publications.',
     'The hepatic clearance account — mannose/galactose-type receptors reading the EGF-like domain and the glycans — is the standard mechanism description from the module content; the receptor identities were not independently verified.',
     'Streptokinase antigenicity, the 6-12 month readministration window and the allergic risk are carried over from the existing module content; the immunology was not independently verified.',
     'This lesson teaches no structure on purpose (structureFree): every member is a protein. Should a future worker add a depiction, it must be an honestly labelled fragment or model, never a small molecule presented as the drug — the stand-in tripeptides removed in c73f631 were exactly that.',

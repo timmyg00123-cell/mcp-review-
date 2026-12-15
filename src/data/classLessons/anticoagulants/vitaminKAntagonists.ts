@@ -83,7 +83,7 @@ export const VITAMIN_K_ANTAGONISTS_LESSON: ClassLesson = {
       explanation:
         'The carbon joining this chain, the phenyl and the coumarin is a stereocentre, and warfarin is given as a racemate. The two enantiomers are different drugs: S-warfarin is three to five times the more potent and is cleared by CYP2C9, while R-warfarin is cleared by CYP1A2 and CYP3A4.',
       whyItMustBeThere:
-        'It is where almost all of warfarin’s pharmacology beyond the mechanism lives. CYP2C9 variants slow S-warfarin clearance, VKORC1 promoter variants alter target sensitivity, and between them the two genes explain much of the thirtyfold variation in dose requirement. Interactions are stereoselective too — anything inhibiting CYP2C9, such as metronidazole or fluconazole, hits the active enantiomer specifically and raises the INR much more than a non-selective interaction would.',
+        'It is where almost all of warfarin’s pharmacology beyond the mechanism lives. CYP2C9 variants slow S-warfarin clearance, VKORC1 promoter variants alter target sensitivity, and between them the two genes explain much of the up-to-twenty-fold variation in dose requirement. Interactions are stereoselective too — anything inhibiting CYP2C9, such as metronidazole or fluconazole, hits the active enantiomer specifically and raises the INR much more than a non-selective interaction would.',
     },
     {
       id: 'aromatic-rings',
@@ -125,7 +125,7 @@ export const VITAMIN_K_ANTAGONISTS_LESSON: ClassLesson = {
     name: 'Warfarin',
     smiles: WARFARIN,
     prompt:
-      'Warfarin’s dose varies up to thirtyfold between patients. Click the side chain whose attachment carbon is most responsible.',
+      'Warfarin’s dose varies up to twenty-fold between patients. Click the side chain whose attachment carbon is most responsible.',
     answerSmarts: '[CH3][CX3](=O)[CH2]',
     explanation:
       'The acetonyl group — and specifically the carbon it hangs from, which also carries the phenyl and the coumarin and is therefore a stereocentre. Warfarin is a racemate of two pharmacologically different drugs: S-warfarin is several times more potent and is cleared by CYP2C9, R-warfarin by CYP1A2 and CYP3A4. CYP2C9 variants slow clearance of the active enantiomer and VKORC1 variants change target sensitivity, and together they account for much of the dose variation. A single stereocentre, invisible in this flat drawing, driving the entire pharmacogenetics of the drug.',
@@ -135,7 +135,7 @@ export const VITAMIN_K_ANTAGONISTS_LESSON: ClassLesson = {
     'NO VKORC1 residue is named, because no warfarin-bound VKORC1 structure was located. The only warfarin co-structures found in the PDB (components RWF and SWF, in entries 8A9Q, 2BXD and 1H9Z) are complexes with SERUM ALBUMIN, which the lesson presents as the pharmacokinetic fact it is rather than as target binding.',
     'That 4-hydroxycoumarins inhibit VKORC1 by mimicking the naphthoquinone of vitamin K is a structural analogy offered as such, not a demonstrated binding mode.',
     'Warfarin pKa around 5, 99 per cent albumin binding, the three-to-fivefold greater potency of S-warfarin, and the CYP2C9 versus CYP1A2/CYP3A4 enantiomer split come from the existing module data and standard references and were not re-verified.',
-    'The thirtyfold dose variation and its attribution to CYP2C9 and VKORC1 genotype is standard pharmacogenetics teaching, stated without a cited source.',
+    'Checked 2026-12-15: the "up to twenty-fold" inter-individual dose variability is stated in Medical Genetics Summaries, "Warfarin Therapy and VKORC1 and CYP Genotype" (PMID 28520347), and the FDA warfarin label lists CYP2C9 and VKORC1 genotype as determinants of dose. The share of that variation the two genes explain was not checked, and the lesson no longer quotes a figure for it.',
     'The transient procoagulant window from early protein C depletion, the delayed onset while carboxylated factors clear, and the reversal strategies are standard clinical teaching repeated here without citation.',
     'The dicoumarol and sweet clover history, and the superwarfarin rodenticides having much longer durations, are standard history stated without a source.',
     'Acenocoumarol and phenprocoumon are named as other 4-hydroxycoumarins but are not in this module’s drug list.',
