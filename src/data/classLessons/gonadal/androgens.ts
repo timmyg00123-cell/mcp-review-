@@ -37,15 +37,15 @@ export const ANDROGENS_LESSON: ClassLesson = {
       hint: 'The C=O in the first ring with a C=C beside it.',
       wrongClickNote: 'That is the A-ring 3-ketone.',
       explanation:
-        'Arg752 holds it at 2.82 Å and Gln711 at 3.21 Å. Set beside this project\u2019s other measurements — Arg766/Gln725 in PR, Arg817/Gln776 in MR, Arg611/Gln570 in GR — the pattern is now established in four receptors at four independent structures.',
+        'Arg752 holds it at 2.82 Å. Gln711, its textbook partner, is 5.05 Å away in this structure, where a water sits 3.20 Å from the ketone. Set beside this project\u2019s other measurements — Arg766/Gln725 in PR, Arg817/Gln776 in MR, Arg611/Gln570 in GR — the arginine anchor is established in four receptors and the glutamine in three.',
       whyItMustBeThere:
         'It is the shared anchor of the steroid receptor family and the reason selectivity is hard. It is also where 5α-reductase acts: reducing the C4-C5 double bond gives dihydrotestosterone, which binds AR several times more tightly. One enzyme, one bond, and a substantially more potent hormone.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'Arg752 and Gln711 of the androgen receptor (PDB 2AM9 numbering).',
+        partner: 'Arg752 of the androgen receptor, with Gln711 nearby (PDB 2AM9 numbering).',
         theory:
           'When one contact is conserved across a whole receptor family, drug selectivity has to be built elsewhere — which is why the antiandrogens in the next lesson are not steroids at all, and why the aromatase and 5α-reductase inhibitors attack the enzymes instead of the receptor.',
-        keyNumber: '3-ketone O to Arg752 NH2 2.82 Å and Gln711 NE2 3.21 Å (PDB 2AM9).',
+        keyNumber: '3-ketone O to Arg752 NH2 2.82 Å (PDB 2AM9); Gln711 OE1 5.05 Å there, 3.36 Å in 1I37.',
         breaksIf:
           'The enone is aromatised by aromatase, which converts testosterone into estradiol and switches the hormone to a different receptor entirely.',
       },
@@ -113,7 +113,7 @@ export const ANDROGENS_LESSON: ClassLesson = {
       whatChanged:
         'Aromatase has removed the C19 methyl and aromatised the A ring, converting the 3-ketone to a 3-phenol.',
       whatItBuys:
-        'The link that explains male physiology more than students expect. A substantial part of a man\u2019s skeletal and cardiovascular estrogen comes from aromatising his own testosterone, which is why aromatase inhibitors cause bone loss in men and why estrogen receptor defects produce tall men who never close their epiphyses. The anchor changes from Arg752 and Gln711 to a single glutamate, and the hormone changes class.',
+        'The link that explains male physiology more than students expect. A substantial part of a man\u2019s skeletal and cardiovascular estrogen comes from aromatising his own testosterone, which is why aromatase inhibitors cause bone loss in men and why estrogen receptor defects produce tall men who never close their epiphyses. The anchor changes from Arg752 (with Gln711 nearby) to a single glutamate, and the hormone changes class.',
     },
   ],
   transferCheck: {
@@ -129,7 +129,7 @@ export const ANDROGENS_LESSON: ClassLesson = {
   },
   flaggedClaims: [
     'Testosterone distances are measured from PDB 2AM9, the androgen receptor ligand-binding domain with testosterone (ligand TES). Ligand oxygens were identified by their deposited names O3 and O17, which follow steroid numbering; the molecule has only two oxygens so the assignment is unambiguous by position.',
-    'The four-receptor arginine-and-glutamine generalisation is measured within this project across 2AM9, 1A28, 2AA2 and 4UDC; the shared-ancestry interpretation is offered as interpretation.',
+    'Re-measured 2026-12-15 from the deposited coordinates: in PDB 2AM9 testosterone’s 3-keto O is 2.82 Å from Arg752 NH2 and 3.20 Å from a water (HOH14), which also bonds Arg752 and the Met745 carbonyl; Gln711 OE1 is 5.05 Å away and NE2 6.11 Å, so no Gln711 contact is observed in that entry. In other androgen receptor complexes with dihydrotestosterone Gln711 OE1 is 3.36 Å (1I37), 3.55 Å (1T73) and 5.21 Å (2PIQ). The earlier figure of Gln711 NE2 at 3.21 Å was not reproduced and is withdrawn. The Arg/Gln pair is measured directly in GR (4UDC), MR (2AA2) and PR (1A28); in AR only the arginine is.',
     'The Thr877 antiandrogen-resistance mutations are standard prostate cancer pharmacology and are named because Thr877 appears in the measured contacts; the mutation data themselves were not verified here.',
     'That DHT binds AR several times more tightly than testosterone, and that the tissue division between DHT and testosterone underlies 5α-reductase inhibitor selectivity, is standard endocrinology stated without cited figures.',
     'The hepatotoxicity of 17α-alkylated oral androgens, and the use of esters for injection, come from the existing module data and standard references.',

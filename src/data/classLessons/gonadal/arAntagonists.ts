@@ -14,7 +14,7 @@ export const AR_ANTAGONISTS_LESSON: ClassLesson = {
   reviewStatus: 'draft',
   goal: {
     target:
-      'The androgen receptor ligand pocket — the one testosterone occupies, where Arg752 and Gln711 hold the 3-ketone and Asn705 and Thr877 hold the 17β-hydroxyl. No co-structure of either drug was examined; the comparison is with the measured testosterone complex.',
+      'The androgen receptor ligand pocket — the one testosterone occupies, where Arg752 holds the 3-ketone (Gln711 nearby) and Asn705 and Thr877 hold the 17β-hydroxyl. No co-structure of either drug was examined; the comparison is with the measured testosterone complex.',
     intendedEffect:
       'Block androgen-driven transcription in prostate tissue. The newer agents go further than competitive occupancy: they also impair nuclear translocation of the receptor and its recruitment to DNA, which is why they retain activity when the older antiandrogens fail.',
     problemSolved:
@@ -45,7 +45,7 @@ export const AR_ANTAGONISTS_LESSON: ClassLesson = {
       bindingTheory: {
         interactionType: 'hydrogen-bond',
         partner:
-          'The androgen receptor pocket, where testosterone\u2019s anchors are Arg752 and Gln711 at the A-ring end and Asn705 and Thr877 at the D-ring end (PDB 2AM9). No bicalutamide structure was examined.',
+          'The androgen receptor pocket, where testosterone\u2019s anchors are Arg752 at the A-ring end and Asn705 and Thr877 at the D-ring end (PDB 2AM9). No bicalutamide structure was examined.',
         theory:
           'Non-steroidal ligands for steroid receptors work because what the pocket recognises is a pattern of contacts at a spacing, not a ring system. Abandoning the steroid is usually worth it, because a steroid scaffold brings affinity for the whole receptor family with it.',
         breaksIf: 'The amide is N-methylated or reduced, freeing the rotation that fixes the geometry.',
@@ -125,7 +125,7 @@ export const AR_ANTAGONISTS_LESSON: ClassLesson = {
       whatChanged:
         'A fused tetracyclic steroid with a 3-ketone and a 17β-hydroxyl — no rings in common with either antagonist.',
       whatItBuys:
-        'The measurement these lessons rest on. Testosterone\u2019s anchors are Arg752 and Gln711 at 2.82 and 3.21 Å and Asn705 and Thr877 at 2.66 and 2.82 Å. The antiandrogens must satisfy those same regions with a nitrile and a tertiary alcohol on a flat anilide — which they evidently do, and which is why a non-steroidal scaffold can displace a steroid.',
+        'The measurement these lessons rest on. Testosterone\u2019s anchors are Arg752 at 2.82 Å and Asn705 and Thr877 at 2.66 and 2.82 Å; Gln711 is 5.05 Å away in this structure. The antiandrogens must satisfy those same regions with a nitrile and a tertiary alcohol on a flat anilide — which they evidently do, and which is why a non-steroidal scaffold can displace a steroid.',
     },
     {
       drugKey: 'abiraterone',

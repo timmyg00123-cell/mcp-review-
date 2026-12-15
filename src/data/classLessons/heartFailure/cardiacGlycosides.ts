@@ -36,7 +36,7 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
       wrongClickNote:
         'That is the C17 butenolide: the flat conjugated lactone that actually inhibits the pump, and it gets its own step.',
       explanation:
-        'The butenolide (cardenolide lactone) is the business end. Conjugation of C=C with C=O makes the ring flat and puts a strong partial negative charge on the carbonyl oxygen — and whether that oxygen hydrogen-bonds depends on the pump state: in the shark ouabain structure it accepts two backbone amide hydrogen bonds (Ala330 N 2.54 Å, Ile328 N 2.68 Å, PDB 3A3Y), while in the pig E2-P structures its nearest protein atom is a carbon (3.27–3.53 Å, PDB 4HYT and 7WZ0), so no polar contact is drawn there.',
+        'The butenolide (cardenolide lactone) is the business end. Conjugation of C=C with C=O makes the ring flat and puts a strong partial negative charge on the carbonyl oxygen — and whether that oxygen hydrogen-bonds depends on the pump state: in the shark ouabain structure it accepts two backbone amide hydrogen bonds (Ala330 N 2.54 Å, Ile328 N 2.68 Å, PDB 3A3Y), while in the pig E2-P structures its nearest protein atom is a carbon (3.16–3.53 Å, PDB 4HYT and 7WZ0), so no polar contact is drawn there.',
       whyItMustBeThere:
         'Saturate the C=C and inotropy collapses: gut Eggerthella lenta does exactly that in some patients, reducing digoxin to dihydrodigoxin. Replace the whole ring with an open-chain α,β-unsaturated nitrile and activity survives — so what is required is a flat conjugated H-bond acceptor, not the ring itself.',
       bindingTheory: {

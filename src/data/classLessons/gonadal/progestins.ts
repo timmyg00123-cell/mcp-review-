@@ -38,7 +38,7 @@ export const PROGESTINS_LESSON: ClassLesson = {
       hint: 'A C=O in the A ring with a C=C beside it.',
       wrongClickNote: 'That is the A-ring 3-ketone.',
       explanation:
-        'Held by Arg766 at 2.77 and 2.78 Å in the two chains of the progesterone complex, with Gln725 at 3.20 to 3.28 Å. Compare the same project\u2019s measurements: Arg611/Gln570 in GR, Arg817/Gln776 in MR, Arg752/Gln711 in AR. Four receptors, one anchor.',
+        'Held by Arg766 at 2.77 and 2.78 Å in the two chains of the progesterone complex, with Gln725 at 3.20 to 3.28 Å. Compare the same project\u2019s measurements: Arg611/Gln570 in GR, Arg817/Gln776 in MR, Arg752 in AR. Four receptors, one arginine anchor.',
       whyItMustBeThere:
         'It is the reason cross-reactivity between steroid receptors is the default. A molecule presenting a 3-ketone on a steroid A ring will be recognised by all four of these receptors to some degree, and the entire medicinal chemistry of the field is about biasing that recognition. Progesterone itself binds the mineralocorticoid and glucocorticoid receptors appreciably, and drospirenone\u2019s antimineralocorticoid action is this cross-talk put to use.',
       bindingTheory: {
@@ -132,7 +132,7 @@ export const PROGESTINS_LESSON: ClassLesson = {
   },
   flaggedClaims: [
     'Progesterone distances are measured from PDB 1A28 (progesterone receptor with progesterone), reported across both chains. Ligand oxygens were identified by their deposited names O3 and O20, which follow steroid numbering convention; unlike the corticoid lessons in this project these were NOT re-derived from bond distances, because the ligand has only two oxygens and they are unambiguous by position.',
-    'The four-receptor generalisation is measured within this project: Arg766/Gln725 here, Arg611/Gln570 in GR (4UDC), Arg817/Gln776 in MR (2AA2) and Arg752/Gln711 in AR (2AM9). The claim that this reflects shared ancestry is interpretation.',
+    'Re-measured 2026-12-15 from the deposited coordinates: Arg766/Gln725 in PR (1A28: 2.77/2.78 Å and 3.20-3.28 Å, both chains), Arg611/Gln570 in GR (4UDC) and Arg817/Gln776 in MR (2AA2) are reproduced. In AR (2AM9) only Arg752 contacts the ketone (2.82 Å); Gln711 is 5.05 Å away, so the lesson now says four receptors share the arginine. The claim that this reflects shared ancestry is interpretation.',
     'The C20 acetyl occupying the position of cortisol\u2019s C21 ketol is inferred from the parallel geometry of these pockets, not measured in 1A28.',
     'That the 17α-ethynyl blocks oxidation of the 17β-hydroxyl and confers oral activity is the standard account for both norethindrone and ethinyl estradiol; it was not verified against a metabolic study.',
     'Relative potencies, the generational classification of progestins, and the androgenic side-effect profile of levonorgestrel come from the existing module data and standard references.',
