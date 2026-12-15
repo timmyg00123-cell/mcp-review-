@@ -64,7 +64,7 @@ describe('drugDeckSearch', () => {
       structure: {
         id: 'curr-enalapril',
         name: 'Enalapril',
-        smiles: 'CCO',
+        smiles: 'CCOC(=O)[C@H](CCC1=CC=CC=C1)N[C@@H](C)C(=O)N2CCC[C@H]2C(=O)O',
         pharmacologicalClass: 'ACE Inhibitor',
         therapeuticClassNumber: 11,
         therapeuticCategory: '11. Antihypertensive',
@@ -78,7 +78,7 @@ describe('drugDeckSearch', () => {
       structure: {
         id: 'curr-sacubitril',
         name: 'Sacubitril',
-        smiles: 'CCO',
+        smiles: 'CCOC(=O)[C@H](C)C[C@@H](CC1=CC=C(C=C1)C2=CC=CC=C2)NC(=O)CCC(=O)O',
         pharmacologicalClass: 'Neprilysin Inhibitor',
       },
     }),
@@ -92,7 +92,7 @@ describe('drugDeckSearch', () => {
       structure: {
         id: 'top-enalapril',
         name: 'Enalapril',
-        smiles: 'CCO',
+        smiles: 'CCOC(=O)[C@H](CCC1=CC=CC=C1)N[C@@H](C)C(=O)N2CCC[C@H]2C(=O)O',
         therapeuticClassNumber: 11,
         therapeuticCategory: '11. Antihypertensive',
         specificPharmacologicClass: 'ACE Inhibitor',
@@ -106,7 +106,7 @@ describe('drugDeckSearch', () => {
       structure: {
         id: 'top-lisinopril',
         name: 'Lisinopril',
-        smiles: 'CCO',
+        smiles: 'C1C[C@H](N(C1)C(=O)[C@H](CCCCN)N[C@@H](CCC2=CC=CC=C2)C(=O)O)C(=O)O',
         therapeuticClassNumber: 11,
         therapeuticCategory: '11. Antihypertensive',
         specificPharmacologicClass: 'ACE Inhibitor',
@@ -120,7 +120,7 @@ describe('drugDeckSearch', () => {
       structure: {
         id: 'top-apixaban',
         name: 'Apixaban',
-        smiles: 'CCO',
+        smiles: 'COC1=CC=C(C=C1)N2C3=C(CCN(C3=O)C4=CC=C(C=C4)N5CCCCC5=O)C(=N2)C(=O)N',
         therapeuticClassNumber: 12,
         therapeuticCategory: '12. Anticoagulant',
         specificPharmacologicClass: 'Direct Factor Xa Inhibitor',
