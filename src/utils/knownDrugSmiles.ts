@@ -68,8 +68,8 @@ export const KNOWN_DRUG_SMILES: Record<string, string> = {
 
   // Endocrine & Reproductive Prototypes (Exam 4)
   spironolactone: 'CC(=O)S[C@@H]1CC2=CC(=O)CC[C@@]2([C@@H]3[C@@H]1[C@@H]4CC[C@]5([C@]4(CC3)C)CCC(=O)O5)C',
-  estradiol: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=C3C=CC(=C4)O',
-  testosterone: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C',
+  estradiol: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=C3C=CC(=C4)O',
+  testosterone: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C',
   levothyroxine: 'N[C@@H](CC1=CC(=C(C(=C1)I)OC2=CC(=C(C(=C2)I)O)I)I)C(=O)O',
   methimazole: 'CN1C=CN=C1S',
 };

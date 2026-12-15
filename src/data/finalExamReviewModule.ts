@@ -4846,7 +4846,7 @@ export function getDefaultFinalExamModule(): ReviewModule {
     examId: 'final_exam',
     examTitle: 'Final Exam: Cumulative Prototypes & Structures',
     isBuiltIn: true,
-    version: '1.0.2',
+    version: '1.0.3',
     createdAt: '2026-12-05',
     sarSummaryCard: {
       title: 'Cumulative Final Exam Blueprint (Slides 1–39)',

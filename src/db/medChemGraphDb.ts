@@ -599,7 +599,7 @@ export async function ensureStoragePersistence(): Promise<boolean> {
 const REMEDIATED_ENTITY_SMILES: Record<string, { canonicalSmiles: string; isomericSmiles?: string }> = {
   clopidogrel: {
     canonicalSmiles: 'COC(=O)C(C1=CC=CC=C1Cl)N2CCC3=C(C2)C=CS3',
-    isomericSmiles: 'COC(=O)[C@@H](C1=CC=CC=C1Cl)N2CCC3=C(C2)C=CS3',
+    isomericSmiles: 'COC(=O)[C@H](C1=CC=CC=C1Cl)N2CCC3=C(C2)C=CS3',
   },
   prasugrel: {
     canonicalSmiles: 'CC(=O)OC1=CC2=C(S1)CCN(C2)C(C(=O)C3CC3)C4=CC=CC=C4F',
@@ -758,7 +758,7 @@ export async function seedDefaultKnowledgeGraph(): Promise<void> {
         cid: 60606,
         iupacName: 'methyl (2S)-2-(2-chlorophenyl)-2-(6,7-dihydro-4H-thieno[3,2-c]pyridin-5-yl)acetate',
         canonicalSmiles: 'COC(=O)C(C1=CC=CC=C1Cl)N2CCC3=C(C2)C=CS3',
-        isomericSmiles: 'COC(=O)[C@@H](C1=CC=CC=C1Cl)N2CCC3=C(C2)C=CS3',
+        isomericSmiles: 'COC(=O)[C@H](C1=CC=CC=C1Cl)N2CCC3=C(C2)C=CS3',
         molecularWeight: 321.82,
         xlogp: 3.8,
         pubchemMolBlock: antiplateletMolBlocks[60606],

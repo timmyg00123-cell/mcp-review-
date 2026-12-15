@@ -298,7 +298,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Transdermal, Vaginal, Oral (micronized)',
     keyFunctionalGroups: ['Aromatic A-ring with 3-OH (phenolic)', '17β-hydroxyl group', 'C18 angular methyl'],
     canonical_smiles: 'CC12CCC3C(C1CCC2O)CCC4=C3C=CC(=C4)O',
-    smiles: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=C3C=CC(=C4)O',
+    smiles: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=C3C=CC(=C4)O',
     pkPdHighlights: {
       onset: 'Rapid systemic diffusion; transdermal avoids first-pass',
       duration: 'Requires daily or twice-weekly patch',
@@ -326,7 +326,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral / Topical',
     keyFunctionalGroups: ['Aromatic Ring A 3-OH', '17-ketone (carbonyl)'],
     canonical_smiles: 'CC12CCC3C(C1CCC2=O)CCC4=C3C=CC(=C4)O',
-    smiles: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CCC2=O)CCC4=C3C=CC(=C4)O',
+    smiles: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CCC2=O)CCC4=C3C=CC(=C4)O',
     pkPdHighlights: {
       onset: 'Moderate',
       duration: 'Short-acting',
@@ -354,7 +354,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Vaginal cream / Oral',
     keyFunctionalGroups: ['Aromatic Ring A 3-OH', '16α,17β-cis-diol'],
     canonical_smiles: 'CC12CCC3C(C1CC(C2O)O)CCC4=C3C=CC(=C4)O',
-    smiles: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1C[C@@H]([C@@H]2O)O)CCC4=C3C=CC(=C4)O',
+    smiles: 'C[C@]12CC[C@H]3[C@H]([C@@H]1C[C@H]([C@@H]2O)O)CCC4=C3C=CC(=C4)O',
     pkPdHighlights: {
       onset: 'Rapid absorption, rapid clearance',
       duration: 'Very short nuclear retention time (1-4 hours)',
@@ -382,7 +382,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral (as sodium salt)',
     keyFunctionalGroups: ['3-sulfate ester', '17β-hydroxyl'],
     canonical_smiles: 'CC12CCC3C(C1CCC2O)CCC4=C3C=CC(=C4)OS(=O)(=O)O',
-    smiles: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=C3C=CC(=C4)OS(=O)(=O)O',
+    smiles: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=C3C=CC(=C4)OS(=O)(=O)O',
     pkPdHighlights: {
       onset: 'Delayed (depends on systemic steroid sulfatase cleavage)',
       duration: 'Prolonged circulating reservoir',
@@ -410,7 +410,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral / Transdermal patch / Vaginal ring',
     keyFunctionalGroups: ['17α-ethinyl group (-C≡CH)', '17β-hydroxyl', '3-phenolic OH'],
     canonical_smiles: 'CC12CCC3C(C1CCC2(C#C)O)CCC4=C3C=CC(=C4)O',
-    smiles: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@]2(C#C)O)CCC4=C3C=CC(=C4)O',
+    smiles: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@]2(C#C)O)CCC4=C3C=CC(=C4)O',
     pkPdHighlights: {
       onset: 'Rapid oral absorption (bioavailability ~45%)',
       duration: '24 hours',
@@ -438,7 +438,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral',
     keyFunctionalGroups: ['3-methoxy ether (-OCH3)', '17α-ethinyl group (-C≡CH)', '17β-hydroxyl'],
     canonical_smiles: 'CC12CCC3C(C1CCC2(C#C)O)CCC4=C3C=CC(=C4)OC',
-    smiles: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@]2(C#C)O)CCC4=C3C=CC(=C4)OC',
+    smiles: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@]2(C#C)O)CCC4=C3C=CC(=C4)OC',
     pkPdHighlights: {
       onset: 'Requires hepatic CYP bioactivation',
       duration: '24 hours',
@@ -466,7 +466,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Intramuscular depot injection (in oil)',
     keyFunctionalGroups: ['17β-cyclopentylpropionate lipophilic ester', '3-phenolic OH'],
     canonical_smiles: 'CC12CCC3C(C1CCC2OC(=O)CCC4CCCC4)CCC5=C3C=CC(=C5)O',
-    smiles: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@@H]2OC(=O)CCC4CCCC4)CCC5=C3C=CC(=C5)O',
+    smiles: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2OC(=O)CCC4CCCC4)CCC5=C3C=CC(=C5)O',
     pkPdHighlights: {
       onset: 'Slow release from IM oily tissue depot',
       duration: '3 to 4 weeks per injection',
@@ -494,7 +494,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral / Topical vaginal cream',
     keyFunctionalGroups: ['Estrone-3-sulfate anion', 'Piperazine counterion', '17-ketone'],
     canonical_smiles: 'C1CNCCN1.CC12CCC3C(C1CCC2=O)CCC4=C3C=CC(=C4)OS(=O)(=O)O',
-    smiles: 'C1CNCCN1.C[C@]12CC[C@@H]3[C@H]([C@@H]1CCC2=O)CCC4=C3C=CC(=C4)OS(=O)(=O)O',
+    smiles: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CCC2=O)CCC4=C3C=CC(=C4)OS(=O)(=O)O.C1CNCCN1',
     pkPdHighlights: {
       onset: 'Rapid oral absorption due to piperazine salt stabilization',
       duration: '24 hours',
@@ -521,8 +521,8 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     drug_state: 'Active Drug',
     route: 'Oral / IV',
     keyFunctionalGroups: ['trans-stilbene central double bond', 'Dual phenolic 4,4-hydroxyl groups', 'Ethyl side chains'],
-    canonical_smiles: 'CC/C(=C(\\CC)/C1=CC=C(C=C1)O)/C2=CC=C(C=C2)O',
-    smiles: 'CC/C(=C(\\CC)/C1=CC=C(C=C1)O)/C2=CC=C(C=C2)O',
+    canonical_smiles: 'CC/C(=C(/CC)\\C1=CC=C(C=C1)O)/C2=CC=C(C=C2)O',
+    smiles: 'CC/C(=C(/CC)\\C1=CC=C(C=C1)O)/C2=CC=C(C=C2)O',
     pkPdHighlights: {
       onset: 'Rapid',
       duration: 'Prolonged (resists 17β-HSD oxidation)',
@@ -550,7 +550,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral (weekly or monthly)',
     keyFunctionalGroups: ['3-cyclopentyl ether', '17α-ethinyl group', '17β-hydroxyl'],
     canonical_smiles: 'CC12CCC3C(C1CCC2(C#C)O)CCC4=C3C=CC(=C4)OC5CCCC5',
-    smiles: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@]2(C#C)O)CCC4=C3C=CC(=C4)OC5CCCC5',
+    smiles: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@]2(C#C)O)CCC4=C3C=CC(=C4)OC5CCCC5',
     pkPdHighlights: {
       onset: 'Slow gradual onset',
       duration: 'Prolonged (dosed once weekly or once monthly)',
@@ -606,7 +606,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral / IM depot / SubQ depot',
     keyFunctionalGroups: ['6α-methyl group', '17α-acetoxy group', 'C20-ketone'],
     canonical_smiles: 'CC(=O)C1(CCC2C1(CCC3C2CC(C4=CC(=O)CCC34C)C)C)OC(=O)C',
-    smiles: 'CC(=O)[C@@]1(CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2C[C@@H](C4=CC(=O)CC[C@]34C)C)C)OC(=O)C',
+    smiles: 'C[C@H]1C[C@@H]2[C@H](CC[C@]3([C@H]2CC[C@@]3(C(=O)C)OC(=O)C)C)[C@@]4(C1=CC(=O)CC4)C',
     pkPdHighlights: {
       onset: 'Rapid oral absorption; slow sustained depot release (IM)',
       duration: '3 months (Depo-Provera depot)',
@@ -634,7 +634,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral suspension / tablets',
     keyFunctionalGroups: ['6-methyl-Δ6 double bond (conjugated 4,6-dien-3-one)', '17α-acetoxy ester', 'C20-ketone'],
     canonical_smiles: 'CC(=O)C1(CCC2C1(CCC3C2C=C(C4=CC(=O)CCC34C)C)C)OC(=O)C',
-    smiles: 'CC(=O)[C@@]1(CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2/C=C(\\C4=CC(=O)CC[C@]34C)/C)C)OC(=O)C',
+    smiles: 'CC1=C[C@@H]2[C@H](CC[C@]3([C@H]2CC[C@@]3(C(=O)C)OC(=O)C)C)[C@@]4(C1=CC(=O)CC4)C',
     pkPdHighlights: {
       onset: 'Variable appetite stimulation within days to weeks',
       duration: '24 hours',
@@ -662,7 +662,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral',
     keyFunctionalGroups: ['Removal of C19 methyl (19-nor)', '17α-ethinyl group', '17β-hydroxyl', 'Δ4-3-ketone'],
     canonical_smiles: 'CC12CCC3C(C1CCC2(C#C)O)CCC4=CC(=O)CCC34',
-    smiles: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@]2(C#C)O)CCC4=CC(=O)CC[C@]34[H]',
+    smiles: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@]2(C#C)O)CCC4=CC(=O)CC[C@H]34',
     pkPdHighlights: {
       onset: 'Rapid absorption, bioavailability ~64%',
       duration: '24 hours',
@@ -690,7 +690,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral / Intrauterine system (IUS) / Subdermal implant',
     keyFunctionalGroups: ['13β-ethyl group (gonane)', '17α-ethinyl', '17β-hydroxyl', 'Δ4-3-ketone'],
     canonical_smiles: 'CCC12CCC3C(C1CCC2(C#C)O)CCC4=CC(=O)CCC34',
-    smiles: 'CC[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@]2(C#C)O)CCC4=CC(=O)CC[C@]34[H]',
+    smiles: 'CC[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@]2(C#C)O)CCC4=CC(=O)CC[C@H]34',
     pkPdHighlights: {
       onset: 'Within 2 hours oral; immediate local intrauterine release',
       duration: 'Up to 8 years (Mirena IUD); 72 hours window for emergency contraception',
@@ -746,7 +746,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral',
     keyFunctionalGroups: ['C3-oxime (=N-OH)', '17β-acetoxy ester', '13β-ethyl group'],
     canonical_smiles: 'CCC12CCC3C(C1CCC2(C#C)OC(=O)C)CCC4=CC(=NO)CCC34',
-    smiles: 'CC[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@]2(C#C)OC(=O)C)CCC4=CC(=NO)CCC34',
+    smiles: 'CC[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@]2(C#C)OC(=O)C)CCC4=C/C(=N/O)/CC[C@H]34',
     pkPdHighlights: {
       onset: 'Rapid conversion during intestinal absorption and hepatic transit',
       duration: '24 hours',
@@ -802,7 +802,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Transdermal gel/patch, Buccal, SubQ pellets, IM esters',
     keyFunctionalGroups: ['Δ4-3-ketone in Ring A', '17β-hydroxyl group', 'C18 and C19 angular methyls'],
     canonical_smiles: 'CC12CCC3C(C1CCC2O)CCC4=CC(=O)CCC34C',
-    smiles: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C',
+    smiles: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C',
     pkPdHighlights: {
       onset: 'Rapid transdermal absorption',
       duration: 'Requires daily gel application or multi-week ester injection',
@@ -858,7 +858,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral (banned controlled substance)',
     keyFunctionalGroups: ['C3-ketone', 'C17-ketone (carbonyl)', 'Δ4 double bond'],
     canonical_smiles: 'CC12CCC3C(C1CCC2=O)CCC4=CC(=O)CCC34C',
-    smiles: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CCC2=O)CCC4=CC(=O)CC[C@]34C',
+    smiles: 'C[C@]12CCC(=O)C=C1CC[C@@H]3[C@@H]2CC[C@]4([C@H]3CCC4=O)C',
     pkPdHighlights: {
       onset: 'Rapidly metabolized',
       duration: 'Short',
@@ -886,7 +886,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral',
     keyFunctionalGroups: ['17α-(1-propynyl) group (-C≡C-CH3)', '6α-methyl group', '17β-hydroxyl', 'Δ4-3-ketone'],
     canonical_smiles: 'CC#CC1(CCC2C1(CCC3C2CC(C4=CC(=O)CCC34C)C)C)O',
-    smiles: 'CC#C[C@]1(CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2C[C@@H](C4=CC(=O)CC[C@]34C)C)C)O',
+    smiles: 'CC#C[C@@]1(CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2C[C@@H](C4=CC(=O)CC[C@]34C)C)C)O',
     pkPdHighlights: {
       onset: 'Oral absorption',
       duration: '24 hours',
@@ -998,7 +998,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral',
     keyFunctionalGroups: ['4-aza lactam ring in Ring A', '1,2-ene (Δ1 double bond)', '17β-tert-butyl carboxamide'],
     canonical_smiles: 'CC(C)(C)NC(=O)C1CCC2C1(CCC3C2CCC4C3(C=CC(=O)N4)C)C',
-    smiles: 'CC(C)(C)NC(=O)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CCC4[C@@]3(C=CC(=O)N4)C)C',
+    smiles: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2C(=O)NC(C)(C)C)CC[C@@H]4[C@@]3(C=CC(=O)N4)C',
     pkPdHighlights: {
       onset: 'Circulating DHT suppressed by 65-70% within 24 hours',
       duration: '24 hours',
@@ -1282,7 +1282,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral',
     keyFunctionalGroups: ['9α-fluoro group', '11β-hydroxyl', '17α-hydroxyl', '21-hydroxyl (or 21-acetate prodrug)'],
     canonical_smiles: 'CC12CCC(=O)C=C1CCC3C2(C(CC4(C3CCC4(C(=O)CO)O)C)O)F',
-    smiles: 'OCC(=O)[C@@]1(CC[C@@H]2[C@@]1(C[C@@H]([C@]3([C@H]2CCC4=CC(=O)CC[C@]34C)F)O)C)O',
+    smiles: 'C[C@]12CCC(=O)C=C1CC[C@@H]3[C@@]2([C@H](C[C@]4([C@H]3CC[C@@]4(C(=O)CO)O)C)O)F',
     pkPdHighlights: {
       onset: '1-2 hours oral absorption',
       duration: '24 to 36 hours',
@@ -1310,7 +1310,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'IM depot (pivalate ester)',
     keyFunctionalGroups: ['Lack of 11-oxygenation (no 11β-OH)', '21-hydroxyl', 'Δ4-3-ketone'],
     canonical_smiles: 'CC12CCC(=O)C=C1CCC3C2CCC4(C3CCC4C(=O)CO)C',
-    smiles: 'OCC(=O)[C@H]1CC[C@@H]2[C@H]3CCC4=CC(=O)CC[C@]4(C)[C@H]3CC[C@]12C',
+    smiles: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2C(=O)CO)CCC4=CC(=O)CC[C@]34C',
     pkPdHighlights: {
       onset: 'Moderate',
       duration: '24 hours (free) or weeks (pivalate depot)',
@@ -1338,7 +1338,7 @@ export const EXAM4_STRUCTURES: ChemicalStructure[] = [
     route: 'Oral / IV / Topical',
     keyFunctionalGroups: ['11β-hydroxyl', '17α-hydroxyl', '21-hydroxyl', 'Δ4-3-ketone'],
     canonical_smiles: 'CC12CCC(=O)C=C1CCC3C2C(CC4(C3CCC4(C(=O)CO)O)C)O',
-    smiles: 'OCC(=O)[C@@]1(CC[C@@H]2[C@@]1(C[C@@H](C3C2CCC4=CC(=O)CC[C@]34C)O)C)O',
+    smiles: 'C[C@]12CCC(=O)C=C1CC[C@@H]3[C@@H]2[C@H](C[C@]4([C@H]3CC[C@@]4(C(=O)CO)O)C)O',
     pkPdHighlights: {
       onset: 'Rapid IV; 1-2 hours oral',
       duration: '8-12 hours (short-acting glucocorticoid)',

@@ -1670,7 +1670,7 @@ export const PROTOTYPE_CONTRASTS: PrototypeContrastEntry[] = [
     drugKeys: ['ethinyl_estradiol'],
     prototypeName: 'Estradiol',
     prototypeSmiles: ESTRADIOL_SMILES,
-    prototypeHighlightSmarts: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=C3C=CC(=C4)O',
+    prototypeHighlightSmarts: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=C3C=CC(=C4)O',
     derivativeHighlightSmarts: 'C#C',
     summaryDifference:
       'Appends a 17alpha-ethinyl (-C≡CH) substituent to estradiol, sterically blocking 17beta-HSD2 oxidation at C17-OH to unlock high oral bioavailability and prolonged ER agonism.',
@@ -1791,7 +1791,7 @@ export const PROTOTYPE_CONTRASTS: PrototypeContrastEntry[] = [
     drugKeys: ['bicalutamide'],
     prototypeName: 'Testosterone',
     prototypeSmiles: TESTOSTERONE_SMILES,
-    prototypeHighlightSmarts: 'C[C@]12CC[C@@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C',
+    prototypeHighlightSmarts: 'C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C',
     derivativeHighlightSmarts: 'N#Cc1ccc(NC(=O))cc1C(F)(F)F',
     summaryDifference:
       'Replaces testosterone’s tetracyclic steroid scaffold with a nonsteroidal 4-cyano-3-(trifluoromethyl)anilide linked to a bulky 4-fluorophenylsulfonyl arm, competitively antagonizing the androgen receptor without steroidal agonist activity.',
