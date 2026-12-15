@@ -161,7 +161,7 @@ export const CYCLOPENTYLTRIAZOLOPYRIMIDINES_LESSON: ClassLesson = {
     'The PLATO result (reduced cardiovascular death versus clopidogrel) is summarised from memory of the trial rather than read from the publication.',
     'Ticagrelor’s CYP3A4 metabolism to an active metabolite, twice-daily dosing, and dyspnoea incidence come from the existing module data and were not re-verified against the label.',
     'The claim that reversibility permits a shorter preoperative interruption is standard practice guidance, not verified here.',
-    'Ticagrelor has four stereocentres and ADP several, none of which the flat SMILES carries. For a molecule whose design rests on mimicking a ribose diol in three dimensions, the 2D depiction understates the argument considerably.',
+    'Checked 2026-12-15: PubChem gives ticagrelor six defined stereocentres (four on the cyclopentane, two on the cyclopropane), not four; ADP has several, none of which the flat SMILES carries. For a molecule whose design rests on mimicking a ribose diol in three dimensions, the 2D depiction understates the argument considerably.',
   ],
   alsoSee: ['thienopyridines', 'nucleotide_p2y12_antagonists'],
 };

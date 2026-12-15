@@ -139,7 +139,7 @@ export const AROMATASE_INHIBITORS_LESSON: ClassLesson = {
     'The suicide-inhibition mechanism of exemestane, including covalent alkylation after activation, is the standard account and was not verified by any adduct measurement.',
     'The weak androgenic activity of 17-hydroxyexemestane, the relative potencies, and the clinical comparisons with tamoxifen come from the existing module data and standard references.',
     'That aromatase inhibitors fail as monotherapy in premenopausal women because of gonadotrophin feedback is standard endocrinology stated without citation.',
-    'All four structures are drawn FLAT. Exemestane, androstenedione and estradiol are steroids whose stereochemistry the depiction cannot show, and letrozole has a stereocentre at its methine carbon.',
+    'Checked 2026-12-15: exemestane, androstenedione and estradiol are steroids whose stereochemistry the flat depiction cannot show. Letrozole has no stereocentre (PubChem CID 3902): its methine carbon carries two identical 4-cyanophenyl groups, so the earlier statement that it has one was wrong.',
   ],
   alsoSee: ['estrogens', 'steroidogenesis_inhibitors'],
 };

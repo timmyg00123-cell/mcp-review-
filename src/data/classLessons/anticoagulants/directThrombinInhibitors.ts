@@ -160,7 +160,7 @@ export const DIRECT_THROMBIN_INHIBITORS_LESSON: ClassLesson = {
     'The univalent-versus-bivalent distinction (argatroban binding the active site only, hirudin and bivalirudin also binding exosite I) is standard pharmacology; no bivalent inhibitor structure was examined, and bivalirudin is not in this module’s drug list. Checked 2026-12-15: thrombin-bivalirudin complexes exist (PDB 3VXE, 3VXF); none was examined for this lesson.',
     'Dabigatran etexilate bioavailability of 3-7 per cent, the proton pump inhibitor interaction, P-glycoprotein transport, and apixaban bioavailability around 50 per cent come from the existing module data and were not re-verified against labels.',
     'Argatroban’s hepatic clearance and its preference in renal failure, and its supply as a diastereomeric mixture, are from the module data and standard references.',
-    'All four structures are drawn flat. Argatroban has four stereocentres and apixaban one; the flat depiction cannot show the diastereomer mixture the lesson mentions.',
+    'Checked 2026-12-15: argatroban has four stereocentres (PubChem: three defined, one undefined, the diastereomer mixture) and apixaban has none; the earlier statement of one was wrong. The flat depiction cannot show the diastereomer mixture the lesson mentions.',
   ],
   alsoSee: ['factor_xa_inhibitors', 'heparins'],
 };

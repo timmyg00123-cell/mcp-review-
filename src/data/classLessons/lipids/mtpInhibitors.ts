@@ -147,7 +147,7 @@ export const MTP_INHIBITORS_LESSON: ClassLesson = {
     'LDL reduction of about 40 per cent, the boxed warning for hepatic steatosis and transaminase elevation, the restricted distribution programme, and the mandatory low-fat diet come from the existing module data and were not re-verified against the label.',
     'The cationic amphiphile and lysosomal phospholipidosis argument is physicochemical reasoning by analogy with amiodarone, not a verified finding for lomitapide.',
     'That statins, ezetimibe and PCSK9 inhibitors all depend on LDL receptor activity and therefore underperform in homozygous familial hypercholesterolaemia is standard teaching and is the lesson\u2019s central clinical claim; it was not verified against trial data here.',
-    'Lomitapide has a stereocentre that the flat SMILES does not carry.',
+    'Checked 2026-12-15: PubChem lists no stereocentre for lomitapide (CID 9853053); the earlier statement that it has one was wrong.',
     'PCSK9 inhibitors are mentioned for contrast but are monoclonal antibodies and are not in this module\u2019s drug list.',
   ],
   alsoSee: ['statins', 'cholesterol_absorption_inhibitors'],

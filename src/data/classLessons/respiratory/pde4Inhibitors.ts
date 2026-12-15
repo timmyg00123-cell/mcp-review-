@@ -147,7 +147,7 @@ export const PDE4_INHIBITORS_LESSON: ClassLesson = {
     'That rolipram was limited by emesis, and that the dichloropyridine raised potency to sub-nanomolar, is standard history of this class, stated without a cited source.',
     'Ensifentrine\u2019s dual PDE3/PDE4 inhibition and the claim that PDE3 is the dominant airway smooth muscle isoform are standard pharmacology, not verified here.',
     'The difluoromethyl ether resisting O-dealkylation is standard medicinal-chemistry reasoning rather than a measured metabolic result.',
-    'Both structures are drawn flat; ensifentrine has a stereocentre that the depiction does not show.',
+    'Checked 2026-12-15: both structures are drawn flat; PubChem lists no stereocentre for ensifentrine (CID 9934746), so the earlier statement that it has one was wrong.',
   ],
   alsoSee: ['methylxanthines', 'pde3_inhibitors'],
 };

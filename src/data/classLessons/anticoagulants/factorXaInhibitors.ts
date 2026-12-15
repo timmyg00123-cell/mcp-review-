@@ -161,7 +161,7 @@ export const FACTOR_XA_INHIBITORS_LESSON: ClassLesson = {
     'Apixaban bioavailability around 50 per cent, rivaroxaban’s food requirement at treatment doses, and the dosing frequencies come from the existing module data and were not re-verified against labels.',
     'The argument that inhibiting factor Xa suppresses more thrombin per molecule than inhibiting thrombin, and spares already-formed thrombin, is standard teaching stated without a cited source.',
     'Andexanet alfa, the reversal agent for this class, is not covered because it is not in the module drug list.',
-    'Apixaban and rivaroxaban each have a stereocentre the flat SMILES does not carry; rivaroxaban is the (S)-enantiomer clinically.',
+    'Checked 2026-12-15: rivaroxaban has one stereocentre the flat SMILES does not carry and is the (S)-enantiomer clinically; apixaban has none (PubChem CID 10182969), so the earlier statement that both do was wrong.',
   ],
   alsoSee: ['direct_thrombin_inhibitors', 'heparins'],
 };

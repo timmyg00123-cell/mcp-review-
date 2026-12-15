@@ -81,7 +81,7 @@ export const ACL_INHIBITORS_LESSON: ClassLesson = {
       hint: 'An –OH on a CH carbon, roughly halfway along.',
       wrongClickNote: 'That is the central hydroxyl.',
       explanation:
-        'It sits at the midpoint of the chain and carries the molecule’s only stereocentre, though bempedoic acid is used as the racemate.',
+        'It sits at the midpoint of the chain, between two identical arms, so the molecule has no stereocentre.',
       whyItMustBeThere:
         'It supplies a polar group in the middle of an otherwise purely hydrocarbon span, and it is the point of symmetry that makes the two halves equivalent. That symmetry is why either carboxylate can be activated — a structurally elegant redundancy, and the reason both ends needed the gem-dimethyl block.',
       bindingTheory: {
@@ -133,7 +133,7 @@ export const ACL_INHIBITORS_LESSON: ClassLesson = {
     'LDL reduction of about 18 per cent as monotherapy and a half-life of around 19 hours come from the existing module data and were not re-verified against the label.',
     'The raised urate and the gout and tendon rupture signals associated with this drug are not discussed in the pieces because no structural feature explains them; they are real and are in the label.',
     'The claim that either carboxylate can be activated because the molecule is symmetrical is structural reasoning from the SMILES, not a verified enzymological result.',
-    'Bempedoic acid is drawn FLAT and has one stereocentre; it is used as the racemate.',
+    'Checked 2026-12-15: PubChem lists no stereocentre for bempedoic acid (CID 10472693): the carbon bearing the hydroxyl has two identical six-carbon arms, so the molecule is achiral. The earlier statement of one stereocentre and a racemate was wrong.',
   ],
   alsoSee: ['fibrates', 'statins'],
 };
