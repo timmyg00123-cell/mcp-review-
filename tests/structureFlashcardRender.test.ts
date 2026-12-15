@@ -15,6 +15,7 @@ import {
   type FlashcardDisplaySettings,
 } from '../src/components/StructureFlashcardCardFace';
 import { heartFailureStructures } from '../src/data/heartFailureModuleData';
+import { antiplateletStructures } from '../src/data/antiplateletQuizData';
 import type { ChemicalStructure } from '../src/types/reviewModule';
 
 console.log('Testing structure flashcard render...');
@@ -65,6 +66,14 @@ const digoxin = heartFailureStructures['digoxin'];
 for (const density of ['split', 'structure-focus', 'minimalist'] as const) {
   const html = renderFace(digoxin, true, { ...DEFAULT_FLASHCARD_DISPLAY_SETTINGS, density });
   assert.ok(html.length > 1000, `digoxin: "${density}" density rendered almost nothing (${html.length} chars)`);
+}
+
+// A module record with no stored XLogP shows PubChem's value by CID, not a dash.
+{
+  const aspirin = antiplateletStructures.aspirin;
+  const shown = (s: ChemicalStructure) => renderFace(s, true).match(/xLogP<\/span><span[^>]*>([^<]*)</)?.[1];
+  assert.strictEqual(shown(aspirin), '1.2');
+  assert.strictEqual(shown({ ...aspirin, logP: 9.9 }), '9.9', 'a stored value wins over the lookup');
 }
 
 console.log('structureFlashcardRender tests passed');

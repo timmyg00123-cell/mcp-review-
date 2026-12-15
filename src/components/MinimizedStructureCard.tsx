@@ -1,4 +1,5 @@
 import React from 'react';
+import { resolveXlogp } from '../utils/xlogp';
 import { ChemicalStructure, PharmacophoreGroup } from '../types/reviewModule';
 import { SmilesCanvas } from './SmilesCanvas';
 import { FibrinolysisCascadeViewer } from './FibrinolysisCascadeViewer';
@@ -85,12 +86,7 @@ export const MinimizedStructureCard: React.FC<MinimizedStructureCardProps> = ({
       ? `${structure.mw ?? structure.pubchemAudit?.molecularWeight} g/mol`
       : '—';
 
-  const logP =
-    structure.logP !== undefined && structure.logP !== null
-      ? structure.logP
-      : structure.pubchemAudit?.xlogp !== undefined && structure.pubchemAudit?.xlogp !== null
-      ? structure.pubchemAudit.xlogp
-      : '—';
+  const logP = resolveXlogp(structure) ?? '—';
 
   const target = getTargetReceptor(structure);
   const reversibility = getReversibility(structure);

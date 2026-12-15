@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { resolveXlogp } from '../utils/xlogp';
 import { ChemicalStructure, PharmacophoreGroup } from '../types/reviewModule';
 import { MultiSmilesCanvas, resolveStructureRenderMode } from './MultiSmilesCanvas';
 import { hasDedicatedBiologicModel } from './BiologicMechanismModel';
@@ -267,12 +268,7 @@ export const StructureFlashcardCardFace: React.FC<StructureFlashcardCardFaceProp
       ? `${structure.mw ?? structure.pubchemAudit?.molecularWeight} g/mol`
       : '—';
 
-  const logP =
-    structure.logP !== undefined && structure.logP !== null
-      ? structure.logP
-      : structure.pubchemAudit?.xlogp !== undefined && structure.pubchemAudit?.xlogp !== null
-      ? structure.pubchemAudit.xlogp
-      : '—';
+  const logP = resolveXlogp(structure) ?? '—';
 
   const target = getTargetReceptor(structure);
   const reversibility = getReversibility(structure);

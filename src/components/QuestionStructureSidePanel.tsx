@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { resolveXlogp } from '../utils/xlogp';
 import { ChemicalStructure, PharmacophoreGroup } from '../types/reviewModule';
 import { InteractiveStructureViewer } from './InteractiveStructureViewer';
 import { FibrinolysisCascadeViewer } from './FibrinolysisCascadeViewer';
@@ -488,9 +489,9 @@ export const QuestionStructureSidePanel: React.FC<QuestionStructureSidePanelProp
                       MW: {activeStructure.mw ?? activeStructure.pubchemAudit?.molecularWeight} g/mol
                     </span>
                   )}
-                  {((activeStructure.logP !== undefined && activeStructure.logP !== null) || (activeStructure.pubchemAudit?.xlogp !== undefined && activeStructure.pubchemAudit?.xlogp !== null)) && (
+                  {resolveXlogp(activeStructure) !== undefined && (
                     <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-[10px] font-medium font-mono">
-                      LogP: {activeStructure.logP ?? activeStructure.pubchemAudit?.xlogp}
+                      LogP: {resolveXlogp(activeStructure)}
                     </span>
                   )}
                 </div>

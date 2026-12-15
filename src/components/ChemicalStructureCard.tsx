@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { resolveXlogp } from '../utils/xlogp';
 import { ChemicalStructure, PharmacophoreGroup } from '../types/reviewModule';
 import { InteractiveStructureViewer } from './InteractiveStructureViewer';
 import { PharmacophoreTagList } from './PharmacophoreTagList';
@@ -539,9 +540,9 @@ const ChemicalStructureCardComponent: React.FC<ChemicalStructureCardProps> = ({
                   MW: {structure.mw ?? structure.pubchemAudit?.molecularWeight} g/mol
                 </span>
               )}
-              {((structure.logP !== undefined && structure.logP !== null) || (structure.pubchemAudit?.xlogp !== undefined && structure.pubchemAudit?.xlogp !== null)) && (
+              {resolveXlogp(structure) !== undefined && (
                 <span className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[10px] font-medium font-mono text-slate-700 dark:text-slate-300">
-                  LogP: {structure.logP ?? structure.pubchemAudit?.xlogp}
+                  LogP: {resolveXlogp(structure)}
                 </span>
               )}
             </div>
