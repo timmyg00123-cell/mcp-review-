@@ -211,6 +211,7 @@ const MODULES_FULLY_AUTHORED = [
   'respiratory_review_mcp2',
   'exam4_submodule_hpg_gonadal',
   'exam4_master_review',
+  'final_exam_mcp2',
 ];
 
 for (const moduleId of MODULES_FULLY_AUTHORED) {
