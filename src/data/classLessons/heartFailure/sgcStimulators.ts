@@ -171,7 +171,7 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
   },
   flaggedClaims: [
     'The stimulator binding site is described as "the regulatory pocket at the α₁/β₁ interface, distinct from the β₁ heme"; no residue-level contacts are asserted.',
-    'Vericiguat effective half-life ~30 h and riociguat\u2019s shorter half-life/three-times-daily dosing are label-level figures carried from the existing curated content.',
+    'Checked 2026-12-15 against the FDA label: vericiguat half-life is 30 hours in heart-failure patients; riociguat terminal half-life is about 12 hours in patients and 7 hours in healthy subjects, and it is dosed three times a day.',
     'The attribution of vericiguat\u2019s longer half-life specifically to the ring fluorine blocking aromatic hydroxylation is a structure-activity inference from the existing curated lesson, not a cited metabolic study.',
     'UGT1A9/UGT1A1 as the principal conjugating enzymes, and CYP1A1 for riociguat, come from the existing curated content.',
     'Aryl-amine pKa "well below 7" is a general statement, not a measured value for vericiguat.',

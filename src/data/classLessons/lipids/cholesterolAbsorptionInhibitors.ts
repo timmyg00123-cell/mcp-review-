@@ -143,7 +143,7 @@ export const CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON: ClassLesson = {
   flaggedClaims: [
     'Checked 2026-12-15: human NPC1L1 with ezetimibe has been solved (PDB 7DFZ; also mouse AsterC with ezetimibe, 8AXW). The earlier statement that a search returned nothing was wrong. The lesson still names no residue, so every statement about how ezetimibe binds remains inference from its structure-activity history.',
     'That the beta-lactam acts purely conformationally and does not acylate the target is the standard account and is consistent with the drug’s reversible, long-lived behaviour, but no mechanistic study was checked.',
-    'Ezetimibe glucuronide being the predominant circulating species and MORE potent than the parent, the enterohepatic recirculation, and the half-life of about 22 hours come from the existing module data and standard references, and were not re-verified against the label.',
+    'Checked 2026-12-15 against the FDA label: ezetimibe-glucuronide is 80 to 90% of drug in plasma, and the half-life is about 22 hours for both ezetimibe and its glucuronide. Not found in the label: that the glucuronide is MORE potent than the parent, and the details of enterohepatic recirculation.',
     'The LDL reductions quoted (about 18 per cent as monotherapy, roughly a further 20 per cent added to a statin) are from the module data.',
     'The IMPROVE-IT result and its interpretation as support for the LDL hypothesis is summarised from memory of the trial rather than read from the publication.',
     'The claim that para-fluorines direct clearance toward glucuronidation by blocking oxidation is standard medicinal-chemistry reasoning, not a verified metabolic study.',

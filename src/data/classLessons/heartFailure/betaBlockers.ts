@@ -161,7 +161,7 @@ export const BETA_BLOCKERS_LESSON: ClassLesson = {
     'The claim that propranolol\u2019s (R)-enantiomer inhibits thyroxine deiodination is literature-reported and not verified here.',
     'Propranolol amine pKa ≈ 9.5 is the conventional value (reported ~9.4–9.5); the 99% protonated figure follows from it.',
     'XLogP values (propranolol 3.0, metoprolol 1.9, atenolol 0.2, esmolol 1.9, carvedilol 4.2) are PubChem computed values, not measured logP.',
-    'Esmolol half-life ~9 min and propranolol oral bioavailability ~25% are standard label/teaching figures, not re-derived.',
+    'Checked 2026-12-15 against the FDA label: esmolol elimination half-life is about 9 minutes, and only about 25% of an oral propranolol dose reaches the circulation because of first-pass metabolism.',
     '"The lipophilic cleft adjacent to the TM3 aspartate" is a structural interpretation of the N-bulk α/β selectivity rule rather than a cited contact map.',
     'Carvedilol radical-scavenging by the carbazole is reported in the literature but its clinical contribution is unsettled.',
   ],

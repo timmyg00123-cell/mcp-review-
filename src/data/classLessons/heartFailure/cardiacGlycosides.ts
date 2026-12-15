@@ -137,7 +137,7 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
   flaggedClaims: [
     'The logP figures quoted (digoxin 1.3, digitoxin 2.3) are PubChem XLogP3 3.0 values, the same number PubChem serves through its REST XLogP property and shows on the compound page (CID 2724385 and CID 441207, checked 2026-12-11). They are computed, not measured; other predictors and experimental logP values differ, so only the direction of the change is taught.',
     'Digoxin, digitoxin, ouabain and the lactone variants are drawn flat (stereochemistry unspecified in the depiction) for rendering, so the cis/trans/cis geometry is taught in words rather than shown. Ouabain\u2019s depiction is verified against PubChem: identical connectivity to CID 439501, with 15 stereocentres, all left unspecified in the flat form.',
-    'Digoxin Vd ≈ 450 L, t½ 36–48 h and 60–80% unchanged renal excretion are standard clinical teaching values carried over from the existing module content; they were not re-checked against a primary label.',
+    'Checked 2026-12-15 against the FDA label: digoxin has a large apparent volume of distribution, the adult half-life is typically 36 to 48 hours, and 50 to 70% of an intravenous dose is excreted unchanged in urine (the figure here was 60-80%, which the label does not support). The 450 L figure is not stated in the label.',
     'The ~60° aglycone bend is an illustrative figure for the U-shape, not a measured dihedral.',
     'Prevalence of Eggerthella lenta digoxin reduction (often quoted around 10% of patients) is not asserted here; only the mechanism is.',
   ],

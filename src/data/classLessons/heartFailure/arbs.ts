@@ -209,8 +209,8 @@ export const ARBS_LESSON: ClassLesson = {
   alsoSee: ['neprilysin_inhibitors'],
   flaggedClaims: [
     'Tetrazole pKa ≈ 4.9 and "~10× more lipophilic than COOH" are standard bioisostere teaching values, not measured here.',
-    'The EXP3174 potency figure (10–40×) and half-lives (losartan ~2 h, EXP3174 6–9 h) are carried from the existing module/curated content.',
-    'Irbesartan oral bioavailability ~60–80% and t½ 11–15 h, telmisartan t½ ~24 h: label-derived figures, not re-checked.',
+    'Checked 2026-12-15 against the FDA label: losartan terminal half-life about 2 hours and its active metabolite 6 to 9 hours. The 10-40x potency figure was not found in the label.',
+    'Checked 2026-12-15 against the FDA label: irbesartan absolute bioavailability 60 to 80% and terminal half-life 11 to 15 hours; telmisartan terminal half-life about 24 hours.',
     'The "~5 Å of reach" from the second phenyl ring and the ~40–50° biphenyl twist are illustrative geometry, not computed for these ligands.',
     'The hydrophobic-burial figure (~0.1–0.2 kJ per Å²) is a general physical-organic estimate.',
     'Telmisartan partial PPARγ agonism is reported in vitro; its clinical relevance is unsettled.',

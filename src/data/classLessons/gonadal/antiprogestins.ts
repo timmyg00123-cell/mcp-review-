@@ -84,7 +84,7 @@ export const ANTIPROGESTINS_LESSON: ClassLesson = {
       explanation:
         'A longer version of the ethynyl group that makes norethindrone and ethinyl estradiol orally active — it protects the adjacent 17β-hydroxyl from oxidation in the same way, and fills a little more space.',
       whyItMustBeThere:
-        'It is the third appearance of the 17α-alkynyl trick in this submodule, and the reason mifepristone is an oral tablet with a half-life of around 18 hours. The group recurs because the problem recurs: any steroid with a free 17β-hydroxyl will be oxidised on first pass unless something blocks the enzyme.',
+        'It is the third appearance of the 17α-alkynyl trick in this submodule, and the reason mifepristone is an oral tablet with a terminal half-life of around 18 hours after a single dose. The group recurs because the problem recurs: any steroid with a free 17β-hydroxyl will be oxidised on first pass unless something blocks the enzyme.',
       bindingTheory: {
         interactionType: 'hydrophobic',
         partner: 'The deep end of the PR pocket, alongside the 17β-hydroxyl.',
@@ -145,7 +145,7 @@ export const ANTIPROGESTINS_LESSON: ClassLesson = {
     'The 11β-aryl helix 12 obstruction mechanism is the standard account of this class and is consistent with the measured geometry of related receptors in this project, but no antiprogestin structure was examined and no apo-versus-holo comparison was made.',
     'That mifepristone\u2019s glucocorticoid antagonism follows from the 11β position being where corticosteroids carry their 11β-hydroxyl is structural reasoning across the two lessons; the GR 11β-hydroxyl contact to Asn564 at 2.91 Å is measured (PDB 4UDC), but mifepristone\u2019s GR binding was not.',
     'That the 17α-propynyl protects the 17β-hydroxyl from oxidation, as the ethynyl does in norethindrone and ethinyl estradiol, is standard reasoning rather than a verified metabolic result.',
-    'Mifepristone\u2019s half-life of about 18 hours, ulipristal\u2019s five-day emergency contraceptive window, and the clinical indications come from the existing module data and were not re-verified against labels.',
+    'Checked 2026-12-15 against the FDA label: the mifepristone label for termination of pregnancy gives a terminal elimination half-life of 18 hours after a single dose, while the Korlym label (600 mg/day) gives 85 hours, so the lesson now says 18 hours after a single dose. The five-day ulipristal emergency window and the indications were not found in the text retrieved.',
     'That ulipristal is a partial rather than full antagonist, and that this follows from the C17 changes, is the standard pharmacological description; the structural basis asserted here is inference.',
     'All three structures are drawn FLAT. The lesson names 11β, 17α and 17β throughout, and the entire argument is that a substituent at 11β points one particular way — which a 2D depiction cannot represent at all.',
   ],

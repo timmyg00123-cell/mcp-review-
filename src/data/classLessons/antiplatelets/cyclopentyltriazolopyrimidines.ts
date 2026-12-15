@@ -159,7 +159,7 @@ export const CYCLOPENTYLTRIAZOLOPYRIMIDINES_LESSON: ClassLesson = {
     'The description of ticagrelor as non-competitive or allosteric, and the attribution of that to the difluorophenylcyclopropyl arm reaching beyond the nucleotide basin, is standard literature summary and is NOT supported by any structure examined here.',
     'The structural parallels drawn with ADP — aza-purine bicycle, cyclopentane replacing ribose while keeping the diol, propylthio echoing 2-methylthio — are genuine observations from the two SMILES and were confirmed by SMARTS matching.',
     'The PLATO result (reduced cardiovascular death versus clopidogrel) is summarised from memory of the trial rather than read from the publication.',
-    'Ticagrelor’s CYP3A4 metabolism to an active metabolite, twice-daily dosing, and dyspnoea incidence come from the existing module data and were not re-verified against the label.',
+    'Checked 2026-12-15 against the FDA label: ticagrelor is dosed 90 mg twice daily, and dyspnoea is reported more often than with control agents. The CYP3A4 route to an active metabolite and the dyspnoea incidence figure were not found in the text retrieved.',
     'The claim that reversibility permits a shorter preoperative interruption is standard practice guidance, not verified here.',
     'Checked 2026-12-15: PubChem gives ticagrelor six defined stereocentres (four on the cyclopentane, two on the cyclopropane), not four; ADP has several, none of which the flat SMILES carries. For a molecule whose design rests on mimicking a ribose diol in three dimensions, the 2D depiction understates the argument considerably.',
   ],

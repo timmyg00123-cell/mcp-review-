@@ -198,7 +198,7 @@ export const ALPHA1_BLOCKERS_LESSON: ClassLesson = {
     'Asp106 and Ser188 are annotated in UniProt P35348 as (R)-adrenaline-binding residues and their identities were confirmed against the sequence. Asp125 and Ser207 are the α1B equivalents from UniProt P35368, by annotation only — no α1B structure is available.',
     'The transfer-check distances are measured on SILODOSIN in PDB 9M4T, not on tamsulosin. The two share the arylsulfonamide-phenethylamine chemotype and a basic secondary amine, but they are different molecules.',
     'Which specific ring nitrogen of the quinazoline is the protonated one is stated from the structure showing a ring nitrogen 2.77 Å from Asp106; the protonation state itself is inferred from that geometry and from the known basicity of 4-aminoquinazolines, not measured.',
-    'Half-lives (prazosin 2-3 h, terazosin ~12 h, doxazosin ~22 h) come from the existing module data and were not re-verified against the labels.',
+    'Checked 2026-12-15 against the FDA label: prazosin plasma half-life two to three hours, terazosin about 12 hours, doxazosin terminal half-life about 22 hours.',
     'The ALLHAT doxazosin finding is summarised from memory of the trial report, not from the publication, and the mechanism behind the excess heart failure is not asserted.',
     'That α1A predominates in prostatic and α1B in vascular smooth muscle is the standard account behind tamsulosin’s selectivity rationale; the expression data were not checked here.',
     'All four structures are drawn flat. Tamsulosin and doxazosin each have a stereocentre that the SMILES used here does not carry, and the deposited doxazosin ligand is the (S)-enantiomer.',

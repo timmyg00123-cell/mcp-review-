@@ -165,7 +165,7 @@ export const DHP_CCBS_LESSON: ClassLesson = {
   flaggedClaims: [
     'Amlodipine distances are measured from PDB 8WE8, human Cav1.2 (alpha-1C) with amlodipine (ligand 6UB) bound — the correct clinical isoform, unlike the rabbit Cav1.1 structure used in the non-dihydropyridine lesson. Ligand atoms were assigned from connectivity in the deposited coordinates: the nitrogen bonded to two ring carbons is the dihydropyridine N-H, and the nitrogen bonded to a single saturated carbon is the primary amine.',
     'The description of the dihydropyridine site as lipid-facing and reached through a fenestration, distinct from the verapamil pore site, is standard pharmacology; the fenestration route was not verified from this structure.',
-    'Amlodipine half-life 30-50 hours, nifedipine about 2 hours, and clevidipine about 1 minute come from the existing module data and were not re-verified against the labels.',
+    'Checked 2026-12-15 against the FDA label: amlodipine terminal elimination half-life is about 30 to 50 hours and clevidipine initial-phase half-life about 1 minute. The nifedipine figure was not confirmed: the label retrieved is the extended-release product (about 7 hours).',
     'The attribution of amlodipine’s slow onset and lack of reflex tachycardia specifically to its basic amine and resulting protonation is standard medicinal-chemistry reasoning rather than a measured result.',
     'The excess cardiac events with immediate-release nifedipine are summarised from memory of the published analyses rather than read from them, and the interpretation remains debated.',
     'Photodegradation of dihydropyridines by aromatisation to the pyridine is standard and consistent with the chemistry, but no stability data were checked.',
