@@ -117,9 +117,9 @@ export const GP2B3A_ANTAGONISTS_LESSON: ClassLesson = {
       smiles: EPTIFIBATIDE,
       changedSmarts: '[SX2][SX2]',
       whatChanged:
-        'A disulfide-cyclised heptapeptide built around a Lys-Gly-Asp motif rather than a small-molecule mimic.',
+        'A disulfide-cyclised heptapeptide built around a homoarginine-glycine-aspartate motif rather than a small-molecule mimic.',
       whatItBuys:
-        'The same two-charge recognition by the honest route. Eptifibatide is derived from barbourin, a snake-venom disintegrin, and keeps a real peptide backbone closed into a ring by a disulfide for rigidity. Note the substitution it carries: lysine in place of arginine in the recognition motif, which is what buys selectivity for αIIbβ3 over the other RGD-binding integrins. A small change in the basic residue, a large change in specificity.',
+        'The same two-charge recognition by the honest route. Eptifibatide is derived from barbourin, a snake-venom protein, and keeps a real peptide backbone closed into a ring by a disulfide for rigidity. Its basic residue is homoarginine, arginine with one extra carbon. In the crystal structure that charged tip sits against the same αIIb aspartate that tirofiban’s amine uses, while its own aspartate binds a metal ion and nearby backbone atoms in β3.',
     },
     {
       drugKey: 'aspirin',
@@ -149,13 +149,13 @@ export const GP2B3A_ANTAGONISTS_LESSON: ClassLesson = {
       'Eptifibatide is a cyclic peptide and tirofiban a small molecule, yet both block the same cleft. Click the bond that gives eptifibatide the rigidity tirofiban gets from its ring systems.',
     answerSmarts: '[SX2][SX2]',
     explanation:
-      'The disulfide closing the macrocycle. Both drugs need two charges at a fixed separation — a base for the αIIb aspartate and an acid for the β3 serines — and both solve the rigidity problem, one with a cyclising disulfide and the other with a piperidine on a measured spacer. Eptifibatide also swaps the arginine of RGD for a lysine, and that single substitution is what makes it selective for αIIbβ3 rather than binding RGD-dependent integrins generally. Same recognition requirement, peptide and non-peptide answers, and the specificity hidden in one residue.',
+      'The disulfide closing the macrocycle. Both drugs need two charges at a fixed separation — a base for the αIIb aspartate and an acid for the β3 serines — and both solve the rigidity problem, one with a cyclising disulfide and the other with a piperidine on a measured spacer. Eptifibatide replaces the arginine of the classic RGD sequence with homoarginine, one carbon longer, and in the structure that charged tip meets the αIIb aspartate just as tirofiban’s amine does. Same recognition requirement, peptide and non-peptide answers.',
     hint: 'Two sulfur atoms bonded directly to each other, closing the ring.',
   },
   flaggedClaims: [
     'Tirofiban distances are measured from PDB 2VDM, human integrin αIIbβ3 with tirofiban (ligand AGG) bound. Ligand atoms were assigned from connectivity in the deposited coordinates, which mattered here: the atom deposited as "OH" is bonded to TWO carbons and is therefore a bridging ether, not a hydroxyl, and the carboxylate was identified from the two oxygens on a single carbon. Contacts were attributed to the αIIb or β3 subunit by the chain each contacting residue belongs to.',
     'The identification of Ser121, Ser123, Asn215 and Arg214 as β3 and Asp224 and Ser225 as αIIb follows from the chain assignment in that deposition; the MIDAS metal site is mentioned as adjacent but its metal was not measured here.',
-    'Checked 2026-12-15: still true as written, and the sentence stays. Sources: eptifibatide derives from barbourin in pygmy rattlesnake venom (PMID 31137917; PMID 37818211); an optimised KGD-based alphaIIb-beta3 antagonist is described in PMID 40429674. Not found: a source for the lysine-for-arginine selectivity attribution. A structure now exists, PDB 7THO (integrin alphaIIb-beta3 with eptifibatide), so a measured contact could replace inference.',
+    'Measured 2026-12-15 from PDB 7THO (integrin alphaIIb-beta3 with eptifibatide, two copies; PDB author numbering of the mature chains): the homoarginine tip is 2.35-2.91 Å from alphaIIb Asp224 and 2.79-3.08 Å from the Ser225 backbone carbonyl; the aspartate carboxylate binds a magnesium ion at 2.24-2.26 Å, sits 2.53-2.97 Å from beta3 Asn215 and about 2.9-3.2 Å from backbone nitrogens of Tyr122 and Ser123. The lesson previously said lysine; the drug has homoarginine (confirmed by the PubChem structure and the deposited ligand HRG). Eptifibatide derives from barbourin in pygmy rattlesnake venom (PMID 31137917, 37818211). Not found: a source showing that this one substitution is what gives alphaIIb-beta3 selectivity, so the lesson no longer says so.',
     'The claim that the spacer length sets the charge separation to match RGD is the standard design rationale; the actual distance between tirofiban’s two charged centres was not measured, and no RGD peptide structure was compared.',
     'Abciximab, the monoclonal antibody member of this class, is not covered because it is not in the module drug list.',
     'The declining clinical use of this class, major bleeding and thrombocytopenia as limiting toxicities, and the parenteral-only administration come from the existing module data and were not re-verified against labels.',
