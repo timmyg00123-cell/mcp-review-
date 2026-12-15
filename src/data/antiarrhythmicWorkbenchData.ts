@@ -171,7 +171,7 @@ export const CLASS_I_KINETICS_WORKBENCH_DATA: StructuralWorkbenchData = {
         id: 'megx_active',
         name: 'Monoethylglycinexylidide (MEGX)',
         smiles: 'CCNCC(=O)Nc1c(C)cccc1C',
-        cid: 3012,
+        cid: 24415,
         isCorrect: true,
         classification: 'active',
         rationale:
@@ -181,7 +181,7 @@ export const CLASS_I_KINETICS_WORKBENCH_DATA: StructuralWorkbenchData = {
         id: 'xylidine_inactive',
         name: '2,6-Dimethylaniline (2,6-Xylidine)',
         smiles: 'Cc1cccc(C)c1N',
-        cid: 6940,
+        cid: 6896,
         isCorrect: false,
         classification: 'degradant',
         rationale:
@@ -191,7 +191,7 @@ export const CLASS_I_KINETICS_WORKBENCH_DATA: StructuralWorkbenchData = {
         id: 'napa_class3',
         name: 'N-Acetylprocainamide (NAPA)',
         smiles: 'CCN(CC)CCNC(=O)c1ccc(NC(=O)C)cc1',
-        cid: 4181,
+        cid: 4342,
         isCorrect: false,
         classification: 'active',
         rationale:
@@ -377,8 +377,8 @@ export const AMIODARONE_SAR_WORKBENCH_DATA: StructuralWorkbenchData = {
       {
         id: 'desethylamiodarone_candidate',
         name: 'Desethylamiodarone (DEA)',
-        smiles: 'CCCCC1=C(C2=C(O1)C=CC(=C2)C(=O)C3=C(C(=CC(=C3)I)OCCNC)I)CC',
-        cid: 3034285,
+        smiles: 'CCCCC1=C(C2=CC=CC=C2O1)C(=O)C3=CC(=C(C(=C3)I)OCCNCC)I',
+        cid: 104774,
         isCorrect: false,
         classification: 'active',
         rationale:

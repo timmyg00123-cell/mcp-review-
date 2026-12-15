@@ -159,18 +159,18 @@ export const THIENOPYRIDINE_WORKBENCH_DATA: StructuralWorkbenchData = {
       {
         id: 'active_cis_thiol_metabolite',
         name: 'Active cis-Thiol Metabolite (Opened Thiolactone)',
-        smiles: 'COC(=O)[C@@H](c1ccccc1Cl)N2CCC(=C2S)C=O',
-        cid: 10183144,
+        smiles: 'COC(=O)[C@H](C1=CC=CC=C1Cl)N2CCC(/C(=C\\C(=O)O)/C2)S',
+        cid: 10066813,
         isCorrect: true,
         classification: 'active',
         rationale:
-          'This structure represents the active form of Clopidogrel: the thiolactone ring has been oxidatively cleaved into an alpha,beta-unsaturated aldehyde and a free sulfhydryl (-SH). This nucleophilic thiol covalently captures Cys17 and Cys270 on P2Y12.',
+          'This structure represents the active form of Clopidogrel: the thiolactone ring has been opened into an alpha,beta-unsaturated carboxylic acid and a free sulfhydryl (-SH). This nucleophilic thiol covalently captures Cys17 and Cys270 on P2Y12.',
       },
       {
         id: 'clopidogrel_carboxylic_acid',
         name: 'SR 26334 (Inactive Carboxylic Acid Metabolite)',
         smiles: 'OC(=O)[C@@H](c1ccccc1Cl)N2CCc3sccc3C2',
-        cid: 11957448,
+        cid: 9861403,
         isCorrect: false,
         classification: 'degradant',
         rationale:
@@ -179,8 +179,8 @@ export const THIENOPYRIDINE_WORKBENCH_DATA: StructuralWorkbenchData = {
       {
         id: 'clopidogrel_thiolactone_intermediate',
         name: '2-Oxo-Clopidogrel (Thiolactone Intermediate)',
-        smiles: 'COC(=O)[C@@H](c1ccccc1Cl)N2CCC3=C(C2)CC(=O)S3',
-        cid: 11957449,
+        smiles: 'COC(=O)[C@H](C1=CC=CC=C1Cl)N2CCC3C(=CC(=O)S3)C2',
+        cid: 56848893,
         isCorrect: false,
         classification: 'intermediate',
         rationale:
@@ -189,8 +189,8 @@ export const THIENOPYRIDINE_WORKBENCH_DATA: StructuralWorkbenchData = {
       {
         id: 'smethyl_inactive_metabolite',
         name: 'S-Methylated Inactive Metabolite',
-        smiles: 'COC(=O)[C@@H](c1ccccc1Cl)N2CCC(=C2SC)C=O',
-        cid: 11957450,
+        smiles: 'COC(=O)C(C1=CC=CC=C1Cl)N2CCC(C(=CC(=O)O)C2)SC',
+        cid: 123852037,
         isCorrect: false,
         classification: 'degradant',
         rationale:

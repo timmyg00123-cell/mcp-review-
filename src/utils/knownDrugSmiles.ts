@@ -25,7 +25,7 @@ export const KNOWN_DRUG_SMILES: Record<string, string> = {
   eptifibatide: 'C1CC2C(=O)NC(CSSCCC(=O)NC(C(=O)NCC(=O)NC(C(=O)NC(C(=O)N2C1)CC3=CNC4=CC=CC=C43)CC(=O)O)CCCCN=C(N)N)C(=O)N',
   vorapaxar: 'CCOC(=O)NC1CCC2C(C1)CC3C(C2C=CC4=NC=C(C=C4)C5=CC(=CC=C5)F)C(OC3=O)C',
   dipyridamole: 'C1CCN(CC1)C2=NC(=NC3=C2N=C(N=C3N4CCCCC4)N(CCO)CCO)N(CCO)CCO',
-  cilostazol: 'C1CCC(CC1)N2C(=NN=N2)CCCCCOC3=CC4=C(C=C3)CCC(=O)N4',
+  cilostazol: 'C1CCC(CC1)N2C(=NN=N2)CCCCOC3=CC4=C(C=C3)NC(=O)CC4',
 
   // Anticoagulants
   warfarin: 'CC(=O)CC(C1=CC=CC=C1)C2=C(C3=CC=CC=C3OC2=O)O',
@@ -33,7 +33,7 @@ export const KNOWN_DRUG_SMILES: Record<string, string> = {
   dabigatran_etexilate: 'CCCCCCOC(=O)NC(=N)C1=CC=C(C=C1)NCC2=NC3=C(N2C)C=CC(=C3)C(=O)N(CCC(=O)OCC)C4=CC=CC=N4',
   rivaroxaban: 'C1COCC(=O)N1C2=CC=C(C=C2)N3CC(OC3=O)CNC(=O)C4=CC=C(S4)Cl',
   apixaban: 'COC1=CC=C(C=C1)N2C3=C(CCN(C3=O)C4=CC=C(C=C4)N5CCCCC5=O)C(=N2)C(=O)N',
-  edoxaban: 'CN1CCC2=C(C1)SC(=N2)C(=O)N[C@@H]3CC[C@H](C[C@H]3NC(=O)C(=O)NC4=NC=C(C=C4)Cl)C(=O)N(C)C',
+  edoxaban: 'CN1CCC2=C(C1)SC(=N2)C(=O)N[C@@H]3C[C@H](CC[C@@H]3NC(=O)C(=O)NC4=NC=C(C=C4)Cl)C(=O)N(C)C',
   betrixaban: 'CN(C)C(=N)C1=CC=C(C=C1)C(=O)NC2=C(C=C(C=C2)OC)C(=O)NC3=NC=C(C=C3)Cl',
 
   // Lipid-Lowering & Other Cardiovascular Agents
@@ -43,7 +43,7 @@ export const KNOWN_DRUG_SMILES: Record<string, string> = {
   fenofibrate: 'CC(C)OC(=O)C(C)(C)OC1=CC=C(C=C1)C(=O)C2=CC=C(C=C2)Cl',
   fenofibric_acid: 'CC(C)(C(=O)O)OC1=CC=C(C=C1)C(=O)C2=CC=C(C=C2)Cl',
   gemfibrozil: 'CC1=CC(=C(C=C1)C)OCCCC(C)(C)C(=O)O',
-  icosapent_ethyl: 'CCCCC/C=C\\C/C=C\\C/C=C\\C/C=C\\C/C=C\\CCCC(=O)OCC',
+  icosapent_ethyl: 'CC/C=C\\C/C=C\\C/C=C\\C/C=C\\C/C=C\\CCCC(=O)OCC',
   bempedoic_acid: 'CC(C)(CCCCCC(CCCCCC(C)(C)C(=O)O)O)C(=O)O',
 
   // Active Metabolites

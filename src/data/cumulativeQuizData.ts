@@ -32,8 +32,8 @@ export const FUROSEMIDE_STRUCTURE: ChemicalStructure = {
   name: 'Furosemide',
   tradeName: 'Lasix',
   document_label: 'Furosemide',
-  smiles: 'C1=C(C=C(C(=C1Cl)S(=O)(=O)N)C(=O)O)NCC2=CC=CO2',
-  canonical_smiles: 'C1=C(C=C(C(=C1Cl)S(=O)(=O)N)C(=O)O)NCC2=CC=CO2',
+  smiles: 'C1=COC(=C1)CNC2=CC(=C(C=C2C(=O)O)S(=O)(=O)N)Cl',
+  canonical_smiles: 'C1=COC(=C1)CNC2=CC(=C(C=C2C(=O)O)S(=O)(=O)N)Cl',
   cid: 3440,
   mw: 330.74,
   chemicalClass: 'Anthranilic acid sulfonamide loop diuretic (furan-2-ylmethylamino)',
@@ -105,7 +105,7 @@ export const NITROGLYCERIN_STRUCTURE: ChemicalStructure = {
   document_label: 'Nitroglycerin',
   smiles: 'C(C(CO[N+](=O)[O-])O[N+](=O)[O-])O[N+](=O)[O-]',
   canonical_smiles: 'C(C(CO[N+](=O)[O-])O[N+](=O)[O-])O[N+](=O)[O-]',
-  cid: 4945,
+  cid: 4510,
   mw: 227.09,
   chemicalClass: 'Organic Nitrate Ester (Trinitrate)',
   pharmacologicalClass: 'Venodilator / Antianginal Organic Nitrate',
@@ -129,7 +129,7 @@ export const NITROGLYCERIN_STRUCTURE: ChemicalStructure = {
     'Trinitrate ester of glycerol. Small lipophilic 3-carbon backbone allows rapid mucosal penetration. Bioactivation by mitochondrial ALDH2 reduces nitrate esters to 1,2-glyceryl dinitrate and active nitric oxide (NO). Nitrate tolerance occurs when ALDH2 active-site cysteines are oxidized.',
   moa_summary:
     'Bioactivated by mitochondrial ALDH2 into nitric oxide, stimulating soluble guanylyl cyclase (sGC) to elevate cGMP and induce vascular smooth muscle relaxation, preferentially dilating large capacitance veins and reducing myocardial preload.',
-  pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/4945/PNG',
+  pngUrl: 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/CID/4510/PNG',
 };
 
 export const HYDRALAZINE_STRUCTURE: ChemicalStructure = {

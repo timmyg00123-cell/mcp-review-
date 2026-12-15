@@ -200,7 +200,7 @@ export const DABIGATRAN_WORKBENCH_DATA: StructuralWorkbenchData = {
       {
         id: 'cand_a',
         name: 'Dabigatran (Active Form)',
-        smiles: 'O=C(O)CCN(C(=O)c1ccc2nc(c3ccc(C(=N)N)cc3)n(C)c2c1)c4ccccn4',
+        smiles: 'CN1C2=C(C=C(C=C2)C(=O)N(CCC(=O)O)C3=CC=CC=N3)N=C1CNC4=CC=C(C=C4)C(=N)N',
         cid: 216210,
         isCorrect: true,
         classification: 'active',

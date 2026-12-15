@@ -65,13 +65,13 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "hydrocodoneacetaminophen": {
     "genericName": "Hydrocodone / Acetaminophen",
     "structureType": "multi-component",
-    "smiles": "CC12CCC3(C1CC4=C5C3CC(=O)C=C5OC6=C4C(=CC=C6)OC)O2.CC(=O)NC1=CC=C(C=C1)O",
-    "cid": 1983,
-    "molecularWeight": 450.5,
+    "smiles": "CN1CCC23C4C1CC5=C2C(=C(C=C5)OC)OC3C(=O)CC4.CC(=O)NC1=CC=C(C=C1)O",
+    "cid": 5284569,
+    "molecularWeight": 450.6,
     "components": [
       {
         "componentName": "Hydrocodone",
-        "smiles": "CC12CCC3(C1CC4=C5C3CC(=O)C=C5OC6=C4C(=CC=C6)OC)O2",
+        "smiles": "CN1CCC23C4C1CC5=C2C(=C(C=C5)OC)OC3C(=O)CC4",
         "role": "Opioid Analgesic (Mu-Opioid Agonist)"
       },
       {
@@ -119,18 +119,18 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "buprenorphinenaloxone": {
     "genericName": "Buprenorphine / Naloxone",
     "structureType": "multi-component",
-    "smiles": "CC(C)(C)C(C)(C1CC2(C34CCN(C2CC35C1(CCC4O5)OC)CC6CC6)O)O.C1CC2(C3CC4=C5C2(CCN3CC=C)CC(=O)C=C5OC6=C4C(=CC=C6)O)O1",
-    "cid": 11274356,
-    "molecularWeight": 794,
+    "smiles": "CC(C)(C)C(C)(C1CC23CCC1(C4C25CCN(C3CC6=C5C(=C(C=C6)O)O4)CC7CC7)OC)O.C=CCN1CCC23C4C(=O)CCC2(C1CC5=C3C(=C(C=C5)O)O4)O",
+    "cid": 644073,
+    "molecularWeight": 795,
     "components": [
       {
         "componentName": "Buprenorphine",
-        "smiles": "CC(C)(C)C(C)(C1CC2(C34CCN(C2CC35C1(CCC4O5)OC)CC6CC6)O)O",
+        "smiles": "CC(C)(C)C(C)(C1CC23CCC1(C4C25CCN(C3CC6=C5C(=C(C=C6)O)O4)CC7CC7)OC)O",
         "role": "Opioid Partial Agonist (Mu-Opioid)"
       },
       {
         "componentName": "Naloxone",
-        "smiles": "C1CC2(C3CC4=C5C2(CCN3CC=C)CC(=O)C=C5OC6=C4C(=CC=C6)O)O1",
+        "smiles": "C=CCN1CCC23C4C(=O)CCC2(C1CC5=C3C(=C(C=C5)O)O4)O",
         "role": "Opioid Antagonist (Abuse Deterrent)"
       }
     ]
@@ -166,8 +166,8 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "amoxicillinclavulanate": {
     "genericName": "Amoxicillin / Potassium Clavulanate",
     "structureType": "multi-component",
-    "smiles": "CC1(C(N2C(S1)C(C2=O)NC(=O)C(C3=CC=C(C=C3)O)N)C(=O)O)C.C1C2C(C(=O)N2C(=CCO)C(=O)[O-])OC1.[K+]",
-    "cid": 23665637,
+    "smiles": "CC1(C(N2C(S1)C(C2=O)NC(=O)C(C3=CC=C(C=C3)O)N)C(=O)O)C.C1C2N(C1=O)C(C(=CCO)O2)C(=O)[O-].[K+]",
+    "cid": 33613,
     "molecularWeight": 602.7,
     "components": [
       {
@@ -177,7 +177,7 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
       },
       {
         "componentName": "Potassium Clavulanate",
-        "smiles": "C1C2C(C(=O)N2C(=CCO)C(=O)[O-])OC1.[K+]",
+        "smiles": "C1C2N(C1=O)C(C(=CCO)O2)C(=O)[O-].[K+]",
         "role": "Beta-Lactamase Inhibitor"
       }
     ]
@@ -262,13 +262,13 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "trimethoprimsulfamethoxazole": {
     "genericName": "Trimethoprim / Sulfamethoxazole",
     "structureType": "multi-component",
-    "smiles": "COC1=CC(=CC(=C1OC)OC)CC2=C(N=C(N=C2N)N)N.CC1=CC(=NO1)NS(=O)(=O)C2=CC=C(C=C2)N",
-    "cid": 5329,
+    "smiles": "COC1=CC(=CC(=C1OC)OC)CC2=CN=C(N=C2N)N.CC1=CC(=NO1)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "cid": 5578,
     "molecularWeight": 543.6,
     "components": [
       {
         "componentName": "Trimethoprim",
-        "smiles": "COC1=CC(=CC(=C1OC)OC)CC2=C(N=C(N=C2N)N)N",
+        "smiles": "COC1=CC(=CC(=C1OC)OC)CC2=CN=C(N=C2N)N",
         "role": "Dihydrofolate Reductase (DHFR) Inhibitor"
       },
       {
@@ -842,8 +842,8 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "triamterenehydrochlorothiazide": {
     "genericName": "Triamterene / Hydrochlorothiazide",
     "structureType": "multi-component",
-    "smiles": "C1=CC=C(C=C1)C2=NC3=C(N=C(N=C3N)N)N=C2N.C1NC2=CC(=C(C=C2S(=O)(=O)N1)Cl)S(=O)(=O)N",
-    "cid": 62940,
+    "smiles": "C1=CC=C(C=C1)C2=NC3=C(N=C(N=C3N)N)N=C2N.C1NC2=CC(=C(C=C2S(=O)(=O)N1)S(=O)(=O)N)Cl",
+    "cid": 5546,
     "molecularWeight": 551,
     "components": [
       {
@@ -853,7 +853,7 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
       },
       {
         "componentName": "Hydrochlorothiazide",
-        "smiles": "C1NC2=CC(=C(C=C2S(=O)(=O)N1)Cl)S(=O)(=O)N",
+        "smiles": "C1NC2=CC(=C(C=C2S(=O)(=O)N1)S(=O)(=O)N)Cl",
         "role": "Thiazide Diuretic (NCC Symporter Inhibitor)"
       }
     ]
@@ -1000,7 +1000,6 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
     "genericName": "Enoxaparin",
     "structureType": "single-molecule",
     "smiles": "CC(=O)NC1C(C(C(OC1OC2C(C(C(OC2COS(=O)(=O)O)OC3C(C(C(OC3OC4C(C(C(O4)COS(=O)(=O)O)O)O)COS(=O)(=O)O)OS(=O)(=O)O)NS(=O)(=O)O)O)C(=O)O)OS(=O)(=O)O)O)COS(=O)(=O)O)O",
-    "cid": 72941584,
     "molecularWeight": 1134.9
   },
   "heparin": {
@@ -1165,18 +1164,18 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "emtricitabinetenofovir": {
     "genericName": "Emtricitabine / Tenofovir",
     "structureType": "multi-component",
-    "smiles": "C1C(OC(S1)N2C=C(C(=NC2=O)N)F)CO.CC(C)OC(=O)OCOP(=O)(COCC(C)OC(=O)OC(C)C)OC(C)CN1C=NC2=C1N=CN=C2N",
-    "cid": 463632,
-    "molecularWeight": 766.6,
+    "smiles": "C1C(OC(S1)CO)N2C=C(C(=NC2=O)N)F.CC(C)OC(=O)OCOP(=O)(COC(C)CN1C=NC2=C(N=CN=C21)N)OCOC(=O)OC(C)C",
+    "cid": 60877,
+    "molecularWeight": 766.7,
     "components": [
       {
         "componentName": "Emtricitabine",
-        "smiles": "C1C(OC(S1)N2C=C(C(=NC2=O)N)F)CO",
+        "smiles": "C1C(OC(S1)CO)N2C=C(C(=NC2=O)N)F",
         "role": "Nucleoside Reverse Transcriptase Inhibitor (NRTI)"
       },
       {
         "componentName": "Tenofovir Disoproxil",
-        "smiles": "CC(C)OC(=O)OCOP(=O)(COCC(C)OC(=O)OC(C)C)OC(C)CN1C=NC2=C1N=CN=C2N",
+        "smiles": "CC(C)OC(=O)OCOP(=O)(COC(C)CN1C=NC2=C(N=CN=C21)N)OCOC(=O)OC(C)C",
         "role": "Nucleotide Reverse Transcriptase Inhibitor (NtRTI)"
       }
     ]
@@ -1304,7 +1303,6 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
     "genericName": "Polyethylene Glycol (PEG)",
     "structureType": "single-molecule",
     "smiles": "OCCOCCOCCOCCOCCO",
-    "cid": 174,
     "molecularWeight": 238.28
   },
   "lactulose": {
@@ -1331,13 +1329,13 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "diphenoxylateatropine": {
     "genericName": "Diphenoxylate / Atropine",
     "structureType": "multi-component",
-    "smiles": "CCOC(=O)C(CCN1CCC(CC1)(C2=CC=CC=C2)C(=O)OCC)(C3=CC=CC=C3)C4=CC=CC=C4.CN1C2CCC1CC(C2)OC(=O)C(CO)C3=CC=CC=C3",
-    "cid": 64662,
-    "molecularWeight": 741.9,
+    "smiles": "CCOC(=O)C1(CCN(CC1)CCC(C#N)(C2=CC=CC=C2)C3=CC=CC=C3)C4=CC=CC=C4.CN1C2CCC1CC(C2)OC(=O)C(CO)C3=CC=CC=C3",
+    "cid": 13505,
+    "molecularWeight": 742,
     "components": [
       {
         "componentName": "Diphenoxylate",
-        "smiles": "CCOC(=O)C(CCN1CCC(CC1)(C2=CC=CC=C2)C(=O)OCC)(C3=CC=CC=C3)C4=CC=CC=C4",
+        "smiles": "CCOC(=O)C1(CCN(CC1)CCC(C#N)(C2=CC=CC=C2)C3=CC=CC=C3)C4=CC=CC=C4",
         "role": "Peripheral Mu-Opioid Receptor Agonist Antidiarrheal"
       },
       {
@@ -1631,7 +1629,6 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
     "genericName": "Sevelamer",
     "structureType": "single-molecule",
     "smiles": "C=CCN",
-    "cid": 11954157,
     "molecularWeight": 57.09
   },
   "cyanocobalamin": {
@@ -1791,18 +1788,18 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "fluticasonesalmeterol": {
     "genericName": "Fluticasone / Salmeterol",
     "structureType": "multi-component",
-    "smiles": "CC1CC2C3CCC4=CC(=O)C=CC4(C3(C(CC2(C1(C(=O)SCF)OC(=O)CC)C)O)F)C.CC(CCCCCCNCCC(C1=CC=C(C=C1)O)O)OCC2=CC=CC=C2",
-    "cid": 9811567,
-    "molecularWeight": 916.1,
+    "smiles": "CCC(=O)OC1(C(CC2C1(CC(C3(C2CC(C4=CC(=O)C=CC43C)F)F)O)C)C)C(=O)SCF.C1=CC=C(C=C1)CCCCOCCCCCCNCC(C2=CC(=C(C=C2)O)CO)O",
+    "cid": 444036,
+    "molecularWeight": 916.2,
     "components": [
       {
         "componentName": "Fluticasone Propionate",
-        "smiles": "CC1CC2C3CCC4=CC(=O)C=CC4(C3(C(CC2(C1(C(=O)SCF)OC(=O)CC)C)O)F)C",
+        "smiles": "CCC(=O)OC1(C(CC2C1(CC(C3(C2CC(C4=CC(=O)C=CC43C)F)F)O)C)C)C(=O)SCF",
         "role": "Inhaled Corticosteroid Anti-inflammatory"
       },
       {
         "componentName": "Salmeterol",
-        "smiles": "CC(CCCCCCNCCC(C1=CC=C(C=C1)O)O)OCC2=CC=CC=C2",
+        "smiles": "C1=CC=C(C=C1)CCCCOCCCCCCNCC(C2=CC(=C(C=C2)O)CO)O",
         "role": "Long-Acting Beta-2 Adrenergic Agonist (LABA)"
       }
     ]
@@ -2010,13 +2007,13 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "sulfamethoxazoletrimethoprim": {
     "genericName": "Trimethoprim / Sulfamethoxazole",
     "structureType": "multi-component",
-    "smiles": "COC1=CC(=CC(=C1OC)OC)CC2=C(N=C(N=C2N)N)N.CC1=CC(=NO1)NS(=O)(=O)C2=CC=C(C=C2)N",
-    "cid": 5329,
+    "smiles": "COC1=CC(=CC(=C1OC)OC)CC2=CN=C(N=C2N)N.CC1=CC(=NO1)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "cid": 5578,
     "molecularWeight": 543.6,
     "components": [
       {
         "componentName": "Trimethoprim",
-        "smiles": "COC1=CC(=CC(=C1OC)OC)CC2=C(N=C(N=C2N)N)N",
+        "smiles": "COC1=CC(=CC(=C1OC)OC)CC2=CN=C(N=C2N)N",
         "role": "Dihydrofolate Reductase (DHFR) Inhibitor"
       },
       {
@@ -2048,8 +2045,8 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "ethinylestradioldrospirenone": {
     "genericName": "Ethinyl Estradiol / Drospirenone",
     "structureType": "multi-component",
-    "smiles": "CC12CCC3C(C1CCC2(C#C)O)CCC4=C3C=CC(=C4)O.CC12CCC3C(C1C4CC4C25CCC(=O)O5)C6C7CC7C6=CC3=O",
-    "cid": 62957,
+    "smiles": "CC12CCC3C(C1CCC2(C#C)O)CCC4=C3C=CC(=C4)O.CC12CCC(=O)C=C1C3CC3C4C2CCC5(C4C6CC6C57CCC(=O)O7)C",
+    "cid": 5991,
     "molecularWeight": 662.9,
     "components": [
       {
@@ -2059,7 +2056,7 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
       },
       {
         "componentName": "Drospirenone",
-        "smiles": "CC12CCC3C(C1C4CC4C25CCC(=O)O5)C6C7CC7C6=CC3=O",
+        "smiles": "CC12CCC(=O)C=C1C3CC3C4C2CCC5(C4C6CC6C57CCC(=O)O7)C",
         "role": "Spironolactone-Derived Progestin"
       }
     ]
@@ -2086,13 +2083,13 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "oxycodoneacetaminophen": {
     "genericName": "Oxycodone / Acetaminophen",
     "structureType": "multi-component",
-    "smiles": "CC12CCC3(C1CC4=C5C3CC(C=C5OC6=C4C(=CC=C6)OC)O2)O.CC(=O)NC1=CC=C(C=C1)O",
+    "smiles": "CN1CCC23C4C(=O)CCC2(C1CC5=C3C(=C(C=C5)OC)O4)O.CC(=O)NC1=CC=C(C=C1)O",
     "cid": 5284603,
-    "molecularWeight": 466.5,
+    "molecularWeight": 466.6,
     "components": [
       {
         "componentName": "Oxycodone",
-        "smiles": "CC12CCC3(C1CC4=C5C3CC(C=C5OC6=C4C(=CC=C6)OC)O2)O",
+        "smiles": "CN1CCC23C4C(=O)CCC2(C1CC5=C3C(=C(C=C5)OC)O4)O",
         "role": "Opioid Analgesic"
       },
       {
@@ -2105,13 +2102,13 @@ export const TOP_DRUGS_SMILES_CATALOG: Record<string, TopDrugStructureRecord> = 
   "tramadolacetaminophen": {
     "genericName": "Tramadol / Acetaminophen",
     "structureType": "multi-component",
-    "smiles": "CC1(CCCCC1(C2=CC(=CC=C2)OC)O)CN(C)C.CC(=O)NC1=CC=C(C=C1)O",
+    "smiles": "CN(C)CC1CCCCC1(C2=CC(=CC=C2)OC)O.CC(=O)NC1=CC=C(C=C1)O",
     "cid": 33741,
     "molecularWeight": 414.5,
     "components": [
       {
         "componentName": "Tramadol",
-        "smiles": "CC1(CCCCC1(C2=CC(=CC=C2)OC)O)CN(C)C",
+        "smiles": "CN(C)CC1CCCCC1(C2=CC(=CC=C2)OC)O",
         "role": "Centrally-Acting Opioid Analgesic"
       },
       {

@@ -3,7 +3,7 @@ import { getDefaultAnticoagulantsModule } from '../src/data/anticoagulantsQuizDa
 
 const mod = getDefaultAnticoagulantsModule();
 assert.strictEqual(mod.id, 'anticoagulants_mcp2');
-assert.strictEqual(mod.version, '2.4.1', 'Expected module version 2.4.1');
+assert.strictEqual(mod.version, '2.4.2', 'Expected module version 2.4.2');
 assert.strictEqual(mod.pages.length, 8, 'Anticoagulants module must contain all 8 lecture pages');
 
 let totalQuestions = 0;
@@ -70,7 +70,7 @@ resetBuiltInModule('nonexistent'); // Reset inMemoryModules cache
 const loaded = loadAllReviewModules();
 const anticoag = loaded.find(m => m.id === 'anticoagulants_mcp2');
 assert(anticoag, 'Anticoagulants module must be loaded');
-assert.strictEqual(anticoag.version, '2.4.1', 'Stale override must be migrated to 2.4.1');
+assert.strictEqual(anticoag.version, '2.4.2', 'Stale override must be migrated to 2.4.2');
 assert.strictEqual(anticoag.pages.length, 8, 'Migrated module must have all 8 pages');
 
 console.log('Task 4 anticoagulantsModule tests passed!');

@@ -58,7 +58,7 @@ export const FUROSEMIDE_STRUCTURE: ChemicalStructure = {
   canonicalSmiles: 'NS(=O)(=O)C1=CC(=C(C=C1Cl)NCC2=CC=CO2)C(=O)O',
   cid: 3440,
   mw: 330.74,
-  logP: 2.0,
+  logP: 2,
   chemicalClass: 'Sulfamoyl anthranilic acid',
   pharmacologicalClass: 'Loop Diuretic (High-Ceiling NKCC2 Inhibitor)',
   target: 'Na+/K+/2Cl- Symporter (NKCC2)',
