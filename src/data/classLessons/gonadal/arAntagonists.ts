@@ -150,7 +150,7 @@ export const AR_ANTAGONISTS_LESSON: ClassLesson = {
     hint: 'A carbon double-bonded to sulfur, inside the five-membered ring.',
   },
   flaggedClaims: [
-    'NO co-structure of bicalutamide or enzalutamide was examined. Every distance quoted belongs to TESTOSTERONE in PDB 2AM9, and the mapping of the nitrile and tertiary alcohol onto testosterone\u2019s anchor regions is INFERENCE from the pharmacophore, not an observation. A reviewer should treat those assignments as hypotheses.',
+    'NO co-structure of bicalutamide or enzalutamide was examined. Every distance quoted belongs to TESTOSTERONE in PDB 2AM9, and the mapping of the nitrile and tertiary alcohol onto testosterone\u2019s anchor regions is INFERENCE from the pharmacophore, not an observation. A reviewer should treat those assignments as hypotheses. Checked 2026-12-15: bicalutamide-bound androgen receptor structures exist (for example PDB 1Z95 and 4OJB); none was found for enzalutamide. None was examined for this lesson.',
     'That enzalutamide additionally blocks nuclear translocation and DNA binding, and that this is why it retains activity when bicalutamide fails, is the standard published account and was not verified here.',
     'The bicalutamide withdrawal response and its attribution to AR amplification or Thr877 mutation is standard prostate cancer pharmacology; Thr877 is named because it appears in the measured testosterone contacts, but the mutation data were not checked.',
     'Bicalutamide\u2019s half-life of about a week, the stereoselective clearance favouring the (R)-enantiomer, and the enzalutamide seizure risk attributed to GABA-A antagonism come from the existing module data and standard references, and were not re-verified against labels.',

@@ -14,7 +14,7 @@ export const VITAMIN_K_ANTAGONISTS_LESSON: ClassLesson = {
   reviewStatus: 'draft',
   goal: {
     target:
-      'Vitamin K epoxide reductase complex subunit 1 (VKORC1), the enzyme that regenerates reduced vitamin K. No warfarin-bound VKORC1 structure was located, so this lesson names no residue there; the only warfarin co-structures found are with serum albumin, which is a pharmacokinetic target rather than a pharmacodynamic one.',
+      'Vitamin K epoxide reductase complex subunit 1 (VKORC1), the enzyme that regenerates reduced vitamin K. Structures of human VKORC1 with warfarin exist (PDB 6WV3, 6WV4), but this lesson names no residue there. The warfarin complexes it quotes are with serum albumin, which is a pharmacokinetic target rather than a pharmacodynamic one.',
     intendedEffect:
       'Starve the γ-glutamyl carboxylase of its cofactor. Without reduced vitamin K, factors II, VII, IX and X — and proteins C and S — are synthesised without their γ-carboxyglutamate residues, so they cannot bind calcium, cannot assemble on phospholipid membranes, and do not work.',
     problemSolved:
@@ -39,15 +39,15 @@ export const VITAMIN_K_ANTAGONISTS_LESSON: ClassLesson = {
       hint: 'An –OH on the aromatic ring, not part of the ketone side chain.',
       wrongClickNote: 'That is the 4-hydroxyl, the acidic enol of the coumarin.',
       explanation:
-        'Conjugated with the lactone carbonyl, this hydroxyl is a vinylogous acid with a pKa around 5, so warfarin circulates as an anion. That anion is why it is 99 per cent bound to albumin — the only warfarin co-structures in the PDB are with albumin, not with its enzyme.',
+        'Conjugated with the lactone carbonyl, this hydroxyl is a vinylogous acid with a pKa around 5, so warfarin circulates as an anion. That anion is why it is 99 per cent bound to albumin — the warfarin complexes quoted here are with albumin, not with its enzyme.',
       whyItMustBeThere:
         'It is both the pharmacophore and the source of the interaction profile. Essentially all the drug in plasma is protein-bound, so anything that displaces it — or any fall in albumin — raises the free fraction sharply, and with a narrow therapeutic index that matters. It is also the feature that makes 4-hydroxycoumarins resemble the naphthoquinone of vitamin K closely enough to inhibit its reductase.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
         partner:
-          'VKORC1 — no residue named, because no warfarin-bound VKORC1 structure was located. The measured warfarin complexes are with albumin (for example PDB 8A9Q, R-warfarin with albumin and fatty acids).',
+          'VKORC1 — no residue named here, although structures with warfarin exist (PDB 6WV3). The warfarin complexes measured for this lesson are with albumin (for example PDB 8A9Q, R-warfarin with albumin and fatty acids).',
         theory:
-          'An acidic enol conjugated into a bicyclic aromatic is a compact mimic of a quinone’s redox-active oxygen pattern, which is the usual explanation for how coumarins inhibit a vitamin K reductase. Without a co-structure this remains a structural analogy rather than a demonstrated binding mode.',
+          'An acidic enol conjugated into a bicyclic aromatic is a compact mimic of a quinone’s redox-active oxygen pattern, which is the usual explanation for how coumarins inhibit a vitamin K reductase. Here it is taught as a structural analogy; the lesson does not examine the VKORC1 structure.',
         breaksIf: 'The 4-hydroxyl is methylated or removed — anticoagulant activity is lost.',
       },
     },
@@ -65,7 +65,7 @@ export const VITAMIN_K_ANTAGONISTS_LESSON: ClassLesson = {
         'It is the half of the pharmacophore that cannot be varied: every clinically used vitamin K antagonist — warfarin, acenocoumarol, phenprocoumon — is a 4-hydroxycoumarin. The superwarfarin rodenticides such as brodifacoum are the same coumarin with much larger side chains, which is why they cause anticoagulation lasting months and are treated with vitamin K for weeks.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'Not asserted — no VKORC1 co-structure.',
+        partner: 'Not asserted — no residue is named.',
         theory:
           'When a whole bicyclic system is conserved across every member of a class while the substituents vary freely, the bicycle is the pharmacophore and the substituents are the pharmacokinetics. That pattern recurs throughout this project, from the quinazoline alpha-blockers to the 4-aminoquinazoline and dihydropyridine classes.',
         breaksIf: 'The lactone is hydrolysed, opening the ring and destroying the conjugation that acidifies the enol.',
@@ -132,7 +132,7 @@ export const VITAMIN_K_ANTAGONISTS_LESSON: ClassLesson = {
     hint: 'A methyl, a carbonyl and a CH₂, attached at the carbon that also bears the benzene ring.',
   },
   flaggedClaims: [
-    'NO VKORC1 residue is named, because no warfarin-bound VKORC1 structure was located. The only warfarin co-structures found in the PDB (components RWF and SWF, in entries 8A9Q, 2BXD and 1H9Z) are complexes with SERUM ALBUMIN, which the lesson presents as the pharmacokinetic fact it is rather than as target binding.',
+    'Checked 2026-12-15: human VKOR has been solved with S-warfarin (PDB 6WV3, 6WV4), phenindione (6WV6), chlorophacinone (6WV7) and brodifacoum (6WVH). The earlier statement that no warfarin-bound VKORC1 structure exists was wrong. The lesson still names no VKORC1 residue and measures warfarin only against albumin (8A9Q, 2BXD, 1H9Z).',
     'That 4-hydroxycoumarins inhibit VKORC1 by mimicking the naphthoquinone of vitamin K is a structural analogy offered as such, not a demonstrated binding mode.',
     'Warfarin pKa around 5, 99 per cent albumin binding, the three-to-fivefold greater potency of S-warfarin, and the CYP2C9 versus CYP1A2/CYP3A4 enantiomer split come from the existing module data and standard references and were not re-verified.',
     'Checked 2026-12-15: the "up to twenty-fold" inter-individual dose variability is stated in Medical Genetics Summaries, "Warfarin Therapy and VKORC1 and CYP Genotype" (PMID 28520347), and the FDA warfarin label lists CYP2C9 and VKORC1 genotype as determinants of dose. The share of that variation the two genes explain was not checked, and the lesson no longer quotes a figure for it.',

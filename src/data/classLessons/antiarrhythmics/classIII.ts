@@ -44,7 +44,7 @@ export const CLASS_III_ANTIARRHYTHMICS_LESSON: ClassLesson = {
       bindingTheory: {
         interactionType: 'steric-mimic',
         partner:
-          'Hydrophobic regions of cardiac ion channels, and — through the structural resemblance — the thyroid hormone system. No channel residue is named: no amiodarone co-structure was located.',
+          'Hydrophobic regions of cardiac ion channels, and — through the structural resemblance — the thyroid hormone system. No channel residue is named.',
         theory:
           'Iodine is large, polarisable and extremely lipophilic, so iodinated aromatics bury well in membrane-facing channel cavities. The catch is that nature already uses di-iodinated phenol ethers as a signalling molecule, so any drug built this way inherits an endocrine pharmacology nobody designed.',
         breaksIf:
@@ -134,7 +134,7 @@ export const CLASS_III_ANTIARRHYTHMICS_LESSON: ClassLesson = {
     hint: 'A sulfonyl group bonded to a nitrogen with one hydrogen, on the benzofuran ring. Not the basic amine on the tail.',
   },
   flaggedClaims: [
-    'NO residue-level claim is made. No amiodarone- or dronedarone-bound ion channel structure was located: hERG entries checked (8IO4, 5VA2) contain no antiarrhythmic ligand, and a PDB chemical-dictionary search for "amiodarone" and "propafenone" returns nothing. The hERG identification as the nominal class III target is standard pharmacology, not a structural result.',
+    'Checked 2026-12-15: amiodarone appears in rabbit Cav1.1 calcium-channel structures (PDB 8E56, 8E57, 8E58); none was found for dronedarone, and the hERG entries checked (8IO4, 5VA2) contain no antiarrhythmic ligand. No residue is named in the lesson.',
     'The structural resemblance between amiodarone and thyroid hormone is a genuine observation from the SMILES — both are di-iodinated aryl ethers — and the SMARTS match was confirmed. The INFERENCE that this resemblance causes the receptor-level thyroid effects (as opposed to the iodide load, which is a separate and better-established mechanism) is standard teaching and was not verified.',
     'The figure of about 6 mg iodide liberated from a 200 mg dose, volume of distribution around 60 L/kg, and terminal half-life of 40-60 days come from the existing module data and were not re-verified against the label.',
     'The cationic-amphiphile lysosomal trapping mechanism, and its attribution to the phospholipidosis behind corneal deposits and pulmonary fibrosis, is the standard explanation and was not verified against primary literature.',

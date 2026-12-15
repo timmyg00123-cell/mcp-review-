@@ -68,7 +68,7 @@ export const NON_DHP_CCBS_LESSON: ClassLesson = {
         'It is a small polar group tolerated where a larger one would not fit, and it is diagnostic: verapamil is the only drug in the cardiovascular module carrying a nitrile. Recognising a C≡N on a dimethoxyphenyl scaffold is enough to identify the drug, which is worth more in an exam than any amount of mechanism.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'Not individually assigned — no verapamil co-structure was located; the group is discussed for its polarity and bulk.',
+        partner: 'Not individually assigned; the group is discussed for its polarity and bulk.',
         theory:
           'A nitrile is one of the smallest hydrogen-bond acceptors available, with a linear geometry that costs almost no volume. It is the usual choice when a polar contact is wanted in a pocket with no room for a carbonyl or a hydroxyl.',
         breaksIf: 'Replaced by a larger polar group, which the quaternary centre cannot accommodate.',
@@ -147,12 +147,12 @@ export const NON_DHP_CCBS_LESSON: ClassLesson = {
   },
   flaggedClaims: [
     'The only L-type channel co-structure used is PDB 6JPB, which is RABBIT Cav1.1 (the skeletal-muscle alpha-1S isoform) with diltiazem bound — NOT human Cav1.2, the cardiac and vascular isoform these drugs act on clinically. Residue numbers (Met1057, Thr1012, Phe1013, Ala1320, Tyr1365, Phe1376) are that deposition’s numbering and do not transfer to Cav1.2 without an alignment, which was not performed.',
-    'NO verapamil co-structure was located: a PDB chemical-dictionary search for "verapamil" returns nothing. All verapamil binding statements are therefore inference from the diltiazem structure and from standard open-channel-block pharmacology, and the nitrile in particular is discussed without any assigned partner.',
+    'Checked 2026-12-15: a verapamil-bound calcium channel structure exists (PDB 6JPA, rabbit Cav1.1); the earlier statement that a search returned nothing was wrong. It was not used here, so the verapamil statements remain inference from the diltiazem structure and from standard open-channel-block pharmacology, and the nitrile is still discussed without an assigned partner.',
     'Diltiazem ligand atoms were assigned from connectivity in the deposited coordinates; the contacts quoted are to its thiazepine sulfur and an ester oxygen.',
     'Use-dependent open-channel block, and the argument that it concentrates the effect in rapidly firing nodal tissue, is standard electrophysiology stated without a cited source.',
     'Verapamil oral bioavailability around 20 per cent, its CYP3A4 and P-glycoprotein inhibition, and the roughly doubled digoxin concentration come from the existing module data and were not re-verified against the label.',
     'The stereoselective first-pass metabolism claim — that oral dosing delivers relatively less of the more active (S)-enantiomer than intravenous dosing — is standard teaching and is a genuinely useful clinical point, but it was not verified here, and the flat SMILES cannot show the stereocentre it depends on.',
-    'That dihydropyridines occupy a distinct site on the same channel is standard pharmacology; no dihydropyridine co-structure was examined in this lesson.',
+    'That dihydropyridines occupy a distinct site on the same channel is standard pharmacology; no dihydropyridine co-structure was examined in this lesson. Checked 2026-12-15: a nifedipine-bound Cav1.1 structure exists (PDB 6JP5); it was not examined in this lesson.',
     'The architectural parallel with ivabradine is a structural observation from the two SMILES, offered as a teaching comparison rather than as a claim about shared binding.',
     'Verapamil and diltiazem each have stereocentres the flat SMILES does not carry; diltiazem is a single stereoisomer clinically and verapamil a racemate.',
   ],

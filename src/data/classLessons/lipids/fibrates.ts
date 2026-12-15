@@ -13,7 +13,7 @@ export const FIBRATES_LESSON: ClassLesson = {
   reviewStatus: 'draft',
   goal: {
     target:
-      'Peroxisome proliferator-activated receptor alpha (PPARα, UniProt Q07869), a nuclear receptor that heterodimerises with RXR. No fibrate co-structure was located, so this lesson names no residue; PPARα has a famously large, Y-shaped ligand pocket that accommodates fatty acids, which is the clue to how these drugs are shaped.',
+      'Peroxisome proliferator-activated receptor alpha (PPARα, UniProt Q07869), a nuclear receptor that heterodimerises with RXR. This lesson names no residue; PPARα has a famously large, Y-shaped ligand pocket that accommodates fatty acids, which is the clue to how these drugs are shaped.',
     intendedEffect:
       'Switch on the fatty-acid oxidation programme. PPARα activation raises lipoprotein lipase and lowers apolipoprotein C-III, so triglyceride-rich lipoproteins are cleared faster; it also raises apoA-I and apoA-II, which raises HDL. Triglycerides fall by roughly a quarter to a half or more depending on the starting level, far more than any statin achieves.',
     problemSolved:
@@ -44,7 +44,7 @@ export const FIBRATES_LESSON: ClassLesson = {
       bindingTheory: {
         interactionType: 'hydrogen-bond',
         partner:
-          'The polar arm of the PPARα ligand-binding pocket. No residue is named: no fibrate co-structure was located, and the PPARα entry found in the PDB search contains bempedoic acid rather than a fibrate.',
+          'The polar arm of the PPARα ligand-binding pocket. No residue is named here.',
         theory:
           'A nuclear receptor that senses metabolites will recognise the metabolite’s charged head group, so any synthetic agonist keeps that group and varies everything else. The pocket here is unusually large and Y-shaped, which is why fibrates can be structurally loose and still work — and why they are weak, non-selective agonists rather than tight binders.',
         breaksIf:
@@ -150,7 +150,7 @@ export const FIBRATES_LESSON: ClassLesson = {
     hint: 'A C=O joined to an oxygen that carries a branched three-carbon group.',
   },
   flaggedClaims: [
-    'NO residue is named and NO fibrate co-structure was used. A PDB chemical-dictionary search for "fenofibric" returns nothing. A PPARα structure was located during this work (9T5S) but it contains BEMPEDOIC ACID, not a fibrate, so it was not used to describe fibrate binding.',
+    'Checked 2026-12-15: PPARalpha ligand-binding domain structures with fenofibric acid exist (PDB 6LX4, 7BQ0). The earlier statement that a search returned nothing was wrong. None was used, so the lesson names no residue.',
     'The description of the PPARα pocket as large and Y-shaped, with a conserved tyrosine and histidine network stabilising helix 12, is standard nuclear-receptor pharmacology stated without a cited source and without residue numbers.',
     'Checked 2026-12-15: the fenofibrate label confirms activation of lipoprotein lipase and reduced apoprotein C-III. It reports triglyceride falls of 23.5% to 35.9% in hypercholesterolaemic and mixed cohorts and 46.2% to 54.5% at baseline triglycerides of 350 to 1500 mg/dL, so the lesson now says roughly a quarter to a half or more. The apoA-I and apoA-II rise was not checked.',
     'That gem-dimethylation blocks beta-oxidation is standard metabolic reasoning, consistent with the structure but not independently verified here.',

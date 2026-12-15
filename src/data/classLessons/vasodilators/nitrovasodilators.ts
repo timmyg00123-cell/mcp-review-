@@ -45,7 +45,7 @@ export const NITROVASODILATORS_LESSON: ClassLesson = {
       bindingTheory: {
         interactionType: 'coordination',
         partner:
-          'Indirect. Released NO coordinates the ferrous heme iron of soluble guanylate cyclase; the nitrate ester itself binds nothing. No co-structure of a nitrate ester with any protein was located.',
+          'Indirect. Released NO coordinates the ferrous heme iron of soluble guanylate cyclase; the nitrate ester itself is not taught as binding a receptor.',
         theory:
           'A prodrug that releases a gaseous signalling molecule has no binding site of its own, so its pharmacology is set by where and how fast it is bioactivated rather than by affinity. That is why the mechanism of tolerance is metabolic and not receptor-level, and why these drugs cannot be made more selective by medicinal chemistry in the usual way.',
         breaksIf:
@@ -111,7 +111,7 @@ export const NITROVASODILATORS_LESSON: ClassLesson = {
     hint: 'The groups with a carbon triple-bonded to a nitrogen. There are five. Ignore the single N=O.',
   },
   flaggedClaims: [
-    'No co-structure underlies this lesson, and none is claimed: nitroglycerin and nitroprusside have no PDB chemical component (a chemical-dictionary search returns nothing for "nitroglycerin"), and these drugs have no binding site of their own because they act by releasing NO.',
+    'Checked 2026-12-15: human aldehyde dehydrogenase-2, an enzyme that helps release NO from nitroglycerin, has been solved with nitroglycerin (PDB 4FR8), so nitroglycerin does have a PDB component; no structure with nitroprusside was found. The lesson rests on no co-structure and claims no binding site for the drug itself.',
     'The sGC target statement is carried over from the sGC stimulator lesson in this module rather than measured here; the ferrous-heme requirement is standard and is what distinguishes NO donors from the heme-independent activators.',
     'Mitochondrial ALDH2 as the principal bioactivating enzyme for nitroglycerin, and its saturation or inhibition as the leading explanation for tolerance, is the standard current account but remains debated; no primary source was checked. Whether the species released is free NO or a related nitrosating intermediate is stated as unresolved.',
     'The 8-12 hour nitrate-free interval, the near-total first-pass destruction of oral nitroglycerin, and the near-complete bioavailability of isosorbide 5-mononitrate come from the existing module data and were not re-verified against labels.',

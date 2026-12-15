@@ -42,7 +42,7 @@ export const NICOTINIC_ACID_LESSON: ClassLesson = {
       bindingTheory: {
         interactionType: 'ionic',
         partner:
-          'HCAR2 (GPR109A) on adipocytes and on Langerhans cells. No residue is named: no niacin co-structure was located.',
+          'HCAR2 (GPR109A) on adipocytes and on Langerhans cells. No residue is named.',
         theory:
           'A receptor that evolved to sense a small carboxylate metabolite — beta-hydroxybutyrate is the proposed endogenous ligand for HCAR2 — will read the charge first. Any agonist must therefore be an acid, which immediately explains why the amide analogue is inactive at the receptor while remaining a perfectly good vitamin.',
         breaksIf:
@@ -103,7 +103,7 @@ export const NICOTINIC_ACID_LESSON: ClassLesson = {
     hint: 'The –COOH group. The ring nitrogen is needed for the vitamin function, not for the receptor.',
   },
   flaggedClaims: [
-    'NO residue is named and NO co-structure was used; no niacin-HCAR2 complex was located.',
+    'Checked 2026-12-15: human HCA2 (HCAR2) with niacin has been solved (PDB 8H2G; the receptor has dozens of entries). The earlier statement that none was located was wrong. The lesson names no residue.',
     'That HCAR2 (GPR109A) mediates the antilipolytic effect and the flushing is standard pharmacology, but whether receptor-mediated antilipolysis fully explains the LIPID changes is genuinely contested — the lesson says so rather than asserting the mechanism.',
     'Beta-hydroxybutyrate as the proposed endogenous HCAR2 ligand is stated as a proposal, not a fact.',
     'That nicotinamide is inactive at the receptor while remaining an effective vitamin is standard teaching and is the lesson\u2019s central comparison; it was not verified against binding data.',

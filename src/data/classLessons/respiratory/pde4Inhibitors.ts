@@ -13,7 +13,7 @@ export const PDE4_INHIBITORS_LESSON: ClassLesson = {
   reviewStatus: 'draft',
   goal: {
     target:
-      'Phosphodiesterase 4, the cyclic-AMP-specific phosphodiesterase of inflammatory cells — neutrophils, macrophages, T cells. No roflumilast co-structure was located, so this lesson names no residue; PDE4 has a bimetallic active site with zinc and magnesium and a conserved glutamine that orients the nucleotide.',
+      'Phosphodiesterase 4, the cyclic-AMP-specific phosphodiesterase of inflammatory cells — neutrophils, macrophages, T cells. This lesson names no residue; PDE4 has a bimetallic active site with zinc and magnesium and a conserved glutamine that orients the nucleotide.',
     intendedEffect:
       'Raise cyclic AMP inside inflammatory cells by stopping its hydrolysis, which suppresses cytokine release and neutrophil recruitment. This is an anti-inflammatory drug, not a bronchodilator: roflumilast reduces exacerbations and barely changes the FEV₁ acutely.',
     problemSolved:
@@ -44,7 +44,7 @@ export const PDE4_INHIBITORS_LESSON: ClassLesson = {
       bindingTheory: {
         interactionType: 'hydrogen-bond',
         partner:
-          'The invariant glutamine of the PDE4 active site and the hydrophobic clamp around it. No residue number is given: no roflumilast co-structure was located.',
+          'The invariant glutamine of the PDE4 active site and the hydrophobic clamp around it. No residue number is given.',
         theory:
           'Phosphodiesterases read the nucleotide base through one conserved glutamine sandwiched between a hydrophobic clamp, which is why so many inhibitors across the whole PDE family are flat bicyclics or dialkoxyaryls. Compare the PDE3 lesson in this project, which names the same invariant glutamine and the same phenylalanine clamp.',
         breaksIf:
@@ -65,7 +65,7 @@ export const PDE4_INHIBITORS_LESSON: ClassLesson = {
         'Rolipram, the prototype PDE4 inhibitor, has a pyrrolidinone here instead and is far less potent and much more emetic. Replacing it with an amide to a dichloropyridine is what produced a usable drug — though not an entirely comfortable one, since nausea, diarrhoea, weight loss and psychiatric effects remain and are on-target consequences of PDE4 inhibition in gut and brain.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'Not asserted — no co-structure.',
+        partner: 'Not asserted — no residue is named.',
         theory:
           'When the recognition element is fixed by the target family, potency is won by whatever is attached on the other side and by how rigidly it is held. An anilide is the cheapest way to hold two aryl systems at a defined angle.',
         breaksIf: 'The amide is N-methylated or reduced, freeing the rotation.',
@@ -140,7 +140,7 @@ export const PDE4_INHIBITORS_LESSON: ClassLesson = {
     hint: 'Two –OCH₃ groups on adjacent carbons of an aromatic ring.',
   },
   flaggedClaims: [
-    'NO residue is named and NO co-structure was used: a PDB chemical-dictionary search for roflumilast returns nothing, and no PDE4 complex with either drug was examined. The invariant glutamine and hydrophobic clamp are described from the general PDE literature and from the PDE3 lesson in this project, without numbers.',
+    'Checked 2026-12-15: PDE4B and PDE4D structures with roflumilast exist (PDB 1XMU, 1XOQ, 3G4L). The earlier statement that a search returned nothing was wrong. None was examined, so no residue number is given and the invariant glutamine and hydrophobic clamp are described from the general PDE literature.',
     'The attribution of PDE4 recognition specifically to the catechol diether is standard medicinal chemistry across the rolipram-to-roflumilast series; it is supported here by the structural observation that ensifentrine also carries a dialkoxyaryl, confirmed by SMARTS, but not by any structure.',
     'Roflumilast N-oxide as the predominantly active species, its half-life of about 30 hours against the parent\u2019s 17, and formation by CYP3A4 and CYP1A2 come from the existing module data and were not re-verified against the label.',
     'Checked 2026-12-15: the roflumilast label gives a 500 mcg once-daily maintenance dose (250 mcg for 4 weeks may reduce discontinuation), the indication to reduce exacerbation risk, and most common adverse reactions of diarrhoea, weight decrease and nausea, with psychiatric events and weight decrease as warnings.',

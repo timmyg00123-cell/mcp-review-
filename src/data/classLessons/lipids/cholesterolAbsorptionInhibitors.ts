@@ -14,7 +14,7 @@ export const CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON: ClassLesson = {
   reviewStatus: 'draft',
   goal: {
     target:
-      'Niemann-Pick C1-like 1 protein (NPC1L1) in the brush border of the jejunal enterocyte — the transporter that takes up dietary and biliary cholesterol. No ezetimibe co-structure was located, so this lesson names no residue.',
+      'Niemann-Pick C1-like 1 protein (NPC1L1) in the brush border of the jejunal enterocyte — the transporter that takes up dietary and biliary cholesterol. This lesson names no residue.',
     intendedEffect:
       'Block sterol uptake at the intestinal brush border. Less cholesterol reaches the liver, hepatic sterol content falls, and the LDL receptor is up-regulated — the same final step a statin reaches by blocking synthesis instead. Monotherapy lowers LDL by about 18 per cent; added to a statin it lowers it by a further 20 or so.',
     problemSolved:
@@ -45,7 +45,7 @@ export const CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON: ClassLesson = {
       bindingTheory: {
         interactionType: 'steric-mimic',
         partner:
-          'NPC1L1 in the enterocyte brush border. No residue is named: no ezetimibe co-structure was located.',
+          'NPC1L1 in the enterocyte brush border. No residue is named.',
         theory:
           'A small strained ring is one of the cheapest ways to fix the relative orientation of three substituents. When the pharmacophore is a particular spatial arrangement rather than a particular contact, scaffolds like this are chosen for rigidity and then kept even after the mechanism turns out to be different from the one that inspired them.',
         breaksIf:
@@ -67,7 +67,7 @@ export const CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON: ClassLesson = {
         'It turns metabolism into a delivery mechanism. The glucuronide is actively returned to the intestinal lumen through enterohepatic recirculation, so the active drug is repeatedly delivered to the brush border where its target is. That is why ezetimibe has a half-life of about 22 hours and works at 10 mg once daily with essentially no systemic pharmacology.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'Not asserted — no co-structure. The group is taught for its conjugation and enterohepatic cycling.',
+        partner: 'Not asserted — no residue is named. The group is taught for its conjugation and enterohepatic cycling.',
         theory:
           'Glucuronidation normally inactivates and eliminates. When the conjugate is both active and secreted into the compartment containing the target, the usual logic inverts and phase II metabolism becomes targeting. It is rare and worth recognising.',
         breaksIf: 'The phenol is methylated, removing the conjugation site and the recirculation.',
@@ -87,7 +87,7 @@ export const CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON: ClassLesson = {
         'With the phenol and the lactam carbonyl it completes a three-point polar array at fixed spacing. The optimisation of this molecule was almost entirely about where those oxygens sit, which is why the final compound is a single stereoisomer rather than a racemate.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'Not asserted — no co-structure.',
+        partner: 'Not asserted — no residue is named.',
         theory:
           'When a lead is optimised by moving hydroxyls around a rigid scaffold and the result is strongly stereospecific, the binding site is reading a three-dimensional hydrogen-bonding pattern. That is consistent with a sterol-handling protein, which must recognise the oxygen of cholesterol in a particular place.',
         breaksIf: 'The hydroxyl is removed or its configuration inverted.',
@@ -141,7 +141,7 @@ export const CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON: ClassLesson = {
     hint: 'An –OH attached directly to a benzene ring. Not the one on the saturated chain carbon.',
   },
   flaggedClaims: [
-    'NO residue is named and NO co-structure was used: a PDB chemical-dictionary search for ezetimibe returns nothing, and no NPC1L1 complex with the drug was located. Every statement about how ezetimibe binds is inference from its structure-activity history, explicitly flagged as such.',
+    'Checked 2026-12-15: human NPC1L1 with ezetimibe has been solved (PDB 7DFZ; also mouse AsterC with ezetimibe, 8AXW). The earlier statement that a search returned nothing was wrong. The lesson still names no residue, so every statement about how ezetimibe binds remains inference from its structure-activity history.',
     'That the beta-lactam acts purely conformationally and does not acylate the target is the standard account and is consistent with the drug’s reversible, long-lived behaviour, but no mechanistic study was checked.',
     'Ezetimibe glucuronide being the predominant circulating species and MORE potent than the parent, the enterohepatic recirculation, and the half-life of about 22 hours come from the existing module data and standard references, and were not re-verified against the label.',
     'The LDL reductions quoted (about 18 per cent as monotherapy, roughly a further 20 per cent added to a statin) are from the module data.',

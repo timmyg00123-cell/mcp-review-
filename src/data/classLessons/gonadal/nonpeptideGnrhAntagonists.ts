@@ -15,7 +15,7 @@ export const NONPEPTIDE_GNRH_ANTAGONISTS_LESSON: ClassLesson = {
   reviewStatus: 'draft',
   goal: {
     target:
-      'The same GnRH receptor the peptide analogs bind, blocked competitively by a small molecule that shares nothing with a decapeptide. No co-structure was examined, so no residue is named.',
+      'The same GnRH receptor the peptide analogs bind, blocked competitively by a small molecule that shares nothing with a decapeptide. No residue is named here.',
     intendedEffect:
       'Block the receptor immediately and reversibly, suppressing LH and FSH without the agonist flare. Because suppression is dose-dependent rather than all-or-nothing, these drugs can achieve partial estrogen suppression — enough to treat endometriosis without the bone loss of complete deprivation.',
     problemSolved:
@@ -45,7 +45,7 @@ export const NONPEPTIDE_GNRH_ANTAGONISTS_LESSON: ClassLesson = {
         'It is the chassis that holds three aryl groups at defined angles, which is what a small molecule needs to span a pocket evolved for a decapeptide. The pattern recurs throughout this project: when a small molecule displaces a peptide, it does so by presenting a few well-placed hydrophobic and polar groups on a rigid frame rather than by mimicking the peptide.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'The GnRH receptor pocket. No residue is named — no co-structure was examined.',
+        partner: 'The GnRH receptor pocket. No residue is named.',
         theory:
           'Peptide receptors have large pockets with several subsites, and a rigid small molecule that happens to fill two or three of them can outcompete the natural ligand without resembling it. The vaptan lesson makes the same point about vasopressin, and the P2Y12 lesson about ADP.',
         breaksIf:
@@ -141,7 +141,7 @@ export const NONPEPTIDE_GNRH_ANTAGONISTS_LESSON: ClassLesson = {
     hint: 'A urea whose nitrogen carries an –OCH₃, at the end of the molecule furthest from the dimethylamino group.',
   },
   flaggedClaims: [
-    'NO co-structure was examined and NO residue is named. No GnRH receptor complex with elagolix or relugolix was located.',
+    'Checked 2026-12-15: the GnRH receptor with elagolix has been solved (PDB 7BR3); none was found for relugolix. No co-structure was examined for this lesson and no residue is named.',
     'The assignment of the pyrimidinedione core as the conserved pharmacophore, and the carboxylic acid as elagolix-specific, is structural reasoning from comparing the two molecules — supported by the observation that relugolix lacks the acid, but not by any binding data.',
     'Elagolix\u2019s OATP1B1 uptake, CYP3A4 clearance and CYP3A4 induction, and the resulting oral contraceptive interaction, come from the existing module data and were not re-verified against the label.',
     'Checked 2026-12-15: the elagolix label states that it causes dose-dependent suppression of LH and FSH and so of estradiol and progesterone, and dose-dependent bone loss. That supports titratable partial suppression as the rationale; the endometriosis indication is in the same label.',

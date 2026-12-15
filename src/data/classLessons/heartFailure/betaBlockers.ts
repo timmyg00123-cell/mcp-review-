@@ -44,7 +44,7 @@ export const BETA_BLOCKERS_LESSON: ClassLesson = {
       bindingTheory: {
         interactionType: 'ionic',
         partner:
-          'The conserved TM3 aspartate (Asp113 in β₂, Asp138 in β₁) for the ammonium; the TM7 asparagine (Asn312 in β₂, Asn363 in β₁) for the β-OH. No propranolol co-structure exists, so the pair is measured with carazolol, another aryloxypropanolamine: β-OH to Asp113 2.61 Å and Asn312 2.77 Å (PDB 2RH1, β₂), to Asp138 2.54 Å and Asn363 2.95 Å (PDB 7BVQ, β₁).',
+          'The conserved TM3 aspartate (Asp113 in β₂, Asp138 in β₁) for the ammonium; the TM7 asparagine (Asn312 in β₂, Asn363 in β₁) for the β-OH. The pair is measured here with carazolol, another aryloxypropanolamine with the same head group: β-OH to Asp113 2.61 Å and Asn312 2.77 Å (PDB 2RH1, β₂), to Asp138 2.54 Å and Asn363 2.95 Å (PDB 7BVQ, β₁).',
         theory:
           'A salt bridge plus one short H-bond. With an amine pKa ≈ 9.5 the ammonium is ~99% populated at pH 7.4, so nearly every molecule arrives in the binding-competent form; the receptor pays the desolvation cost in exchange for the charge pairing. Only antagonism results because the catechol-to-TM5-serine hydrogen bonds that drive activation are absent.',
         keyNumber: 'Amine pKa ≈ 9.5 → ~99% protonated at pH 7.4.',
@@ -157,7 +157,7 @@ export const BETA_BLOCKERS_LESSON: ClassLesson = {
   },
   alsoSee: ['alpha1_blockers'],
   flaggedClaims: [
-    'No propranolol or metoprolol co-structure exists for any β receptor. The β-OH contact pair in piece 1 is measured from carazolol, an aryloxypropanolamine with the same ethanolamine head (β₂: PDB 2RH1; β₁: PDB 7BVQ); transferring it to propranolol rests on the identical head group, not on a propranolol structure.',
+    'Checked 2026-12-15: propranolol-bound beta2 structures exist (PDB 6PS5, 9ZJH) and were not used; none was found for metoprolol. The beta-OH contact pair in piece 1 is measured from carazolol, an aryloxypropanolamine with the same ethanolamine head (beta2: PDB 2RH1; beta1: PDB 7BVQ), so transferring it to propranolol and metoprolol rests on the identical head group, not on a structure of those drugs.',
     'The claim that propranolol\u2019s (R)-enantiomer inhibits thyroxine deiodination is literature-reported and not verified here.',
     'Propranolol amine pKa ≈ 9.5 is the conventional value (reported ~9.4–9.5); the 99% protonated figure follows from it.',
     'XLogP values (propranolol 3.0, metoprolol 1.9, atenolol 0.2, esmolol 1.9, carvedilol 4.2) are PubChem computed values, not measured logP.',
