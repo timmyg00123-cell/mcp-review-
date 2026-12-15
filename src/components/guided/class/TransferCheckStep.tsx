@@ -11,6 +11,8 @@ export interface TransferCheckStepProps {
   rdkitFailed?: boolean;
   /** Start resolved (the transfer was already done on an earlier visit). */
   alreadyResolved?: boolean;
+  /** The earlier answer was a correct click, not a reveal. */
+  alreadyCorrect?: boolean;
   /** Structure-free lesson (protein target): no canvas, reveal-only flow. */
   structureFree?: boolean;
   onProgress?: () => void;
@@ -25,6 +27,7 @@ export const TransferCheckStep: React.FC<TransferCheckStepProps> = ({
   rdkit,
   rdkitFailed = false,
   alreadyResolved = false,
+  alreadyCorrect = false,
   structureFree = false,
   onProgress,
 }) => {
@@ -44,8 +47,9 @@ export const TransferCheckStep: React.FC<TransferCheckStepProps> = ({
         rdkitFailed={rdkitFailed}
         noStructure={structureFree}
         alreadyResolved={alreadyResolved}
-        onResolved={() => {
-          markTransferDone(classId);
+        alreadyCorrect={alreadyCorrect}
+        onResolved={(outcome) => {
+          markTransferDone(classId, outcome);
           onProgress?.();
         }}
         answer={<p>{check.explanation}</p>}

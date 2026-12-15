@@ -55,6 +55,8 @@ export interface GuessPieceStepProps {
   onToggleJustShowMe?: (value: boolean) => void;
   /** Start resolved (e.g. the student already answered this step this visit). */
   alreadyResolved?: boolean;
+  /** With `alreadyResolved`: the student got it right, so keep saying "Correct". */
+  alreadyCorrect?: boolean;
   rdkit?: RDKitModule | null;
   /** RDKit failed to load for good: say so rather than loading forever. */
   rdkitFailed?: boolean;
@@ -90,6 +92,7 @@ export const GuessPieceStep: React.FC<GuessPieceStepProps> = ({
   justShowMe = false,
   onToggleJustShowMe,
   alreadyResolved = false,
+  alreadyCorrect = false,
   rdkit,
   rdkitFailed = false,
   noStructure = false,
@@ -99,7 +102,7 @@ export const GuessPieceStep: React.FC<GuessPieceStepProps> = ({
 }) => {
   const [state, setState] = useState<GuessState>(() =>
     alreadyResolved
-      ? { status: 'revealed', misses: 0 }
+      ? { status: alreadyCorrect ? 'correct' : 'revealed', misses: 0 }
       : // Guessable by default for markup; clicks only count once RDKit confirms a match.
         initialGuessState({ justShowMe, smartsMatched: true }),
   );

@@ -3,6 +3,7 @@ import {
   clearClassProgress,
   isChapterComplete,
   loadClassProgress,
+  loadCorrectPieceIds,
   loadJustShowMe,
   loadModuleFocusProgress,
   markPieceRevealed,
@@ -142,6 +143,20 @@ withStorage(makeStorage(), () => {
 // clearClassProgress tolerates missing localStorage
 withStorage(undefined, () => {
   clearClassProgress('c', 'm');
+});
+
+// earned answers survive a revisit; revealed ones are not upgraded
+withStorage(makeStorage(), () => {
+  markPieceRevealed('c', 'a', undefined, 'correct');
+  markPieceRevealed('c', 'b', undefined, 'revealed');
+  markPieceRevealed('c', 'm1', 'm', 'correct');
+  assert.deepStrictEqual(loadClassProgress('c').correctPieceIds, ['a']);
+  assert.deepStrictEqual(loadCorrectPieceIds('m', 'c'), ['a', 'm1']);
+  markTransferDone('c', 'correct');
+  assert.strictEqual(loadClassProgress('c').transferCorrect, true);
+  assert.deepStrictEqual(loadClassProgress('c').correctPieceIds, ['a'], 'marking the transfer keeps earned pieces');
+  clearClassProgress('c', 'm');
+  assert.deepStrictEqual(loadCorrectPieceIds('m', 'c'), []);
 });
 
 console.log('guided progress v2 tests passed');

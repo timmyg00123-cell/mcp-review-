@@ -8,7 +8,16 @@ import type { AssembledClassChapter } from '../types/classLesson';
 const V2_PREFIX = 'medchem_guided_progress_v2_';
 const JUST_SHOW_ME_KEY = 'medchem_guided_just_show_me_v1';
 
-export type ClassProgress = { revealedPieceIds: string[]; transferDone: boolean };
+export type ClassProgress = {
+  revealedPieceIds: string[];
+  transferDone: boolean;
+  /** The subset of revealed pieces the student clicked correctly. Absent when none. */
+  correctPieceIds?: string[];
+  /** Present when the transfer check was answered correctly rather than revealed. */
+  transferCorrect?: boolean;
+};
+
+export type PieceOutcome = 'correct' | 'revealed';
 
 function readV2(key: string): ClassProgress {
   const empty: ClassProgress = { revealedPieceIds: [], transferDone: false };
@@ -18,12 +27,14 @@ function readV2(key: string): ClassProgress {
     if (!raw) return empty;
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return empty;
-    const p = parsed as { revealedPieceIds?: unknown; transferDone?: unknown };
+    const p = parsed as Partial<Record<keyof ClassProgress, unknown>>;
+    const ids = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+    const correct = ids(p.correctPieceIds);
     return {
-      revealedPieceIds: Array.isArray(p.revealedPieceIds)
-        ? p.revealedPieceIds.filter((x): x is string => typeof x === 'string')
-        : [],
+      revealedPieceIds: ids(p.revealedPieceIds),
       transferDone: p.transferDone === true,
+      ...(correct.length ? { correctPieceIds: correct } : {}),
+      ...(p.transferCorrect === true ? { transferCorrect: true } : {}),
     };
   } catch {
     return empty;
@@ -47,17 +58,34 @@ export function loadModuleFocusProgress(moduleId: string, classId: string): stri
   return readV2(`${V2_PREFIX}${moduleId}__${classId}`).revealedPieceIds;
 }
 
+/** Piece ids answered correctly: shared pieces plus this module's focus pieces. */
+export function loadCorrectPieceIds(moduleId: string, classId: string): string[] {
+  return [
+    ...(loadClassProgress(classId).correctPieceIds ?? []),
+    ...(readV2(`${V2_PREFIX}${moduleId}__${classId}`).correctPieceIds ?? []),
+  ];
+}
+
 /** Marks a piece revealed. With moduleId, stores under the module-only key (focus extraPieces). */
-export function markPieceRevealed(classId: string, pieceId: string, moduleId?: string): void {
+export function markPieceRevealed(
+  classId: string,
+  pieceId: string,
+  moduleId?: string,
+  outcome: PieceOutcome = 'revealed',
+): void {
   const key = moduleId ? `${V2_PREFIX}${moduleId}__${classId}` : `${V2_PREFIX}${classId}`;
   const current = readV2(key);
   if (current.revealedPieceIds.includes(pieceId)) return;
-  writeV2(key, { ...current, revealedPieceIds: [...current.revealedPieceIds, pieceId] });
+  writeV2(key, {
+    ...current,
+    revealedPieceIds: [...current.revealedPieceIds, pieceId],
+    ...(outcome === 'correct' ? { correctPieceIds: [...(current.correctPieceIds ?? []), pieceId] } : {}),
+  });
 }
 
-export function markTransferDone(classId: string): void {
+export function markTransferDone(classId: string, outcome: PieceOutcome = 'revealed'): void {
   const key = `${V2_PREFIX}${classId}`;
-  writeV2(key, { ...readV2(key), transferDone: true });
+  writeV2(key, { ...readV2(key), transferDone: true, ...(outcome === 'correct' ? { transferCorrect: true } : {}) });
 }
 
 function removeV2(key: string): void {

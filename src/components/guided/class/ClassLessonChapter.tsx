@@ -6,10 +6,12 @@ import type { RDKitModule } from '../../../utils/classLessonValidation';
 import {
   clearClassProgress,
   loadClassProgress,
+  loadCorrectPieceIds,
   loadJustShowMe,
   loadModuleFocusProgress,
   markPieceRevealed,
   saveJustShowMe,
+  type PieceOutcome,
 } from '../../../utils/guidedProgressStorage';
 import { CLASS_META } from '../../../data/classLessons/drugClassMap';
 import { SmilesCanvas } from '../../SmilesCanvas';
@@ -67,8 +69,12 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
     const moduleFocus = loadModuleFocusProgress(moduleId, lesson.classId);
     return Array.from(new Set([...shared, ...moduleFocus]));
   });
+  const [correctIds, setCorrectIds] = useState<string[]>(() => loadCorrectPieceIds(moduleId, lesson.classId));
   const [transferResolved, setTransferResolved] = useState<boolean>(
     () => loadClassProgress(lesson.classId).transferDone,
+  );
+  const [transferCorrect, setTransferCorrect] = useState<boolean>(
+    () => loadClassProgress(lesson.classId).transferCorrect === true,
   );
   const [practiceMode, setPracticeMode] = useState(false);
   // Bumped on every "Practice again" so mounted guess steps remount fresh
@@ -83,8 +89,9 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
     saveJustShowMe(v);
   };
 
-  const handlePieceResolved = (pieceId: string) => {
-    markPieceRevealed(lesson.classId, pieceId, modulePieceIds.includes(pieceId) ? moduleId : undefined);
+  const handlePieceResolved = (pieceId: string, outcome: PieceOutcome) => {
+    markPieceRevealed(lesson.classId, pieceId, modulePieceIds.includes(pieceId) ? moduleId : undefined, outcome);
+    if (outcome === 'correct') setCorrectIds((ids) => [...ids, pieceId]);
     setResolvedIds((ids) => (ids.includes(pieceId) ? ids : [...ids, pieceId]));
     onProgress?.();
   };
@@ -92,6 +99,8 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
   const handlePracticeAgain = () => {
     clearClassProgress(lesson.classId, moduleId);
     setResolvedIds([]);
+    setCorrectIds([]);
+    setTransferCorrect(false);
     setTransferResolved(false);
     setPracticeMode(true);
     setPracticeEpoch((epoch) => epoch + 1);
@@ -166,10 +175,11 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
             justShowMe={justShowMe}
             onToggleJustShowMe={toggleJustShowMe}
             alreadyResolved={resolvedIds.includes(piece.id)}
+            alreadyCorrect={correctIds.includes(piece.id)}
             rdkit={rdkit}
             rdkitFailed={rdkitFailed}
             noStructure={lesson.structureFree}
-            onResolved={() => handlePieceResolved(piece.id)}
+            onResolved={(outcome) => handlePieceResolved(piece.id, outcome)}
             answer={
               <div className="space-y-1.5">
                 <p className="font-semibold">{piece.label}</p>
@@ -229,6 +239,7 @@ export const ClassLessonChapter: React.FC<ClassLessonChapterProps> = ({
             rdkit={rdkit}
             rdkitFailed={rdkitFailed}
             alreadyResolved={transferResolved}
+            alreadyCorrect={transferCorrect}
             structureFree={lesson.structureFree}
             onProgress={onProgress}
           />

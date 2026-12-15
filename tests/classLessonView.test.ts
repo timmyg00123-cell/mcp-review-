@@ -372,4 +372,27 @@ const render = (chapter: AssembledClassChapter) =>
   }
 }
 
+// 11. Revisit: an answer the student earned still reads "Correct", a revealed one "Answer".
+{
+  const badges = (saved: object) => {
+    const store = new Map<string, string>([['medchem_guided_progress_v2_beta_blockers', JSON.stringify(saved)]]);
+    const original = globalThis.localStorage;
+    globalThis.localStorage = { getItem: (k: string) => store.get(k) ?? null } as Storage;
+    try {
+      const html = render(chapterOf(authored));
+      return [...html.matchAll(/<span>(Correct|Answer)<\/span>/g)].map((m) => m[1]);
+    } finally {
+      if (original !== undefined) globalThis.localStorage = original;
+      // @ts-expect-error restore missing localStorage
+      else delete globalThis.localStorage;
+    }
+  };
+  // Order on the page: the current piece, then the transfer check.
+  assert.deepStrictEqual(
+    badges({ revealedPieceIds: ['chain'], correctPieceIds: ['chain'], transferDone: true, transferCorrect: true }),
+    ['Correct', 'Correct'],
+  );
+  assert.deepStrictEqual(badges({ revealedPieceIds: ['chain'], transferDone: true }), ['Answer', 'Answer']);
+}
+
 console.log('All class lesson UI tests passed!');
