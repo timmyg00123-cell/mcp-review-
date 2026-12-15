@@ -123,7 +123,7 @@ export const CLASS_IC_ANTIARRHYTHMICS_LESSON: ClassLesson = {
     'No human cardiac channel structure with flecainide or propafenone was located.',
     'Flecainide pKa about 9.3, half-life 12-27 hours, and CYP2D6 dependence come from the existing module data and were not re-verified against the label.',
     'The claim that slow, rate-independent block arises specifically from high pKa plus high lipophilicity is standard medicinal-chemistry reasoning rather than a measured structure-kinetics relationship.',
-    'The CAST result — increased mortality with flecainide after myocardial infarction — is summarised from memory of the trial rather than read from the publication, as is the mechanistic explanation that slow conduction through surviving tissue sustains re-entry.',
+    'Checked 2026-12-15: the CAST excess mortality is confirmed (Echt 1991, PMID 1900101; flecainide boxed warning). The re-entry explanation has experimental support: in dogs with 72-hour-old infarcts flecainide caused ventricular tachycardia in 79% vs 31% of healthy dogs, with re-entry in 9 of 11 mapped animals and slowed conduction (Ranger and Nattel 1995, PMID 7648679). That is animal data, not CAST itself.',
     'That propafenone contains the beta-blocker aryloxypropanolamine pharmacophore is a structural observation confirmed here by SMARTS; the resulting non-selective beta-blockade and its clinical consequences are from the module data.',
     'Flecainide and propafenone each have a stereocentre that the flat SMILES does not carry, and both are used as racemates. For propafenone the enantiomers differ in beta-blocking potency, which the depiction cannot show.',
   ],

@@ -15,7 +15,7 @@ export const FIBRATES_LESSON: ClassLesson = {
     target:
       'Peroxisome proliferator-activated receptor alpha (PPARα, UniProt Q07869), a nuclear receptor that heterodimerises with RXR. No fibrate co-structure was located, so this lesson names no residue; PPARα has a famously large, Y-shaped ligand pocket that accommodates fatty acids, which is the clue to how these drugs are shaped.',
     intendedEffect:
-      'Switch on the fatty-acid oxidation programme. PPARα activation raises lipoprotein lipase and lowers apolipoprotein C-III, so triglyceride-rich lipoproteins are cleared faster; it also raises apoA-I and apoA-II, which raises HDL. Triglycerides fall by 30 to 50 per cent, far more than any statin achieves.',
+      'Switch on the fatty-acid oxidation programme. PPARα activation raises lipoprotein lipase and lowers apolipoprotein C-III, so triglyceride-rich lipoproteins are cleared faster; it also raises apoA-I and apoA-II, which raises HDL. Triglycerides fall by roughly a quarter to a half or more depending on the starting level, far more than any statin achieves.',
     problemSolved:
       'Severe hypertriglyceridaemia, where the aim is preventing pancreatitis rather than preventing atherosclerosis. Cardiovascular outcome benefit has been hard to demonstrate except in patients with high triglycerides and low HDL, which is why fibrates are a second-line lipid drug despite doing something statins cannot.',
   },
@@ -152,10 +152,10 @@ export const FIBRATES_LESSON: ClassLesson = {
   flaggedClaims: [
     'NO residue is named and NO fibrate co-structure was used. A PDB chemical-dictionary search for "fenofibric" returns nothing. A PPARα structure was located during this work (9T5S) but it contains BEMPEDOIC ACID, not a fibrate, so it was not used to describe fibrate binding.',
     'The description of the PPARα pocket as large and Y-shaped, with a conserved tyrosine and histidine network stabilising helix 12, is standard nuclear-receptor pharmacology stated without a cited source and without residue numbers.',
-    'The downstream mechanism (lipoprotein lipase up, apoC-III down, apoA-I and apoA-II up) and the 30-50 per cent triglyceride reduction come from the existing module data and standard references.',
+    'Checked 2026-12-15: the fenofibrate label confirms activation of lipoprotein lipase and reduced apoprotein C-III. It reports triglyceride falls of 23.5% to 35.9% in hypercholesterolaemic and mixed cohorts and 46.2% to 54.5% at baseline triglycerides of 350 to 1500 mg/dL, so the lesson now says roughly a quarter to a half or more. The apoA-I and apoA-II rise was not checked.',
     'That gem-dimethylation blocks beta-oxidation is standard metabolic reasoning, consistent with the structure but not independently verified here.',
     'The gemfibrozil-versus-fenofibrate myopathy difference, attributed to gemfibrozil glucuronide inhibiting OATP1B1 and CYP2C8, is standard teaching and clinically important; it was not verified against primary literature.',
-    'The weak cardiovascular outcome evidence except in the high-triglyceride, low-HDL subgroup is summarised from memory of the trial literature rather than read from publications.',
+    'Checked 2026-12-15: FIELD found no significant reduction in the primary end point of coronary events (HR 0.89, p=0.16; Keech 2005, PMID 16310551), and ACCORD Lipid showed a possible benefit only in the high-triglyceride, low-HDL subgroup (PMID 20228404).',
     'Clofibrate is mentioned as an ester prodrug but is not in this module’s drug list.',
     'Bempedoic acid is included as a relative to make a structural point about the gem-dimethyl motif; its own target and prodrug requirement are covered in the ACL inhibitor lesson.',
   ],

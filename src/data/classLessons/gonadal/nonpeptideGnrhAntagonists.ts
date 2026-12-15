@@ -144,7 +144,7 @@ export const NONPEPTIDE_GNRH_ANTAGONISTS_LESSON: ClassLesson = {
     'NO co-structure was examined and NO residue is named. No GnRH receptor complex with elagolix or relugolix was located.',
     'The assignment of the pyrimidinedione core as the conserved pharmacophore, and the carboxylic acid as elagolix-specific, is structural reasoning from comparing the two molecules — supported by the observation that relugolix lacks the acid, but not by any binding data.',
     'Elagolix\u2019s OATP1B1 uptake, CYP3A4 clearance and CYP3A4 induction, and the resulting oral contraceptive interaction, come from the existing module data and were not re-verified against the label.',
-    'The dose-dependent partial suppression that allows endometriosis treatment without full estrogen deprivation is from the module data and standard prescribing information.',
+    'Checked 2026-12-15: the elagolix label states that it causes dose-dependent suppression of LH and FSH and so of estradiol and progesterone, and dose-dependent bone loss. That supports titratable partial suppression as the rationale; the endometriosis indication is in the same label.',
     'The relugolix cardiovascular outcome comparison against a depot agonist is summarised from memory of the trial rather than read from the publication.',
     'That these are the first oral GnRH-axis drugs is accurate as far as this project checked but was not verified against a regulatory record.',
     'Both structures are drawn FLAT. Elagolix is a single enantiomer with one stereocentre, which the depiction cannot show.',

@@ -145,7 +145,7 @@ export const LEUKOTRIENE_RECEPTOR_ANTAGONISTS_LESSON: ClassLesson = {
     'The correspondence drawn between montelukast\u2019s features and the cysteinyl leukotriene structure — acid for acid, thioether for the cysteine linkage, styryl for the conjugated triene — is structural reasoning from the two structures, offered as the design rationale rather than as measured binding.',
     'That zafirlukast\u2019s acylsulfonamide is a carboxylic acid bioisostere with comparable pKa is standard medicinal chemistry; no pKa values were measured or quoted.',
     'Montelukast being over 99 per cent protein bound, cleared by CYP2C8 and CYP3A4, and roughly doubled in exposure by gemfibrozil comes from the existing module data and was not re-verified against the label.',
-    'Evening dosing, the neuropsychiatric boxed warning, zafirlukast\u2019s twice-daily empty-stomach dosing and its CYP2C9 inhibition are from the module data.',
+    'Checked 2026-12-15: the montelukast label gives once-daily evening dosing and carries the neuropsychiatric boxed warning. The zafirlukast label says to take it at least 1 hour before or 2 hours after meals, reports CYP2C9 inhibition (prothrombin time up about 35% with warfarin) and lists neuropsychiatric events under Precautions, not as a boxed warning.',
     'Montelukast\u2019s light sensitivity is attributed here to the conjugated styryl alkene; this is chemical reasoning rather than a verified stability finding.',
     'Both drugs are drawn FLAT. Montelukast is a single enantiomer with a defined stereocentre at the thioether-bearing carbon, and the styryl geometry is E; neither is shown.',
   ],

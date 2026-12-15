@@ -40,7 +40,7 @@ export const HYDRAZINOPHTHALAZINES_LESSON: ClassLesson = {
       explanation:
         'A nitrogen–nitrogen single bond is unusual in drugs and chemically reactive: hydrazines are nucleophilic, readily oxidised, and capable of forming covalent adducts and reactive intermediates. It is essential for activity — the phthalazine alone does nothing.',
       whyItMustBeThere:
-        'It is required and it is the liability, with no way to separate the two. Hydralazine is N-acetylated at this group, so the rate depends on acetylator genotype; slow acetylators have higher exposure and a far higher risk of drug-induced lupus, which occurs in a substantial minority on long-term high doses. It is the same acetylation pharmacogenetics as procainamide, acting on a different functional group.',
+        'It is required and it is the liability, with no way to separate the two. Hydralazine is N-acetylated at this group, so the rate depends on acetylator genotype; slow acetylators have higher exposure and a higher risk of drug-induced lupus, which is related to dose and duration of therapy. It is the same acetylation pharmacogenetics as procainamide, acting on a different functional group.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
         partner:
@@ -119,7 +119,7 @@ export const HYDRAZINOPHTHALAZINES_LESSON: ClassLesson = {
   flaggedClaims: [
     'NO target and NO residue is asserted, because hydralazine’s molecular target is genuinely unknown after seventy years of use. The candidate mechanisms mentioned (interference with IP3-mediated calcium release, potassium channel opening) are offered as unresolved candidates, not as the mechanism, and no co-structure exists for any of them.',
     'That the hydrazine group is essential for activity, and the phthalazine alone inactive, is standard SAR teaching repeated here without a cited source.',
-    'The N-acetyltransferase 2 acetylator-genotype story for hydralazine, and the resulting lupus risk in slow acetylators on long-term high doses, is standard teaching; no incidence figure is quoted because none was verified.',
+    'Checked 2026-12-15: NAT2 slow-acetylator status predicts higher hydralazine levels and five studies link it to hydralazine-induced lupus (Am J Nephrol 2020, PMID 32927458); risk factors also include high daily dose, therapy beyond three months, HLA-DRw4 and female sex (South Med J 2006, PMID 16466117). The lesson no longer says "far higher" risk or "a substantial minority", and quotes no incidence.',
     'The arteriolar-versus-venous selectivity of hydralazine, and the complementary venous selectivity of the nitrates, is standard pharmacology stated without a cited source; it is the stated rationale for the fixed-dose combination.',
     'The A-HeFT result is summarised from memory of the trial rather than read from the publication, including that the population studied was African-American.',
     'The parallel with procainamide rests on both being NAT2 substrates; the chemistry differs (hydrazine versus arylamine) and the shared enzyme assignment was not verified against primary literature.',

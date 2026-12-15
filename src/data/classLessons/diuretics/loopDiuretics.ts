@@ -150,7 +150,7 @@ export const LOOP_DIURETICS_LESSON: ClassLesson = {
       whatChanged:
         'A phenoxyacetic acid carrying a dichlorinated ring and an α,β-unsaturated ketone. There is no sulfonamide anywhere.',
       whatItBuys:
-        'The option for a genuinely sulfonamide-allergic patient, and a different mechanism to go with it: the activated alkene is a Michael acceptor that adds covalently to thiol groups, so inhibition is irreversible rather than competitive. It is more ototoxic and harder to use, so it survives almost entirely for that one indication — but it proves that blocking this transporter does not require the sulfamoyl pharmacophore, only a way to stop it working.',
+        'The option for a genuinely sulfonamide-allergic patient, and a different mechanism to go with it: the activated alkene is a Michael acceptor that adds covalently to thiol groups, so inhibition is irreversible rather than competitive. Its hearing loss can be permanent and it is harder to use, so it survives almost entirely for that one indication — but it proves that blocking this transporter does not require the sulfamoyl pharmacophore, only a way to stop it working.',
     },
   ],
   transferCheck: {
@@ -170,7 +170,7 @@ export const LOOP_DIURETICS_LESSON: ClassLesson = {
     'Ligand atoms were assigned from connectivity in the deposited coordinates (nitrogen bonded only to sulfur = the free sulfamoyl; two oxygens on one carbon = the carboxylate; oxygen bridging two carbons = the furan or phenoxy ether).',
     'The potency ratio (bumetanide about 40x furosemide, 1 mg to 40 mg) and bioavailability figures (furosemide about 50 per cent and variable, bumetanide and torsemide above 80 per cent) come from the existing module data and were not re-verified against the labels.',
     'That loop diuretics act from the luminal side after OAT-mediated proximal secretion, and that competition for secretion blunts them, is standard teaching repeated without a cited source.',
-    'Ethacrynic acid’s Michael-acceptor mechanism and its covalent, irreversible inhibition are the standard account; no adduct was verified here, and its greater ototoxicity is stated from the module data.',
+    'Checked 2026-12-15: the ethacrynic acid label lists deafness, tinnitus and vertigo, sometimes permanent. In chinchillas all four loops tested, including ethacrynic acid and furosemide, caused dose-related falls in endocochlear potential (Rybak 1991, PMID 1930985), and no source found ranks ethacrynic acid as worse, so the lesson no longer says "more ototoxic". The Michael-acceptor adduct itself was not verified.',
     'Torsemide’s sulfonylurea retaining an acidic N-H, and that this is why it still works, is chemical reasoning rather than a measured result.',
     'All four structures are drawn flat; none of the claims in this lesson depends on stereochemistry.',
   ],

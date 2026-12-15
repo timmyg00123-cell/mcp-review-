@@ -145,7 +145,7 @@ export const CLASS_IB_ANTIARRHYTHMICS_LESSON: ClassLesson = {
     'The ion-trapping argument — that acidosis in ischaemic tissue concentrates the protonated drug intracellularly — is standard teaching and follows from the pKa, but no measurement supports the clinical magnitude claimed.',
     'The millisecond-versus-second dissociation kinetics that define Ib against Ia and Ic are the standard Vaughan Williams account and are the lesson’s central claim; no kinetic data were checked, and the attribution of that difference specifically to molecular BULK is a structural inference, not a measured structure-kinetics relationship.',
     'That ester local anaesthetics cause allergy through liberated para-aminobenzoic acid, and that amide allergy is rare, is standard teaching stated without a cited source.',
-    'Mexiletine’s oral bioavailability advantage, and its use in long-QT type 3 and myotonia, come from the module data.',
+    'Checked 2026-12-15: the mexiletine FDA label gives about 90% oral absorption and low first-pass metabolism unlike lidocaine, and indicates it only for life-threatening ventricular arrhythmias. Myotonia use is supported by a randomised trial in non-dystrophic myotonia (Statland 2012, PMID 23032552); long-QT type 3 use is listed in the StatPearls mexiletine review (2026) and tested in a patient-derived iPSC model (J Am Heart Assoc 2024, PMID 39377211). Both are off-label uses, not label indications.',
     'The CAST finding for class Ic agents is summarised from memory of the trial rather than read from the publication.',
     'Mexiletine has a stereocentre that the flat SMILES does not carry; it is used as the racemate.',
   ],
