@@ -106,7 +106,7 @@ export const HEPARINS_LESSON: ClassLesson = {
       explanation:
         'A synthetic cap that is not present in natural heparin. It blocks the reducing-end chemistry a free anomeric hydroxyl would have, giving a single stable, defined compound.',
       whyItMustBeThere:
-        'It marks fondaparinux as a designed molecule rather than an extract, and that distinction carries the clinical differences. Fondaparinux is one compound of known structure with a half-life of about 17 hours, so it is dosed once daily by weight, needs no monitoring, and does not cause heparin-induced thrombocytopenia because it is too short to form the platelet factor 4 complexes that trigger it. It is also not reversed by protamine, for the same reason.',
+        'It marks fondaparinux as a designed molecule rather than an extract, and that distinction carries the clinical differences. Fondaparinux is one compound of known structure with a half-life of 17 to 21 hours, so it is dosed once daily by weight, needs no monitoring, and does not cause heparin-induced thrombocytopenia because it is too short to form the platelet factor 4 complexes that trigger it. It is also not reversed by protamine, for the same reason.',
     },
   ],
   relatives: [
@@ -154,10 +154,10 @@ export const HEPARINS_LESSON: ClassLesson = {
   flaggedClaims: [
     'THE DEPICTED STRUCTURE FOR UNFRACTIONATED HEPARIN IS FONDAPARINUX. Heparin is a polydisperse polymer of 5000-30000 daltons with no single structure, so no SMILES can represent it; the pentasaccharide is shown as the active sequence it contains. The lesson states this explicitly in the relative and in the transfer check rather than letting the figure imply heparin is a defined molecule.',
     'NO antithrombin co-structure was measured and NO residue is named. Antithrombin-pentasaccharide structures exist in the PDB but were not examined for this lesson, so the basic heparin-binding helix is described without residue numbers.',
-    'The roughly thousandfold acceleration of antithrombin’s anti-Xa activity, the requirement for about 18 saccharide units to bridge thrombin, the figure that only about a third of heparin chains carry the active pentasaccharide, and fondaparinux’s half-life of about 17 hours all come from the existing module data and standard references, and were not re-verified.',
+    'Checked 2026-12-16: PARTIAL, with a CORRECTION, against the fondaparinux FDA label (openFDA, 2021). CORRECTED: the label gives an elimination half-life of 17 to 21 hours (lesson said about 17). NOT CHECKED: the roughly thousandfold acceleration of antithrombin, the 18-saccharide requirement for the thrombin bridge, and that about a third of heparin chains carry the pentasaccharide; none of these is in a drug label and no primary paper was retrieved for them in this pass.',
     'That the 3-O-sulfate on the central glucosamine is the critical specificity determinant is standard glycobiology; the SMARTS used here matches all five O-sulfates and cannot single it out, so the lesson identifies it in prose only.',
     'The platelet factor 4 mechanism of heparin-induced thrombocytopenia, its chain-length dependence, and the guidance that fondaparinux is generally avoided in established HIT are standard teaching stated without cited sources.',
-    'Protamine reversal of unfractionated heparin and its poor efficacy against fondaparinux is from the module data.',
+    'Checked 2026-12-16: PARTIAL against FDA labels (openFDA). VERIFIED: protamine sulfate label says each mg neutralises not less than 100 USP heparin units; fondaparinux label overdosage section says there is no known antidote. The label does not state that protamine fails against fondaparinux, so that part of the claim is consistent with the \'no known antidote\' wording but not directly sourced.',
     'Fondaparinux is drawn FLAT, and it is a pentasaccharide with more than twenty stereocentres whose anomeric and ring configurations are the whole of its identity. The 2D depiction cannot distinguish it from any other sulfated pentasaccharide, which is a severe limitation for this class specifically.',
     'Low-molecular-weight heparins (enoxaparin, dalteparin) are not in this module’s drug list and are not covered, although they are the usual clinical representatives of the intermediate chain length the lesson discusses.',
   ],

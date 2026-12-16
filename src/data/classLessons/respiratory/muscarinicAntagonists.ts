@@ -105,7 +105,7 @@ export const MUSCARINIC_ANTAGONISTS_LESSON: ClassLesson = {
       explanation:
         'A hydrolysable bond, and the route by which these drugs are eventually inactivated — tiotropium is hydrolysed to inactive alcohol and acid, though slowly.',
       whyItMustBeThere:
-        'The slowness is the drug. Tiotropium dissociates from M3 with a half-life of around 35 hours, which is what makes it once daily, and it dissociates from M2 far faster — kinetic rather than equilibrium selectivity. That is an unusual and important idea: tiotropium is not more selective for M3 by affinity, it simply stays on M3 much longer. Ipratropium, with the same ester chemistry but a smaller acid, lasts hours and is dosed four times daily.',
+        'The slowness is the drug. Tiotropium dissociates from M3 with a half-life of more than 24 hours, which is what makes it once daily, and it dissociates from M2 far faster — kinetic rather than equilibrium selectivity. That is an unusual and important idea: tiotropium is not more selective for M3 by affinity, it simply stays on M3 much longer. Ipratropium, with the same ester chemistry but a smaller acid, lasts hours and is dosed four times daily.',
     },
   ],
   relatives: [
@@ -148,7 +148,7 @@ export const MUSCARINIC_ANTAGONISTS_LESSON: ClassLesson = {
       'Ipratropium is dosed four times a day and tiotropium once, with the same charge and the same ester. Click ipratropium’s acid substituent and compare it with tiotropium’s.',
     answerSmarts: '[OX2H][CH2]',
     explanation:
-      'The hydroxymethyl of tropic acid. Ipratropium carries one phenyl and this small polar group on the acid carbon; tiotropium carries two bulky thiophenes. Both make the same quaternary-ammonium and tertiary-hydroxyl interactions, but tiotropium dissociates from M3 with a half-life around 35 hours against ipratropium’s few hours. Duration in this class is set by off-rate, and off-rate by the bulk on that single carbon — and tiotropium’s M3-over-M2 selectivity is kinetic for the same reason, not a difference in affinity.',
+      'The hydroxymethyl of tropic acid. Ipratropium carries one phenyl and this small polar group on the acid carbon; tiotropium carries two bulky thiophenes. Both make the same quaternary-ammonium and tertiary-hydroxyl interactions, but tiotropium dissociates from M3 with a half-life of more than 24 hours against ipratropium’s few hours. Duration in this class is set by off-rate, and off-rate by the bulk on that single carbon — and tiotropium’s M3-over-M2 selectivity is kinetic for the same reason, not a difference in affinity.',
     hint: 'A –CH₂OH on the carbon that also carries the benzene ring.',
   },
   flaggedClaims: [
@@ -156,7 +156,7 @@ export const MUSCARINIC_ANTAGONISTS_LESSON: ClassLesson = {
     'A NOTABLE NEGATIVE RESULT: the quaternary ammonium is 4.36-4.48 Å from the Asp147 carboxylate, NOT salt-bridged to it as commonly taught. The lesson reports the measured distance and offers water-mediated or long-range electrostatic interaction and an aromatic cage as alternatives, without asserting which. Only one structure was examined, and the aromatic cage residues were not itemised.',
     'Ligand atoms were assigned from connectivity: the nitrogen with four bonds is the quaternary ammonium, the oxygen bridging two carbons within a three-membered ring is the epoxide, the terminal oxygen on the carbon bearing both thiophenes is the tertiary hydroxyl, and the remaining pair is the ester.',
     'Asn507 and Ser151 are the measured contacts; their conventional role in muscarinic ligand recognition is standard pharmacology but was not independently verified.',
-    'Tiotropium\u2019s M3 dissociation half-life of about 35 hours and its kinetic M3-over-M2 selectivity come from the existing module data and standard references, and were not re-verified against the label.',
+    'Checked 2026-12-16: PARTIAL, with a CORRECTION. Tautermann 2013 (J Med Chem, PMID 24088171) reports an \'exceedingly long\' tiotropium dissociation half-life from human M3 of more than 24 h and kinetic selectivity over M2 attributed to differences in the extracellular vestibule; the abstract does not give 35 h, so the lesson now says more than 24 hours. The FDA label (Stiolto Respimat, 2025) gives systemic terminal half-life about 25 h (COPD patients, inhaled once daily), a different quantity. Ipratropium\'s \'few hours\' dissociation figure was not checked.',
     'Dosing frequencies, the limited oral absorption of inhaled quaternary antimuscarinics, and the contrast with trihexyphenidyl crossing into the brain are from the module data and standard teaching.',
     'The glycopyrrolate and ipratropium SMILES are PubChem connectivity records; glycopyrrolate was initially written from memory with a cyclohexyl ring and an extra methylene, and was corrected against PubChem CID 11693; both are now verbatim records validated by SMARTS matching.',
     'All four structures are drawn FLAT. Tiotropium has several stereocentres including the epoxide, and ipratropium and glycopyrrolate are stereochemically defined; none of that is visible in the depiction.',

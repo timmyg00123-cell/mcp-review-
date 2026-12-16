@@ -170,7 +170,7 @@ export const MINERALOCORTICOIDS_LESSON: ClassLesson = {
     'The GR/MR equivalence of Gln776/Arg817 to Gln570/Arg611, and of Thr945 to Thr739, was established by measuring the parallel contacts in 2AA2 and 4UDC, not by a sequence alignment of the two receptors.',
     'That cortisol binds MR with affinity comparable to aldosterone, and circulates at roughly a thousandfold higher concentration, is standard teaching; no binding constants were checked here.',
     'The 11β-HSD2 prereceptor gatekeeper mechanism, and the liquorice/glycyrrhetinic acid syndrome of apparent mineralocorticoid excess, are standard teaching and were not verified against primary sources.',
-    'Fludrocortisone’s roughly hundredfold mineralocorticoid and tenfold glucocorticoid potency relative to cortisol comes from the existing module data and was not re-verified.',
+    'Checked 2026-12-16: OPEN for the potency ratios. The fludrocortisone acetate FDA label (openFDA, 2025) gives the usual dose 0.1 mg daily (0.1 mg three times a week to 0.2 mg daily) and states mineralocorticoids act on the distal tubule, but the searched sections contained no relative potency figures (hundredfold mineralocorticoid, tenfold glucocorticoid). Unverified.',
     'The role of DOC in 11β- and 17α-hydroxylase deficiency is standard endocrinology, stated without a cited source.',
     'That the hemiketal makes aldosterone a non-substrate for 11β-HSD2 is the usual explanation and is consistent with the oxygen being tied into a ring, but no enzymology was checked.',
     'All four structures are drawn flat, and the 11β configuration this lesson turns on cannot be seen in a 2D depiction.',

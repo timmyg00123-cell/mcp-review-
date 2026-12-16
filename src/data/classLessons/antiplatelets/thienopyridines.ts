@@ -41,7 +41,7 @@ export const THIENOPYRIDINES_LESSON: ClassLesson = {
       explanation:
         'CYP enzymes, chiefly CYP2C19, oxidise this thiophene to a 2-oxo intermediate, which a second oxidation opens to a reactive thiol bearing a free –SH. That thiol forms a disulfide with cysteines in the extracellular loops of P2Y12, and the receptor is permanently disabled.',
       whyItMustBeThere:
-        'It is the source of both the efficacy and the central clinical problem. Roughly 85 per cent of a clopidogrel dose is hydrolysed by esterases to an inactive acid and never reaches the oxidation pathway at all; of the remainder, activation depends on CYP2C19, and loss-of-function carriers — around 30 per cent of some populations, more in East Asian ones — get substantially less active metabolite. The FDA boxed warning for diminished effectiveness in poor metabolisers is about this ring.',
+        'It is the source of both the efficacy and the central clinical problem. Most of a clopidogrel dose is hydrolysed by esterases to an inactive acid (about 85 per cent of the metabolites in blood) and never reaches the oxidation pathway at all; of the remainder, activation depends on CYP2C19, and loss-of-function carriers — around 30 per cent of some populations, more in East Asian ones — get substantially less active metabolite. The FDA boxed warning for diminished effectiveness in poor metabolisers is about this ring.',
       bindingTheory: {
         interactionType: 'covalent',
         partner:
@@ -76,7 +76,7 @@ export const THIENOPYRIDINES_LESSON: ClassLesson = {
     },
     {
       id: 'methyl-ester',
-      label: 'The methyl ester (where 85 per cent of the dose goes)',
+      label: 'The methyl ester (where most of the dose goes)',
       roleType: 'PK',
       smarts: '[CH3][OX2][CX3]=O',
       question:
@@ -148,10 +148,10 @@ export const THIENOPYRIDINES_LESSON: ClassLesson = {
   flaggedClaims: [
     'The P2Y12 contacts quoted are measured from PDB 4PXZ, which contains 2-METHYLTHIO-ADP — an ADP analogue agonist — not any thienopyridine metabolite. They describe the nucleotide site, not the covalent site. No structure of P2Y12 with a thienopyridine metabolite was located, and the specific extracellular cysteines said to form the disulfide are NOT named here because they were not verified.',
     'The prodrug activation sequence (CYP2C19-dependent oxidation to a 2-oxo intermediate, then ring opening to the active thiol) and the disulfide mechanism are standard teaching and were not verified against primary literature.',
-    'The figure that about 85 per cent of a clopidogrel dose is hydrolysed by carboxylesterase 1 to an inactive acid comes from the existing module data and was not re-verified.',
+    'Checked 2026-12-16: CORRECTED against the clopidogrel FDA label (openFDA, 2024) and PubMed. The label says esterase-mediated hydrolysis gives an inactive carboxylic acid derivative that is 85% of CIRCULATING METABOLITES, not 85% of the dose; the lesson wrongly said 85 per cent of the dose, so it now says most of the dose and cites the metabolite share. Carboxylesterase 1 as the hydrolysing enzyme is supported by Tarkiainen 2015 (PMID 25704243): CES1 hydrolyses clopidogrel to the inactive acid and a CES1 variant that cuts hydrolysis raised active-metabolite AUC by 67%. The label itself says only \'esterases\'. The true fraction of a dose that is hydrolysed was not found.',
     'Checked 2026-12-15: the clopidogrel label has a boxed warning for CYP2C19 poor metabolisers, says approximately 2% of White and 4% of Black patients are poor metabolisers with a higher prevalence in Asian patients, and says to avoid omeprazole or esomeprazole. Carrier frequency of at least one loss-of-function allele was 24.7% to 27.6% in control groups of one cohort (Br J Clin Pharmacol 2022, PMID 35176816), consistent with roughly 30 per cent in some populations; the East Asian figure was not retrieved.',
     'That prasugrel’s ester position converts esterase hydrolysis from an inactivating into an activating step is the standard medicinal-chemistry account of why it is CYP2C19-independent; the structural observation that the ester sits on the thiophene is confirmed here by SMARTS, but the metabolic consequence was not independently verified.',
-    'Ticlopidine’s neutropenia and TTP risk, prasugrel’s stroke/TIA contraindication, and ticagrelor’s dyspnoea rate of roughly one in seven come from the module data.',
+    'Checked 2026-12-16: PARTIAL. VERIFIED: prasugrel FDA label (openFDA, 2025) boxed warning says not to use in patients with active pathological bleeding or a history of TIA or stroke; ticagrelor FDA label (2026) section 5.3 says about 14% of patients in PLATO and PEGASUS (21% in THEMIS) developed dyspnoea, so roughly one in seven is correct for PLATO. Ticlopidine: no openFDA record (HTTP 404, product withdrawn); a review (Lubbe and Berger, J Interv Cardiol 2002;15:85-93) states ticlopidine\'s use was limited by life-threatening neutropenia and thrombotic thrombocytopenic purpura, which supports the lesson but is a secondary source and no PMID was recorded.',
     'Clopidogrel and prasugrel each have a stereocentre the flat SMILES does not carry; clopidogrel is the (S)-enantiomer clinically, and the (R)-form is inactive — a difference the figure cannot show.',
   ],
   alsoSee: ['cyclopentyltriazolopyrimidine_p2y12_antagonists', 'salicylates'],

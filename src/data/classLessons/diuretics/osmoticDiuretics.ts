@@ -48,7 +48,7 @@ export const OSMOTIC_DIURETICS_LESSON: ClassLesson = {
         theory:
           'Osmotic pressure is colligative: it counts dissolved particles and ignores their identity. So the design requirements are not affinity or selectivity but pharmacokinetic — be filtered freely, be reabsorbed not at all, be metabolised not at all, and be tolerated in gram quantities. Any molecule meeting those four conditions will work, which is why the class contains a sugar alcohol, a cyclic ether, a triol and urea with nothing structural in common.',
         keyNumber:
-          'Dose is measured in grams, not milligrams — typically 0.25 to 1 g/kg of mannitol, because the effect depends on the number of particles delivered.',
+          'Dose is measured in grams, not milligrams — anywhere from 0.25 to 2 g/kg of mannitol, depending on the use, because the effect depends on the number of particles delivered.',
         breaksIf:
           'The hydroxyls are capped or the molecule made lipophilic: it then enters cells, distributes into total body water, and creates no gradient anywhere.',
       },
@@ -113,7 +113,7 @@ export const OSMOTIC_DIURETICS_LESSON: ClassLesson = {
   flaggedClaims: [
     'This lesson asserts no structural biology, because the class has no molecular target. The "binding partner" is water and that is stated as such rather than dressed up as a protein interaction.',
     'It has only two pieces, because mannitol genuinely has only two kinds of feature. All six hydroxyls are treated as one piece since they are interchangeable for a colligative effect — teaching them as separate contacts would misrepresent the mechanism.',
-    'The mannitol dose range of 0.25 to 1 g/kg comes from the existing module data and was not re-verified against the label.',
+    'Checked 2026-12-16: CORRECTED against FDA mannitol labels (openFDA, Osmitrol 2025 and mannitol 2025). The label doses depend on the use: 0.25 g/kg for reducing intracranial pressure (repeatable every 6-8 h), about 0.2 g/kg as a test dose, and 1.5 to 2 g/kg total before or after surgery. The lesson\'s 0.25 to 1 g/kg is replaced by 0.25 to 2 g/kg depending on the use.',
     'The site of osmotic action (proximal tubule and descending limb, where the nephron is water-permeable) is standard renal physiology, stated without a cited source.',
     'The rebound-swelling hazard with mannitol leaking into injured brain, and the same effect with urea, is standard neurosurgical teaching; the lesson does not quantify it and no source was checked.',
     'That glycerol is metabolised through glucose metabolism and can cause hyperglycaemia is standard; the magnitude was not checked.',

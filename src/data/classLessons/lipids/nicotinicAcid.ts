@@ -107,7 +107,7 @@ export const NICOTINIC_ACID_LESSON: ClassLesson = {
     'That HCAR2 (GPR109A) mediates the antilipolytic effect and the flushing is standard pharmacology, but whether receptor-mediated antilipolysis fully explains the LIPID changes is genuinely contested — the lesson says so rather than asserting the mechanism.',
     'Beta-hydroxybutyrate as the proposed endogenous HCAR2 ligand is stated as a proposal, not a fact.',
     'That nicotinamide is inactive at the receptor while remaining an effective vitamin is standard teaching and is the lesson\u2019s central comparison; it was not verified against binding data.',
-    'Vitamin doses of about 15 mg against lipid doses of 1.5-2 g, and the aspirin 325 mg pretreatment, come from the existing module data and were not re-verified against labels.',
+    'Checked 2026-12-16: OPEN. Searched openFDA for generic name niacin (returned only multivitamin-with-fluoride labels) and brand NIASPAN (HTTP 404); no niacin prescribing label was retrievable, so the 15 mg vitamin dose, the 1.5-2 g lipid dose and the aspirin 325 mg pretreatment are unverified.',
     'The prostaglandin D2 mechanism of niacin flushing via Langerhans cells is standard teaching, supported clinically by the efficacy of COX inhibition.',
     'The AIM-HIGH and HPS2-THRIVE results, including the harm signal in HPS2-THRIVE, are summarised from memory of the trial literature rather than read from publications.',
     'Neither structure has a stereocentre, so the flat depiction loses nothing here.',

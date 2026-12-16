@@ -159,7 +159,7 @@ export const DIRECT_THROMBIN_INHIBITORS_LESSON: ClassLesson = {
     'NO dabigatran-thrombin co-structure was used: the dabigatran entries located (4YHM, 4YHO and relatives) are complexes with an antibody Fab, the reversal agent, not with thrombin.',
     'The univalent-versus-bivalent distinction (argatroban binding the active site only, hirudin and bivalirudin also binding exosite I) is standard pharmacology; no bivalent inhibitor structure was examined, and bivalirudin is not in this module’s drug list. Checked 2026-12-15: thrombin-bivalirudin complexes exist (PDB 3VXE, 3VXF); none was examined for this lesson.',
     'Checked 2026-12-15 against the FDA label: dabigatran absolute bioavailability is about 3 to 7% and apixaban about 50%. The proton pump inhibitor interaction and P-glycoprotein transport were not checked.',
-    'Argatroban’s hepatic clearance and its preference in renal failure, and its supply as a diastereomeric mixture, are from the module data and standard references.',
+    'Checked 2026-12-16: PARTIAL against the argatroban FDA label (openFDA, 2026): the label has a separate lower dosing section for hepatic impairment (dose given \'without hepatic impairment\' is 2 mcg/kg/min), consistent with hepatic clearance and with reducing the dose in liver disease. NOT RETRIEVED: the label statements about renal clearance and the diastereomeric (64:36 R/S) composition, so those two parts remain unsourced here.',
     'Checked 2026-12-15: argatroban has four stereocentres (PubChem: three defined, one undefined, the diastereomer mixture) and apixaban has none; the earlier statement of one was wrong. The flat depiction cannot show the diastereomer mixture the lesson mentions.',
   ],
   alsoSee: ['factor_xa_inhibitors', 'heparins'],

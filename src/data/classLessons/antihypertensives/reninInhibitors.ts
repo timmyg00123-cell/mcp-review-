@@ -140,7 +140,7 @@ export const RENIN_INHIBITORS_LESSON: ClassLesson = {
       explanation:
         'It does contribute to binding — its N–H reaches the Arg74 backbone carbonyl at 2.99 Å — but its main consequence is pharmacokinetic. A terminal primary amide is a strong hydrogen-bond donor and acceptor, and together with the amine, the hydroxyl and four ether oxygens it makes a molecule that crosses membranes badly and is recognised by P-glycoprotein.',
       whyItMustBeThere:
-        'No single group owns the 2.5 per cent figure: it is the whole polar, 551-dalton, peptide-descended molecule. This amide is the clearest place to see the trade-off the class never escaped — the features that let a drug span a protease cleft are the same features that stop it crossing the gut wall. Absorption is further halved by food, so aliskiren is taken consistently with or without it, never alternating.',
+        'No single group owns the 2.5 per cent figure: it is the whole polar, 551-dalton, peptide-descended molecule. This amide is the clearest place to see the trade-off the class never escaped — the features that let a drug span a protease cleft are the same features that stop it crossing the gut wall. A high-fat meal cuts absorption by about 70 per cent, so aliskiren is taken consistently with or without it, never alternating.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
         partner: 'The Arg74 backbone carbonyl of renin (PDB 2V0Z numbering).',
@@ -211,7 +211,7 @@ export const RENIN_INHIBITORS_LESSON: ClassLesson = {
   },
   flaggedClaims: [
     'Residue numbers (Asp32, Asp215, Gly217, Gly34, Ser76, Arg74, Tyr14, Thr12) and every distance quoted are measured from the renin–aliskiren co-crystal PDB 2V0Z, which uses pepsin numbering. UniProt P00797 annotates the same two catalytic aspartates as residues 104 and 292 of preprorenin; mature renin numbering (UniProt chain 67..406) makes them Asp38 and Asp226. Pepsin numbering is a structural alignment, not a fixed offset, so the three systems cannot be interconverted by arithmetic — if a lesson or exam uses mature-renin numbering these labels must be translated, not shifted.',
-    'Oral bioavailability "about 2.5 per cent" and the roughly halved absorption with food are taken from the existing module data, not re-verified against the label here.',
+    'Checked 2026-12-16: PARTIAL, with a CORRECTION, against the TEKTURNA FDA label (openFDA, 2024): aliskiren is poorly absorbed with bioavailability about 2.5% (VERIFIED) and an accumulation half-life of about 24 h. CORRECTED: a high-fat meal decreases mean AUC by 71% and Cmax by 85% (not a halving), so the lesson now says a high-fat meal cuts absorption by about 70 per cent. Label advice is to take it consistently with regard to meals.',
     'The S3 sub-pocket lining residues (Pro111, Phe112, Leu114, Ala115 alongside Tyr14 and Thr12) are those within 4.5 Å of the ligand in 2V0Z; which of them medicinal chemists conventionally name as "S3sp" was not checked.',
     'That renin’s only known physiological substrate is angiotensinogen, and the resulting absence of a bradykinin-mediated cough, is standard teaching and was not verified here.',
     'The accounts of why enalkiren, remikiren and zankiren were abandoned, and the ~1 per cent bioavailability quoted for remikiren, are literature summary rather than a verified regulatory record.',
