@@ -139,7 +139,7 @@ export const CARDIAC_GLYCOSIDES_LESSON: ClassLesson = {
     'Checked 2026-12-16: VERIFIED against PubChem: ouabain CID 439501 has 15 defined stereocentres (formula C29H44O12); digoxin CID 2724385 has 21 and digitoxin CID 441207 has 20. Earlier note retained: Digoxin, digitoxin, ouabain and the lactone variants are drawn flat (stereochemistry unspecified in the depiction) for rendering, so the cis/trans/cis geometry is taught in words rather than shown. Ouabain’s depiction is verified against PubChem: identical connectivity to CID 439501, with 15 stereocentres, all left unspecified in the flat form.',
     'Checked 2026-12-15 against the FDA label: digoxin has a large apparent volume of distribution, the adult half-life is typically 36 to 48 hours, and 50 to 70% of an intravenous dose is excreted unchanged in urine (the figure here was 60-80%, which the label does not support). The 450 L figure is not stated in the label.',
     'The ~60° aglycone bend is an illustrative figure for the U-shape, not a measured dihedral.',
-    'Prevalence of Eggerthella lenta digoxin reduction (often quoted around 10% of patients) is not asserted here; only the mechanism is.',
+    'Checked 2026-12-16: VERIFIED against the digoxin FDA label (openFDA, 2024): in some patients oral digoxin is reduced to inactive products such as dihydrodigoxin by colonic bacteria, and the label says that in 1 in 10 patients colonic bacteria degrade 40% or more of the ingested dose, so \'about 10%\' is consistent. The label does not name Eggerthella lenta. Earlier note retained: Prevalence of Eggerthella lenta digoxin reduction (often quoted around 10% of patients) is not asserted here; only the mechanism is.',
   ],
   extraBlocks: [
     {
