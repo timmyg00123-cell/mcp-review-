@@ -16,7 +16,7 @@ export const NICOTINIC_ACID_LESSON: ClassLesson = {
     intendedEffect:
       'Suppress adipocyte lipolysis, so fewer free fatty acids reach the liver and less VLDL is assembled. LDL falls modestly, triglycerides fall substantially, and HDL rises more than with any other oral agent — which is what made niacin interesting for fifty years.',
     problemSolved:
-      'Historically, the full range of dyslipidaemia. Now almost nothing: AIM-HIGH and HPS2-THRIVE both failed to show benefit when niacin was added to a statin, and HPS2-THRIVE showed harm. It remains in the curriculum because its mechanism and its flushing are instructive, and because it is the clearest example in the module of a drug that improves every number and no outcome.',
+      'Historically, the full range of dyslipidaemia. Now almost nothing: AIM-HIGH and HPS2-THRIVE both failed to show benefit when niacin was added to a statin, and HPS2-THRIVE also found more serious side effects, such as diabetes problems. It remains in the curriculum because its mechanism and its flushing are instructive, and because it is the clearest example in the module of a drug that improves every number and no outcome.',
   },
   prototype: {
     drugKey: 'niacin',
@@ -109,7 +109,7 @@ export const NICOTINIC_ACID_LESSON: ClassLesson = {
     'That nicotinamide is inactive at the receptor while remaining an effective vitamin is standard teaching and is the lesson\u2019s central comparison; it was not verified against binding data.',
     'Checked 2026-12-16: OPEN. Searched openFDA for generic name niacin (returned only multivitamin-with-fluoride labels) and brand NIASPAN (HTTP 404); no niacin prescribing label was retrievable, so the 15 mg vitamin dose, the 1.5-2 g lipid dose and the aspirin 325 mg pretreatment are unverified.',
     'The prostaglandin D2 mechanism of niacin flushing via Langerhans cells is standard teaching, supported clinically by the efficacy of COX inhibition.',
-    'The AIM-HIGH and HPS2-THRIVE results, including the harm signal in HPS2-THRIVE, are summarised from memory of the trial literature rather than read from publications.',
+    'Checked 2026-12-16: PARTIAL, with a CORRECTION, from primary abstracts. AIM-HIGH (N Engl J Med 2011, PMID 22085343): 3414 patients on statin therapy; stopped at about 3 years for lack of efficacy; primary endpoint 16.4% niacin vs 16.2% placebo (HR 1.02) despite HDL up and triglycerides and LDL down. HPS2-THRIVE (N Engl J Med 2014, PMID 25014686): niacin-laropiprant lowered LDL by 10 mg/dL and raised HDL by 6 mg/dL but had no significant effect on major vascular events (13.2% vs 13.7%, rate ratio 0.96), with more serious diabetes-control problems (+3.7 points), new diabetes diagnoses (+1.3 points) and gastrointestinal serious adverse events. So \'harm\' is a harm signal in side effects, not in vascular events; the lesson now says that. Note HPS2-THRIVE used niacin combined with laropiprant.',
     'Neither structure has a stereocentre, so the flat depiction loses nothing here.',
   ],
   alsoSee: ['fibrates', 'statins'],

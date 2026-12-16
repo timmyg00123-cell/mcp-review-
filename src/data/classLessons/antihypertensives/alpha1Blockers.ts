@@ -169,7 +169,7 @@ export const ALPHA1_BLOCKERS_LESSON: ClassLesson = {
       whatChanged:
         'The cap becomes a 1,4-benzodioxane — a benzene ring fused to a dioxane — in place of the small furan.',
       whatItBuys:
-        'The longest half-life of the three, about twenty-two hours, and the gentlest onset, so first-dose hypotension is least troublesome. This is the molecule whose α1A co-structure supplies the distances in this lesson, and it is also the one ALLHAT singled out: the arm was stopped early for excess heart failure, which is why the quinazolines are no longer first-line for hypertension.',
+        'The longest half-life of the three, about twenty-two hours, and the gentlest onset, so first-dose hypotension is least troublesome. This is the molecule whose α1A co-structure supplies the distances in this lesson, and it is also the one ALLHAT singled out: the arm was stopped early for excess cardiovascular events, mostly heart failure, which is why the quinazolines are no longer first-line for hypertension.',
     },
     {
       drugKey: 'tamsulosin',
@@ -199,7 +199,7 @@ export const ALPHA1_BLOCKERS_LESSON: ClassLesson = {
     'The transfer-check distances are measured on SILODOSIN in PDB 9M4T, not on tamsulosin. The two share the arylsulfonamide-phenethylamine chemotype and a basic secondary amine, but they are different molecules.',
     'Which specific ring nitrogen of the quinazoline is the protonated one is stated from the structure showing a ring nitrogen 2.77 Å from Asp106; the protonation state itself is inferred from that geometry and from the known basicity of 4-aminoquinazolines, not measured.',
     'Checked 2026-12-15 against the FDA label: prazosin plasma half-life two to three hours, terazosin about 12 hours, doxazosin terminal half-life about 22 hours.',
-    'The ALLHAT doxazosin finding is summarised from memory of the trial report, not from the publication, and the mechanism behind the excess heart failure is not asserted.',
+    'Checked 2026-12-16: VERIFIED with a refinement, from the primary paper: ALLHAT Collaborative Research Group, JAMA 2000;283:1967-75 (PMID 10789664). The doxazosin arm was stopped after an interim analysis; versus chlorthalidone, doxazosin had equal fatal CHD or nonfatal MI (RR 1.03), a higher risk of stroke (RR 1.19) and combined cardiovascular disease (RR 1.25), and heart failure was doubled (4-year rate 8.13% vs 4.45%, RR 2.04). The arm was stopped on the combined-events comparison, of which heart failure was the largest component, so the lesson now says excess cardiovascular events, mostly heart failure. The abstract does not state a mechanism and the lesson asserts none.',
     'That α1A predominates in prostatic and α1B in vascular smooth muscle is the standard account behind tamsulosin’s selectivity rationale; the expression data were not checked here.',
     'All four structures are drawn flat. Tamsulosin and doxazosin each have a stereocentre that the SMILES used here does not carry, and the deposited doxazosin ligand is the (S)-enantiomer.',
   ],
