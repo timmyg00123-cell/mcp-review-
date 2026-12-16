@@ -181,7 +181,7 @@ export const STATINS_LESSON: ClassLesson = {
     'The SREBP-2 and LDL-receptor up-regulation mechanism, and that receptor up-regulation rather than synthesis blockade clears plasma LDL, is standard teaching stated without a cited source.',
     'Relative potencies, the hydrophilicity ranking, OATP1B1 dependence, CYP3A4 dependence of the lactones, and the withdrawal of the 80 mg simvastatin dose come from the existing module data and were not re-verified against labels.',
     'The link from lipophilicity to muscle distribution to myopathy risk is the standard structural explanation and is contested in detail; the lesson states it as the usual account.',
-    'All four structures are drawn FLAT. The 3R,5R configuration of the dihydroxy acid is described in the lesson as essential and is invisible in the depiction, as are the multiple stereocentres of the fungal decalin systems.',
+    'Checked 2026-12-16: VERIFIED that all 4 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: All four structures are drawn FLAT. The 3R,5R configuration of the dihydroxy acid is described in the lesson as essential and is invisible in the depiction, as are the multiple stereocentres of the fungal decalin systems.',
   ],
   alsoSee: ['fibrates', 'cholesterol_absorption_inhibitors'],
 };

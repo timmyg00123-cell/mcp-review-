@@ -134,7 +134,7 @@ export const ANDROGENS_LESSON: ClassLesson = {
     'That DHT binds AR several times more tightly than testosterone, and that the tissue division between DHT and testosterone underlies 5α-reductase inhibitor selectivity, is standard endocrinology stated without cited figures.',
     'The hepatotoxicity of 17α-alkylated oral androgens, and the use of esters for injection, come from the existing module data and standard references.',
     'The role of aromatised testosterone in male bone and the phenotype of estrogen receptor defects is standard endocrinology stated without citation.',
-    'All four structures are drawn FLAT. The lesson turns repeatedly on 17β versus 17-keto and on the 5α-reduced A-ring conformation, none of which a 2D depiction can show — and for DHT in particular the entire claim is about three-dimensional ring pucker.',
+    'Checked 2026-12-16: VERIFIED that all 4 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: All four structures are drawn FLAT. The lesson turns repeatedly on 17β versus 17-keto and on the 5α-reduced A-ring conformation, none of which a 2D depiction can show — and for DHT in particular the entire claim is about three-dimensional ring pucker.',
   ],
   alsoSee: ['ar_antagonists', 'five_alpha_reductase_inhibitors'],
 };

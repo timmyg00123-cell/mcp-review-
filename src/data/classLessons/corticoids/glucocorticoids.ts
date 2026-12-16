@@ -198,7 +198,7 @@ export const GLUCOCORTICOIDS_LESSON: ClassLesson = {
     'The 11β-HSD1 activation of prednisone and cortisone, and the unreliability of that conversion in severe hepatic impairment, is standard teaching and was not verified against a clinical study.',
     'The account of the 9α-fluorine acting by withdrawing electron density from the 11β-hydroxyl is the usual explanation; it was not verified computationally or by a structure pair.',
     'The transactivation-versus-transrepression division of glucocorticoid effects is a useful teaching model that is known to be an oversimplification; the lesson states it as the framing the field has used, not as settled mechanism.',
-    'Fluticasone’s near-zero oral bioavailability is taken from the module data. All five structures are drawn flat, and steroids are molecules whose entire pharmacology is stereochemical — the 11β-versus-11α point the lesson makes cannot be seen in the 2D depiction at all.',
+    'Checked 2026-12-16: PARTIAL. VERIFIED that all distinct SMILES strings in this lesson contain no @, / or backslash stereo marks, i.e. are stored flat as the note says. VERIFIED: the fluticasone propionate FDA labels (Flovent Diskus 2024, openFDA) give oral systemic bioavailability as negligible (<1%) from incomplete absorption and presystemic metabolism. Earlier note retained: Fluticasone\'s near-zero oral bioavailability is taken from the module data. All five structures are drawn flat, and steroids are molecules whose entire pharmacology is stereochemical; the 11beta-versus-11alpha point the lesson makes cannot be seen in the 2D depiction at all.',
   ],
   alsoSee: ['mineralocorticoids', 'mr_antagonists'],
 };

@@ -138,7 +138,7 @@ export const FIVE_ALPHA_REDUCTASE_INHIBITORS_LESSON: ClassLesson = {
     'The tissue division between DHT and testosterone, and the resulting selectivity of this class, is standard endocrinology stated without cited figures.',
     'Dutasteride is named as the dual type 1 and 2 inhibitor but is not in this module\u2019s drug list.',
     'The reported persistence of sexual adverse effects after discontinuation is contested in the literature; the lesson mentions it without asserting causality or incidence.',
-    'All four structures are drawn FLAT. The lesson refers to 17β and to 5α reduction, and neither is visible in a 2D depiction.',
+    'Checked 2026-12-16: VERIFIED that all 4 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: All four structures are drawn FLAT. The lesson refers to 17β and to 5α reduction, and neither is visible in a 2D depiction.',
   ],
   alsoSee: ['androgens', 'ar_antagonists'],
 };

@@ -144,7 +144,7 @@ export const NK3_ANTAGONISTS_LESSON: ClassLesson = {
     'Checked 2026-12-16: PARTIAL. PubChem fezolinetant CID 117604931 (C16H15FN6OS, XLogP 1.6, 1 defined stereocentre, (8R)); design constraints for CNS penetration were not otherwise checked. Earlier note retained: The central-nervous-system design constraints invoked (low molecular weight, few hydrogen-bond donors) are general principles applied to this structure, not findings about it.',
     'CYP1A2 clearance, the fluvoxamine and ciprofloxacin contraindications, and the hepatic monitoring requirement come from the existing module data and standard prescribing information, and were not re-verified against the label.',
     'Checked 2026-12-16: VERIFIED. The 2.33 A Glu353 contact reproduces from 1ERE (X-ray 3.1 A, estradiol); at that resolution it is a short O...O distance and should be read as approximate. Earlier note retained: The estradiol contact quoted for comparison (Glu353 at 2.33 Å) IS measured, from PDB 1ERE in the estrogens lesson of this project.',
-    'Fezolinetant is drawn FLAT and has one stereocentre at the methyl-bearing ring carbon; it is a single enantiomer.',
+    'Checked 2026-12-16: VERIFIED that all 3 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: Fezolinetant is drawn FLAT and has one stereocentre at the methyl-bearing ring carbon; it is a single enantiomer.',
   ],
   alsoSee: ['estrogens', 'nonpeptide_gnrh_antagonists'],
 };

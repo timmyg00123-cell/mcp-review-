@@ -149,7 +149,7 @@ export const NUCLEOTIDE_P2Y12_ANTAGONISTS_LESSON: ClassLesson = {
     'That ectonucleotidases hydrolyse the phosphoanhydride bond and that a P-C-P bridge resists them is standard nucleotide chemistry, stated without a cited source.',
     'Checked 2026-12-16: VERIFIED against the KENGREAL FDA label (openFDA, 2025): platelet inhibition occurs within 2 minutes of the bolus plus infusion; platelet function returns to normal within 1 hour of stopping; average elimination half-life about 3-6 minutes.',
     'The attribution of the dichloro substitution to restoring phosphate acidity is chemical reasoning, not a measured pKa comparison.',
-    'Cangrelor and ADP each carry several stereocentres that the flat SMILES does not carry. For a ribose whose 2′,3′ configuration is the recognition element, the 2D depiction cannot show what the lesson argues.',
+    'Checked 2026-12-16: VERIFIED that all 3 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: Cangrelor and ADP each carry several stereocentres that the flat SMILES does not carry. For a ribose whose 2′,3′ configuration is the recognition element, the 2D depiction cannot show what the lesson argues.',
   ],
   alsoSee: ['endogenous_p2y12_agonists', 'cyclopentyltriazolopyrimidine_p2y12_antagonists'],
 };

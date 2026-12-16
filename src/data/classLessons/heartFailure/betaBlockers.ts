@@ -163,6 +163,6 @@ export const BETA_BLOCKERS_LESSON: ClassLesson = {
     'Checked 2026-12-16: VERIFIED against PubChem computed XLogP (CIDs): propranolol 3.0 (4946), metoprolol 1.9 (4171), atenolol 0.2 (2249), esmolol 1.9 (59768), carvedilol 4.2 (2585). They are computed values, as the note says. Earlier note retained: XLogP values (propranolol 3.0, metoprolol 1.9, atenolol 0.2, esmolol 1.9, carvedilol 4.2) are PubChem computed values, not measured logP.',
     'Checked 2026-12-15 against the FDA label: esmolol elimination half-life is about 9 minutes, and only about 25% of an oral propranolol dose reaches the circulation because of first-pass metabolism.',
     '"The lipophilic cleft adjacent to the TM3 aspartate" is a structural interpretation of the N-bulk α/β selectivity rule rather than a cited contact map.',
-    'Carvedilol radical-scavenging by the carbazole is reported in the literature but its clinical contribution is unsettled.',
+    'Checked 2026-12-16: VERIFIED (existence of the report). Yue et al., 1992 (PMID 1357162): carvedilol inhibited iron-initiated lipid peroxidation and was shown to be an antioxidant and free radical scavenger, compared with five other beta blockers. Clinical contribution not assessed. Earlier note retained: Carvedilol radical-scavenging by the carbazole is reported in the literature but its clinical contribution is unsettled.',
   ],
 };

@@ -213,6 +213,6 @@ export const ARBS_LESSON: ClassLesson = {
     'Checked 2026-12-15 against the FDA label: irbesartan absolute bioavailability 60 to 80% and terminal half-life 11 to 15 hours; telmisartan terminal half-life about 24 hours.',
     'The "~5 Å of reach" from the second phenyl ring and the ~40–50° biphenyl twist are illustrative geometry, not computed for these ligands.',
     'The hydrophobic-burial figure (~0.1–0.2 kJ per Å²) is a general physical-organic estimate.',
-    'Telmisartan partial PPARγ agonism is reported in vitro; its clinical relevance is unsettled.',
+    'Checked 2026-12-16: VERIFIED (existence of the report). Benson et al., Hypertension 2004 (PMID 15007034): \'Identification of telmisartan as a unique angiotensin II receptor antagonist with selective PPARgamma-modulating activity\' (in vitro and cell-based). Clinical relevance remains unsettled. Earlier note retained: Telmisartan partial PPARγ agonism is reported in vitro; its clinical relevance is unsettled.',
   ],
 };

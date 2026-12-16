@@ -158,7 +158,7 @@ export const ESTROGENS_LESSON: ClassLesson = {
     'Estrone being a weaker estrogen than estradiol, and tissue regulation by 17β-HSD, is standard endocrinology stated without a cited source.',
     'Mestranol being a prodrug requiring 3-O-demethylation comes from the module drug list and standard references.',
     'The diethylstilbestrol history, including transplacental clear-cell adenocarcinoma, is standard medical history stated without citation.',
-    'All four structures are drawn FLAT. Steroid pharmacology is entirely stereochemical — the lesson repeatedly says 17β, and β versus α is exactly what the depiction cannot show.',
+    'Checked 2026-12-16: VERIFIED that all 4 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: All four structures are drawn FLAT. Steroid pharmacology is entirely stereochemical — the lesson repeatedly says 17β, and β versus α is exactly what the depiction cannot show.',
   ],
   alsoSee: ['aromatase_inhibitors', 'er_antagonists'],
 };

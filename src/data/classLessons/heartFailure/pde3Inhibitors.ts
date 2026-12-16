@@ -132,7 +132,7 @@ export const PDE3_INHIBITORS_LESSON: ClassLesson = {
     'The potency gain from amino → nitrile is given as "roughly one to two orders of magnitude"; the existing curated content quoted 10–30×.',
     'Checked 2026-12-16: VERIFIED against the milrinone lactate FDA label (openFDA, 2026): urinary excretion is milrinone 83% and its O-glucuronide 12%; terminal elimination half-life 2.3-2.4 h in heart-failure patients; renal impairment prolongs it and the label gives a dose-adjustment table. The label\'s 83% refers to orally administered milrinone excretion in man; consistent with the 80-85% range.',
     'The claim that the nitrile acidifies the pyridone N–H is a mechanistic inference from its electron-withdrawing character, not a measured pKa shift.',
-    'Enoximone active-sulfoxide metabolism is literature-reported and was not re-checked.',
+    'Checked 2026-12-16: OPEN. PubMed search \'enoximone sulfoxide active metabolite piroximone\' returned no hits; the active sulfoxide metabolite of enoximone was not confirmed. Earlier note retained: Enoximone active-sulfoxide metabolism is literature-reported and was not re-checked.',
   ],
   extraBlocks: [
     {

@@ -137,7 +137,7 @@ export const PROGESTINS_LESSON: ClassLesson = {
     'That the 17α-ethynyl blocks oxidation of the 17β-hydroxyl and confers oral activity is the standard account for both norethindrone and ethinyl estradiol; it was not verified against a metabolic study.',
     'Relative potencies, the generational classification of progestins, and the androgenic side-effect profile of levonorgestrel come from the existing module data and standard references.',
     'Drospirenone\u2019s antimineralocorticoid activity is mentioned as an example of deliberate cross-reactivity; drospirenone is in the module drug list but is not written up here as a relative.',
-    'All four structures are drawn FLAT. The lesson refers throughout to 17α and 17β positions, which is exactly what a 2D depiction cannot distinguish — and for this class the difference between 17α-ethynyl and 17β-hydroxyl on the same carbon is the entire basis of oral activity.',
+    'Checked 2026-12-16: VERIFIED that all 4 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: All four structures are drawn FLAT. The lesson refers throughout to 17α and 17β positions, which is exactly what a 2D depiction cannot distinguish — and for this class the difference between 17α-ethynyl and 17β-hydroxyl on the same carbon is the entire basis of oral activity.',
   ],
   alsoSee: ['antiprogestins', 'androgens'],
 };

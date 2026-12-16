@@ -138,7 +138,7 @@ export const STEROIDOGENESIS_INHIBITORS_LESSON: ClassLesson = {
     'Checked 2026-12-15: the abiraterone label states that hypertension, hypokalaemia and fluid retention result from increased mineralocorticoid levels due to CYP17 inhibition, and that it is given with prednisone.',
     'Checked 2026-12-16: PARTIAL against the abiraterone acetate FDA label (openFDA, 2025). VERIFIED: systemic exposure rises with food, about 7-fold (Cmax) and 5-fold (AUC) after a low-fat meal and about 17- and 10-fold after a high-fat meal; label says take on an empty stomach (no food 2 h before and 1 h after) and with prednisone. NOT RETRIEVED: the survival benefit in castration-resistant prostate cancer (the clinical-studies section was not read), so \'improves survival\' is unsourced here.',
     'That intratumoural androgen synthesis is a resistance mechanism castration cannot address is standard oncology teaching, stated without citation.',
-    'All four structures are drawn FLAT, and abiraterone\u2019s 3β configuration — named in the lesson and the basis of the Asn202 contact — cannot be shown.',
+    'Checked 2026-12-16: VERIFIED that all 4 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: All four structures are drawn FLAT, and abiraterone’s 3β configuration — named in the lesson and the basis of the Asn202 contact — cannot be shown.',
   ],
   alsoSee: ['aromatase_inhibitors', 'ar_antagonists'],
 };

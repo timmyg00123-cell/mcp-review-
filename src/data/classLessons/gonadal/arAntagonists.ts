@@ -156,7 +156,7 @@ export const AR_ANTAGONISTS_LESSON: ClassLesson = {
     'Checked 2026-12-15 against the FDA label: bicalutamide half-life is about 5.8 days in the label table, consistent with about a week, and seizure is listed in the enzalutamide label. The stereoselective clearance favouring (R)-bicalutamide and the GABA-A attribution were not checked.',
     'Nilutamide and apalutamide are named as sharing the cyano-trifluoromethylphenyl group but are not in this module\u2019s drug list.',
     'The sequencing argument for abiraterone and enzalutamide, and the resistance mechanisms each selects for, is standard clinical reasoning stated without citation.',
-    'Bicalutamide is drawn FLAT and is marketed as the racemate with activity residing in the (R)-enantiomer; the depiction cannot show that.',
+    'Checked 2026-12-16: VERIFIED that all 4 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: Bicalutamide is drawn FLAT and is marketed as the racemate with activity residing in the (R)-enantiomer; the depiction cannot show that.',
   ],
   alsoSee: ['androgens', 'steroidogenesis_inhibitors'],
 };

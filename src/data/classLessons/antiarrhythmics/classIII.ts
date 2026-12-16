@@ -140,7 +140,7 @@ export const CLASS_III_ANTIARRHYTHMICS_LESSON: ClassLesson = {
     'The cationic-amphiphile lysosomal trapping mechanism, and its attribution to the phospholipidosis behind corneal deposits and pulmonary fibrosis, is the standard explanation and was not verified against primary literature.',
     'That amiodarone spans all four Vaughan Williams classes, and that this breadth follows from lipophilic bulk rather than from four matched binding sites, is interpretation offered as such.',
     'Checked 2026-12-15: ANDROMEDA: 8.1% vs 3.8% deaths, HR 2.13, in recently decompensated heart failure (PMID 18565860). DIONYSOS head-to-head in persistent AF: primary composite 75.1% dronedarone vs 58.8% amiodarone (HR 1.59), AF recurrence 63.5% vs 42.0% (PMID 20384650), supporting the lower efficacy at maintaining sinus rhythm.',
-    'All structures are drawn flat; none of the claims here depends on stereochemistry, though dronedarone has no stereocentre and amiodarone none either.',
+    'Checked 2026-12-16: VERIFIED that all 3 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: All structures are drawn flat; none of the claims here depends on stereochemistry, though dronedarone has no stereocentre and amiodarone none either.',
   ],
   alsoSee: ['thyroid_hormones', 'class_ia_antiarrhythmics'],
 };

@@ -167,7 +167,7 @@ export const NEPRILYSIN_INHIBITORS_LESSON: ClassLesson = {
     'The 6 : 6 : 18 sacubitril : valsartan : Na⁺ co-crystal stoichiometry is as stated in the existing module content.',
     'Buried-surface estimate for the biphenyl (~150–200 Å²) is an illustrative figure, not computed.',
     'Carboxylic-acid pKa ≈ 4 for the succinate arm is a generic value for an aliphatic half-amide acid.',
-    'Omapatrilat and thiorphan SMILES are written flat (stereochemistry dropped) for rendering.',
+    'Checked 2026-12-16: VERIFIED that all 6 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: Omapatrilat and thiorphan SMILES are written flat (stereochemistry dropped) for rendering.',
   ],
   extraBlocks: [
     {

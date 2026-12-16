@@ -110,7 +110,7 @@ export const NICOTINIC_ACID_LESSON: ClassLesson = {
     'Checked 2026-12-16: OPEN. Searched openFDA for generic name niacin (returned only multivitamin-with-fluoride labels) and brand NIASPAN (HTTP 404); no niacin prescribing label was retrievable, so the 15 mg vitamin dose, the 1.5-2 g lipid dose and the aspirin 325 mg pretreatment are unverified.',
     'The prostaglandin D2 mechanism of niacin flushing via Langerhans cells is standard teaching, supported clinically by the efficacy of COX inhibition.',
     'Checked 2026-12-16: PARTIAL, with a CORRECTION, from primary abstracts. AIM-HIGH (N Engl J Med 2011, PMID 22085343): 3414 patients on statin therapy; stopped at about 3 years for lack of efficacy; primary endpoint 16.4% niacin vs 16.2% placebo (HR 1.02) despite HDL up and triglycerides and LDL down. HPS2-THRIVE (N Engl J Med 2014, PMID 25014686): niacin-laropiprant lowered LDL by 10 mg/dL and raised HDL by 6 mg/dL but had no significant effect on major vascular events (13.2% vs 13.7%, rate ratio 0.96), with more serious diabetes-control problems (+3.7 points), new diabetes diagnoses (+1.3 points) and gastrointestinal serious adverse events. So \'harm\' is a harm signal in side effects, not in vascular events; the lesson now says that. Note HPS2-THRIVE used niacin combined with laropiprant.',
-    'Neither structure has a stereocentre, so the flat depiction loses nothing here.',
+    'Checked 2026-12-16: VERIFIED that all 3 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: Neither structure has a stereocentre, so the flat depiction loses nothing here.',
   ],
   alsoSee: ['fibrates', 'statins'],
 };

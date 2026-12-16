@@ -172,7 +172,7 @@ export const LOOP_DIURETICS_LESSON: ClassLesson = {
     'That loop diuretics act from the luminal side after OAT-mediated proximal secretion, and that competition for secretion blunts them, is standard teaching repeated without a cited source.',
     'Checked 2026-12-15: the ethacrynic acid label lists deafness, tinnitus and vertigo, sometimes permanent. In chinchillas all four loops tested, including ethacrynic acid and furosemide, caused dose-related falls in endocochlear potential (Rybak 1991, PMID 1930985), and no source found ranks ethacrynic acid as worse, so the lesson no longer says "more ototoxic". The Michael-acceptor adduct itself was not verified.',
     'Torsemide’s sulfonylurea retaining an acidic N-H, and that this is why it still works, is chemical reasoning rather than a measured result.',
-    'All four structures are drawn flat; none of the claims in this lesson depends on stereochemistry.',
+    'Checked 2026-12-16: VERIFIED that all 4 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: All four structures are drawn flat; none of the claims in this lesson depends on stereochemistry.',
   ],
   alsoSee: ['thiazide_diuretics', 'enac_blockers'],
 };

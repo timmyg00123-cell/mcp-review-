@@ -148,7 +148,7 @@ export const ER_ANTAGONISTS_LESSON: ClassLesson = {
     'That side-chain LENGTH distinguishes modulation from degradation is the standard account of this class and is consistent with the structures, but was not independently verified.',
     'Checked 2026-12-15 against the FDA label: the fulvestrant label describes intramuscular dosing with a monthly 250 mg regimen in its older form (500 mg with a loading schedule in the current one). Negligible oral bioavailability and the bazedoxifene combination were not checked here.',
     'The claim that 7α-methylestradiol is an agonist rather than an antagonist is offered to make the length argument concrete; it was not verified.',
-    'Both structures are drawn FLAT. Fulvestrant\u2019s C7α stereochemistry is named in the lesson and is exactly what the depiction cannot show, as is the 17β configuration.',
+    'Checked 2026-12-16: VERIFIED that all 3 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: Both structures are drawn FLAT. Fulvestrant’s C7α stereochemistry is named in the lesson and is exactly what the depiction cannot show, as is the 17β configuration.',
   ],
   alsoSee: ['estrogens', 'aromatase_inhibitors'],
 };

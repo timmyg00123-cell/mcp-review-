@@ -147,7 +147,7 @@ export const ANTIPROGESTINS_LESSON: ClassLesson = {
     'That the 17α-propynyl protects the 17β-hydroxyl from oxidation, as the ethynyl does in norethindrone and ethinyl estradiol, is standard reasoning rather than a verified metabolic result.',
     'Checked 2026-12-15 against the FDA label: the mifepristone label for termination of pregnancy gives a terminal elimination half-life of 18 hours after a single dose, while the Korlym label (600 mg/day) gives 85 hours, so the lesson now says 18 hours after a single dose. The five-day ulipristal emergency window and the indications were not found in the text retrieved.',
     'That ulipristal is a partial rather than full antagonist, and that this follows from the C17 changes, is the standard pharmacological description; the structural basis asserted here is inference.',
-    'All three structures are drawn FLAT. The lesson names 11β, 17α and 17β throughout, and the entire argument is that a substituent at 11β points one particular way — which a 2D depiction cannot represent at all.',
+    'Checked 2026-12-16: VERIFIED that all 3 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: All three structures are drawn FLAT. The lesson names 11β, 17α and 17β throughout, and the entire argument is that a substituent at 11β points one particular way — which a 2D depiction cannot represent at all.',
   ],
   alsoSee: ['progestins', 'glucocorticoids'],
 };

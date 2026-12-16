@@ -138,7 +138,7 @@ export const ENDOGENOUS_P2Y12_AGONISTS_LESSON: ClassLesson = {
     'That bulky purine substituents convert P2Y12 agonists into antagonists is standard nucleotide-receptor SAR, supported here by the structural observation that both antagonists carry such bulk, but not independently verified.',
     'The physiological account — dense-granule ADP release, Gi coupling, cyclic AMP suppression, integrin αIIbβ3 conformational maintenance, and CD39 terminating the signal — is standard platelet biology stated without cited sources.',
     'This class is the endogenous ligand rather than a therapeutic agent; adenosine diphosphate is included in the module as a reference structure, and the lesson is written as the physiology the other classes oppose.',
-    'ADP has several stereocentres the flat SMILES does not carry, and the ribose configuration is the recognition element His187 reads.',
+    'Checked 2026-12-16: VERIFIED that all 3 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: ADP has several stereocentres the flat SMILES does not carry, and the ribose configuration is the recognition element His187 reads.',
   ],
   alsoSee: ['nucleotide_p2y12_antagonists', 'gp2b3a_antagonists'],
 };

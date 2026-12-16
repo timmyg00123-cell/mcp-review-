@@ -149,7 +149,7 @@ export const KATP_OPENERS_LESSON: ClassLesson = {
     'That the 3-methyl group specifically blocks a metabolic route and accounts for the long half-life is plausible SAR reasoning, not a verified metabolic study.',
     'Minoxidil’s activation by hepatic sulfotransferase to minoxidil N-O-sulfate, and the attribution of variable topical response to scalp sulfotransferase activity, are standard teaching and were not verified against primary literature.',
     'The mechanism chain (K-ATP opening to hyperpolarisation to closed voltage-gated calcium channels to smooth-muscle relaxation) is standard physiology, stated without a cited source.',
-    'All structures are drawn flat. Minoxidil sulfate is drawn as the zwitterion PubChem supplies, with a formally positive ring nitrogen; the predominant ionisation state in vivo is not asserted.',
+    'Checked 2026-12-16: VERIFIED that all 4 distinct SMILES strings in this lesson contain no @, / or \\ stereo marks, i.e. are stored flat as the note says. Earlier note retained: All structures are drawn flat. Minoxidil sulfate is drawn as the zwitterion PubChem supplies, with a formally positive ring nitrogen; the predominant ionisation state in vivo is not asserted.',
   ],
   alsoSee: ['thiazide_diuretics', 'dhp_ccbs'],
 };
