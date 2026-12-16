@@ -40,7 +40,7 @@ export const STATINS_LESSON: ClassLesson = {
       hint: 'The –COOH at the end of the flexible chain, not part of the amide.',
       wrongClickNote: 'That is the carboxylate of the dihydroxyheptanoic acid chain.',
       explanation:
-        'In the atorvastatin co-structure its oxygens are held by Ser684 at 2.58 to 2.66 Å — consistently across all four copies of the enzyme in the crystal — and by Lys735 at 2.70 Å. Those are the residues that normally grip the carboxylate of 3-hydroxy-3-methylglutaryl-CoA.',
+        'In the atorvastatin co-structure its oxygens are held by Ser684 at 2.58 to 2.66 Å — consistently across all four copies of the enzyme in the crystal — and by Lys735 at 2.70 to 2.76 Å. Those are the residues that normally grip the carboxylate of 3-hydroxy-3-methylglutaryl-CoA.',
       whyItMustBeThere:
         'It is half of the substrate mimicry the whole class depends on. It is also the group the lactone statins must have unmasked: simvastatin and lovastatin are supplied as lactones and are inactive until hydrolysed to the open hydroxy acid, which is why they are prodrugs and pravastatin, already an acid, is not.',
       bindingTheory: {
@@ -48,7 +48,7 @@ export const STATINS_LESSON: ClassLesson = {
         partner: 'Ser684 and Lys735 of HMG-CoA reductase, in the HMG-binding portion of the active site (PDB 1HWK numbering).',
         theory:
           'A transition-state or substrate mimic that keeps the recognition groups and discards the reactive chemistry is the oldest reliable route to an enzyme inhibitor. Here the drug reproduces HMG and simply has no thioester for the enzyme to reduce, so the catalytic machinery assembles around something it cannot turn over.',
-        keyNumber: 'Carboxylate oxygen to Ser684 OG 2.58-2.66 Å across four chains; to Lys735 NZ 2.70 Å (PDB 1HWK).',
+        keyNumber: 'Carboxylate oxygen to Ser684 OG 2.58-2.66 Å across four chains; to Lys735 NZ 2.70-2.76 Å (PDB 1HWK).',
         breaksIf:
           'The acid is lactonised — which is exactly how simvastatin and lovastatin are formulated, making them prodrugs.',
       },
@@ -63,7 +63,7 @@ export const STATINS_LESSON: ClassLesson = {
       hint: 'Two –OH groups on the flexible chain, separated by one CH₂.',
       wrongClickNote: 'Those are the 3- and 5-hydroxyls of the heptanoic acid chain.',
       explanation:
-        'The 5-hydroxyl hydrogen-bonds Glu559 at 2.69 to 2.71 Å. The 3-hydroxyl corresponds to the 3-hydroxy group of HMG itself — the one the enzyme’s name refers to — so the chain reproduces both the carboxylate and the hydroxyl of 3-hydroxy-3-methylglutaryl.',
+        'The 5-hydroxyl hydrogen-bonds Glu559 at 2.69 to 2.87 Å across the four copies. The 3-hydroxyl corresponds to the 3-hydroxy group of HMG itself — the one the enzyme’s name refers to — so the chain reproduces both the carboxylate and the hydroxyl of 3-hydroxy-3-methylglutaryl.',
       whyItMustBeThere:
         'This 3,5-dihydroxy acid is the invariant pharmacophore of the class: every statin has it, whether on a decalin ring system or a synthetic heteroaromatic. It also carries two stereocentres whose configuration is essential — the 3R,5R arrangement — and getting it wrong gives an inactive compound.',
       bindingTheory: {
@@ -71,7 +71,7 @@ export const STATINS_LESSON: ClassLesson = {
         partner: 'Glu559 of HMG-CoA reductase (PDB 1HWK numbering).',
         theory:
           'When a substrate carries both a charge and a nearby hydroxyl, an inhibitor that reproduces their spacing inherits two contacts for the price of one scaffold. The requirement is geometric, which is why the stereochemistry of this pair is non-negotiable across the whole class.',
-        keyNumber: '5-hydroxyl to Glu559 OE2 2.69-2.71 Å (PDB 1HWK).',
+        keyNumber: '5-hydroxyl to Glu559 OE2 2.69-2.87 Å across four chains (PDB 1HWK).',
         breaksIf: 'Either hydroxyl is removed, or the 3R,5R configuration inverted.',
       },
     },
@@ -176,7 +176,7 @@ export const STATINS_LESSON: ClassLesson = {
   },
   flaggedClaims: [
     'Checked 2026-12-16: VERIFIED (entry facts). RCSB 1HWK: X-ray 2.22 A, human HMG-CoA reductase catalytic portion with atorvastatin (component 117) and ADP; the 3 quoted values reproduce to 0.01 A as ligand-environment pair distances. Earlier note retained: All distances are measured from PDB 1HWK, human HMG-CoA reductase catalytic portion with atorvastatin (ligand 117) bound, and are reported as ranges across the four chains in the asymmetric unit, which agreed closely. Ligand atoms were assigned from connectivity in the deposited coordinates: two oxygens on C1 are the carboxylate, single oxygens on C3 and C5 are the 3- and 5-hydroxyls, and the oxygen on C18 with the adjacent N on C18/C19 is the anilide.',
-    'The 3-hydroxyl is described as corresponding to HMG’s own 3-hydroxy group, but no contact for it under 3.6 Å appeared among the closest contacts measured; its role is stated by analogy to the substrate, not from a measured hydrogen bond.',
+    'Checked 2026-12-16: CORRECTED. Recomputed from all four chains of 1HWK: the atorvastatin 3-hydroxyl oxygen (atom O3, bonded to C3) IS in contact: Asp690 OD2 at 2.74-2.89 A and Arg590 NH2/NH1 at 2.91-3.27 A / 2.99-3.58 A. The earlier note said no contact under 3.6 A was found, which was wrong. Related figures also corrected in the lesson: the 5-hydroxyl (O5) to Glu559 OE2 distances are 2.69, 2.87, 2.71 and 2.75 A across the four chains (not 2.69-2.71), and it also contacts Lys691 NZ (2.84-2.94 A); the carboxylate O1B to Lys735 NZ is 2.70-2.76 A across chains (the lesson quoted 2.70). Carboxylate O1A to Ser684 OG 2.58-2.66 A was confirmed. Whether Asp690 and Arg590 bind the substrate\'s own 3-hydroxyl group was not checked. Earlier note retained: The 3-hydroxyl is described as corresponding to HMG’s own 3-hydroxy group, but no contact for it under 3.6 Å appeared among the closest contacts measured; its role is stated by analogy to the substrate, not from a measured hydrogen bond.',
     'Checked 2026-12-15: HMG-CoA reductase structures with rosuvastatin (PDB 1HWL) and simvastatin acid (PDB 1HW9) exist, along with atorvastatin (1HWK, the one measured here) and fluvastatin (1HWI). The earlier statement that none exists to measure was wrong; the others were not measured for this lesson.',
     'The SREBP-2 and LDL-receptor up-regulation mechanism, and that receptor up-regulation rather than synthesis blockade clears plasma LDL, is standard teaching stated without a cited source.',
     'Relative potencies, the hydrophilicity ranking, OATP1B1 dependence, CYP3A4 dependence of the lactones, and the withdrawal of the 80 mg simvastatin dose come from the existing module data and were not re-verified against labels.',
