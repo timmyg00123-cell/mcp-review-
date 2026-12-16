@@ -15,7 +15,7 @@ export const ACL_INHIBITORS_LESSON: ClassLesson = {
     target:
       'ATP-citrate lyase, the enzyme that converts citrate to acetyl-CoA and so supplies the carbon for cholesterol and fatty-acid synthesis — two steps UPSTREAM of HMG-CoA reductase. The active drug is the coenzyme A thioester of bempedoic acid, not the acid itself. No co-structure of either with the enzyme was located.',
     intendedEffect:
-      'Starve cholesterol synthesis of acetyl-CoA. The downstream consequence is the same as a statin\u2019s: hepatic sterol falls, SREBP-2 is activated, the LDL receptor is up-regulated and plasma LDL drops, by about 18 per cent as monotherapy.',
+      'Starve cholesterol synthesis of acetyl-CoA. The downstream consequence is the same as a statin\u2019s: hepatic sterol falls, SREBP-2 is activated, the LDL receptor is up-regulated and plasma LDL drops, by about 20 per cent as monotherapy.',
     problemSolved:
       'LDL reduction in statin intolerance. The design solves a specific clinical problem rather than a chemical one: because activation requires an enzyme that liver has and skeletal muscle does not, the drug acts in hepatocytes and not in myocytes — so it does not cause the muscle symptoms that made the patient statin-intolerant in the first place.',
   },
@@ -63,7 +63,7 @@ export const ACL_INHIBITORS_LESSON: ClassLesson = {
       explanation:
         'Beta-oxidation needs hydrogens on the alpha carbon. Two methyls there remove them, so the molecule cannot be degraded by the pathway that handles ordinary fatty acids — exactly the device gemfibrozil and fenofibrate use.',
       whyItMustBeThere:
-        'A long-chain dicarboxylic acid that was not blocked would simply be burned as fuel. Blocking both ends is necessary because the molecule is symmetrical and either end could be attacked. It is also why bempedoic acid has a half-life of around 19 hours and is dosed once daily.',
+        'A long-chain dicarboxylic acid that was not blocked would simply be burned as fuel. Blocking both ends is necessary because the molecule is symmetrical and either end could be attacked. It is also why bempedoic acid has a half-life of about 21 hours and is dosed once daily.',
       bindingTheory: {
         interactionType: 'steric-mimic',
         partner: 'Not a specific contact — the groups block metabolism.',
@@ -130,8 +130,8 @@ export const ACL_INHIBITORS_LESSON: ClassLesson = {
     'NO residue is named and NO co-structure of bempedoic acid or its CoA thioester with ATP-citrate lyase was located. A PDB chemical-dictionary search did return a bempedoic acid component (A1JTY), but the entry containing it (9T5S) is a PPARα complex, not ATP-citrate lyase — an interesting off-target observation that this lesson deliberately does not build on, since the clinical mechanism is ACL inhibition.',
     'The ACSVL1 (SLC27A2) activation requirement, and its absence from skeletal muscle as the basis for the lack of myopathy, is the standard account of this drug and the reason it was developed; it was not verified against primary literature here.',
     'That the CoA thioester rather than the free acid is the inhibitor is standard and is the stated mechanism, not verified here.',
-    'LDL reduction of about 18 per cent as monotherapy and a half-life of around 19 hours come from the existing module data and were not re-verified against the label.',
-    'The raised urate and the gout and tendon rupture signals associated with this drug are not discussed in the pieces because no structural feature explains them; they are real and are in the label.',
+    'Checked 2026-12-16: CORRECTED against the NEXLETOL/NEXLIZET FDA label (openFDA, 2026). Half-life: the label gives 21 +/- 11 hours at steady state (lesson said around 19; now says about 21). LDL-C: the label\'s cardiovascular outcomes trial (Trial 4, mostly patients not on a statin) reports a placebo-corrected LDL-C difference of -20% (95% CI -21%, -19%) at month 6; the lesson\'s 18 per cent monotherapy figure is replaced by about 20 per cent. The label figures are placebo-adjusted trial means, not a universal monotherapy effect.',
+    'Checked 2026-12-16: VERIFIED against the NEXLIZET FDA label (openFDA, 2026): section 5.1 hyperuricemia (bempedoic acid inhibits renal tubular OAT2; gout 1.5% vs 0.4% placebo in the primary hypercholesterolemia trials, 3.2% vs 2.2% in the cardiovascular outcomes trial) and section 5.2 tendon rupture. Not discussed in the pieces because no structural feature explains them.',
     'The claim that either carboxylate can be activated because the molecule is symmetrical is structural reasoning from the SMILES, not a verified enzymological result.',
     'Checked 2026-12-15: PubChem lists no stereocentre for bempedoic acid (CID 10472693): the carbon bearing the hydroxyl has two identical six-carbon arms, so the molecule is achiral. The earlier statement of one stereocentre and a racemate was wrong.',
   ],

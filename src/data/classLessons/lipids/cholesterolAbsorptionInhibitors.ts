@@ -16,7 +16,7 @@ export const CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON: ClassLesson = {
     target:
       'Niemann-Pick C1-like 1 protein (NPC1L1) in the brush border of the jejunal enterocyte — the transporter that takes up dietary and biliary cholesterol. This lesson names no residue.',
     intendedEffect:
-      'Block sterol uptake at the intestinal brush border. Less cholesterol reaches the liver, hepatic sterol content falls, and the LDL receptor is up-regulated — the same final step a statin reaches by blocking synthesis instead. Monotherapy lowers LDL by about 18 per cent; added to a statin it lowers it by a further 20 or so.',
+      'Block sterol uptake at the intestinal brush border. Less cholesterol reaches the liver, hepatic sterol content falls, and the LDL receptor is up-regulated — the same final step a statin reaches by blocking synthesis instead. Monotherapy lowers LDL by about 18 per cent; added to a statin it lowers it by a further 25 or so.',
     problemSolved:
       'LDL reduction when a statin alone is insufficient or not tolerated. IMPROVE-IT showed that adding ezetimibe to simvastatin reduced cardiovascular events, which mattered beyond the drug itself: it was evidence that lowering LDL by a non-statin mechanism also lowers risk, supporting the LDL hypothesis rather than a statin-specific effect.',
   },
@@ -144,7 +144,7 @@ export const CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON: ClassLesson = {
     'Checked 2026-12-15: human NPC1L1 with ezetimibe has been solved (PDB 7DFZ; also mouse AsterC with ezetimibe, 8AXW). The earlier statement that a search returned nothing was wrong. The lesson still names no residue, so every statement about how ezetimibe binds remains inference from its structure-activity history.',
     'That the beta-lactam acts purely conformationally and does not acylate the target is the standard account and is consistent with the drug’s reversible, long-lived behaviour, but no mechanistic study was checked.',
     'Checked 2026-12-15 against the FDA label: ezetimibe-glucuronide is 80 to 90% of drug in plasma, and the half-life is about 22 hours for both ezetimibe and its glucuronide. Not found in the label: that the glucuronide is MORE potent than the parent, and the details of enterohepatic recirculation.',
-    'The LDL reductions quoted (about 18 per cent as monotherapy, roughly a further 20 per cent added to a statin) are from the module data.',
+    'Checked 2026-12-16: CORRECTED against the ezetimibe FDA label (openFDA, 2026), section 14. Monotherapy: pooled trials 1 and 2 give LDL-C -18% from untreated baseline (placebo +1%), matching the lesson. Added to a statin: the 8-week trial of ezetimibe added to ongoing statin lowered LDL-C by 25% relative to the on-statin baseline, so the lesson\'s further 20 or so is changed to about 25. Single-trial figure; other trials differ.',
     'The IMPROVE-IT result and its interpretation as support for the LDL hypothesis is summarised from memory of the trial rather than read from the publication.',
     'The claim that para-fluorines direct clearance toward glucuronidation by blocking oxidation is standard medicinal-chemistry reasoning, not a verified metabolic study.',
     'The depicted CHOLESTYRAMINE structure is its repeat unit, not the polymer; this is flagged again in the bile acid sequestrant lesson.',

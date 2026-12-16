@@ -196,10 +196,10 @@ export const ACE_INHIBITORS_LESSON: ClassLesson = {
   },
   flaggedClaims: [
     'Lisinopril lipophilicity is given as a range ("around −1 to −3 depending on method") because computed logP values for it disagree between predictors. PubChem reports XLogP3 −2.9 for CID 5362119 — the same number through its REST XLogP property and on its compound page (checked 2026-12-11) — while other predictors give less negative values. No single source is adopted.',
-    'Captopril potency is described as "low-nanomolar"; reported values vary (roughly 2–25 nM depending on assay).',
+    'Checked 2026-12-16: PARTIAL. PubMed shows captopril potency depends heavily on assay: IC50 about 95 nM against ACE-mediated degradation of a heptapeptide in mouse brain membranes (PMID 3001497) and 0.51 nM against purified sheep-lung ACE (PMID 34086160). The earlier 2-25 nM range was not reproduced from a primary paper here. "Low-nanomolar" is a reasonable teaching label but the number is assay-dependent; the original design papers (Ondetti 1977, PMID 191908; Cushman 1977, PMID 200262) had no retrievable abstract figure.',
     'Captopril pKa values (thiol ≈ 9.8, carboxyl ≈ 3.7) are literature-typical; the ionization percentages follow from them.',
     'The "~100-fold weaker (R)-epimer" and "orders of magnitude weaker without the thiol" figures are order-of-magnitude teaching values.',
-    'Fosinopril ~50:50 hepatic/renal elimination is taken from the existing module content (sarNotes) rather than a primary label.',
+    'Checked 2026-12-16: VERIFIED against the fosinopril sodium FDA label (openFDA, 2021): after oral radiolabelled fosinopril about half of the absorbed dose is excreted in urine and the remainder in faeces, and the label says hepatobiliary elimination partially compensates for reduced renal elimination so fosinoprilat clearance does not differ appreciably across degrees of renal failure. "Roughly 50:50" is a fair summary of the label\'s urine-versus-faeces split of the absorbed dose.',
     'The teprotide/snake-venom origin of the proline terminus is historical background, not a structural claim.',
     'Whether tissue-ACE affinity differences between ramipril, quinapril and benazepril translate into outcome differences is unsettled; no such claim is made.',
   ],

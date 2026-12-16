@@ -147,7 +147,7 @@ export const NUCLEOTIDE_P2Y12_ANTAGONISTS_LESSON: ClassLesson = {
     'NO cangrelor-bound structure exists — a PDB chemical-dictionary search for "cangrelor" returns nothing. Every contact quoted is measured from PDB 4PXZ, which contains 2-METHYLTHIO-ADP, an agonist analogue. The claim that cangrelor presents the same phosphate chain to the same residues is inference from the close structural similarity, not an observation.',
     'The assignment of antagonism specifically to bulky purine thioether substituents is standard nucleotide-receptor SAR and was not verified here; the progression from methylthio (agonist) through propylthio (ticagrelor) to the larger cangrelor substituents is a structural observation offered as supporting evidence, not proof.',
     'That ectonucleotidases hydrolyse the phosphoanhydride bond and that a P-C-P bridge resists them is standard nucleotide chemistry, stated without a cited source.',
-    'Cangrelor’s onset within about two minutes, platelet recovery within about an hour, and half-life of three to six minutes come from the existing module data and were not re-verified against the label.',
+    'Checked 2026-12-16: VERIFIED against the KENGREAL FDA label (openFDA, 2025): platelet inhibition occurs within 2 minutes of the bolus plus infusion; platelet function returns to normal within 1 hour of stopping; average elimination half-life about 3-6 minutes.',
     'The attribution of the dichloro substitution to restoring phosphate acidity is chemical reasoning, not a measured pKa comparison.',
     'Cangrelor and ADP each carry several stereocentres that the flat SMILES does not carry. For a ribose whose 2′,3′ configuration is the recognition element, the 2D depiction cannot show what the lesson argues.',
   ],

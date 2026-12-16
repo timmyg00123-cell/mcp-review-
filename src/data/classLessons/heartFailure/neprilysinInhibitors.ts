@@ -163,7 +163,7 @@ export const NEPRILYSIN_INHIBITORS_LESSON: ClassLesson = {
   },
   alsoSee: ['arbs'],
   flaggedClaims: [
-    'Sacubitrilat t½ ≈ 11.5 h and the 36-hour ACE-inhibitor washout come from the existing curated content/label and were not independently re-checked.',
+    'Checked 2026-12-16: VERIFIED against the ENTRESTO FDA label (openFDA, 2026): mean elimination half-lives about 1.4 h (sacubitril), 11.5 h (LBQ657, i.e. sacubitrilat) and 9.9 h (valsartan); when switching from an ACE inhibitor, allow a 36-hour washout (dosage and administration section, with contraindications and drug interactions cross-referenced).',
     'The 6 : 6 : 18 sacubitril : valsartan : Na⁺ co-crystal stoichiometry is as stated in the existing module content.',
     'Buried-surface estimate for the biphenyl (~150–200 Å²) is an illustrative figure, not computed.',
     'Carboxylic-acid pKa ≈ 4 for the succinate arm is a generic value for an aliphatic half-amide acid.',
