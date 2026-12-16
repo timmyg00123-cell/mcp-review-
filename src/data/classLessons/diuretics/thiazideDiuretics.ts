@@ -45,10 +45,10 @@ export const THIAZIDE_DIURETICS_LESSON: ClassLesson = {
       bindingTheory: {
         interactionType: 'hydrogen-bond',
         partner:
-          'An asparagine in the NCC substrate pathway (Asn227 in the zebrafish numbering of PDB 8FHO), with a backbone amide taking the sulfonyl oxygens.',
+          'An asparagine in the NCC substrate pathway (Asn227, in the human numbering used by PDB 8FHO), with a backbone amide taking the sulfonyl oxygens.',
         theory:
           'A sulfonamide gives a tetrahedral centre carrying two hydrogen-bond-accepting oxygens and a donating NH₂ in a compact, rigid arrangement — rather like a chloride ion with handles. In a transporter whose job is to move Na⁺ and Cl⁻, that is an efficient way to occupy the anion pathway and be recognised by the residues that normally handle the ion.',
-        keyNumber: 'Sulfamoyl N to Asn227 OD1 2.88 Å; sulfonyl O to Ala356 backbone N 2.82 Å (PDB 8FHO, zebrafish NCC with polythiazide).',
+        keyNumber: 'Sulfamoyl N to Asn227 OD1 2.88 Å; sulfonyl O to Ala356 backbone N 2.82 Å (PDB 8FHO, human NCC with polythiazide, copy A).',
         breaksIf:
           'The sulfamoyl nitrogen is substituted or the group removed — activity is lost. It is also why sulfonamide cross-reactivity gets raised, though the clinical relevance of that for non-antibiotic sulfonamides is doubtful.',
       },
@@ -68,10 +68,10 @@ export const THIAZIDE_DIURETICS_LESSON: ClassLesson = {
         'Strictly it need not, and that is the point worth taking away. This group adds affinity and the 3,4-dihydro ring adds roughly tenfold potency over chlorothiazide, but it is a refinement rather than a requirement. The class name describes the first molecules found, not the pharmacophore — which is why the most prescribed drug in the group, chlorthalidone, is not a thiazide at all.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'A histidine and a threonine lining the NCC pathway (His234 and Thr352 in PDB 8FHO zebrafish numbering).',
+        partner: 'A histidine and a threonine lining the NCC pathway (His234 and Thr352, human numbering as used in PDB 8FHO).',
         theory:
           'Secondary contacts in a transporter pathway are often made by whatever the ligand happens to present there, which is why they can be swapped for quite different chemistry. A contact that several unrelated scaffolds can satisfy is a contact you can redesign around; one that only a single group satisfies is not.',
-        keyNumber: 'Ring sulfonyl O to His234 NE2 2.98 Å; ring N–H to Thr352 OG1 2.66 Å (PDB 8FHO).',
+        keyNumber: 'Ring sulfonyl O to His234 NE2 2.98 Å; ring N–H to Thr352 OG1 3.01 Å (PDB 8FHO, copy A).',
         breaksIf:
           'The ring is opened — which is exactly what chlorthalidone, indapamide and metolazone do, with no loss of clinical effect.',
       },
@@ -91,7 +91,7 @@ export const THIAZIDE_DIURETICS_LESSON: ClassLesson = {
         'Two groups are conserved across every member of this class — the free sulfamoyl and this chlorine — and conservation across a series where everything else changes is the best evidence available that a group is doing essential work. Removing the chlorine costs most of the potency.',
       bindingTheory: {
         interactionType: 'hydrophobic',
-        partner: 'A lipophilic region of the NCC substrate pathway; in 8FHO a methionine sulfur lies 2.53 Å from polythiazide’s trifluoromethyl group.',
+        partner: 'A lipophilic region of the NCC substrate pathway; in 8FHO a methionine (Met233) sits near polythiazide’s trifluoromethyl group in one of the two copies (2.5 Å) but 4.6 Å away in the other.',
         theory:
           'A halogen on an aromatic ring does two jobs at once — it fills space and it withdraws electron density from substituents around the ring. For an acidic sulfonamide, that second effect shifts the ionisation toward the charged form the transporter pathway recognises.',
         breaksIf: 'The chlorine is removed, or replaced by an electron-donating group.',
@@ -151,7 +151,7 @@ export const THIAZIDE_DIURETICS_LESSON: ClassLesson = {
     hint: 'An –SO₂NH₂ on the benzene ring. Ignore the tertiary alcohol and the five-membered lactam.',
   },
   flaggedClaims: [
-    'All distances are measured from PDB 8FHO, which is ZEBRAFISH (Danio rerio) NCC with polythiazide bound, not human. Residue numbers Asn227, His234, Thr352 and Ala356 are that deposition’s numbering and do NOT transfer to human SLC12A3 (UniProt P55017) without an alignment, which was not performed. The ligand is polythiazide, which is in this class’s drug list, and its atoms were assigned from connectivity in the deposited coordinates (the nitrogen bonded only to sulfur is the free sulfamoyl N; the nitrogen bonded to two ring carbons is the ring N-H).',
+    'Checked 2026-12-16: CORRECTED from RCSB metadata and the deposited coordinates. PDB 8FHO is titled \'Cryo-EM structure of human NCC (class 1)\', 2.95 A, with polythiazide (component XZF), sodium and ATP. Its single polymer entity is a chimera: the first stretch (about 117 residues) comes from zebrafish (Danio rerio) SLC12A2 and the rest aligns to human SLC12A3 (UniProt P55017; entity residues 202-1092 align to P55017 residues 131-1021); the deposition also carries a mutation labelled E240A. The earlier note that the structure is zebrafish NCC and that its numbers do not transfer to human was wrong: the author residue numbers in the binding pocket equal UniProt P55017 numbering, and the residue letters match the human sequence (Asn227, His234, Met233, Thr352, Ala356 all confirmed against P55017). Distances re-measured from the mmCIF in both ligand copies (chains A and B). Copy A: sulfamoyl N to Asn227 OD1 2.88 A; sulfonyl O to Ala356 N 2.82 A; sulfonyl O to His234 NE2 2.98 A; ring N-H (the nitrogen bonded to two ring carbons) to Thr352 OG1 3.01 A; Met233 sulfur to the nearest CF3 fluorine 4.55 A. Copy B: Asn227 OD1 2.88 A; Ala356 N 3.15 A; Thr352 OG1 2.66 A; Met233 S to F 2.53 A. So the two copies disagree on three of five contacts at this resolution; the lesson now quotes copy A, and describes the methionine contact as present in one copy only (a 2.53 A S...F distance is also shorter than a normal van der Waals contact and is not strong evidence). Ligand atoms assigned from connectivity as before.',
     'The attribution of specific contacts to the free sulfamoyl versus the ring sulfonyl rests on those connectivity assignments; polythiazide carries three sulfurs, so distinguishing the free sulfamoyl, the ring sulfonyl and the thioether was necessary and was done by bond pattern.',
     'That the aryl chlorine raises sulfonamide acidity, and that this favours the ionised form the pathway recognises, is standard reasoning and was not verified by pKa measurement here.',
     'Checked 2026-12-16: PARTIAL against FDA labels (openFDA). VERIFIED: chlorthalidone label gives a mean half-life of 40 h after 50-200 mg (elimination half-life 53 h at 50 mg, 60 h at 100 mg), and attributes its long action to greater affinity for erythrocyte carbonic anhydrase (red-cell accumulation); hydrochlorothiazide plasma half-life observed 5.6 to 14.8 h in the lisinopril/hydrochlorothiazide label (about 10 h elimination in the olmesartan/hydrochlorothiazide label), consistent with 6-15 h. NOT FOUND: the roughly tenfold potency of hydrochlorothiazide over chlorothiazide in any label text retrieved; it remains an unsourced teaching figure.',

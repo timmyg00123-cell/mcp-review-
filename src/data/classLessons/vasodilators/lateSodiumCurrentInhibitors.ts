@@ -44,7 +44,7 @@ export const LATE_SODIUM_CURRENT_INHIBITORS_LESSON: ClassLesson = {
       bindingTheory: {
         interactionType: 'ionic',
         partner:
-          'The inner-pore region of Nav1.5. No residue is named: the only ranolazine-containing PDB entry is a GFP fusion construct, and no cardiac channel co-structure was located.',
+          'The inner-pore region of Nav1.5. No residue is named: the one ranolazine-containing PDB entry (8F6P) is a rat Nav1.5 structure that this lesson has not measured.',
         theory:
           'State-dependent block is the whole basis of selectivity for the late current. A drug with much higher affinity for the inactivated state than the resting state binds the channels that are failing to inactivate properly and leaves normal ones alone — so the same molecule can block a pathological current and spare the physiological one, without any difference in the binding site.',
         breaksIf: 'Both piperazine nitrogens are acylated, removing the basicity and with it membrane access.',
@@ -66,7 +66,7 @@ export const LATE_SODIUM_CURRENT_INHIBITORS_LESSON: ClassLesson = {
       bindingTheory: {
         interactionType: 'hydrophobic',
         partner:
-          'The hydrophobic inner cavity of Nav1.5, by analogy with the local anaesthetic site. No ranolazine co-structure supports this directly.',
+          'The hydrophobic inner cavity of Nav1.5, by analogy with the local anaesthetic site. The rat Nav1.5 ranolazine structure (8F6P) was not measured here, so this rests on analogy.',
         theory:
           'When a new drug contains a recognisable pharmacophore from an older class, the safest assumption is a shared site and a different residence time, because that is how the class I subdivisions themselves arose. It remains an assumption until a structure settles it.',
         breaksIf: 'The methyls are removed, exposing the amide to hydrolysis and weakening the hydrophobic fit.',
@@ -86,7 +86,7 @@ export const LATE_SODIUM_CURRENT_INHIBITORS_LESSON: ClassLesson = {
         'It supplies polarity to a large molecule and, with the ether beside it, makes the right-hand arm resemble the aryloxypropanolamine of a beta-blocker — though the nitrogen here is in a ring rather than a simple secondary amine, so it is not that pharmacophore. Worth noticing as a near-miss: the arrangement is similar enough to invite the comparison and different enough that ranolazine has no beta-blocking activity.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
-        partner: 'Not asserted — no co-structure.',
+        partner: 'Not asserted — the rat Nav1.5 ranolazine structure (8F6P) was not measured here.',
         theory:
           'A single polar group on a large lipophilic drug tends to be both a binding contact and the metabolic handle. Here the metabolic story dominates: ranolazine is heavily metabolised by CYP3A4 and partly CYP2D6.',
         breaksIf: 'The hydroxyl is removed or etherified.',
@@ -150,7 +150,7 @@ export const LATE_SODIUM_CURRENT_INHIBITORS_LESSON: ClassLesson = {
     hint: 'Two methyl groups attached directly to the benzene ring, flanking the nitrogen’s attachment point.',
   },
   flaggedClaims: [
-    'NO residue-level claim is made. A PDB chemical-dictionary search returns ranolazine as component XHO, present in a single entry (8F6P) whose polypeptide is a green-fluorescent-protein fusion construct rather than a cardiac sodium channel, so it was not used. No Nav1.5 co-structure with ranolazine, lidocaine or mexiletine was located.',
+    'Checked 2026-12-16: CORRECTED. RCSB 8F6P is titled \'Rat Cardiac Sodium Channel with Ranolazine Bound\' (cryo-EM 3.2 A; polymer \'Sodium channel protein type 5 subunit alpha, Green fluorescent protein\'; ligand XHO = (R)-ranolazine). The earlier note called it a GFP fusion construct \'rather than a cardiac sodium channel\' and said no Nav1.5 co-structure with ranolazine was located: both statements were wrong. It is a rat Nav1.5 (SCN5A) with a GFP tag, and it was not measured for this lesson, so the lesson still names no residue. A text and chemical-name search of the RCSB for ranolazine returns only this entry. No lidocaine- or mexiletine-bound cardiac channel entry was found.',
     'The shared 2,6-dimethylphenyl anilide fragment between ranolazine and lidocaine is a structural observation confirmed here by SMARTS. The inference that they therefore share the local anaesthetic site is an assumption, stated as such, not a structural result.',
     'The mechanism chain — persistent sodium current, reverse-mode sodium-calcium exchange, diastolic calcium overload, impaired relaxation — is the standard account of ranolazine’s anti-ischaemic action and was not verified against primary literature.',
     'State-dependent selectivity for the inactivated state as the basis for sparing the peak current is standard electrophysiology; no kinetic data were checked.',

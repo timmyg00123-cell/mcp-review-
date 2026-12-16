@@ -14,7 +14,7 @@ export const LEUKOTRIENE_RECEPTOR_ANTAGONISTS_LESSON: ClassLesson = {
   reviewStatus: 'draft',
   goal: {
     target:
-      'The CysLT1 receptor, a Gq-coupled GPCR for leukotrienes D4, C4 and E4 on airway smooth muscle, eosinophils and mast cells. A CysLT1 structure exists with the related antagonist pranlukast, but none with montelukast, so this lesson names no residue.',
+      'The CysLT1 receptor, a Gq-coupled GPCR for leukotrienes D4, C4 and E4 on airway smooth muscle, eosinophils and mast cells. CysLT1 structures exist with the related antagonists pranlukast and zafirlukast, but none with montelukast, so this lesson names no residue.',
     intendedEffect:
       'Block the cysteinyl leukotrienes at the receptor. Bronchoconstriction, mucus hypersecretion, vascular leak and eosinophil recruitment are all reduced — and because the leukotriene pathway runs in parallel with the pathways corticosteroids suppress, the effects add.',
     problemSolved:
@@ -45,7 +45,7 @@ export const LEUKOTRIENE_RECEPTOR_ANTAGONISTS_LESSON: ClassLesson = {
       bindingTheory: {
         interactionType: 'ionic',
         partner:
-          'The CysLT1 orthosteric pocket. No residue is named: no montelukast co-structure was located, and the available CysLT1 structure (6RZ4) contains PRANLUKAST, a different antagonist.',
+          'The CysLT1 orthosteric pocket. No residue is named: no montelukast co-structure was located, and the available CysLT1 structures contain pranlukast (6RZ4) and zafirlukast (6RZ5), different antagonists.',
         theory:
           'A receptor for an acidic lipid mediator reads the carboxylate first, so synthetic antagonists keep it and vary the lipophilic body. The pattern is identical to the fibrate and PPARα relationship elsewhere in this project — when the endogenous ligand is a fatty acid, the drug will be an acid.',
         breaksIf: 'The acid is esterified or removed, which abolishes receptor affinity.',
@@ -141,7 +141,7 @@ export const LEUKOTRIENE_RECEPTOR_ANTAGONISTS_LESSON: ClassLesson = {
     hint: 'A sulfonyl group whose nitrogen also carries a C=O. Not the carbamate.',
   },
   flaggedClaims: [
-    'NO residue is named and NO montelukast co-structure was used. The montelukast PDB component (MTK) exists in entry 2NNI, which is not CysLT1. A CysLT1 structure was located (6RZ4) but it contains PRANLUKAST, a different antagonist not in this module\u2019s drug list, so it was not used to describe montelukast binding.',
+    'Checked 2026-12-16: CORRECTED. RCSB: montelukast component MTK occurs in 2NNI (CYP2C8, not CysLT1); three further montelukast text hits (2NNJ, 2VN0, 2NNH) were not examined; a CysLT1 structure with PRANLUKAST is 6RZ4 (X-ray 2.7 A, human). A second CysLT1 structure, 6RZ5 (XFEL, 2.53 A, human, component ZLK), contains ZAFIRLUKAST, which IS in this lesson\'s drug list; the earlier note missed it and said the available structure held a drug not in the module\'s list. No montelukast-bound CysLT1 structure exists, so naming no residue for montelukast stands; zafirlukast contacts could be measured from 6RZ5 as a later improvement. Earlier note retained: NO residue is named and NO montelukast co-structure was used. The montelukast PDB component (MTK) exists in entry 2NNI, which is not CysLT1. A CysLT1 structure was located (6RZ4) but it contains PRANLUKAST, a different antagonist not in this module’s drug list, so it was not used to describe montelukast binding.',
     'The correspondence drawn between montelukast\u2019s features and the cysteinyl leukotriene structure — acid for acid, thioether for the cysteine linkage, styryl for the conjugated triene — is structural reasoning from the two structures, offered as the design rationale rather than as measured binding.',
     'That zafirlukast\u2019s acylsulfonamide is a carboxylic acid bioisostere with comparable pKa is standard medicinal chemistry; no pKa values were measured or quoted.',
     'Checked 2026-12-16: PARTIAL, with CORRECTIONS, against the montelukast FDA label (openFDA, 2026). VERIFIED: more than 99% bound to plasma proteins; in vitro CYP3A4, 2C8 and 2C9 are involved in its metabolism. CORRECTED: gemfibrozil at a therapeutic dose raised montelukast systemic exposure 4.4-fold (the lesson said roughly doubled), and adding itraconazole did not raise it further; the lesson now says about four-fold, and lists CYP2C9 with the other two enzymes.',

@@ -132,7 +132,7 @@ export const ENDOGENOUS_P2Y12_AGONISTS_LESSON: ClassLesson = {
     hint: 'A carbon bearing two chlorines, sitting between two phosphorus atoms.',
   },
   flaggedClaims: [
-    'All contacts are measured from PDB 4PXZ, which contains 2-METHYLTHIO-ADP rather than ADP itself — an agonist analogue carrying a methylthio substituent at the purine 2-position. The contacts quoted are to the diphosphate and ribose, which that substituent does not affect, but it is not ADP.',
+    'Checked 2026-12-16: VERIFIED (entry facts). RCSB 4PXZ: X-ray 2.5 A human P2Y12-b562RIL with 2MeSADP (6AD). The 8 quoted values reproduce to 0.01 A as ligand-environment pair distances. Earlier note retained: All contacts are measured from PDB 4PXZ, which contains 2-METHYLTHIO-ADP rather than ADP itself — an agonist analogue carrying a methylthio substituent at the purine 2-position. The contacts quoted are to the diphosphate and ribose, which that substituent does not affect, but it is not ADP.',
     'Ligand atom assignment relied on the deposited atom names for the phosphate and ribose positions (O1A/O2A/O1B/O3B and the primed sugar oxygens), which follow standard nucleotide conventions; unlike other lessons in this project, these were NOT re-derived from bond distances.',
     'The aromatic pocket residues (Tyr105, Tyr109, Phe106, Phe252) are taken from the measured pocket linings of 4PXZ and 4NTJ; their role in purine stacking specifically was not verified.',
     'That bulky purine substituents convert P2Y12 agonists into antagonists is standard nucleotide-receptor SAR, supported here by the structural observation that both antagonists carry such bulk, but not independently verified.',

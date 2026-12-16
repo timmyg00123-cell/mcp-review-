@@ -12,7 +12,7 @@ export const CLASS_IC_ANTIARRHYTHMICS_LESSON: ClassLesson = {
   reviewStatus: 'draft',
   goal: {
     target:
-      'The same inner-pore local anaesthetic site on Nav1.5 (UniProt Q14524). The only flecainide co-structure available is with a BACTERIAL sodium channel, so the residue numbers in this lesson belong to that homologue and not to the human channel.',
+      'The same inner-pore local anaesthetic site on Nav1.5 (UniProt Q14524). Flecainide structures exist with a BACTERIAL sodium channel (6MVX) and a rat cardiac channel (6UZ0); the residue numbers here come from the bacterial one, not the human channel.',
     intendedEffect:
       'Block sodium channels with the slowest dissociation of any class — tens of seconds, so block does not recover between beats at any heart rate. Conduction velocity falls everywhere, the QRS widens, and repolarisation is left largely alone. Pure, profound, rate-independent conduction slowing.',
     problemSolved:
@@ -119,7 +119,7 @@ export const CLASS_IC_ANTIARRHYTHMICS_LESSON: ClassLesson = {
     hint: 'An –OH on a saturated carbon, in the chain between an aryl ether and a secondary amine.',
   },
   flaggedClaims: [
-    'The only flecainide co-structure located is PDB 6MVX, which is a BACTERIAL sodium channel (ion transport domain protein from Aliarcobacter butzleri), NOT human Nav1.5. Residue numbers quoted (Met1174, Thr1175, Met1209, Thr2175, Thr2206) are that deposition’s numbering across a homotetramer, where the ligand in one chain contacts neighbouring chains; they do not transfer to Nav1.5 and no alignment was attempted. The transfer of the binding site itself rests on the standard view that the local anaesthetic site is conserved across the family.',
+    'Checked 2026-12-16: CORRECTED. RCSB search (2026-12-16) for flecainide returns two entries: 6MVX (NavAb, a BACTERIAL sodium channel from Aliarcobacter butzleri, X-ray 3.455 A, flecainide component K4D) and 6UZ0 (\'Cardiac sodium channel with flecainide\', cryo-EM 3.24 A, Rattus norvegicus Nav1.5 fused to green fluorescent protein, K4D). The earlier statement that 6MVX was the only flecainide co-structure was wrong; a flecainide complex with a mammalian (rat) cardiac Nav1.5 exists. The lesson still quotes distances from 6MVX only, and its residue numbers (Met1174, Thr1175, Met1209, Thr2175, Thr2206) are that deposition\'s numbering across a homotetramer; they do not transfer to human Nav1.5 and no alignment was attempted. 6UZ0 was NOT measured here; doing so (and mapping to UniProt Q14524) would give a mammalian-channel basis for the lesson. Transfer of the site across the family remains the standard view, not a verified result.',
     'No human cardiac channel structure with flecainide or propafenone was located.',
     'Checked 2026-12-15 against the FDA label: flecainide half-life is 12 to 27 hours in patients. The pKa and CYP2D6 dependence were not checked.',
     'The claim that slow, rate-independent block arises specifically from high pKa plus high lipophilicity is standard medicinal-chemistry reasoning rather than a measured structure-kinetics relationship.',

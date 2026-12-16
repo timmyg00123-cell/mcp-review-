@@ -145,7 +145,7 @@ export const GNRH_PEPTIDE_ANALOGS_LESSON: ClassLesson = {
     hint: 'An N–H amide carrying a two-carbon chain, at the end of the peptide.',
   },
   flaggedClaims: [
-    'NO co-structure was examined and NO residue is named. No GnRH receptor complex with any of these peptides was located or measured.',
+    'Checked 2026-12-16: PARTIAL. No GnRH-receptor complex with leuprolide, goserelin, triptorelin, nafarelin or buserelin is in the RCSB (name searches return only receptor-free peptide entries: 1YY2 leuprolide by NMR; 4D5M triptorelin by X-ray). A GnRHR complex with native GnRH (gonadorelin) DOES exist: 9U4W (cryo-EM 3.18 A, pig GnRHR with mammalian GnRH) and 9U4Y (Xenopus GnRHR), found in this pass; the human receptor structure 7BR3 (X-ray 2.79 A) holds a small-molecule ligand, not a peptide. So the note is correct for the analogues named and incomplete for native GnRH. Earlier note retained: NO co-structure was examined and NO residue is named. No GnRH receptor complex with any of these peptides was located or measured.',
     'The GnRH sequence, the position 6-7 endopeptidase cleavage site, and the identification of positions 6 and 10 as the engineering sites are standard peptide pharmacology stated without a cited source.',
     'The native GnRH half-life of two to four minutes, and the extension achieved by D-substitution, come from the existing module data and standard references.',
     'The agonist flare mechanism (initial surge then desensitisation and down-regulation with continuous occupancy) is standard endocrinology; the spinal cord compression risk and the practice of antiandrogen cover are standard clinical teaching, neither verified here.',
