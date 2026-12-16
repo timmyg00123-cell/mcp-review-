@@ -176,7 +176,7 @@ export const SGC_STIMULATORS_LESSON: ClassLesson = {
     'UGT1A9/UGT1A1 as the principal conjugating enzymes, and CYP1A1 for riociguat, come from the existing curated content.',
     'Aryl-amine pKa "well below 7" is a general statement, not a measured value for vericiguat.',
     'Nitrate co-administration: vericiguat\u2019s label does not contraindicate organic nitrates (they were allowed in VICTORIA); only other sGC stimulators and pregnancy are contraindications, and PDE5 inhibitors are "not recommended". No nitrate claim is made in the lesson text.',
-    'The ported vericiguat moiety block carried cid 71667028, which PubChem resolves to an unrelated opioid carbamate; it has been corrected to 54674461 (vericiguat).',
+    'Checked 2026-12-16: VERIFIED: PubChem CID 54674461 is vericiguat (C19H16F2N8O2); CID 71667028 resolves to an opioid carbamate ([(7S,7aR,12bS)-7-hydroxy-3-methyl-... benzofuro-isoquinolinyl] ester), as the note says. Earlier note retained: The ported vericiguat moiety block carried cid 71667028, which PubChem resolves to an unrelated opioid carbamate; it has been corrected to 54674461 (vericiguat).',
     'Cinaciguat SMILES is written flat and was assembled from its published structure; the discontinuation reason (hypotension) is literature summary.',
   ],
   extraBlocks: [

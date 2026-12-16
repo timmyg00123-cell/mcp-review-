@@ -147,7 +147,7 @@ export const NONPEPTIDE_GNRH_ANTAGONISTS_LESSON: ClassLesson = {
     'Checked 2026-12-15: the elagolix label states that it causes dose-dependent suppression of LH and FSH and so of estradiol and progesterone, and dose-dependent bone loss. That supports titratable partial suppression as the rationale; the endometriosis indication is in the same label.',
     'Checked 2026-12-16: VERIFIED from the primary abstract, Shore et al. (HERO), N Engl J Med 2020 (PMID 32469183): 930 men with advanced prostate cancer; castration maintained through 48 weeks in 96.7% on relugolix vs 88.8% on leuprolide; major adverse cardiovascular events 2.9% vs 6.2% (HR 0.46, 95% CI 0.24-0.88). The cardiovascular result was a safety comparison in a trial not powered for it; the abstract does not claim a mechanism.',
     'That these are the first oral GnRH-axis drugs is accurate as far as this project checked but was not verified against a regulatory record.',
-    'Both structures are drawn FLAT. Elagolix is a single enantiomer with one stereocentre, which the depiction cannot show.',
+    'Checked 2026-12-16: VERIFIED against PubChem: elagolix CID 11250647 has 1 defined stereocentre; relugolix CID 10348973 has 0. Earlier note retained: Both structures are drawn FLAT. Elagolix is a single enantiomer with one stereocentre, which the depiction cannot show.',
   ],
   alsoSee: ['gnrh_peptide_analogs', 'nk3_antagonists'],
 };

@@ -155,7 +155,7 @@ export const CENTRAL_ALPHA2_AGONISTS_LESSON: ClassLesson = {
     'Clonidine also binds imidazoline I1 sites, and how much of its antihypertensive effect runs through those rather than α2A is genuinely contested. The lesson deliberately makes no claim either way.',
     'The methyldopa activation route (aromatic amino-acid transporter, then decarboxylation, then dopamine β-hydroxylase) and the claim that the α-methyl group blocks MAO oxidation are standard teaching and were not verified here.',
     'Checked 2026-12-15: the clonidine and guanfacine FDA labels both direct tapering to avoid rebound hypertension. In a randomised comparison, blood pressure rose earlier (day 2 vs day 4) and diastolic rises of 10 mmHg or more occurred in 64% after clonidine vs 40% after guanfacine (Jain 1985, PMID 3882307), supporting "milder with guanfacine".',
-    'All four structures are drawn flat. α-Methylnorepinephrine and methyldopa have defined stereochemistry that the SMILES used here does not carry, so the structures teach connectivity only.',
+    'Checked 2026-12-16: PARTIAL. PubChem methyldopa CID 38853 has 1 defined stereocentre. Alpha-methylnorepinephrine\'s count was not looked up. Earlier note retained: All four structures are drawn flat. α-Methylnorepinephrine and methyldopa have defined stereochemistry that the SMILES used here does not carry, so the structures teach connectivity only.',
   ],
   alsoSee: ['catecholamine_inotropes', 'alpha1_blockers'],
 };

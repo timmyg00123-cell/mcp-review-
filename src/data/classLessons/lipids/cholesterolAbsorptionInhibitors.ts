@@ -148,7 +148,7 @@ export const CHOLESTEROL_ABSORPTION_INHIBITORS_LESSON: ClassLesson = {
     'Checked 2026-12-16: VERIFIED from the primary paper, Cannon et al., N Engl J Med 2015;372:2387-97 (PMID 26039521): adding ezetimibe to simvastatin after acute coronary syndrome lowered median time-weighted LDL-C to 53.7 vs 69.5 mg/dL and the 7-year primary event rate was 32.7% vs 34.7% (HR 0.936, 95% CI 0.89-0.99, P=0.016). The authors conclude that lowering LDL below previous targets gave additional benefit. \'Evidence that a non-statin mechanism lowers risk, supporting the LDL hypothesis\' is the usual interpretation; it is not a statement made in the abstract itself.',
     'The claim that para-fluorines direct clearance toward glucuronidation by blocking oxidation is standard medicinal-chemistry reasoning, not a verified metabolic study.',
     'The depicted CHOLESTYRAMINE structure is its repeat unit, not the polymer; this is flagged again in the bile acid sequestrant lesson.',
-    'Ezetimibe is drawn FLAT and has three stereocentres; it is marketed as a single enantiomer and the lesson states that its activity is strongly configuration-dependent, which the depiction cannot show.',
+    'Checked 2026-12-16: VERIFIED against PubChem: ezetimibe CID 150311 has 3 defined stereocentres. Earlier note retained: Ezetimibe is drawn FLAT and has three stereocentres; it is marketed as a single enantiomer and the lesson states that its activity is strongly configuration-dependent, which the depiction cannot show.',
   ],
   alsoSee: ['statins', 'bile_acid_sequestrants'],
 };

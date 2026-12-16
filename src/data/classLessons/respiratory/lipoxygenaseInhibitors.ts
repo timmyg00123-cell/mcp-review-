@@ -126,7 +126,7 @@ export const LIPOXYGENASE_INHIBITORS_LESSON: ClassLesson = {
     'The description of a long narrow arachidonate substrate channel in 5-LOX is standard but was not verified from a structure here.',
     'The aspirin-exacerbated respiratory disease shunt mechanism — COX inhibition diverting substrate to 5-LOX — is the standard explanation and remains debated in detail; the lesson states it as the usual account.',
     'The claim that LTB4 chemotaxis survives montelukast but not zileuton follows from where each drug acts and is standard teaching.',
-    'Zileuton is drawn FLAT and has one stereocentre; it is used as the racemate. Montelukast has a stereocentre too and is a single enantiomer.',
+    'Checked 2026-12-16: VERIFIED against PubChem: zileuton CID 60490 has 1 undefined stereocentre (racemate); montelukast CID 5281040 has 1 defined stereocentre and 1 double-bond stereo element (the E styryl). Earlier note retained: Zileuton is drawn FLAT and has one stereocentre; it is used as the racemate. Montelukast has a stereocentre too and is a single enantiomer.',
   ],
   alsoSee: ['leukotriene_receptor_antagonists', 'salicylates'],
 };

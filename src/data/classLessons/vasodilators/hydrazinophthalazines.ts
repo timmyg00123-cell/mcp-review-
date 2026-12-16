@@ -123,7 +123,7 @@ export const HYDRAZINOPHTHALAZINES_LESSON: ClassLesson = {
     'The arteriolar-versus-venous selectivity of hydralazine, and the complementary venous selectivity of the nitrates, is standard pharmacology stated without a cited source; it is the stated rationale for the fixed-dose combination.',
     'Checked 2026-12-16: VERIFIED from the primary abstract, Taylor et al., N Engl J Med 2004 (PMID 15533851): fixed-dose isosorbide dinitrate plus hydralazine added to standard therapy in black patients with advanced heart failure; the trial stopped early because of lower mortality (6.2% vs 10.2%, P=0.02; HR for death 0.57, 43% reduction), with fewer first heart-failure hospitalisations (16.4% vs 22.4%). The abstract says \'blacks\'; the lesson\'s term African-American matches the study population as reported.',
     'The parallel with procainamide rests on both being NAT2 substrates; the chemistry differs (hydrazine versus arylamine) and the shared enzyme assignment was not verified against primary literature.',
-    'All four structures are drawn flat. Isosorbide dinitrate has defined stereochemistry the SMILES does not carry; hydralazine has none.',
+    'Checked 2026-12-16: VERIFIED against PubChem: isosorbide dinitrate CID 6883 has 4 defined stereocentres; hydralazine CID 3637 has 0. Earlier note retained: All four structures are drawn flat. Isosorbide dinitrate has defined stereochemistry the SMILES does not carry; hydralazine has none.',
   ],
   alsoSee: ['nitrovasodilators', 'katp_openers'],
 };

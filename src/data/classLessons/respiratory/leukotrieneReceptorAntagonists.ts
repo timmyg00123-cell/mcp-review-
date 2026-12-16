@@ -147,7 +147,7 @@ export const LEUKOTRIENE_RECEPTOR_ANTAGONISTS_LESSON: ClassLesson = {
     'Checked 2026-12-16: PARTIAL, with CORRECTIONS, against the montelukast FDA label (openFDA, 2026). VERIFIED: more than 99% bound to plasma proteins; in vitro CYP3A4, 2C8 and 2C9 are involved in its metabolism. CORRECTED: gemfibrozil at a therapeutic dose raised montelukast systemic exposure 4.4-fold (the lesson said roughly doubled), and adding itraconazole did not raise it further; the lesson now says about four-fold, and lists CYP2C9 with the other two enzymes.',
     'Checked 2026-12-15: the montelukast label gives once-daily evening dosing and carries the neuropsychiatric boxed warning. The zafirlukast label says to take it at least 1 hour before or 2 hours after meals, reports CYP2C9 inhibition (prothrombin time up about 35% with warfarin) and lists neuropsychiatric events under Precautions, not as a boxed warning.',
     'Montelukast\u2019s light sensitivity is attributed here to the conjugated styryl alkene; this is chemical reasoning rather than a verified stability finding.',
-    'Both drugs are drawn FLAT. Montelukast is a single enantiomer with a defined stereocentre at the thioether-bearing carbon, and the styryl geometry is E; neither is shown.',
+    'Checked 2026-12-16: VERIFIED against PubChem: montelukast CID 5281040 has 1 defined stereocentre and 1 stereo double bond (E), as stated. Earlier note retained: Both drugs are drawn FLAT. Montelukast is a single enantiomer with a defined stereocentre at the thioether-bearing carbon, and the styryl geometry is E; neither is shown.',
   ],
   alsoSee: ['lipoxygenase_inhibitors', 'salicylates'],
 };

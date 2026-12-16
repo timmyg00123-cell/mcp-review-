@@ -150,7 +150,7 @@ export const GNRH_PEPTIDE_ANALOGS_LESSON: ClassLesson = {
     'The native GnRH half-life of two to four minutes, and the extension achieved by D-substitution, come from the existing module data and standard references.',
     'The agonist flare mechanism (initial surge then desensitisation and down-regulation with continuous occupancy) is standard endocrinology; the spinal cord compression risk and the practice of antiandrogen cover are standard clinical teaching, neither verified here.',
     'The structural descriptions of degarelix\u2019s unnatural residues are read from its SMILES, but the claim that antagonism required wholesale replacement rather than a single substitution is interpretation.',
-    'Goserelin\u2019s CID 5311128 was confirmed by a separate PubChem lookup.',
+    'Checked 2026-12-16: VERIFIED: PubChem CID 5311128 is goserelin (C59H84N18O14, 9 defined stereocentres). Earlier note retained: Goserelin’s CID 5311128 was confirmed by a separate PubChem lookup.',
     'All four structures are drawn FLAT. These are peptides built deliberately from D-amino acids — the entire stability strategy is stereochemical — and a 2D depiction cannot distinguish D from L at any position. This is the most severe depiction limitation of any lesson in the project, and the transfer check deliberately asks about a feature that IS visible.',
   ],
   alsoSee: ['nonpeptide_gnrh_antagonists', 'neurohypophyseal_peptides'],

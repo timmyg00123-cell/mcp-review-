@@ -169,7 +169,7 @@ export const CATECHOLAMINE_INOTROPES_LESSON: ClassLesson = {
     hint: 'Dobutamine has two aromatic rings. Only one bears two neighbouring hydroxyls.',
   },
   flaggedClaims: [
-    'Norepinephrine amine pKa ≈ 8.6 and catechol phenol pKa ≈ 9.5–10 are literature-typical values, not re-measured; the ~94% protonated figure follows from the 8.6 value.',
+    'Checked 2026-12-16: VERIFIED against PubChem (PUG-View Dissociation Constants, norepinephrine CID 439260): pKa 8.58 (conjugate acid) and a literature set pKa1 8.64, pKa2 9.70, consistent with the amine near 8.6 and the catechol phenol at 9.5-10. At pH 7.4 the protonated fraction is 1/(1+10^(7.4-8.6)) = 94%, as stated. Earlier note retained: Norepinephrine amine pKa ≈ 8.6 and catechol phenol pKa ≈ 9.5–10 are literature-typical values, not re-measured; the ~94% protonated figure follows from the 8.6 value.',
     'The "roughly 100-fold" cost of deleting the β-OH and the "~2 orders of magnitude" (S)-enantiomer penalty are order-of-magnitude teaching figures.',
     'Dobutamine isomer pharmacology ((+) β₁ agonist/α₁ antagonist, (−) α₁ agonist) is carried over from the module structure notes.',
     'Dopamine’s dose-dependent receptor sequence (D₁ → β₁ → α₁) is conventional clinical teaching; no infusion-rate breakpoints are asserted.',

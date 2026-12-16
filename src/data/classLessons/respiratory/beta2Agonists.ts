@@ -178,7 +178,7 @@ export const BETA2_AGONISTS_LESSON: ClassLesson = {
     'IMPORTANT NUMBERING NOTE: in 6MXT the receptor chain is numbered with a +1000 offset (Asp1113, Ser1203, Ser1207, Phe1193, Asn1312). The lesson quotes the conventional β2 numbers with the offset removed, which is consistent with UniProt P07550 and with the heart failure lessons in this project — Asp113 and Ser203/Ser207 were independently verified there from P07550 annotations, and this structure confirms them.',
     'The COMT-resistance rationale for the saligenin, and the exosite model for salmeterol\u2019s duration, are standard medicinal-chemistry accounts; the exosite was not independently verified beyond the measured Phe193 backbone contact.',
     'Durations, the levalbuterol rationale, formoterol\u2019s combined speed and duration, and indacaterol\u2019s once-daily dosing come from the existing module data and were not re-verified against labels.',
-    'All four structures are drawn FLAT. Every drug in this class has at least one stereocentre at the β-carbon, and the lesson states that the (R)-configuration carries the activity — which the depiction cannot show.',
+    'Checked 2026-12-16: PARTIAL. PubChem albuterol (salbutamol) CID 2083 has 1 undefined stereocentre; that the (R)-configuration carries the activity was not checked against a source. Earlier note retained: All four structures are drawn FLAT. Every drug in this class has at least one stereocentre at the β-carbon, and the lesson states that the (R)-configuration carries the activity — which the depiction cannot show.',
   ],
   alsoSee: ['beta_blockers', 'catecholamine_inotropes'],
 };

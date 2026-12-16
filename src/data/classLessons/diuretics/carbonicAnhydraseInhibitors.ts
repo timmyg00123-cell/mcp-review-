@@ -142,7 +142,7 @@ export const CARBONIC_ANHYDRASE_INHIBITORS_LESSON: ClassLesson = {
     'The self-limiting nature of the diuresis (acidosis removing the drug’s own substrate within days), and the systemic adverse effects of paraesthesiae, taste disturbance and acidosis, are standard teaching from the module data.',
     'Checked 2026-12-16: PARTIAL against FDA labels (openFDA). VERIFIED: methazolamide mean steady-state elimination half-life about 14 h; IOP onset 2-4 h, peak 6-8 h, duration 10-18 h; dorzolamide washes out of red cells with a half-life of about four months and corneal endothelium is mentioned in warnings. NOT FOUND: an acetazolamide half-life for comparison, methazolamide\'s lipid solubility, and dorzolamide corneal penetration in the label text retrieved, so \'longer half-life than acetazolamide\' and the penetration statements remain unsourced here.',
     'The historical claim that thiazides arose from a carbonic anhydrase inhibitor programme, and that they retain weak activity at the enzyme, is standard history of pharmacology stated without a cited source.',
-    'Methazolamide and dorzolamide SMILES are from PubChem but neither drug is in this class’s module list, so they appear only as relatives. Dorzolamide has two stereocentres that the flat SMILES does not carry.',
+    'Checked 2026-12-16: VERIFIED against PubChem: dorzolamide CID 5284549 has 2 defined stereocentres. Earlier note retained: Methazolamide and dorzolamide SMILES are from PubChem but neither drug is in this class’s module list, so they appear only as relatives. Dorzolamide has two stereocentres that the flat SMILES does not carry.',
   ],
   alsoSee: ['thiazide_diuretics', 'osmotic_diuretics'],
 };

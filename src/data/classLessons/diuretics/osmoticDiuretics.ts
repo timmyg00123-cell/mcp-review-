@@ -118,8 +118,8 @@ export const OSMOTIC_DIURETICS_LESSON: ClassLesson = {
     'The rebound-swelling hazard with mannitol leaking into injured brain, and the same effect with urea, is standard neurosurgical teaching; the lesson does not quantify it and no source was checked.',
     'That glycerol is metabolised through glucose metabolism and can cause hyperglycaemia is standard; the magnitude was not checked.',
     'The claim that mannitol displaced urea because of poorer membrane permeation is the usual historical explanation and was not verified against primary literature.',
-    'Isosorbide here is the DIOL (PubChem CID 12597), the osmotic agent, NOT isosorbide dinitrate or mononitrate. The lesson flags the confusion explicitly because the module also contains nitrovasodilators built on the same bicyclic core.',
-    'All structures are drawn flat. Mannitol and isosorbide both have defined stereochemistry that the SMILES used here does not carry; for a colligative mechanism this does not affect the pharmacology, though it does mean mannitol cannot be distinguished from sorbitol or iditol in the figure.',
+    'Checked 2026-12-16: VERIFIED against PubChem: isosorbide CID 12597 is C6H10O4 (the diol, XLogP -1.4), distinct from isosorbide dinitrate CID 6883 (C6H8N2O8). Earlier note retained: Isosorbide here is the DIOL (PubChem CID 12597), the osmotic agent, NOT isosorbide dinitrate or mononitrate. The lesson flags the confusion explicitly because the module also contains nitrovasodilators built on the same bicyclic core.',
+    'Checked 2026-12-16: VERIFIED against PubChem: mannitol CID 6251 and isosorbide CID 12597 each have 4 defined stereocentres. Earlier note retained: All structures are drawn flat. Mannitol and isosorbide both have defined stereochemistry that the SMILES used here does not carry; for a colligative mechanism this does not affect the pharmacology, though it does mean mannitol cannot be distinguished from sorbitol or iditol in the figure.',
   ],
   alsoSee: ['carbonic_anhydrase_inhibitors', 'nitrovasodilators'],
 };

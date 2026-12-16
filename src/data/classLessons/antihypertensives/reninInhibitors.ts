@@ -215,7 +215,7 @@ export const RENIN_INHIBITORS_LESSON: ClassLesson = {
     'Checked 2026-12-16: VERIFIED. In 2V0Z (chain C) Pro111, Phe112, Leu114, Ala115, Tyr14 and Thr12 all have an atom within 4.5 A of aliskiren; the 4.5 A shell also contains Ala218, Ala303, Arg74, Asp32, Asp215, Gln13, Gln128, Gly34, Gly217, Ile130, Ile291, Leu213, Phe117, Ser35, Ser76, Ser219, Thr77, Thr216, Thr295, Tyr75, Tyr155, Val30 and Val120. Earlier note retained: The S3 sub-pocket lining residues (Pro111, Phe112, Leu114, Ala115 alongside Tyr14 and Thr12) are those within 4.5 Å of the ligand in 2V0Z; which of them medicinal chemists conventionally name as "S3sp" was not checked.',
     'That renin’s only known physiological substrate is angiotensinogen, and the resulting absence of a bradykinin-mediated cough, is standard teaching and was not verified here.',
     'The accounts of why enalkiren, remikiren and zankiren were abandoned, and the ~1 per cent bioavailability quoted for remikiren, are literature summary rather than a verified regulatory record.',
-    'Aliskiren is drawn flat: it has four stereocentres (2S,4S,5S,7S) and the SMILES used here carries none of them, so the structure teaches connectivity only.',
+    'Checked 2026-12-16: VERIFIED against PubChem: aliskiren CID 5493444 has 4 defined stereocentres (C30H53N3O6). Earlier note retained: Aliskiren is drawn flat: it has four stereocentres (2S,4S,5S,7S) and the SMILES used here carries none of them, so the structure teaches connectivity only.',
     'The claim that P-glycoprotein contributes to the low bioavailability is the standard explanation but was not verified against a transport study here.',
   ],
   alsoSee: ['ace_inhibitors', 'arbs'],

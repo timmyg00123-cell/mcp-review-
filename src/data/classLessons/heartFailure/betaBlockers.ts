@@ -159,8 +159,8 @@ export const BETA_BLOCKERS_LESSON: ClassLesson = {
   flaggedClaims: [
     'Checked 2026-12-15: propranolol-bound beta2 structures exist (PDB 6PS5, 9ZJH) and were not used; none was found for metoprolol. The beta-OH contact pair in piece 1 is measured from carazolol, an aryloxypropanolamine with the same ethanolamine head (beta2: PDB 2RH1; beta1: PDB 7BVQ), so transferring it to propranolol and metoprolol rests on the identical head group, not on a structure of those drugs.',
     'The claim that propranolol\u2019s (R)-enantiomer inhibits thyroxine deiodination is literature-reported and not verified here.',
-    'Propranolol amine pKa ≈ 9.5 is the conventional value (reported ~9.4–9.5); the 99% protonated figure follows from it.',
-    'XLogP values (propranolol 3.0, metoprolol 1.9, atenolol 0.2, esmolol 1.9, carvedilol 4.2) are PubChem computed values, not measured logP.',
+    'Checked 2026-12-16: VERIFIED against PubChem (PUG-View Dissociation Constants, propranolol CID 4946): 9.42, 9.45, 9.53. At pH 7.4 the protonated fraction is 99.0-99.2%, as stated. Earlier note retained: Propranolol amine pKa ≈ 9.5 is the conventional value (reported ~9.4–9.5); the 99% protonated figure follows from it.',
+    'Checked 2026-12-16: VERIFIED against PubChem computed XLogP (CIDs): propranolol 3.0 (4946), metoprolol 1.9 (4171), atenolol 0.2 (2249), esmolol 1.9 (59768), carvedilol 4.2 (2585). They are computed values, as the note says. Earlier note retained: XLogP values (propranolol 3.0, metoprolol 1.9, atenolol 0.2, esmolol 1.9, carvedilol 4.2) are PubChem computed values, not measured logP.',
     'Checked 2026-12-15 against the FDA label: esmolol elimination half-life is about 9 minutes, and only about 25% of an oral propranolol dose reaches the circulation because of first-pass metabolism.',
     '"The lipophilic cleft adjacent to the TM3 aspartate" is a structural interpretation of the N-bulk α/β selectivity rule rather than a cited contact map.',
     'Carvedilol radical-scavenging by the carbazole is reported in the literature but its clinical contribution is unsettled.',

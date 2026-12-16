@@ -189,7 +189,7 @@ export const THYROID_HORMONES_LESSON: ClassLesson = {
     'The deiodinase account (D1/D2 performing 5′-deiodination to activate, D3 performing 5-deiodination to inactivate) and the shift toward reverse T₃ in illness and starvation are standard teaching and were not verified here.',
     'The thyroglobulin coupling scheme (DIT + DIT → T₄, DIT + MIT → T₃) is standard biochemistry, stated without a cited source.',
     'That helix 12 repositioning mediates the corepressor-to-coactivator switch is the general nuclear-receptor mechanism; it was not verified for TR specifically against an apo-versus-holo structure pair.',
-    'All four structures are drawn flat. Every one of them has an L-configured α-carbon that the SMILES used here does not carry, and the lesson’s central claim concerns a three-dimensional ring geometry the 2D depiction cannot show at all.',
+    'Checked 2026-12-16: VERIFIED against PubChem: thyroxine CID 5819 and liothyronine CID 5920 each have 1 defined stereocentre (the alpha carbon). The statement about the other two structures was not enumerated. Earlier note retained: All four structures are drawn flat. Every one of them has an L-configured α-carbon that the SMILES used here does not carry, and the lesson’s central claim concerns a three-dimensional ring geometry the 2D depiction cannot show at all.',
   ],
   alsoSee: ['thionamides', 'inorganic_antithyroid_agents'],
 };

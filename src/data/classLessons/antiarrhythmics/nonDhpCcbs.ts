@@ -154,7 +154,7 @@ export const NON_DHP_CCBS_LESSON: ClassLesson = {
     'The stereoselective first-pass metabolism claim — that oral dosing delivers relatively less of the more active (S)-enantiomer than intravenous dosing — is standard teaching and is a genuinely useful clinical point, but it was not verified here, and the flat SMILES cannot show the stereocentre it depends on.',
     'Checked 2026-12-16: PARTIAL, with a correction. RCSB 6JP5 is cryo-EM 2.9 A rabbit Cav1.1 with NIFEDIPINE (component C5U), and 8WE8 is human Cav1.2 with amlodipine, so dihydropyridine co-structures do exist; the claim that the lesson itself examined none stands, and the standard pharmacology (distinct DHP site) is not re-checked. Earlier note retained: That dihydropyridines occupy a distinct site on the same channel is standard pharmacology; no dihydropyridine co-structure was examined in this lesson. Checked 2026-12-15: a nifedipine-bound Cav1.1 structure exists (PDB 6JP5); it was not examined in this lesson.',
     'The architectural parallel with ivabradine is a structural observation from the two SMILES, offered as a teaching comparison rather than as a claim about shared binding.',
-    'Verapamil and diltiazem each have stereocentres the flat SMILES does not carry; diltiazem is a single stereoisomer clinically and verapamil a racemate.',
+    'Checked 2026-12-16: VERIFIED against PubChem: verapamil CID 2520 has 1 undefined stereocentre (racemate); diltiazem CID 39186 has 2 defined stereocentres (single stereoisomer). Earlier note retained: Verapamil and diltiazem each have stereocentres the flat SMILES does not carry; diltiazem is a single stereoisomer clinically and verapamil a racemate.',
   ],
   alsoSee: ['dhp_ccbs', 'if_channel_blockers'],
 };

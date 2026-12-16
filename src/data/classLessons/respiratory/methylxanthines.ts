@@ -135,8 +135,8 @@ export const METHYLXANTHINES_LESSON: ClassLesson = {
     'That caffeine is the better central stimulant and theophylline the better bronchodilator is standard teaching; no comparative potency data were checked.',
     'Caffeine citrate for apnoea of prematurity, and the theophylline-adenosine interaction in supraventricular tachycardia, are standard clinical facts stated without cited sources.',
     'The claim that replacing adenine\u2019s 6-amino with carbonyls converts an agonist scaffold into an antagonist is structural reasoning by analogy, not a verified binding result.',
-    'The caffeine and adenosine SMILES were written from the standard structures and then confirmed against PubChem CID 2519 and CID 60961 respectively; both match the connectivity records exactly.',
-    'None of the methylxanthines has a stereocentre, so the flat depiction loses nothing. Adenosine does, and its ribose stereochemistry is not shown.',
+    'Checked 2026-12-16: VERIFIED against PubChem: caffeine CID 2519 (C8H10N4O2) and adenosine CID 60961 (C10H13N5O4) are as cited. Earlier note retained: The caffeine and adenosine SMILES were written from the standard structures and then confirmed against PubChem CID 2519 and CID 60961 respectively; both match the connectivity records exactly.',
+    'Checked 2026-12-16: VERIFIED against PubChem: caffeine and theophylline (CID 2153) have 0 stereocentres; adenosine has 4 defined stereocentres. Earlier note retained: None of the methylxanthines has a stereocentre, so the flat depiction loses nothing. Adenosine does, and its ribose stereochemistry is not shown.',
   ],
   alsoSee: ['pde4_inhibitors', 'beta2_agonists'],
 };

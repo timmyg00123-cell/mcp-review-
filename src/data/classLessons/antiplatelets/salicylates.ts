@@ -128,7 +128,7 @@ export const SALICYLATES_LESSON: ClassLesson = {
     'That the antiplatelet effect is achieved largely presystemically in the portal circulation is standard teaching and explains the low-dose efficacy, but was not verified against primary literature.',
     'The ibuprofen-aspirin interaction is standard and follows structurally from competition for the same channel; the clinical magnitude was not verified.',
     'The biphasic urate effect of aspirin is mentioned as part of the acidic-NSAID profile without quantification.',
-    'Ibuprofen has a stereocentre the flat SMILES does not carry and is used as the racemate; aspirin and salicylic acid have none.',
+    'Checked 2026-12-16: VERIFIED against PubChem: ibuprofen CID 3672 has 1 undefined stereocentre (racemate); aspirin CID 2244 and salicylic acid CID 338 have 0. Earlier note retained: Ibuprofen has a stereocentre the flat SMILES does not carry and is used as the racemate; aspirin and salicylic acid have none.',
   ],
   alsoSee: ['thienopyridines', 'gp2b3a_antagonists'],
 };

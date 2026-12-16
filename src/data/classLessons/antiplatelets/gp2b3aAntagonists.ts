@@ -159,7 +159,7 @@ export const GP2B3A_ANTAGONISTS_LESSON: ClassLesson = {
     'The claim that the spacer length sets the charge separation to match RGD is the standard design rationale; the actual distance between tirofiban’s two charged centres was not measured, and no RGD peptide structure was compared.',
     'Abciximab, the monoclonal antibody member of this class, is not covered because it is not in the module drug list.',
     'The declining clinical use of this class, major bleeding and thrombocytopenia as limiting toxicities, and the parenteral-only administration come from the existing module data and were not re-verified against labels.',
-    'Tirofiban and eptifibatide both have stereocentres the flat SMILES does not carry; eptifibatide is a defined-sequence peptide whose stereochemistry the depiction cannot show at all.',
+    'Checked 2026-12-16: VERIFIED against PubChem: tirofiban CID 60947 has 1 defined stereocentre. Eptifibatide is a cyclic heptapeptide; its stereochemistry was not enumerated. Earlier note retained: Tirofiban and eptifibatide both have stereocentres the flat SMILES does not carry; eptifibatide is a defined-sequence peptide whose stereochemistry the depiction cannot show at all.',
   ],
   alsoSee: ['salicylates', 'cyclopentyltriazolopyrimidine_p2y12_antagonists'],
 };

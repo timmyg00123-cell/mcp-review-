@@ -208,7 +208,7 @@ export const ARBS_LESSON: ClassLesson = {
   },
   alsoSee: ['neprilysin_inhibitors'],
   flaggedClaims: [
-    'Tetrazole pKa ≈ 4.9 and "~10× more lipophilic than COOH" are standard bioisostere teaching values, not measured here.',
+    'Checked 2026-12-16: PARTIAL. PubChem\'s Dissociation Constants for losartan (CID 3961) list 5.5 (range quoted 5-6), consistent with an acidic tetrazole in the pKa 4.5-6 region, though not exactly 4.9 for the drug itself. The ten-fold lipophilicity advantage over carboxylic acid was not sourced here. Earlier note retained: Tetrazole pKa ≈ 4.9 and "~10× more lipophilic than COOH" are standard bioisostere teaching values, not measured here.',
     'Checked 2026-12-15 against the FDA label: losartan terminal half-life about 2 hours and its active metabolite 6 to 9 hours. The 10-40x potency figure was not found in the label.',
     'Checked 2026-12-15 against the FDA label: irbesartan absolute bioavailability 60 to 80% and terminal half-life 11 to 15 hours; telmisartan terminal half-life about 24 hours.',
     'The "~5 Å of reach" from the second phenyl ring and the ~40–50° biphenyl twist are illustrative geometry, not computed for these ligands.',

@@ -84,7 +84,7 @@ export const IF_CHANNEL_BLOCKERS_LESSON: ClassLesson = {
       explanation:
         'CYP3A4 performs two different jobs on this molecule: N-demethylation of the amine gives the active, equipotent metabolite S-18982, while O-demethylation of these aryl methyl ethers gives inactive products. Both routes run through one enzyme.',
       whyItMustBeThere:
-        'The methoxy groups are needed for potency, but they put the entire clearance of the drug into CYP3A4\u2019s hands: strong inhibitors raise exposure and cause bradycardia, strong inducers abolish the effect. Effective duration (~11 h) reflects the active metabolite, not the ~2 h parent.',
+        'The methoxy groups are needed for potency, but they put the entire clearance of the drug into CYP3A4\u2019s hands: strong inhibitors raise exposure and cause bradycardia, strong inducers abolish the effect. The label gives an effective half-life of about 6 h, against about 2 h for the first phase, and the active metabolite adds to the effect.',
     },
     {
       id: 'benzocyclobutane',
@@ -110,7 +110,7 @@ export const IF_CHANNEL_BLOCKERS_LESSON: ClassLesson = {
       changedSmarts: '[NX3;H1]([CX4])[CX4]',
       whatChanged: 'CYP3A4 has removed the N-methyl, leaving a secondary amine.',
       whatItBuys:
-        'Roughly equal potency at HCN4, and about half of the clinical effect. It is why the effective half-life (~11 h) is far longer than the parent\u2019s (~2 h) and why dosing is twice daily rather than hourly.',
+        'Equally potent, and circulating at about 40 per cent of ivabradine\u2019s level, so it adds a substantial share of the effect. The label gives an effective half-life of about 6 h, which is why dosing is twice daily rather than hourly.',
     },
     {
       drugKey: 'zatebradine',
@@ -144,11 +144,11 @@ export const IF_CHANNEL_BLOCKERS_LESSON: ClassLesson = {
     hint: 'Two nitrogens again. Ignore the one inside the ring next to the C=O.',
   },
   flaggedClaims: [
-    'Ivabradine amine pKa is given as "8–9 range (not confirmed)"; no measured value was located.',
+    'Checked 2026-12-16: OPEN. Searched PubChem PUG-View Dissociation Constants for ivabradine (CID 132999): no record (HTTP 404); an openFDA label search found no pKa; a PubMed search \'ivabradine pKa dissociation constant\' returned no hits. No measured amine pKa was located. Separately, \'permanently charged\' in the lesson\'s prose is loose wording for a tertiary amine that is protonated, not quaternary. Earlier note retained: Ivabradine amine pKa is given as "8–9 range (not confirmed)"; no measured value was located.',
     'No residue-level map of the HCN4 inner cavity is asserted — only "inner vestibule below the selectivity filter".',
-    'Parent t½ ~2 h with ~11 h effective half-life via S-18982 is taken from the existing module data; the exact ratio of parent to metabolite contribution ("about half") is an estimate.',
+    'Checked 2026-12-16: CORRECTED against the ivabradine FDA label (openFDA, 2026). The label gives a distribution half-life of 2 hours and an effective half-life of approximately 6 hours (not 11 h; 11 h is a figure from other regulators\' labelling that was not checked here). The N-desmethyl metabolite S 18982 is equipotent and circulates at about 40% of ivabradine\'s concentration, so \'about half of the clinical effect\' was too high; it is a substantial but smaller share. Absolute oral bioavailability is about 40% (first-pass in gut and liver), CYP3A4 metabolises both parent and metabolite, and food raises exposure 20-40%. The lesson now cites the label\'s 6 h and the 40% figure.',
     'Phosphenes are attributed to HCN1 in the retina; this is the standard explanation but was not verified here.',
-    'The claim that the benzocyclobutane carries the stereocentre and that the (S)-enantiomer is the drug should be confirmed against the label (the prototype SMILES is drawn flat).',
+    'Checked 2026-12-16: VERIFIED against PubChem: ivabradine CID 132999 has 1 defined stereocentre and its IUPAC name is 3-[3-[[(7S)-3,4-dimethoxy-7-bicyclo[4.2.0]octa-1,3,5-trienyl]methyl-methylamino]propyl]-7,8-dimethoxy-2,5-dihydro-1H-3-benzazepin-4-one, so the stereocentre is on the benzocyclobutane (bicyclo[4.2.0]) carbon and is (S). The ivabradine FDA label sections searched did not restate the configuration. Earlier note retained: The claim that the benzocyclobutane carries the stereocentre and that the (S)-enantiomer is the drug should be confirmed against the label (the prototype SMILES is drawn flat).',
     'Zatebradine\u2019s development was abandoned; the precise reasons quoted (selectivity and visual effects) are literature summary, not a verified regulatory record.',
   ],
 };
