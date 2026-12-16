@@ -17,7 +17,7 @@ export const LIPOXYGENASE_INHIBITORS_LESSON: ClassLesson = {
     intendedEffect:
       'Shut off leukotriene synthesis upstream of everything. Blocking 5-LOX removes LTB4, a powerful neutrophil chemoattractant, as well as the cysteinyl leukotrienes C4, D4 and E4 that cause bronchoconstriction, mucus secretion and oedema. A receptor antagonist blocks only the latter.',
     problemSolved:
-      'Asthma, including aspirin-exacerbated respiratory disease, where leukotriene overproduction is central. Zileuton is rarely used because it requires four-times-daily dosing and liver monitoring, but the mechanism is worth knowing because it is the only drug in the module that blocks leukotriene PRODUCTION rather than one of its receptors.',
+      'Asthma, including aspirin-exacerbated respiratory disease, where leukotriene overproduction is central. Zileuton is rarely used because it requires frequent dosing (four times daily for the immediate-release tablet) and liver monitoring, but the mechanism is worth knowing because it is the only drug in the module that blocks leukotriene PRODUCTION rather than one of its receptors.',
   },
   prototype: {
     drugKey: 'zileuton',
@@ -122,7 +122,7 @@ export const LIPOXYGENASE_INHIBITORS_LESSON: ClassLesson = {
     'NO residue is named and NO co-structure was used: a PDB chemical-dictionary search for zileuton returns nothing, and no 5-lipoxygenase complex with the drug was examined. 5-LOX structures exist (for example 3O8Y) but contain no zileuton.',
     'The N-hydroxyurea chelating the catalytic iron and holding it in the ferrous state is the standard mechanism and is consistent with the chemistry, but no spectroscopic or structural evidence was checked.',
     'That the iron chemistry is inseparable from the hepatotoxicity is interpretation offered as such, not a demonstrated causal link.',
-    'The transaminase elevation rate, four-times-daily dosing and monitoring requirement come from the existing module data and were not re-verified against the label.',
+    'Checked 2026-12-16: PARTIAL against the zileuton FDA label (openFDA, 2022). VERIFIED: ALT elevation of 3 times the upper limit of normal or more occurred in 3.2% of more than 5,000 patients on immediate-release tablets (a few per cent); hepatic monitoring is required; contraindicated in active liver disease or persistent ALT 3x ULN or higher; immediate-release dosing is 600 mg four times daily. CORRECTED: the extended-release tablet on the current label is two 600 mg tablets TWICE daily, so four-times-daily applies only to the immediate-release form; the lesson now says so.',
     'The description of a long narrow arachidonate substrate channel in 5-LOX is standard but was not verified from a structure here.',
     'The aspirin-exacerbated respiratory disease shunt mechanism — COX inhibition diverting substrate to 5-LOX — is the standard explanation and remains debated in detail; the lesson states it as the usual account.',
     'The claim that LTB4 chemotaxis survives montelukast but not zileuton follows from where each drug acts and is standard teaching.',

@@ -60,7 +60,7 @@ export const VAPTANS_LESSON: ClassLesson = {
       explanation:
         'A hydrogen-bond donor and acceptor on an otherwise very lipophilic molecule, and the site at which tolvaptan is oxidised and conjugated. It is also tolvaptan’s only hydroxyl — the rest of the molecule is hydrocarbon, amide and chlorine.',
       whyItMustBeThere:
-        'It is the polarity budget of the whole molecule. Tolvaptan is a large, flat, greasy antagonist, and this group is the concession to solubility and to a polar contact in the pocket. It is also the handle for CYP3A4, which matters because tolvaptan is a CYP3A4 substrate with a boxed warning for liver injury, and strong inhibitors raise exposure substantially.',
+        'It is the polarity budget of the whole molecule. Tolvaptan is a large, flat, greasy antagonist, and this group is the concession to solubility and to a polar contact in the pocket. It is also the handle for CYP3A4, which matters because tolvaptan is a CYP3A4 substrate with liver-injury warnings (a boxed one on the kidney-disease product), and strong inhibitors raise exposure substantially.',
       bindingTheory: {
         interactionType: 'hydrogen-bond',
         partner: 'A polar residue of the V2 pocket; the co-structure places a glutamine oxygen 2.67 Å from a tolvaptan oxygen.',
@@ -144,7 +144,7 @@ export const VAPTANS_LESSON: ClassLesson = {
     'For the same reason, individual tolvaptan atoms are described loosely ("an amide oxygen", "a tolvaptan oxygen") rather than being assigned to specific positions; the ligand carries three oxygens and full assignment was not performed.',
     'The deposited ligand is (R)-tolvaptan, whereas the drug is used as the racemate; the SMILES in this lesson is flat and carries no stereochemistry.',
     'V2 selectivity for tolvaptan versus dual V1a/V2 blockade for conivaptan, and the attribution of conivaptan’s breadth to the biphenyl specifically, is standard medicinal-chemistry reasoning and was not verified against binding data.',
-    'Tolvaptan’s CYP3A4 metabolism, boxed warning for hepatotoxicity, and conivaptan’s CYP3A4 inhibition and four-day intravenous limit come from the existing module data and were not re-verified against the labels.',
+    'Checked 2026-12-16: PARTIAL, with a CORRECTION, against FDA labels (openFDA). VERIFIED: SAMSCA label says tolvaptan is metabolised almost exclusively by CYP3A. CORRECTED: the boxed warning for liver injury belongs to JYNARQUE (tolvaptan for ADPKD, with a REMS). SAMSCA\'s boxed warning is initiation in hospital with serum sodium monitoring because over-rapid correction (>12 mEq/L/24 h) can cause osmotic demyelination, and it adds not for use in ADPKD because of hepatotoxicity; SAMSCA also limits use to 30 days to minimise liver injury. The lesson now says liver-injury warnings (boxed on the kidney-disease product). OPEN: conivaptan\'s CYP3A4 inhibition and four-day intravenous limit - searched the openFDA label database for conivaptan hydrochloride and brand VAPRISOL and got no record (HTTP 404), so neither is checked.',
     'The aquaporin-2 trafficking mechanism, the distinction between aquaresis and diuresis, and the osmotic demyelination risk from over-rapid sodium correction are standard teaching stated without cited sources.',
     'Tolvaptan’s separate use in ADPKD is mentioned without asserting its mechanism beyond cyclic AMP involvement.',
   ],

@@ -41,7 +41,7 @@ export const LEUKOTRIENE_RECEPTOR_ANTAGONISTS_LESSON: ClassLesson = {
       explanation:
         'Ionised at physiological pH, it occupies the position the leukotriene C1 carboxylate would occupy. Every drug in this class is an acid, and every one is highly protein-bound as a result — montelukast is over 99 per cent albumin-bound.',
       whyItMustBeThere:
-        'It is the recognition element inherited from the natural ligand. It also sets the pharmacokinetics: an acid this lipophilic is almost entirely bound to albumin and cleared hepatically by CYP2C8 and CYP3A4, which is why montelukast is dosed in the evening and why its systemic exposure is relatively stable.',
+        'It is the recognition element inherited from the natural ligand. It also sets the pharmacokinetics: an acid this lipophilic is almost entirely bound to albumin and cleared hepatically by CYP3A4, CYP2C8 and CYP2C9, which is why montelukast is dosed in the evening and why its systemic exposure is relatively stable.',
       bindingTheory: {
         interactionType: 'ionic',
         partner:
@@ -104,7 +104,7 @@ export const LEUKOTRIENE_RECEPTOR_ANTAGONISTS_LESSON: ClassLesson = {
       explanation:
         'A tertiary alcohol cannot be oxidised to a ketone or an aldehyde, so this position is metabolically blocked — the same reason tertiary alcohols appear so often in drugs that need a polar group without a metabolic liability.',
       whyItMustBeThere:
-        'It supplies polarity to an extremely lipophilic molecule without creating a soft spot, and it is part of why montelukast tolerates once-daily dosing. The remaining metabolism falls on CYP2C8, so this drug interacts with gemfibrozil — which inhibits CYP2C8 and roughly doubles montelukast exposure.',
+        'It supplies polarity to an extremely lipophilic molecule without creating a soft spot, and it is part of why montelukast tolerates once-daily dosing. The remaining metabolism falls on CYP2C8, so this drug interacts with gemfibrozil — which inhibits CYP2C8 and raises montelukast exposure about four-fold.',
     },
   ],
   relatives: [
@@ -144,7 +144,7 @@ export const LEUKOTRIENE_RECEPTOR_ANTAGONISTS_LESSON: ClassLesson = {
     'NO residue is named and NO montelukast co-structure was used. The montelukast PDB component (MTK) exists in entry 2NNI, which is not CysLT1. A CysLT1 structure was located (6RZ4) but it contains PRANLUKAST, a different antagonist not in this module\u2019s drug list, so it was not used to describe montelukast binding.',
     'The correspondence drawn between montelukast\u2019s features and the cysteinyl leukotriene structure — acid for acid, thioether for the cysteine linkage, styryl for the conjugated triene — is structural reasoning from the two structures, offered as the design rationale rather than as measured binding.',
     'That zafirlukast\u2019s acylsulfonamide is a carboxylic acid bioisostere with comparable pKa is standard medicinal chemistry; no pKa values were measured or quoted.',
-    'Montelukast being over 99 per cent protein bound, cleared by CYP2C8 and CYP3A4, and roughly doubled in exposure by gemfibrozil comes from the existing module data and was not re-verified against the label.',
+    'Checked 2026-12-16: PARTIAL, with CORRECTIONS, against the montelukast FDA label (openFDA, 2026). VERIFIED: more than 99% bound to plasma proteins; in vitro CYP3A4, 2C8 and 2C9 are involved in its metabolism. CORRECTED: gemfibrozil at a therapeutic dose raised montelukast systemic exposure 4.4-fold (the lesson said roughly doubled), and adding itraconazole did not raise it further; the lesson now says about four-fold, and lists CYP2C9 with the other two enzymes.',
     'Checked 2026-12-15: the montelukast label gives once-daily evening dosing and carries the neuropsychiatric boxed warning. The zafirlukast label says to take it at least 1 hour before or 2 hours after meals, reports CYP2C9 inhibition (prothrombin time up about 35% with warfarin) and lists neuropsychiatric events under Precautions, not as a boxed warning.',
     'Montelukast\u2019s light sensitivity is attributed here to the conjugated styryl alkene; this is chemical reasoning rather than a verified stability finding.',
     'Both drugs are drawn FLAT. Montelukast is a single enantiomer with a defined stereocentre at the thioether-bearing carbon, and the styryl geometry is E; neither is shown.',

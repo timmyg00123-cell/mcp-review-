@@ -80,13 +80,13 @@ export const NON_DHP_CCBS_LESSON: ClassLesson = {
       roleType: 'PK',
       smarts: '[CH3][OX2]c',
       question:
-        'Verapamil has roughly 20 per cent oral bioavailability and interacts with a great many drugs. Click the groups most responsible.',
+        'Verapamil has about 20 to 35 per cent oral bioavailability and interacts with a great many drugs. Click the groups most responsible.',
       hint: 'Small –OCH₃ groups on the aromatic rings; there are four.',
       wrongClickNote: 'Those are the four aryl methoxy groups — the CYP3A4 handles.',
       explanation:
         'O-demethylation and N-dealkylation by CYP3A4 remove most of an oral dose before it reaches the circulation, giving a large and variable first-pass effect. Verapamil is also itself a CYP3A4 and P-glycoprotein inhibitor.',
       whyItMustBeThere:
-        'They contribute the aromatic surface the molecule needs, and they put its entire clearance in one enzyme’s hands. The consequences are practical: verapamil roughly doubles digoxin concentrations by inhibiting P-glycoprotein, raises statin exposure, and interacts with grapefruit juice. For a drug given to patients already taking several others, that profile does more clinical work than its potency.',
+        'They contribute the aromatic surface the molecule needs, and they put its entire clearance in one enzyme’s hands. The consequences are practical: verapamil raises digoxin concentrations by 50 to 75 per cent, by inhibiting P-glycoprotein, raises statin exposure, and interacts with grapefruit juice. For a drug given to patients already taking several others, that profile does more clinical work than its potency.',
     },
     {
       id: 'isopropyl-group',
@@ -150,7 +150,7 @@ export const NON_DHP_CCBS_LESSON: ClassLesson = {
     'Checked 2026-12-15: a verapamil-bound calcium channel structure exists (PDB 6JPA, rabbit Cav1.1); the earlier statement that a search returned nothing was wrong. It was not used here, so the verapamil statements remain inference from the diltiazem structure and from standard open-channel-block pharmacology, and the nitrile is still discussed without an assigned partner.',
     'Diltiazem ligand atoms were assigned from connectivity in the deposited coordinates; the contacts quoted are to its thiazepine sulfur and an ester oxygen.',
     'Use-dependent open-channel block, and the argument that it concentrates the effect in rapidly firing nodal tissue, is standard electrophysiology stated without a cited source.',
-    'Verapamil oral bioavailability around 20 per cent, its CYP3A4 and P-glycoprotein inhibition, and the roughly doubled digoxin concentration come from the existing module data and were not re-verified against the label.',
+    'Checked 2026-12-16: PARTIAL, with CORRECTIONS, against the verapamil hydrochloride FDA label (openFDA, 2024). CORRECTED: the label gives bioavailability of 20% to 35% because of first-pass biotransformation (lesson said about 20), and says chronic verapamil can raise serum digoxin by 50% to 75% during the first week (lesson said roughly doubled). NOT FOUND in the label text retrieved: that the digoxin rise is specifically due to P-glycoprotein inhibition, and CYP3A4 inhibition by verapamil; both remain mechanism statements without a label citation here.',
     'The stereoselective first-pass metabolism claim — that oral dosing delivers relatively less of the more active (S)-enantiomer than intravenous dosing — is standard teaching and is a genuinely useful clinical point, but it was not verified here, and the flat SMILES cannot show the stereocentre it depends on.',
     'That dihydropyridines occupy a distinct site on the same channel is standard pharmacology; no dihydropyridine co-structure was examined in this lesson. Checked 2026-12-15: a nifedipine-bound Cav1.1 structure exists (PDB 6JP5); it was not examined in this lesson.',
     'The architectural parallel with ivabradine is a structural observation from the two SMILES, offered as a teaching comparison rather than as a claim about shared binding.',

@@ -147,7 +147,7 @@ export const THYROID_HORMONES_LESSON: ClassLesson = {
       whatChanged:
         'A fourth iodine, at the 5′ position, so the outer ring carries two instead of one.',
       whatItBuys:
-        'A long-lived reservoir. T₄ binds the receptor far more weakly than T₃, so it is close to a prodrug; what it has instead is a half-life of about seven days, against roughly one for T₃. Tissues make their own T₃ from it, at their own rate. That is why levothyroxine is the standard replacement despite being the less active molecule, and why a missed dose matters little.',
+        'A long-lived reservoir. T₄ binds the receptor far more weakly than T₃, so it is close to a prodrug; what it has instead is a half-life of six to seven days, against up to two for T₃. Tissues make their own T₃ from it, at their own rate. That is why levothyroxine is the standard replacement despite being the less active molecule, and why a missed dose matters little.',
     },
     {
       drugKey: 'reversetriiodothyronine',
@@ -184,7 +184,7 @@ export const THYROID_HORMONES_LESSON: ClassLesson = {
   flaggedClaims: [
     'All distances are measured from PDB 3GWS, a TRβ structure with T₃ bound, and ligand atom identities were assigned from bond distances in the deposited coordinates (O1 terminal on an aromatic carbon = the 4′-phenol; O2 bridging two aromatic carbons = the diaryl ether; O and OXT = the carboxylate; N on CA = the α-amino). Residue numbers are that deposition’s author numbering, which for TR is conventionally the full-length receptor; TRα (UniProt P10827) equivalents were not mapped.',
     'The short 3.10 Å contact between an inner-ring iodine and the Phe272 backbone carbonyl is measured. Whether it is best described as a halogen bond is an interpretation the lesson deliberately declines to assert.',
-    'Half-lives of about 7 days for T₄ and about 1 day for T₃ come from the existing module data and were not re-verified against the labels.',
+    'Checked 2026-12-16: CORRECTED against the levothyroxine sodium FDA label (openFDA, 2026), pharmacokinetic table: T4 half-life 6 to 7 days (3 to 4 days in hyperthyroidism, longer in hypothyroidism), T3 half-life up to 2 days, protein binding 99.96% (T4) and 99.5% (T3). The lesson\'s about seven days and roughly one day are replaced by six to seven days and up to two days.',
     'That reverse T₃ is inactive BECAUSE it cannot enforce the perpendicular ring geometry is a structural inference from the role of the 3,5-diiodo pair, not something measured — no reverse T₃ co-structure was examined.',
     'The deiodinase account (D1/D2 performing 5′-deiodination to activate, D3 performing 5-deiodination to inactivate) and the shift toward reverse T₃ in illness and starvation are standard teaching and were not verified here.',
     'The thyroglobulin coupling scheme (DIT + DIT → T₄, DIT + MIT → T₃) is standard biochemistry, stated without a cited source.',

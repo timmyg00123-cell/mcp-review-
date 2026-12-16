@@ -130,7 +130,7 @@ export const PDE3_INHIBITORS_LESSON: ClassLesson = {
     'The PDE3 contact partners are named generically ("the invariant glutamine", "the conserved Phe clamp"). Gln975 in PDE3A is identity-confirmed (UniProt Q14432 position 975 is a glutamine) but the contact itself is unmeasured: no PDE3-drug co-structure exists, and the single milrinone entry in the PDB (1TLM) is milrinone bound to TRANSTHYRETIN, not to PDE3. Checked 2026-12-15: PDE3 structures with other inhibitors do exist (PDE3A with DNMDP, PDB 7KWE; PDE3B with IBMX, 1SOJ), so "no PDE3-drug co-structure" is only true of milrinone itself, which appears with transthyretin (1TLM) and not with PDE3.',
     'Milrinone pyridine pKa ≈ 5.3 and cLogP ≈ 0 come from the existing curated content; RDKit/PubChem give XLogP ≈ 0.0, which is consistent.',
     'The potency gain from amino → nitrile is given as "roughly one to two orders of magnitude"; the existing curated content quoted 10–30×.',
-    'Renal excretion 80–85% unchanged and t½ ≈ 2–2.5 h are the module/label figures.',
+    'Checked 2026-12-16: VERIFIED against the milrinone lactate FDA label (openFDA, 2026): urinary excretion is milrinone 83% and its O-glucuronide 12%; terminal elimination half-life 2.3-2.4 h in heart-failure patients; renal impairment prolongs it and the label gives a dose-adjustment table. The label\'s 83% refers to orally administered milrinone excretion in man; consistent with the 80-85% range.',
     'The claim that the nitrile acidifies the pyridone N–H is a mechanistic inference from its electron-withdrawing character, not a measured pKa shift.',
     'Enoximone active-sulfoxide metabolism is literature-reported and was not re-checked.',
   ],
